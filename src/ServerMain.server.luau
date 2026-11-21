@@ -1,281 +1,508 @@
--- PARALLAX PATHS | Server-side gameplay and progress (prototype v0.1)
--- Runs in ServerScriptService. All bridge collisions and stage progression live on the server.
-
+-- PARALLAX PATHS v0.3 | Shared chambers, server-validated perspective, consent-based Control Sync.
+-- Replace the v0.2 ServerMain.server.luau through Rojo. Do not run the v0.1 installer again.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
 local DataStoreService = game:GetService("DataStoreService")
+local RunService = game:GetService("RunService")
 
 Players.CharacterAutoLoads = false
-
 local progressStore = DataStoreService:GetDataStore("ParallaxPaths_Progress_v1")
 local templates = ServerStorage:WaitForChild("ParallaxStages")
 local remoteFolder = ReplicatedStorage:WaitForChild("ParallaxRemotes")
 local actionRemote = remoteFolder:WaitForChild("Action")
 local stateRemote = remoteFolder:WaitForChild("State")
-local rooms = workspace:WaitForChild("ParallaxRooms")
-
-local MAX_STAGE = 3 -- Stage 3 is the completion plaza in this two-puzzle prototype.
-local states = {}
-local occupiedSlots = {}
-
-local function acquireSlot()
-    local index = 0
-    while occupiedSlots[index] do
-        index += 1
-    end
-    occupiedSlots[index] = true
-    return index
+local controlRemote = remoteFolder:FindFirstChild("ControlSync")
+if not controlRemote then
+    controlRemote = Instance.new("RemoteEvent")
+    controlRemote.Name = "ControlSync"
+    controlRemote.Parent = remoteFolder
 end
+local rooms = workspace:WaitForChild("ParallaxRooms")
+local MAX_STAGE = 4
+local CAMERA_RADIUS = 82
+local CAMERA_HEIGHT = 68
+local SEAM_TOLERANCE_DEGREES = 0.8
+local INVITE_LIFETIME = 20
+local MAX_CONTROL_SECONDS = 90
+
+-- Each stage is one shared physical room. Everyone playing that stage sees
+-- each other and uses the same bridge collision state and camera viewpoint.
+-- Separate party instances and per-party camera states are future features.
+local stages = {} -- stages[number] = { room = Model, view = number }
+local playerStates = {} -- player -> {stage, room, ...}
+local pending = {} -- avatar owner -> { driver = Player, expires = time }
+local controlledBy = {} -- avatar owner -> driver
+local controlling = {} -- driver -> avatar owner
+local sessions = {} -- avatar owner -> session data
 
 local function loadProgress(player)
-    local success, result = pcall(function()
+    local ok, result = pcall(function()
         return progressStore:GetAsync("user_" .. player.UserId)
     end)
-    if not success then
-        warn("[PARALLAX] Could not load progress for", player.UserId, result)
-        return 1, false -- Do not overwrite previous progress if the read failed.
+    if not ok then
+        warn("[PARALLAX] Progress load failed:", player.UserId, result)
+        return 1, false
     end
-    local savedStage = type(result) == "table" and tonumber(result.stage) or 1
-    return math.clamp(math.floor(savedStage or 1), 1, MAX_STAGE), true
+    local saved = type(result) == "table" and tonumber(result.stage) or 1
+    return math.clamp(math.floor(saved or 1), 1, MAX_STAGE), true
 end
 
 local function saveProgress(player)
-    local data = states[player]
-    if not data or not data.canSave then
-        return
-    end
-    local stageSnapshot = data.stage
-    local success, err = pcall(function()
+    local data = playerStates[player]
+    if not data or not data.canSave then return end
+    local snapshot = data.stage
+    local ok, err = pcall(function()
         progressStore:UpdateAsync("user_" .. player.UserId, function(old)
-            local previousStage = type(old) == "table" and tonumber(old.stage) or 1
-            return {
-                stage = math.max(stageSnapshot, previousStage or 1),
-                version = 1,
-                lastPlayed = os.time(),
-            }
+            local previous = type(old) == "table" and tonumber(old.stage) or 1
+            return { stage = math.max(snapshot, previous or 1), version = 1, lastPlayed = os.time() }
         end)
     end)
-    if not success then
-        warn("[PARALLAX] Could not save progress for", player.UserId, err)
-    end
+    if not ok then warn("[PARALLAX] Progress save failed:", player.UserId, err) end
 end
 
-local function sendState(player)
-    local data = states[player]
-    if not data or not data.room then
-        return
-    end
-    local cameraFocus = data.room:FindFirstChild("CameraFocus")
-    if not cameraFocus then
-        return
-    end
-    stateRemote:FireClient(player, {
-        stage = data.stage,
-        view = data.view,
-        focus = cameraFocus.Position,
-        completed = data.stage == MAX_STAGE,
-    })
+local function seamAngle(room, view)
+    local focus = room:FindFirstChild("CameraFocus")
+    local a = room:FindFirstChild("SeamStart")
+    local b = room:FindFirstChild("SeamEnd")
+    if not (focus and a and b) then return nil end
+    local theta = math.rad(45 + view * 90)
+    -- Stage4 geometry was built for this exact camera origin; keep it fixed.
+    local cameraPos = focus.Position + Vector3.new(
+        math.cos(theta) * CAMERA_RADIUS, CAMERA_HEIGHT, math.sin(theta) * CAMERA_RADIUS
+    )
+    local da = a.Position - cameraPos
+    local db = b.Position - cameraPos
+    if da.Magnitude < 0.01 or db.Magnitude < 0.01 then return nil end
+    return math.deg(math.acos(math.clamp(da.Unit:Dot(db.Unit), -1, 1)))
 end
 
 local function updateBridges(room, view)
-    for _, instance in ipairs(room:GetDescendants()) do
-        if instance:IsA("BasePart") then
-            local requiredView = instance:GetAttribute("RequiredView")
+    for _, part in ipairs(room:GetDescendants()) do
+        if part:IsA("BasePart") then
+            local requiredView = part:GetAttribute("RequiredView")
             if typeof(requiredView) == "number" then
                 local enabled = requiredView == view
-                instance.Transparency = enabled and 0 or 1
-                instance.CanCollide = enabled
-                instance.CanTouch = enabled
-                instance.CanQuery = enabled
+                part.Transparency = enabled and 0 or 1
+                part.CanCollide = enabled
+                part.CanTouch = enabled
+                part.CanQuery = enabled
             end
+        end
+    end
+end
+
+local function updateSeam(room, view)
+    local a = room:FindFirstChild("SeamStart")
+    local b = room:FindFirstChild("SeamEnd")
+    if not (a and b) then return end
+    local angle = seamAngle(room, view)
+    local linked = angle ~= nil and angle <= SEAM_TOLERANCE_DEGREES
+    local color = linked and Color3.fromRGB(83, 245, 217) or Color3.fromRGB(255, 168, 105)
+    a.Color, b.Color = color, color
+end
+
+local function sendState(player)
+    local data = playerStates[player]
+    if not data then return end
+    local stage = stages[data.stage]
+    if not stage then return end
+    local room = stage.room
+    local focus = room:FindFirstChild("CameraFocus")
+    if not focus then return end
+    local seamA = room:FindFirstChild("SeamStart")
+    local seamB = room:FindFirstChild("SeamEnd")
+    local angle = seamAngle(room, stage.view)
+    stateRemote:FireClient(player, {
+        stage = data.stage,
+        view = stage.view,
+        focus = focus.Position,
+        completed = data.finished == true,
+        seamStart = seamA and seamA.Position or nil,
+        seamEnd = seamB and seamB.Position or nil,
+        seamError = angle,
+        seamLinked = angle ~= nil and angle <= SEAM_TOLERANCE_DEGREES,
+        seamCrossed = data.seamCrossed == true,
+        shared = true,
+    })
+end
+
+local function broadcastStage(stageNumber)
+    for player, data in pairs(playerStates) do
+        if data.stage == stageNumber and player.Parent == Players then
+            sendState(player)
         end
     end
 end
 
 local function teleportToStart(player)
-    local data = states[player]
-    if not data or not data.room then
-        return
-    end
-    local character = player.Character
-    local root = character and character:FindFirstChild("HumanoidRootPart")
-    local spawnPart = data.room:FindFirstChild("StartPad")
-    if root and spawnPart then
-        root.AssemblyLinearVelocity = Vector3.zero
-        root.CFrame = spawnPart.CFrame + Vector3.new(0, 6, 0)
-    end
+    local data = playerStates[player]
+    if not data then return end
+    local stage = stages[data.stage]
+    local spawn = stage and stage.room:FindFirstChild("StartPad")
+    local char = player.Character
+    local root = char and char:FindFirstChild("HumanoidRootPart")
+    if not (spawn and root) then return end
+    root.AssemblyLinearVelocity = Vector3.zero
+    root.AssemblyAngularVelocity = Vector3.zero
+    local horizontalSeparation = ((player.UserId % 5) - 2) * 0.9
+    root.CFrame = spawn.CFrame + Vector3.new(horizontalSeparation, 5, 0)
     sendState(player)
 end
 
-local createRoom -- defined below; used by the goal handler.
+local function isAlive(player)
+    local char = player.Character
+    local humanoid = char and char:FindFirstChildOfClass("Humanoid")
+    local root = char and char:FindFirstChild("HumanoidRootPart")
+    return humanoid ~= nil and root ~= nil and humanoid.Health > 0, humanoid, root
+end
 
-local function advanceStage(player, expectedRoom)
-    local data = states[player]
-    if not data or data.room ~= expectedRoom or data.completing or data.stage >= MAX_STAGE then
-        return
+local function notify(player, message)
+    if player and player.Parent == Players then
+        controlRemote:FireClient(player, "Notice", { message = message })
     end
+end
+
+local function stopControl(owner, message)
+    local session = sessions[owner]
+    if not session then return end
+    local driver = session.driver
+    sessions[owner] = nil
+    controlledBy[owner] = nil
+    controlling[driver] = nil
+    if session.driverRoot and session.driverRoot.Parent then
+        session.driverRoot.Anchored = session.wasAnchored
+    end
+    if session.driverHumanoid and session.driverHumanoid.Parent then
+        session.driverHumanoid.WalkSpeed = session.walkSpeed
+        session.driverHumanoid.JumpPower = session.jumpPower
+        session.driverHumanoid.JumpHeight = session.jumpHeight
+    end
+    local alive, humanoid, root = isAlive(owner)
+    if alive then
+        humanoid:Move(Vector3.zero, false)
+        pcall(function() root:SetNetworkOwnershipAuto() end)
+    end
+    if owner.Parent == Players then
+        controlRemote:FireClient(owner, "Stopped", { message = message or "Control Sync ended." })
+    end
+    if driver.Parent == Players then
+        controlRemote:FireClient(driver, "Stopped", { message = message or "Control Sync ended." })
+    end
+end
+
+local function clearConnections(player)
+    if controlledBy[player] then stopControl(player, "Sync ended: player changed or left.") end
+    if controlling[player] then stopControl(controlling[player], "Sync ended: player changed or left.") end
+    pending[player] = nil
+    for owner, invite in pairs(pending) do
+        if invite.driver == player then pending[owner] = nil end
+    end
+end
+
+local function advanceStage(player)
+    local data = playerStates[player]
+    if not data or data.completing or data.stage >= MAX_STAGE then return end
     data.completing = true
+    clearConnections(player)
     data.stage += 1
-    local leaderstats = player:FindFirstChild("leaderstats")
-    local stageValue = leaderstats and leaderstats:FindFirstChild("Stage")
-    if stageValue then
-        stageValue.Value = data.stage
-    end
-    createRoom(player, data.stage)
+    data.seamCrossed = false
+    data.finished = false
+    local stats = player:FindFirstChild("leaderstats")
+    local stageStat = stats and stats:FindFirstChild("Stage")
+    if stageStat then stageStat.Value = data.stage end
     teleportToStart(player)
     task.spawn(saveProgress, player)
     data.completing = false
 end
 
-createRoom = function(player, stage)
-    local data = states[player]
-    if not data then
-        return
-    end
-    if data.room then
-        data.room:Destroy()
-    end
-
-    local template = templates:FindFirstChild("Stage" .. stage)
-    assert(template, "Missing template Stage" .. stage)
-    local room = template:Clone()
-    room.Name = "Puzzle_" .. player.UserId
-
-    -- Each player gets a separate physical puzzle chamber so bridges and physics
-    -- can change safely without affecting other players' collision states.
-    local offset = Vector3.new(data.slot * 400, 0, 0)
-    for _, instance in ipairs(room:GetDescendants()) do
-        if instance:IsA("BasePart") then
-            instance.CFrame += offset
-        end
-    end
-    room.Parent = rooms
-    data.room = room
-    data.view = 0
-    data.lastRotate = 0
-    updateBridges(room, 0)
-
-    local goal = room:FindFirstChild("GoalPad")
-    if goal and stage < MAX_STAGE then
-        goal.Touched:Connect(function(hit)
-            local character = hit.Parent
-            local touchedPlayer = character and Players:GetPlayerFromCharacter(character)
-            if touchedPlayer ~= player then
-                return
-            end
-            local humanoid = character:FindFirstChildOfClass("Humanoid")
-            if humanoid and humanoid.Health > 0 then
-                advanceStage(player, room)
-            end
-        end)
-    end
-
-    local killPlane = room:FindFirstChild("FallZone")
-    if killPlane then
-        killPlane.Touched:Connect(function(hit)
-            local character = hit.Parent
-            local touchedPlayer = character and Players:GetPlayerFromCharacter(character)
-            if touchedPlayer ~= player then
-                return
-            end
-            local humanoid = character:FindFirstChildOfClass("Humanoid")
-            if humanoid then
-                humanoid.Health = 0
-            end
-        end)
-    end
+local function traverseSeam(player, room, hit)
+    local data = playerStates[player]
+    if not data or data.stage ~= 4 or not player.Character
+        or not hit:IsDescendantOf(player.Character) then return end
+    local alive, _, root = isAlive(player)
+    local entry = room:FindFirstChild("SeamStart")
+    local destinationPart = room:FindFirstChild("SeamEnd")
+    local currentStage = stages[4]
+    if not (alive and entry and destinationPart and currentStage) then return end
+    if os.clock() - (data.lastTransfer or -100) < 2 then return end
+    if (root.Position - entry.Position).Magnitude > 11 then return end
+    local angle = seamAngle(room, currentStage.view)
+    if not angle or angle > SEAM_TOLERANCE_DEGREES then return end
+    data.lastTransfer = os.clock()
+    data.seamCrossed = true
+    local forward = Vector3.new(1, 0, -1).Unit
+    local destination = destinationPart.Position + Vector3.new(0, 4.5, 0) + forward * 3
+    root.AssemblyLinearVelocity = Vector3.zero
+    root.AssemblyAngularVelocity = Vector3.zero
+    root.CFrame = CFrame.lookAt(destination, destination + forward)
+    sendState(player)
 end
 
-local function onPlayerAdded(player)
-    local loadedStage, canSave = loadProgress(player)
-    local folder = Instance.new("Folder")
-    folder.Name = "leaderstats"
-    folder.Parent = player
-    local stageValue = Instance.new("IntValue")
-    stageValue.Name = "Stage"
-    stageValue.Value = loadedStage
-    stageValue.Parent = folder
+local function buildSharedRooms()
+    -- The previous server created per-player rooms named Puzzle_<userId>.
+    -- Remove those runtime clones; stage templates in ServerStorage are untouched.
+    for _, child in ipairs(rooms:GetChildren()) do child:Destroy() end
+    for i = 1, MAX_STAGE do
+        local template = templates:FindFirstChild("Stage" .. i)
+        assert(template and template:IsA("Model"), "Missing ServerStorage/ParallaxStages/Stage" .. i)
+        local room = template:Clone()
+        room.Name = "SharedStage" .. i
+        local offset = Vector3.new((i - 1) * 360, 0, 0)
+        for _, part in ipairs(room:GetDescendants()) do
+            if part:IsA("BasePart") then part.CFrame += offset end
+        end
+        room.Parent = rooms
+        stages[i] = { room = room, view = 0 }
+        updateBridges(room, 0)
+        updateSeam(room, 0)
+        local goal = room:FindFirstChild("GoalPad")
+        if goal then
+            goal.Touched:Connect(function(hit)
+                local character = hit:FindFirstAncestorOfClass("Model")
+                local player = character and Players:GetPlayerFromCharacter(character)
+                local data = player and playerStates[player]
+                if not data or data.stage ~= i then return end
+                local alive = isAlive(player)
+                if not alive then return end
+                if i < MAX_STAGE then
+                    advanceStage(player)
+                elseif data.seamCrossed and not data.finished then
+                    data.finished = true
+                    clearConnections(player)
+                    sendState(player)
+                end
+            end)
+        end
+        local trigger = room:FindFirstChild("SeamTrigger")
+        if i == 4 and trigger then
+            trigger.Touched:Connect(function(hit)
+                local character = hit:FindFirstAncestorOfClass("Model")
+                local player = character and Players:GetPlayerFromCharacter(character)
+                if player then traverseSeam(player, room, hit) end
+            end)
+        end
+        local fall = room:FindFirstChild("FallZone")
+        if fall then
+            fall.Touched:Connect(function(hit)
+                local character = hit:FindFirstAncestorOfClass("Model")
+                local player = character and Players:GetPlayerFromCharacter(character)
+                local data = player and playerStates[player]
+                if data and data.stage == i then
+                    local alive, humanoid = isAlive(player)
+                    if alive then humanoid.Health = 0 end
+                end
+            end)
+        end
+    end
+end
+buildSharedRooms()
 
-    states[player] = {
-        slot = acquireSlot(),
-        stage = loadedStage,
-        view = 0,
-        canSave = canSave,
-        completing = false,
-        lastRotate = 0,
+local function beginControl(owner, driver)
+    if controlledBy[owner] or controlling[owner] or controlledBy[driver] or controlling[driver] then
+        notify(driver, "One of you is already in a Control Sync session.")
+        return
+    end
+    local a, _, ownerRoot = isAlive(owner)
+    local b, driverHumanoid, driverRoot = isAlive(driver)
+    local ownerData = playerStates[owner]
+    local driverData = playerStates[driver]
+    if not (a and b and ownerData and driverData and ownerData.stage == driverData.stage) then
+        notify(driver, "Both players must be alive in the same chamber.")
+        return
+    end
+    local session = {
+        driver = driver,
+        expires = os.clock() + MAX_CONTROL_SECONDS,
+        lastInput = os.clock(),
+        x = 0, z = 0, jumping = false,
+        driverHumanoid = driverHumanoid,
+        driverRoot = driverRoot,
+        wasAnchored = driverRoot.Anchored,
+        walkSpeed = driverHumanoid.WalkSpeed,
+        jumpPower = driverHumanoid.JumpPower,
+        jumpHeight = driverHumanoid.JumpHeight,
     }
-    createRoom(player, loadedStage)
+    sessions[owner] = session
+    controlledBy[owner] = driver
+    controlling[driver] = owner
+    driverRoot.AssemblyLinearVelocity = Vector3.zero
+    driverRoot.Anchored = true
+    driverHumanoid:Move(Vector3.zero, false)
+    pcall(function() ownerRoot:SetNetworkOwner(nil) end)
+    controlRemote:FireClient(owner, "Started", {
+        role = "Owner", partnerName = driver.DisplayName, partnerId = driver.UserId,
+        seconds = MAX_CONTROL_SECONDS,
+    })
+    controlRemote:FireClient(driver, "Started", {
+        role = "Driver", partnerName = owner.DisplayName, partnerId = owner.UserId,
+        seconds = MAX_CONTROL_SECONDS,
+    })
+end
 
-    player.CharacterAdded:Connect(function(character)
-        local humanoid = character:WaitForChild("Humanoid", 10)
-        local root = character:WaitForChild("HumanoidRootPart", 10)
-        if not humanoid or not root then
+controlRemote.OnServerEvent:Connect(function(player, action, arg1, arg2, arg3)
+    if type(action) ~= "string" then return end
+    if action == "Request" then
+        if typeof(arg1) ~= "number" then return end
+        local driver = Players:GetPlayerByUserId(arg1)
+        if not driver or driver == player then return end
+        local ownerData = playerStates[player]
+        local driverData = playerStates[driver]
+        if not (ownerData and driverData and ownerData.stage == driverData.stage) then
+            notify(player, "Your friend must be in the same chamber.")
             return
         end
+        if controlledBy[player] or controlling[player] or controlledBy[driver] or controlling[driver] then
+            notify(player, "A player is already in a Control Sync session.")
+            return
+        end
+        local existing = pending[player]
+        if existing and existing.expires > os.clock() then
+            notify(player, "You already have a pending request.")
+            return
+        end
+        pending[player] = { driver = driver, expires = os.clock() + INVITE_LIFETIME }
+        controlRemote:FireClient(driver, "Invite", {
+            ownerId = player.UserId, ownerName = player.DisplayName, seconds = INVITE_LIFETIME,
+        })
+        notify(player, "Request sent to " .. driver.DisplayName .. ".")
+    elseif action == "Accept" or action == "Decline" then
+        if typeof(arg1) ~= "number" then return end
+        local owner = Players:GetPlayerByUserId(arg1)
+        local invite = owner and pending[owner]
+        if not invite or invite.driver ~= player then return end
+        pending[owner] = nil
+        if action == "Decline" then
+            notify(owner, player.DisplayName .. " declined the request.")
+            return
+        end
+        if invite.expires < os.clock() then
+            notify(player, "That request expired.")
+            notify(owner, "Your request expired.")
+            return
+        end
+        beginControl(owner, player)
+    elseif action == "Stop" then
+        if controlledBy[player] then stopControl(player, "Control Sync released.") end
+        if controlling[player] then stopControl(controlling[player], "Control Sync released.") end
+    elseif action == "Drive" then
+        -- Explicit invitation and server-owned movement are required. No position
+        -- or velocity sent by the client is trusted.
+        local owner = controlling[player]
+        local session = owner and sessions[owner]
+        if not session or session.driver ~= player then return end
+        if typeof(arg1) ~= "number" or typeof(arg2) ~= "number" or typeof(arg3) ~= "boolean" then return end
+        if arg1 ~= arg1 or arg2 ~= arg2 or math.abs(arg1) > 1.01 or math.abs(arg2) > 1.01 then return end
+        local now = os.clock()
+        if now - (session.lastPacket or -100) < 0.045 then return end
+        session.lastPacket = now
+        session.lastInput = now
+        session.x = math.clamp(arg1, -1, 1)
+        session.z = math.clamp(arg2, -1, 1)
+        session.jumping = arg3
+    end
+end)
+
+RunService.Heartbeat:Connect(function()
+    local now = os.clock()
+    for owner, session in pairs(sessions) do
+        local driver = session.driver
+        local ownerData = playerStates[owner]
+        local driverData = playerStates[driver]
+        local alive, humanoid, root = isAlive(owner)
+        if not alive or not ownerData or not driverData or ownerData.stage ~= driverData.stage
+            or now >= session.expires or driver.Parent ~= Players or owner.Parent ~= Players then
+            stopControl(owner, "Control Sync ended or timed out.")
+        else
+            local x, z = 0, 0
+            if now - session.lastInput <= 0.25 then
+                x, z = session.x, session.z
+            end
+            local view = stages[ownerData.stage].view
+            local theta = math.rad(45 + view * 90)
+            local forward = Vector3.new(-math.cos(theta), 0, -math.sin(theta))
+            local right = forward:Cross(Vector3.yAxis)
+            local direction = forward * z + right * x
+            if direction.Magnitude > 1 then direction = direction.Unit end
+            humanoid:Move(direction, false)
+            if now - session.lastInput <= 0.25 and session.jumping then
+                humanoid.Jump = true
+            end
+            -- Keep direct movement server-authoritative during the grant.
+            if now - (session.lastOwnership or -100) > 2 then
+                session.lastOwnership = now
+                pcall(function() root:SetNetworkOwner(nil) end)
+            end
+        end
+    end
+end)
+
+-- Rotating changes the shared chamber for every player currently inside it.
+actionRemote.OnServerEvent:Connect(function(player, action, direction)
+    local chosen = controlling[player] or player
+    local data = playerStates[chosen]
+    if not data then return end
+    if action == "Sync" then
+        sendState(player)
+        return
+    end
+    if action ~= "Rotate" or (direction ~= -1 and direction ~= 1) or controlledBy[player] then return end
+    local now = os.clock()
+    if now - (data.lastRotate or 0) < 0.18 then return end
+    local alive, _, root = isAlive(chosen)
+    local focus = stages[data.stage].room:FindFirstChild("CameraFocus")
+    if not alive or not focus or (root.Position - focus.Position).Magnitude > 160 then return end
+    data.lastRotate = now
+    local stage = stages[data.stage]
+    stage.view = (stage.view + direction) % 4
+    updateBridges(stage.room, stage.view)
+    updateSeam(stage.room, stage.view)
+    broadcastStage(data.stage)
+end)
+
+local function onPlayerAdded(player)
+    local stage, canSave = loadProgress(player)
+    local stats = Instance.new("Folder")
+    stats.Name = "leaderstats"
+    stats.Parent = player
+    local stageStat = Instance.new("IntValue")
+    stageStat.Name = "Stage"
+    stageStat.Value = stage
+    stageStat.Parent = stats
+    playerStates[player] = {
+        stage = stage, canSave = canSave, lastRotate = 0,
+        seamCrossed = false, lastTransfer = -100, finished = false,
+    }
+    player.CharacterAdded:Connect(function(character)
+        clearConnections(player)
+        local state = playerStates[player]
+        if state and state.stage == 4 then
+            state.seamCrossed = false
+            state.finished = false
+        end
+        local humanoid = character:WaitForChild("Humanoid", 10)
+        local root = character:WaitForChild("HumanoidRootPart", 10)
+        if not (humanoid and root) then return end
         task.defer(teleportToStart, player)
         humanoid.Died:Connect(function()
+            clearConnections(player)
             task.delay(1.8, function()
-                if player.Parent == Players then
-                    player:LoadCharacter()
-                end
+                if player.Parent == Players then player:LoadCharacter() end
             end)
         end)
     end)
     player:LoadCharacter()
 end
 
-local function onPlayerRemoving(player)
-    saveProgress(player)
-    local data = states[player]
-    if data then
-        if data.room then
-            data.room:Destroy()
-        end
-        occupiedSlots[data.slot] = nil
-        states[player] = nil
-    end
-end
-
--- The server accepts relative rotation steps, not client-selected bridge states.
-actionRemote.OnServerEvent:Connect(function(player, action, direction)
-    local data = states[player]
-    if not data or not data.room then
-        return
-    end
-    if action == "Sync" then
-        sendState(player)
-        return
-    end
-    if action ~= "Rotate" or (direction ~= -1 and direction ~= 1) then
-        return
-    end
-    local now = os.clock()
-    if now - data.lastRotate < 0.18 then
-        return
-    end
-    local character = player.Character
-    local root = character and character:FindFirstChild("HumanoidRootPart")
-    local focusPart = data.room:FindFirstChild("CameraFocus")
-    if not root or not focusPart or (root.Position - focusPart.Position).Magnitude > 160 then
-        return
-    end
-    data.lastRotate = now
-    data.view = (data.view + direction) % 4
-    updateBridges(data.room, data.view)
-    sendState(player)
-end)
-
 Players.PlayerAdded:Connect(onPlayerAdded)
-Players.PlayerRemoving:Connect(onPlayerRemoving)
-
-for _, player in ipairs(Players:GetPlayers()) do
-    task.spawn(onPlayerAdded, player)
-end
+Players.PlayerRemoving:Connect(function(player)
+    clearConnections(player)
+    saveProgress(player)
+    playerStates[player] = nil
+end)
+for _, player in ipairs(Players:GetPlayers()) do task.spawn(onPlayerAdded, player) end
 
 game:BindToClose(function()
-    for _, player in ipairs(Players:GetPlayers()) do
-        task.spawn(saveProgress, player)
-    end
+    for _, player in ipairs(Players:GetPlayers()) do task.spawn(saveProgress, player) end
     task.wait(2)
 end)
