@@ -1,0 +1,12 @@
+# Local Roblox Studio generated files
+*.rbxl.lock
+*.rbxlx.lock
+*.rbxmx.lock
+# Temporary build outputs
+build.rbxl
+build.rbxlx
+sourcemap.json
+# External tooling caches and editor backups
+.DS_Store
+Thumbs.db
+*.bak

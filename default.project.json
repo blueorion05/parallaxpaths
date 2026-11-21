@@ -1,0 +1,25 @@
+{
+  "name": "ParallaxPaths",
+  "tree": {
+    "$className": "DataModel",
+    "$ignoreUnknownInstances": true,
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "$ignoreUnknownInstances": true,
+      "ParallaxServer": {
+        "$path": "src/ServerMain.server.luau"
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "$ignoreUnknownInstances": true,
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "$ignoreUnknownInstances": true,
+        "ParallaxClient": {
+          "$path": "src/ClientMain.client.luau"
+        }
+      }
+    }
+  }
+}
