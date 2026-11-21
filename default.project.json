@@ -8,6 +8,9 @@
       "$ignoreUnknownInstances": true,
       "ParallaxServer": {
         "$path": "src/ServerMain.server.luau"
+      },
+      "ParallaxProgression": {
+        "$path": "src/Progression.luau"
       }
     },
     "StarterPlayer": {
@@ -19,6 +22,16 @@
         "ParallaxClient": {
           "$path": "src/ClientMain.client.luau"
         }
+      }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "$ignoreUnknownInstances": true,
+      "ParallaxPresentation": {
+        "$path": "src/Presentation.luau"
+      },
+      "ParallaxLevelRegistry": {
+        "$path": "src/LevelRegistry.luau"
       }
     }
   }

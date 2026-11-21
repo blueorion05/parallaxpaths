@@ -1,10 +1,12 @@
--- PARALLAX PATHS v0.4.1 | Independent camera and bridge appearance; consent-based Sync.
--- Scripts are managed by Rojo; this replaces the v0.2 client.
+-- PARALLAX PATHS v0.6
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local TweenService = game:GetService("TweenService")
+local registry = require(ReplicatedStorage:WaitForChild("ParallaxLevelRegistry"))
+local Presentation = require(ReplicatedStorage:WaitForChild("ParallaxPresentation"))
+local levelsById = {}
+for _, level in ipairs(registry) do levelsById[level.id] = level end
 
 local player = Players.LocalPlayer
 local remoteFolder = ReplicatedStorage:WaitForChild("ParallaxRemotes")
@@ -32,6 +34,9 @@ local playerGui = player:WaitForChild("PlayerGui")
 local oldGui = playerGui:FindFirstChild("ParallaxHUD")
 if oldGui then oldGui:Destroy() end -- Prevent double HUD on live-sync restart.
 gui.Parent = playerGui
+local presentation = Presentation.new(gui)
+presentation:applyQuality()
+presentation:bindRespawn()
 
 local function rounded(parent, radius, stroke)
     local corner = Instance.new("UICorner")
@@ -78,15 +83,29 @@ local function button(parent, name, text, size, pos, color)
     b.AutoButtonColor = true
     rounded(b, 10, P.mint)
     b.Parent = parent
+    local scale = Instance.new("UIScale")
+    scale.Parent = b
+    b.MouseEnter:Connect(function()
+        if b.Interactable then presentation:animate(scale, 0.12, { Scale = 1.025 }) end
+    end)
+    b.MouseLeave:Connect(function() presentation:animate(scale, 0.12, { Scale = 1 }) end)
+    b.Activated:Connect(function() presentation:cue("Button") end)
     return b
 end
 
--- Top-left compact HUD: title/stage/hint never cover the center of the puzzle.
-local header = frame(gui, "CompactHeader", UDim2.fromOffset(278, 104), UDim2.fromOffset(12, 10), P.navy, 0.14)
+local function gradient(panel)
+    local wash = Instance.new("UIGradient")
+    wash.Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(161, 183, 224))
+    wash.Rotation = 90
+    wash.Parent = panel
+end
+
+local header = frame(gui, "CompactHeader", UDim2.fromOffset(278, 82), UDim2.fromOffset(12, 10), P.navy, 0.09)
 rounded(header, 12, P.mint)
-label(header, "Title", "PARALLAX PATHS", UDim2.new(1, -22, 0, 25), UDim2.fromOffset(12, 8), 16, P.white, true)
-local stageLabel = label(header, "Stage", "CHAMBER 1", UDim2.new(1, -22, 0, 20), UDim2.fromOffset(12, 35), 12, P.mint, true)
-local hint = label(header, "Hint", "Rotate the view to reveal the path.", UDim2.new(1, -22, 0, 37), UDim2.fromOffset(12, 59), 12, P.muted)
+gradient(header)
+local chapterLabel = label(header, "Chapter", "", UDim2.new(1, -22, 0, 17), UDim2.fromOffset(12, 6), 11, P.muted, true)
+local stageLabel = label(header, "Stage", "Level 1", UDim2.new(1, -22, 0, 22), UDim2.fromOffset(12, 23), 14, P.white, true)
+local hint = label(header, "Hint", "", UDim2.new(1, -22, 0, 48), UDim2.fromOffset(12, 51), 12, P.muted)
 hint.TextWrapped = true
 hint.TextTruncate = Enum.TextTruncate.None
 hint.TextYAlignment = Enum.TextYAlignment.Top
@@ -96,9 +115,14 @@ rounded(viewCard, 11, P.mint)
 local viewLabel = label(viewCard, "ViewValue", "VIEW 1 / 4", UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), 13, P.mint, true)
 viewLabel.TextXAlignment = Enum.TextXAlignment.Center
 
-local friendsButton = button(gui, "FriendsButton", "PLAYERS", UDim2.fromOffset(98, 34), UDim2.new(1, -110, 0, 53))
-local pingButton = button(gui, "PingButton", "PING  P", UDim2.fromOffset(98, 32), UDim2.new(1, -110, 0, 93))
+local hintButton = button(header, "HintButton", "Show hint", UDim2.fromOffset(91, 30), UDim2.fromOffset(10, 46))
+hintButton.TextSize = 12
+hintButton.Visible = false
+local levelsButton = button(gui, "LevelsButton", "Levels", UDim2.fromOffset(98, 34), UDim2.new(1, -110, 0, 53))
+local friendsButton = button(gui, "FriendsButton", "Friends", UDim2.fromOffset(98, 34), UDim2.new(1, -110, 0, 132))
+local pingButton = button(gui, "PingButton", "Ping", UDim2.fromOffset(58, 30), UDim2.new(1, -74, 0, 6))
 pingButton.TextSize = 12
+local settingsButton = button(gui, "SettingsButton", "Settings", UDim2.fromOffset(98, 34), UDim2.new(1, -110, 0, 92))
 local seamPill = frame(gui, "SeamStatus", UDim2.fromOffset(250, 34), UDim2.new(0.5, -125, 1, -48), P.navy, 0.07)
 rounded(seamPill, 10, P.peach)
 seamPill.Visible = false
@@ -114,17 +138,115 @@ controlBanner.Visible = false
 local bannerText = label(controlBanner, "Status", "SYNC ACTIVE", UDim2.fromOffset(185, 40), UDim2.fromOffset(9, 1), 12, P.white, true)
 local stopButton = button(controlBanner, "Stop", "STOP", UDim2.fromOffset(70, 30), UDim2.fromOffset(202, 6), Color3.fromRGB(130, 56, 73))
 
+local shade = frame(gui, "LevelSelector", UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0),
+    Color3.fromRGB(10, 18, 34), 0.25)
+shade.ZIndex, shade.Active, shade.Visible = 20, true, false
+local selector = frame(shade, "Panel", UDim2.new(1, -24, 1, -24), UDim2.fromScale(0.5, 0.5), P.navy, 0)
+selector.AnchorPoint = Vector2.new(0.5, 0.5)
+local sizeLimit = Instance.new("UISizeConstraint")
+sizeLimit.MaxSize = Vector2.new(500, 560)
+sizeLimit.Parent = selector
+rounded(selector, 15, P.mint)
+gradient(selector)
+local selectorScale = Instance.new("UIScale")
+selectorScale.Parent = selector
+label(selector, "Title", "Levels", UDim2.new(1, -108, 0, 36), UDim2.fromOffset(16, 10), 22, P.white, true)
+local closeLevels = button(selector, "Close", "Close", UDim2.fromOffset(66, 32), UDim2.new(1, -80, 0, 12))
+local levelSummary = label(selector, "Progress", "Loading progress…",
+    UDim2.new(1, -32, 0, 35), UDim2.fromOffset(16, 47), 13, P.muted)
+levelSummary.TextWrapped = true
+levelSummary.TextTruncate = Enum.TextTruncate.None
+local levelRows = Instance.new("ScrollingFrame")
+levelRows.Name = "LevelRows"
+levelRows.Size = UDim2.new(1, -32, 1, -151)
+levelRows.Position = UDim2.fromOffset(16, 84)
+levelRows.BackgroundTransparency = 1
+levelRows.BorderSizePixel = 0
+levelRows.ScrollBarThickness = 5
+levelRows.CanvasSize = UDim2.fromOffset(0, 0)
+levelRows.AutomaticCanvasSize = Enum.AutomaticSize.Y
+levelRows.Parent = selector
+local levelLayout = Instance.new("UIListLayout")
+levelLayout.Padding = UDim.new(0, 6)
+levelLayout.SortOrder = Enum.SortOrder.LayoutOrder
+levelLayout.Parent = levelRows
+local previousPage = button(selector, "Previous", "‹", UDim2.fromOffset(34, 34), UDim2.new(0, 16, 1, -48))
+local nextPage = button(selector, "Next", "›", UDim2.fromOffset(34, 34), UDim2.new(0, 96, 1, -48))
+local pageLabel = label(selector, "Page", "", UDim2.fromOffset(46, 34), UDim2.new(0, 50, 1, -48), 11, P.muted)
+pageLabel.TextXAlignment = Enum.TextXAlignment.Center
+local continueLevel = button(selector, "Continue", "Continue", UDim2.fromOffset(108, 34),
+    UDim2.new(1, -124, 1, -48), Color3.fromRGB(33, 115, 102))
+
+local settingsShade = frame(gui, "Settings", UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), P.navy, 0.24)
+settingsShade.Visible, settingsShade.Active, settingsShade.ZIndex = false, true, 22
+local settings = frame(settingsShade, "Panel", UDim2.new(1, -24, 1, -20), UDim2.fromScale(0.5, 0.5))
+settings.AnchorPoint = Vector2.new(0.5, 0.5)
+local settingsLimit = Instance.new("UISizeConstraint")
+settingsLimit.MaxSize = Vector2.new(410, 320)
+settingsLimit.Parent = settings
+rounded(settings, 15, P.mint)
+gradient(settings)
+local settingsScale = Instance.new("UIScale")
+settingsScale.Parent = settings
+label(settings, "Title", "Settings", UDim2.new(1, -107, 0, 42), UDim2.fromOffset(16, 4), 22, P.white, true)
+local closeSettings = button(settings, "Close", "Close", UDim2.fromOffset(66, 32), UDim2.new(1, -80, 0, 10))
+local options = Instance.new("ScrollingFrame")
+options.Size = UDim2.new(1, -24, 1, -61)
+options.Position = UDim2.fromOffset(12, 51)
+options.BackgroundTransparency = 1
+options.BorderSizePixel = 0
+options.ScrollBarThickness = 4
+options.CanvasSize = UDim2.fromOffset(0, 0)
+options.AutomaticCanvasSize = Enum.AutomaticSize.Y
+options.Parent = settings
+local optionLayout = Instance.new("UIListLayout")
+optionLayout.Padding = UDim.new(0, 6)
+optionLayout.SortOrder = Enum.SortOrder.LayoutOrder
+optionLayout.Parent = options
+local function option(name, order, getValue, change)
+    local row = button(options, name, "", UDim2.new(1, -7, 0, 40), UDim2.fromOffset(0, 0))
+    row.LayoutOrder = order
+    local function refresh() row.Text = name .. "  ·  " .. getValue() end
+    row.Activated:Connect(function()
+        change()
+        refresh()
+    end)
+    refresh()
+end
+
+local completionPanel = frame(gui, "Completion", UDim2.new(1, -24, 0, 116), UDim2.new(0.5, 0, 0, 10))
+completionPanel.AnchorPoint = Vector2.new(0.5, 0)
+completionPanel.Visible, completionPanel.ZIndex = false, 19
+local completionLimit = Instance.new("UISizeConstraint")
+completionLimit.MaxSize = Vector2.new(380, 116)
+completionLimit.Parent = completionPanel
+rounded(completionPanel, 15, P.peach)
+gradient(completionPanel)
+local completionScale = Instance.new("UIScale")
+completionScale.Parent = completionPanel
+label(completionPanel, "Title", "LEVEL COMPLETE", UDim2.new(1, -72, 0, 20), UDim2.fromOffset(12, 8), 12, P.peach, true)
+local completionName = label(completionPanel, "Level", "", UDim2.new(1, -24, 0, 26), UDim2.fromOffset(12, 28), 18, P.white, true)
+local dismissCompletion = button(completionPanel, "Dismiss", "Close", UDim2.fromOffset(58, 30), UDim2.new(1, -68, 0, 8))
+local replay = button(completionPanel, "Replay", "Replay", UDim2.fromOffset(104, 36), UDim2.fromOffset(12, 62))
+local nextLevel = button(completionPanel, "NextLevel", "Next level", UDim2.fromOffset(104, 36),
+    UDim2.new(1, -116, 0, 62), Color3.fromRGB(101, 69, 38))
+
 local toast = frame(gui, "Toast", UDim2.fromOffset(298, 38), UDim2.new(0.5, -149, 0, 118), P.navy, 0.04)
 rounded(toast, 10, P.mint)
 toast.Visible = false
+toast.ZIndex = 21
 local toastText = label(toast, "Message", "", UDim2.new(1, -16, 1, 0), UDim2.fromOffset(8, 0), 12, P.white)
 toastText.TextXAlignment = Enum.TextXAlignment.Center
+toastText.TextWrapped = true
+toastText.TextTruncate = Enum.TextTruncate.None
 local toastSerial = 0
 local function announce(message)
     toastSerial += 1
     local serial = toastSerial
     toastText.Text = tostring(message)
     toast.Visible = true
+    presentation:animate(toast, 0, { BackgroundTransparency = 0.24 })
+    presentation:animate(toast, 0.18, { BackgroundTransparency = 0.04 })
     task.delay(3.2, function()
         if toastSerial == serial then toast.Visible = false end
     end)
@@ -132,9 +254,10 @@ end
 
 -- Hidden roster. Its size and position adapt to small screens.
 local roster = frame(gui, "FriendsPanel", UDim2.fromOffset(265, 240), UDim2.new(1, -277, 0, 94), P.navy, 0.04)
+pingButton.Parent = roster
 rounded(roster, 13, P.mint)
 roster.Visible = false
-label(roster, "RosterTitle", "PLAYERS IN YOUR CHAMBER", UDim2.new(1, -16, 0, 25), UDim2.fromOffset(11, 6), 12, P.white, true)
+label(roster, "RosterTitle", "CHAMBER FRIENDS", UDim2.new(1, -82, 0, 25), UDim2.fromOffset(11, 6), 12, P.white, true)
 local rosterInfo = label(roster, "RosterHint", "Players in your chamber", UDim2.new(1, -16, 0, 18), UDim2.fromOffset(11, 31), 11, P.muted)
 local scrolling = Instance.new("ScrollingFrame")
 scrolling.Name = "PlayerRows"
@@ -189,60 +312,86 @@ touchKey("JUMP", "Space", UDim2.fromOffset(57, 85))
 
 local currentStage, currentView = 1, 0
 local focus, cameraCFrame = nil, nil
+local orbitAngle
 local seamStart, seamEnd = nil, nil
 local seamLinked, seamCrossed, puzzleFinished = false, false, false
+local availableLevels, completedLevels = {}, {}
+local furthestLevel, allCompleted, saveAvailable
+local showedHint = false
+local hintSerial = 0
+local allCompletedMessage = "You've completed all available levels! More puzzles coming soon."
 
 -- Shared rooms are only the geometry. POV visuals and seam colors are PRIVATE.
 -- Server collision groups independently enforce which bridges each player can use.
 local roomsFolder = workspace:WaitForChild("ParallaxRooms")
 local AMBER = Color3.fromRGB(255, 168, 105)
 local CYAN = Color3.fromRGB(83, 245, 217)
-local function updateLocalPuzzleAppearance()
-    local activeName = "SharedStage" .. tostring(currentStage)
-    for _, room in ipairs(roomsFolder:GetChildren()) do
-        if room:IsA("Model") then
-            for _, part in ipairs(room:GetDescendants()) do
-                if part:IsA("BasePart") then
-                    local requiredView = part:GetAttribute("RequiredView")
-                    if typeof(requiredView) == "number" then
-                        part.LocalTransparencyModifier =
-                            (room.Name == activeName and requiredView == currentView) and 0 or 1
-                    end
-                end
+local function updateRoomAppearance(room, reveal)
+    if not room:IsA("Model") then return end
+    local active = room.Name == "SharedStage" .. currentStage
+    for _, part in ipairs(room:GetDescendants()) do
+        if part:IsA("BasePart") then
+            local requiredView = part:GetAttribute("RequiredView")
+            if typeof(requiredView) == "number" then
+                local visible = active and requiredView == currentView
+                presentation:bridge(part, visible, reveal)
+                if visible and reveal then presentation:glow(part, P.mint, 0.45) end
             end
-            if room.Name == activeName then
-                local color = seamLinked and CYAN or AMBER
-                for _, name in ipairs({"SeamStart", "SeamEnd"}) do
-                    local marker = room:FindFirstChild(name)
-                    if marker and marker:IsA("BasePart") then
-                        marker.Color = color -- Local change, not broadcast to peers.
-                    end
-                end
-            end
+        end
+    end
+    if active then
+        local color = seamLinked and CYAN or AMBER
+        for _, name in ipairs({"SeamStart", "SeamEnd"}) do
+            local marker = room:FindFirstChild(name)
+            if marker and marker:IsA("BasePart") then marker.Color = color end
         end
     end
 end
 
-roomsFolder.ChildAdded:Connect(function(room)
-    room.DescendantAdded:Connect(function(descendant)
-        if descendant:IsA("BasePart") then
-            task.defer(updateLocalPuzzleAppearance)
+local function updateLocalPuzzleAppearance(previousStage, rotated)
+    local active = roomsFolder:FindFirstChild("SharedStage" .. currentStage)
+    if active then
+        updateRoomAppearance(active, rotated)
+        if rotated then
+            for _, part in active:GetDescendants() do
+                if part:IsA("BasePart") and part:GetAttribute("RequiredView") == currentView then
+                    presentation:cue("Bridge")
+                    break
+                end
+            end
         end
-    end)
-    task.defer(updateLocalPuzzleAppearance)
-end)
-for _, room in ipairs(roomsFolder:GetChildren()) do
-    room.DescendantAdded:Connect(function(descendant)
-        if descendant:IsA("BasePart") then
-            task.defer(updateLocalPuzzleAppearance)
-        end
-    end)
+    end
+    if previousStage ~= currentStage then
+        local previous = roomsFolder:FindFirstChild("SharedStage" .. previousStage)
+        if previous then updateRoomAppearance(previous) end
+    end
 end
+
+local function observeRoom(room)
+    if not room:IsA("Model") then return end
+    local queued = false
+    local function queueUpdate()
+        if queued then return end
+        queued = true
+        task.defer(function()
+            queued = false
+            if room.Parent == roomsFolder then updateRoomAppearance(room) end
+        end)
+    end
+    room.DescendantAdded:Connect(function(descendant)
+        if descendant:IsA("BasePart") then queueUpdate() end
+    end)
+    queueUpdate()
+end
+
+roomsFolder.ChildAdded:Connect(observeRoom)
+for _, room in ipairs(roomsFolder:GetChildren()) do observeRoom(room) end
 
 local role, partnerId = nil, nil -- role is "Owner" (being driven) or "Driver".
 local watchingId = nil -- client-only camera spectate of a chamber teammate.
 local syncExpiresAt = 0
 local controls = nil
+local suppressMovement = false
 local function getControls()
     if controls then return controls end
     local playerScripts = player:FindFirstChild("PlayerScripts")
@@ -253,24 +402,43 @@ local function getControls()
     return controls
 end
 local function setControlsEnabled(enabled)
+    suppressMovement = not enabled
     local c = getControls()
     if c then
         if enabled then c:Enable() else c:Disable() end
     end
 end
 
-local shortHints = {
-    [1] = "Find the hidden bridge by rotating your view.",
-    [2] = "Cross one bridge, then rotate for the next.",
-    [3] = "Reach the golden portal to enter the next puzzle.",
-    [4] = "Line up the glowing markers to cross the seam.",
-}
+local function updateHint()
+    local level = levelsById[currentStage]
+    hintButton.Visible = presentation.hints and not showedHint and not puzzleFinished
+    hint.Visible = presentation.hints and showedHint and not puzzleFinished
+    hint.Text = seamCrossed and "Across the seam! Reach the golden goal." or level.hint
+    header.Size = UDim2.fromOffset(header.Size.X.Offset, hint.Visible and 104 or (hintButton.Visible and 82 or 51))
+end
+
+local function showHint()
+    if not presentation.hints then return end
+    showedHint = true
+    hintSerial += 1
+    local serial = hintSerial
+    updateHint()
+    presentation:animate(hint, 0, { TextTransparency = 0.35 })
+    presentation:animate(hint, 0.18, { TextTransparency = 0 })
+    task.delay(7, function()
+        if serial == hintSerial then
+            showedHint = false
+            updateHint()
+        end
+    end)
+end
+hintButton.Activated:Connect(showHint)
 
 local function updateControls()
-    setControlsEnabled(role == nil and watchingId == nil)
+    setControlsEnabled(role == nil and watchingId == nil and not shade.Visible and not settingsShade.Visible)
     controlBanner.Visible = role ~= nil or watchingId ~= nil
     touchDrive.Visible = role == "Driver" and UserInputService.TouchEnabled
-    seamPill.Visible = currentStage == 4 and watchingId == nil
+    seamPill.Visible = levelsById[currentStage].mechanic == "Seam" and watchingId == nil
     stopButton.Text = watchingId and "EXIT" or "STOP"
     if role == "Driver" then
         bannerText.Text = "DRIVING " .. (Players:GetPlayerByUserId(partnerId) and Players:GetPlayerByUserId(partnerId).DisplayName or "FRIEND")
@@ -281,6 +449,128 @@ local function updateControls()
         bannerText.Text = "WATCHING " .. (target and string.upper(target.DisplayName) or "PLAYER")
     end
     for k in pairs(touchKeys) do touchKeys[k] = false end
+end
+
+local page, pageSize = 1, 20
+local lastSelection = -math.huge
+
+local function requestLevel(id)
+    if id and os.clock() - lastSelection >= 0.55 then
+        lastSelection = os.clock()
+        actionRemote:FireServer("SelectLevel", id)
+    end
+end
+
+local completionId, completionNext, completionSerial
+completionSerial = 0
+local function hideCompletion()
+    completionSerial += 1
+    completionPanel.Visible = false
+end
+dismissCompletion.Activated:Connect(hideCompletion)
+replay.Activated:Connect(function() requestLevel(completionId) end)
+nextLevel.Activated:Connect(function() requestLevel(completionNext) end)
+
+local function revealPanel(panel, scale)
+    panel.Visible = true
+    presentation:animate(scale, 0, { Scale = presentation.reduceMotion and 1 or 0.97 })
+    presentation:animate(scale, 0.18, { Scale = 1 })
+end
+
+local function closePanel(panel, scale)
+    if not panel.Visible then return end
+    local tween = presentation:animate(scale, 0.1, { Scale = 0.97 })
+    if tween then
+        tween.Completed:Once(function(state)
+            if state == Enum.PlaybackState.Completed then
+                panel.Visible = false
+                updateControls()
+            end
+        end)
+    else
+        panel.Visible = false
+    end
+end
+
+local function setSettingsOpen(open)
+    if open then
+        roster.Visible = false
+        hideCompletion()
+        revealPanel(settingsShade, settingsScale)
+    else
+        closePanel(settingsShade, settingsScale)
+    end
+    updateControls()
+end
+
+settingsButton.Activated:Connect(function() setSettingsOpen(true) end)
+closeSettings.Activated:Connect(function() setSettingsOpen(false) end)
+local qualities = { "Low", "Medium", "High" }
+local cameraChoices = { { 1, "Standard" }, { 0.7, "Slow" }, { 1.5, "Fast" } }
+local cameraChoice = 1
+option("Effects quality", 1, function() return qualities[presentation.quality] end, function()
+    presentation.quality = presentation.quality % #qualities + 1
+    presentation:applyQuality()
+end)
+option("Reduce motion", 2, function() return presentation.reduceMotion and "On" or "Off" end, function()
+    presentation.reduceMotion = not presentation.reduceMotion
+    presentation:applyQuality()
+end)
+local volumePercent = 60
+option("Sound effects", 3, function() return volumePercent .. "%" end, function()
+    volumePercent = (volumePercent + 20) % 120
+    presentation.volume = volumePercent / 100
+    presentation.soundGroup.Volume = presentation.volume
+end)
+option("Camera speed", 4, function() return cameraChoices[cameraChoice][2] end, function()
+    cameraChoice = cameraChoice % #cameraChoices + 1
+    presentation.cameraSpeed = cameraChoices[cameraChoice][1]
+end)
+option("Tutorial hints", 5, function() return presentation.hints and "On" or "Off" end, function()
+    presentation.hints = not presentation.hints
+    if not presentation.hints then showedHint = false end
+    updateHint()
+end)
+
+local function refreshLevels(resetScroll)
+    for _, child in ipairs(levelRows:GetChildren()) do
+        if child:IsA("GuiObject") then child:Destroy() end
+    end
+    local pages = math.max(1, math.ceil(#availableLevels / pageSize))
+    page = math.clamp(page, 1, pages)
+    pageLabel.Text = page .. "/" .. pages
+    previousPage.Visible = page > 1
+    nextPage.Visible = page < pages
+    continueLevel.Visible = furthestLevel ~= nil
+    if not furthestLevel then
+        levelSummary.Text = "Loading progress…"
+    elseif allCompleted then
+        levelSummary.Text = allCompletedMessage
+    elseif not saveAvailable then
+        levelSummary.Text = "Progress saving is unavailable this session."
+    else
+        levelSummary.Text = "Continue at Level " .. furthestLevel .. " or replay a completed level."
+    end
+    local first = (page - 1) * pageSize + 1
+    for index = first, math.min(first + pageSize - 1, #availableLevels) do
+        local id = availableLevels[index]
+        local level = levelsById[id]
+        local completed = completedLevels[id]
+        local current = id == currentStage
+        local unlocked = completed == true or id == furthestLevel
+        local status = completed and "Completed · Replay" or (unlocked and "Unlocked" or "Locked")
+        if current then status = completed and "Current · Completed" or "Current" end
+        local row = button(levelRows, "Level" .. id, "", UDim2.new(1, -9, 0, 51), UDim2.fromOffset(0, 0),
+            current and Color3.fromRGB(33, 79, 85) or P.navyLight)
+        row.LayoutOrder = index
+        row.AutoButtonColor, row.Interactable = unlocked, unlocked
+        label(row, "Name", id .. "  " .. level.name, UDim2.new(1, -20, 0, 22),
+            UDim2.fromOffset(10, 3), 14, unlocked and P.white or P.muted, true)
+        label(row, "Status", status .. "  ·  " .. level.chapter, UDim2.new(1, -20, 0, 18),
+            UDim2.fromOffset(10, 26), 12, unlocked and P.mint or P.muted)
+        if unlocked then row.Activated:Connect(function() requestLevel(id) end) end
+    end
+    if resetScroll then levelRows.CanvasPosition = Vector2.zero end
 end
 
 local function refreshRoster()
@@ -336,6 +626,38 @@ local function refreshRoster()
     rosterInfo.Text = count .. " other player(s) in your chamber"
 end
 
+local function setSelectorOpen(open)
+    if shade.Visible == open then return end
+    if open then
+        hideCompletion()
+        revealPanel(shade, selectorScale)
+        roster.Visible = false
+        page = 1
+        for index, id in ipairs(availableLevels) do
+            if id == currentStage then
+                page = math.ceil(index / pageSize)
+                break
+            end
+        end
+        refreshLevels(true)
+    else
+        closePanel(shade, selectorScale)
+    end
+    updateControls()
+end
+
+levelsButton.Activated:Connect(function() setSelectorOpen(true) end)
+closeLevels.Activated:Connect(function() setSelectorOpen(false) end)
+continueLevel.Activated:Connect(function() requestLevel(furthestLevel) end)
+previousPage.Activated:Connect(function()
+    page -= 1
+    refreshLevels(true)
+end)
+nextPage.Activated:Connect(function()
+    page += 1
+    refreshLevels(true)
+end)
+
 friendsButton.Activated:Connect(function()
     roster.Visible = not roster.Visible
     if roster.Visible then refreshRoster() end
@@ -365,6 +687,7 @@ decline.Activated:Connect(function()
 end)
 
 local function rotate(direction)
+    if shade.Visible or settingsShade.Visible then return end
     if watchingId then
         announce("Press EXIT to leave watch mode before rotating.")
         return
@@ -378,7 +701,7 @@ end
 left.Activated:Connect(function() rotate(-1) end)
 right.Activated:Connect(function() rotate(1) end)
 UserInputService.InputBegan:Connect(function(input, processed)
-    if processed then return end
+    if processed or shade.Visible or settingsShade.Visible then return end
     if input.KeyCode == Enum.KeyCode.Q then
         rotate(-1)
     elseif input.KeyCode == Enum.KeyCode.E then
@@ -398,6 +721,7 @@ controlRemote.OnClientEvent:Connect(function(event, payload)
             return
         end
         incomingOwnerId = payload.ownerId
+        presentation:cue("Invite")
         inviteText.Text = (payload.ownerName or "A player") .. " wants you to temporarily control their character. You can stop at any time."
         invite.Visible = true
         task.delay(payload.seconds or 20, function()
@@ -407,6 +731,9 @@ controlRemote.OnClientEvent:Connect(function(event, payload)
             end
         end)
     elseif event == "Started" then
+        presentation:cue("Accept")
+        setSettingsOpen(false)
+        setSelectorOpen(false)
         if watchingId then watchingId = nil; cameraCFrame = nil end
         syncExpiresAt = os.clock() + (tonumber(payload.seconds) or 90)
         invite.Visible = false
@@ -451,41 +778,85 @@ end)
 
 stateRemote.OnClientEvent:Connect(function(data)
     if typeof(data) ~= "table" or typeof(data.focus) ~= "Vector3" then return end
-    local changed = currentStage ~= data.stage
+    local previousStage = currentStage
+    local changed = previousStage ~= data.stage
+    local firstState = focus == nil
+    local rotated = not firstState and not changed and currentView ~= data.view and not data.entered
+    local wasAligned = seamLinked
+    local newlyCompletedAll = false
+    if data.progression then
+        local progress = data.progression
+        availableLevels = progress.levels
+        completedLevels = {}
+        for _, id in ipairs(progress.completed) do completedLevels[id] = true end
+        newlyCompletedAll = allCompleted == false and progress.allCompleted
+        furthestLevel, allCompleted, saveAvailable = progress.furthest, progress.allCompleted, progress.saveAvailable
+    end
     currentStage, currentView, focus = data.stage, data.view, data.focus
     seamStart = typeof(data.seamStart) == "Vector3" and data.seamStart or nil
     seamEnd = typeof(data.seamEnd) == "Vector3" and data.seamEnd or nil
     seamLinked, seamCrossed, puzzleFinished = data.seamLinked == true, data.seamCrossed == true, data.completed == true
-    updateLocalPuzzleAppearance()
+    updateLocalPuzzleAppearance(previousStage, rotated)
+    if rotated then
+        presentation:wash(P.mint, 0.93, 0.22)
+        presentation:cue("Rotate")
+    end
+    if seamLinked and not wasAligned then presentation:cue("Align") end
     if changed then
+        showedHint = false
+        hintSerial += 1
         cameraCFrame = nil
+        orbitAngle = nil
         roster.Visible = false
         if watchingId then
             watchingId = nil
             updateControls()
         end
     end
-    local title = ({[1]="01 • HIDDEN PATH", [2]="02 • TWO VIEWS", [3]="MONUMENT PLAZA", [4]="03 • IMPOSSIBLE SEAM"})[currentStage]
-    stageLabel.Text = title or "CHAMBER " .. tostring(currentStage)
+    local level = levelsById[currentStage]
+    chapterLabel.Text = string.upper(level.chapter)
+    stageLabel.Text = currentStage .. "  ·  " .. level.name
     viewLabel.Text = "VIEW " .. (currentView + 1) .. " / 4"
-    seamPill.Visible = currentStage == 4 and watchingId == nil
-    if puzzleFinished then
-        hint.Text = "Puzzle complete! You mastered the impossible seam."
-    elseif seamCrossed then
-        hint.Text = "Across the seam! Reach the golden goal."
-    else
-        hint.Text = shortHints[currentStage] or "Explore the chamber."
+    seamPill.Visible = level.mechanic == "Seam" and watchingId == nil
+    updateHint()
+    if data.entered then
+        hideCompletion()
+        setSelectorOpen(false)
+        presentation:cue("Enter")
+    elseif data.progression and shade.Visible then
+        refreshLevels(false)
     end
+    if (firstState or changed) and not level.optionalHint then showHint() end
+    if data.completion and levelsById[data.completion.id] then
+        completionId, completionNext = data.completion.id, data.completion.successor
+        completionName.Text = levelsById[completionId].name
+        nextLevel.Visible = completionNext ~= nil
+        presentation:cue("Complete")
+        local room = roomsFolder:FindFirstChild("SharedStage" .. completionId)
+        presentation:celebrate(room and room:FindFirstChild("GoalPad"), P.peach)
+        hideCompletion()
+        revealPanel(completionPanel, completionScale)
+        local serial = completionSerial
+        task.delay(12, function()
+            if serial == completionSerial then hideCompletion() end
+        end)
+    end
+    if newlyCompletedAll then announce(allCompletedMessage) end
     if roster.Visible then refreshRoster() end
 end)
 
 -- Match camera-position geometry in v0.2 Stage4 to preserve the illusion.
 -- Spectate is a local-only alternate camera, not remote control.
 -- Use a narrower FOV instead of moving Stage4's camera off its alignment ray.
-local cameraDistance = {[1]=55, [2]=76, [3]=61, [4]=82}
-local cameraHeight = {[1]=45, [2]=57, [3]=47, [4]=68}
-local cameraFov = {[1]=48, [2]=50, [3]=48, [4]=36}
 RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value + 1, function(dt)
+    if suppressMovement and not controls and role ~= "Owner" then
+        local character = player.Character
+        local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+        if humanoid then
+            humanoid:Move(Vector3.zero)
+            humanoid.Jump = false
+        end
+    end
     if not focus then return end
     local camera = workspace.CurrentCamera
     if not camera then return end
@@ -503,7 +874,7 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
         else
             local lookAt = targetRoot.Position + Vector3.new(0, 2, 0)
             local desiredWatch = CFrame.lookAt(lookAt + Vector3.new(16, 12, 16), lookAt)
-            local alphaWatch = math.clamp(dt * 6, 0, 1)
+            local alphaWatch = presentation.reduceMotion and 1 or 1 - math.exp(-dt * 6)
             cameraCFrame = cameraCFrame and cameraCFrame:Lerp(desiredWatch, alphaWatch) or desiredWatch
             camera.CFrame = cameraCFrame
             camera.Focus = CFrame.new(lookAt)
@@ -512,16 +883,22 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
         end
     end
     local theta = math.rad(45 + currentView * 90)
-    local d = cameraDistance[currentStage] or 70
-    local h = cameraHeight[currentStage] or 50
+    if orbitAngle and not presentation.reduceMotion then
+        local difference = (theta - orbitAngle + math.pi) % (math.pi * 2) - math.pi
+        if math.abs(difference) > 0.001 then
+            theta = orbitAngle + difference * (1 - math.exp(-dt * 10 * presentation.cameraSpeed))
+        end
+    end
+    orbitAngle = theta
+    local level = levelsById[currentStage]
+    local d, h = level.radius, level.height
     local cameraPos = focus + Vector3.new(math.cos(theta)*d, h, math.sin(theta)*d)
-    local desired = CFrame.lookAt(cameraPos, focus)
-    local alpha = math.clamp(dt * 7, 0, 1)
-    cameraCFrame = cameraCFrame and cameraCFrame:Lerp(desired, alpha) or desired
+    cameraCFrame = CFrame.lookAt(cameraPos, focus)
     camera.CFrame = cameraCFrame
     camera.Focus = CFrame.new(focus)
-    camera.FieldOfView += ((cameraFov[currentStage] or 48) - camera.FieldOfView) * alpha
-    if currentStage == 4 and seamStart and seamEnd then
+    local aspect = camera.ViewportSize.X / math.max(1, camera.ViewportSize.Y)
+    camera.FieldOfView = level.fov + (level.portraitFovBoost or 0) * math.clamp((1 - aspect) / 0.5, 0, 1)
+    if level.mechanic == "Seam" and seamStart and seamEnd then
         local a, visibleA = camera:WorldToViewportPoint(seamStart)
         local b, visibleB = camera:WorldToViewportPoint(seamEnd)
         if visibleA and visibleB then
@@ -562,7 +939,8 @@ RunService.Heartbeat:Connect(function(dt)
     if accumulator < 0.075 then return end
     accumulator = 0
     local function down(key, code)
-        return touchKeys[key] or (UserInputService:GetFocusedTextBox() == nil and UserInputService:IsKeyDown(code))
+        return not shade.Visible and not settingsShade.Visible and (touchKeys[key]
+            or (UserInputService:GetFocusedTextBox() == nil and UserInputService:IsKeyDown(code)))
     end
     local x = (down("D",Enum.KeyCode.D) and 1 or 0) - (down("A",Enum.KeyCode.A) and 1 or 0)
     local z = (down("W",Enum.KeyCode.W) and 1 or 0) - (down("S",Enum.KeyCode.S) and 1 or 0)
@@ -593,15 +971,23 @@ local function updateSizes()
     if not camera then return end
     local screen = camera.ViewportSize
     local width = math.min(278, math.max(190, screen.X - 150))
-    header.Size = UDim2.fromOffset(width, 104)
-    roster.Size = UDim2.fromOffset(math.min(265, screen.X-24), math.min(240, math.max(150, screen.Y-145)))
-    roster.Position = UDim2.new(1, -math.min(265, screen.X-24)-12, 0, 94)
+    header.Size = UDim2.fromOffset(width, header.Size.Y.Offset)
+    roster.Size = UDim2.fromOffset(math.min(265, screen.X-24), math.min(240, math.max(100, screen.Y-210)))
+    roster.Position = UDim2.new(1, -math.min(265, screen.X-24)-12, 0, 173)
+    local rotationY = UserInputService.TouchEnabled and -137 or -59
+    left.Position = UDim2.new(1, -128, 1, rotationY)
+    right.Position = UDim2.new(1, -65, 1, rotationY)
     if screen.X < 550 then
-        header.Size = UDim2.fromOffset(math.min(222,screen.X-145), 95)
+        header.Size = UDim2.fromOffset(math.min(222,screen.X-126), header.Size.Y.Offset)
         hint.TextSize = 11
         controlBanner.Size = UDim2.fromOffset(248, 43)
         bannerText.Size = UDim2.fromOffset(153, 40)
         stopButton.Position = UDim2.fromOffset(168, 6)
+    else
+        hint.TextSize = 12
+        controlBanner.Size = UDim2.fromOffset(282, 43)
+        bannerText.Size = UDim2.fromOffset(185, 40)
+        stopButton.Position = UDim2.fromOffset(202, 6)
     end
 end
 updateSizes()
@@ -610,6 +996,6 @@ if workspace.CurrentCamera then
 end
 player.CharacterAdded:Connect(function()
     actionRemote:FireServer("Sync")
-    task.defer(function() setControlsEnabled(role == nil) end)
+    task.defer(updateControls)
 end)
 actionRemote:FireServer("Sync")

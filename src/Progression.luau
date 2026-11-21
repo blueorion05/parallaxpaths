@@ -1,0 +1,54 @@
+local Progress = {}
+
+local function levelId(value)
+    local id = tonumber(value)
+    if id and id >= 1 and id <= 9007199254740991 and id % 1 == 0 then
+        return id
+    end
+end
+
+function Progress.read(record)
+    record = type(record) == "table" and record or {}
+    local highest = math.max(levelId(record.highestUnlocked) or 1, levelId(record.stage) or 1)
+    local completed = {}
+    if type(record.completed) == "table" then
+        for key, cleared in pairs(record.completed) do
+            local id = levelId(key)
+            if id and cleared == true then completed[id] = true end
+        end
+    elseif (tonumber(record.version) or 1) < 2 then
+        -- The legacy game persisted reaching Stage 4, but never clearing it.
+        for id = 1, math.min(highest - 1, 3) do completed[id] = true end
+    end
+    return { highest = highest, completed = completed }
+end
+
+function Progress.resolve(progress, levels)
+    local furthest
+    local allCompleted = true
+    for _, level in ipairs(levels) do
+        if level.id <= progress.highest or (furthest and progress.completed[furthest]) then
+            furthest = level.id
+        end
+        if not progress.completed[level.id] then allCompleted = false end
+    end
+    return furthest, furthest ~= nil and allCompleted
+end
+
+function Progress.merge(old, snapshot, levels)
+    local merged = Progress.read(old)
+    merged.highest = math.max(merged.highest, snapshot.highest)
+    for id in pairs(snapshot.completed) do merged.completed[id] = true end
+    merged.highest = math.max(merged.highest, Progress.resolve(merged, levels) or 1)
+
+    local record = type(old) == "table" and table.clone(old) or {}
+    record.version = math.max(2, tonumber(record.version) or 1)
+    record.stage = merged.highest -- Legacy readers still understand this field.
+    record.highestUnlocked = merged.highest
+    record.completed = {}
+    for id in pairs(merged.completed) do record.completed[tostring(id)] = true end
+    record.lastPlayed = os.time()
+    return record
+end
+
+return Progress

@@ -1,5 +1,4 @@
--- PARALLAX PATHS v0.4.1 | Independent POV with consent-only Control Sync cameras.
--- Replace the v0.2 ServerMain.server.luau through Rojo. Do not run the v0.1 installer again.
+-- PARALLAX PATHS v0.6
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
@@ -7,7 +6,8 @@ local DataStoreService = game:GetService("DataStoreService")
 local PhysicsService = game:GetService("PhysicsService")
 local RunService = game:GetService("RunService")
 
-Players.CharacterAutoLoads = false
+local registry = require(ReplicatedStorage:WaitForChild("ParallaxLevelRegistry"))
+local Progress = require(script.Parent:WaitForChild("ParallaxProgression"))
 local progressStore = DataStoreService:GetDataStore("ParallaxPaths_Progress_v1")
 local templates = ServerStorage:WaitForChild("ParallaxStages")
 local remoteFolder = ReplicatedStorage:WaitForChild("ParallaxRemotes")
@@ -20,9 +20,71 @@ if not controlRemote then
     controlRemote.Parent = remoteFolder
 end
 local rooms = workspace:WaitForChild("ParallaxRooms")
-local MAX_STAGE = 4
-local CAMERA_RADIUS = 82
-local CAMERA_HEIGHT = 68
+local levels, levelIds, levelsById = {}, {}, {}
+local previousId = 0
+local registeredTemplates = {}
+local releaseBlocked = false
+for _, level in ipairs(registry) do
+    assert(type(level.id) == "number" and level.id > previousId
+        and level.id <= 9007199254740991 and level.id % 1 == 0, "Level IDs must be increasing integers")
+    assert(type(level.template) == "string" and type(level.name) == "string"
+        and type(level.available) == "boolean" and type(level.hint) == "string"
+        and type(level.chapter) == "string" and type(level.description) == "string"
+        and type(level.difficulty) == "string"
+        and type(level.radius) == "number" and level.radius > 0 and level.radius < math.huge
+        and type(level.height) == "number" and math.abs(level.height) < math.huge
+        and type(level.fov) == "number" and level.fov >= 1 and level.fov <= 120,
+        "Invalid registry metadata for level " .. level.id)
+    assert(level.mechanic == "Bridge" or level.mechanic == "Walk" or level.mechanic == "Seam",
+        "Unknown mechanic for level " .. level.id)
+    assert(not registeredTemplates[level.template], "Duplicate template " .. level.template)
+    registeredTemplates[level.template] = true
+    previousId = level.id
+    if level.available then
+        local template = templates:FindFirstChild(level.template)
+        local required = {"StartPad", "CameraFocus", "GoalPad", "FallZone"}
+        if level.mechanic == "Seam" then
+            table.insert(required, "SeamStart")
+            table.insert(required, "SeamEnd")
+            table.insert(required, "SeamTrigger")
+        end
+        local problem
+        if not template or not template:IsA("Model") then
+            problem = "missing model " .. level.template
+        else
+            for _, name in ipairs(required) do
+                local part = template:FindFirstChild(name)
+                if not part or not part:IsA("BasePart") then
+                    problem = "missing BasePart " .. name
+                    break
+                end
+            end
+            for _, part in ipairs(template:GetDescendants()) do
+                local view = part:GetAttribute("RequiredView")
+                if view ~= nil and (not part:IsA("BasePart") or type(view) ~= "number"
+                    or view % 1 ~= 0 or view < 0 or view > 3) then
+                    problem = "invalid RequiredView on " .. part:GetFullName()
+                    break
+                end
+            end
+        end
+        if problem then
+            warn("[PARALLAX] Level " .. level.id .. ": " .. problem .. ". Later releases are blocked.")
+            releaseBlocked = true
+        elseif not releaseBlocked then
+            table.insert(levels, level)
+            table.insert(levelIds, level.id)
+            levelsById[level.id] = level
+        end
+    end
+end
+assert(levelIds[1] == 1, "Parallax requires an available Level 1")
+Players.CharacterAutoLoads = false
+
+local nextLevel = {}
+for index, level in ipairs(levels) do
+    nextLevel[level.id] = levelIds[index + 1]
+end
 local SEAM_TOLERANCE_DEGREES = 0.8
 local INVITE_LIFETIME = 20
 local MAX_CONTROL_SECONDS = 90
@@ -32,7 +94,8 @@ local PING_COOLDOWN = 4
 -- Players share the physical room so friends remain visible, but each has an
 -- independent view and collides only with bridges required by that view.
 -- A Control Sync explicitly links exactly one owner with their consenting driver.
-local stages = {} -- stages[number] = { room = Model }
+local stages = {} -- Occupied rooms only, shared by all players on the same level.
+local usedSlots = {}
 local playerStates = {} -- player -> {stage, view, ...}
 local pending = {} -- avatar owner -> { driver = Player, expires = time }
 local controlledBy = {} -- avatar owner -> driver
@@ -85,31 +148,50 @@ local function setCharacterGroup(player)
 end
 
 local function loadProgress(player)
+    if RunService:IsStudio() and ServerStorage:GetAttribute("ParallaxTestStage") ~= nil then
+        local id = ServerStorage:GetAttribute("ParallaxTestStage")
+        local progress = Progress.read(nil)
+        if levelsById[id] then
+            progress.highest = id
+            for _, earlierId in ipairs(levelIds) do
+                if earlierId >= id then break end
+                progress.completed[earlierId] = true
+            end
+        end
+        return progress, false
+    end
     local ok, result = pcall(function()
         return progressStore:GetAsync("user_" .. player.UserId)
     end)
     if not ok then
         warn("[PARALLAX] Progress load failed:", player.UserId, result)
-        return 1, false
+        return Progress.read(nil), false
     end
-    local saved = type(result) == "table" and tonumber(result.stage) or 1
-    return math.clamp(math.floor(saved or 1), 1, MAX_STAGE), true
+    return Progress.read(result), true
 end
 
-local function saveProgress(player)
-    local data = playerStates[player]
+local activeSaves = 0
+local function saveProgress(player, data)
+    data = data or playerStates[player]
     if not data or not data.canSave then return end
-    local snapshot = data.stage
-    local ok, err = pcall(function()
-        progressStore:UpdateAsync("user_" .. player.UserId, function(old)
-            local previous = type(old) == "table" and tonumber(old.stage) or 1
-            return { stage = math.max(snapshot, previous or 1), version = 1, lastPlayed = os.time() }
+    local snapshot = { highest = data.progress.highest, completed = table.clone(data.progress.completed) }
+    activeSaves += 1
+    local ok, err
+    for attempt = 1, 2 do
+        ok, err = pcall(function()
+            progressStore:UpdateAsync("user_" .. player.UserId, function(old)
+                return Progress.merge(old, snapshot, levels)
+            end)
         end)
-    end)
+        if ok then break end
+        if attempt == 1 then task.wait(1) end
+    end
+    activeSaves -= 1
     if not ok then warn("[PARALLAX] Progress save failed:", player.UserId, err) end
 end
 
-local function seamAngle(room, view)
+local function seamAngle(room, view, level)
+    if level.mechanic ~= "Seam" then return nil end
     local focus = room:FindFirstChild("CameraFocus")
     local a = room:FindFirstChild("SeamStart")
     local b = room:FindFirstChild("SeamEnd")
@@ -117,7 +199,7 @@ local function seamAngle(room, view)
     local theta = math.rad(45 + view * 90)
     -- Stage4 geometry was built for this exact camera origin; keep it fixed.
     local cameraPos = focus.Position + Vector3.new(
-        math.cos(theta) * CAMERA_RADIUS, CAMERA_HEIGHT, math.sin(theta) * CAMERA_RADIUS
+        math.cos(theta) * level.radius, level.height, math.sin(theta) * level.radius
     )
     local da = a.Position - cameraPos
     local db = b.Position - cameraPos
@@ -144,7 +226,7 @@ local function configureBridges(room)
     end
 end
 
-local function sendState(player)
+local function sendState(player, includeProgress, entered, completion)
     local data = playerStates[player]
     if not data then return end
     local stage = stages[data.stage]
@@ -154,9 +236,22 @@ local function sendState(player)
     if not focus then return end
     local seamA = room:FindFirstChild("SeamStart")
     local seamB = room:FindFirstChild("SeamEnd")
-    local angle = seamAngle(room, data.view)
+    local angle = seamAngle(room, data.view, levelsById[data.stage])
+    local progression
+    if includeProgress then
+        local furthest, allCompleted = Progress.resolve(data.progress, levels)
+        local completed = {}
+        for _, id in ipairs(levelIds) do
+            if data.progress.completed[id] then table.insert(completed, id) end
+        end
+        progression = { levels = levelIds, completed = completed, furthest = furthest,
+            allCompleted = allCompleted, saveAvailable = data.canSave }
+    end
     stateRemote:FireClient(player, {
         stage = data.stage,
+        progression = progression,
+        entered = entered,
+        completion = completion,
         view = data.view,
         focus = focus.Position,
         completed = data.finished == true,
@@ -177,7 +272,7 @@ local function setPlayerView(player, view)
     sendState(player)
 end
 
-local function teleportToStart(player)
+local function teleportToStart(player, entered)
     local data = playerStates[player]
     if not data then return end
     local stage = stages[data.stage]
@@ -189,7 +284,7 @@ local function teleportToStart(player)
     root.AssemblyAngularVelocity = Vector3.zero
     local horizontalSeparation = ((player.UserId % 5) - 2) * 0.9
     root.CFrame = spawn.CFrame + Vector3.new(horizontalSeparation, 5, 0)
-    sendState(player)
+    sendState(player, true, entered)
 end
 
 local function isAlive(player)
@@ -248,34 +343,80 @@ local function clearConnections(player)
     end
 end
 
-local function advanceStage(player)
+local loadRoom
+
+local function releaseRoom(id)
+    local stage = stages[id]
+    if not stage then return end
+    stage.players -= 1
+    if stage.players == 0 then
+        stages[id] = nil
+        usedSlots[stage.slot] = nil
+        stage.room:Destroy()
+    end
+end
+
+local function enterLevel(player, id, resetView)
     local data = playerStates[player]
-    if not data or data.completing or data.stage >= MAX_STAGE then return end
-    data.completing = true
+    local previous = data.stage
+    if previous == id then
+        if data.finished then
+            clearConnections(player)
+            data.finished = false
+            data.seamCrossed = false
+            data.lastTransfer = -100
+            if resetView then setPlayerView(player, 0) end
+            teleportToStart(player, true)
+        else
+            sendState(player, true, true)
+        end
+        return
+    end
     clearConnections(player)
-    data.stage += 1
+    local stage = loadRoom(id)
+    stage.players += 1
+    data.stage = id
     data.seamCrossed = false
+    data.lastTransfer = -100
     data.finished = false
+    if resetView then data.view = 0 end
+    setCharacterGroup(player)
     local stats = player:FindFirstChild("leaderstats")
     local stageStat = stats and stats:FindFirstChild("Stage")
-    if stageStat then stageStat.Value = data.stage end
-    teleportToStart(player)
-    task.spawn(saveProgress, player)
-    data.completing = false
+    if stageStat then stageStat.Value = id end
+    teleportToStart(player, true)
+    if previous then releaseRoom(previous) end
+end
+
+local function completeLevel(player, id)
+    local data = playerStates[player]
+    if not data or data.stage ~= id or data.finished then return end
+    if levelsById[id].mechanic == "Seam" and not data.seamCrossed then return end
+    local firstClear = not data.progress.completed[id]
+    data.finished = true
+    data.progress.completed[id] = true
+    local furthest = Progress.resolve(data.progress, levels)
+    data.progress.highest = math.max(data.progress.highest, furthest)
+    local successor = nextLevel[id]
+    clearConnections(player)
+    sendState(player, true, nil, {
+        id = id,
+        successor = successor and successor <= furthest and successor or nil,
+    })
+    if firstClear then task.spawn(saveProgress, player, data) end
 end
 
 local function traverseSeam(player, room, hit)
     local data = playerStates[player]
-    if not data or data.stage ~= 4 or not player.Character
+    if not data or not stages[data.stage] or stages[data.stage].room ~= room or not player.Character
         or not hit:IsDescendantOf(player.Character) then return end
     local alive, _, root = isAlive(player)
     local entry = room:FindFirstChild("SeamStart")
     local destinationPart = room:FindFirstChild("SeamEnd")
-    local currentStage = stages[4]
-    if not (alive and entry and destinationPart and currentStage) then return end
+    if not (alive and entry and destinationPart) then return end
     if os.clock() - (data.lastTransfer or -100) < 2 then return end
     if (root.Position - entry.Position).Magnitude > 11 then return end
-    local angle = seamAngle(room, data.view)
+    local angle = seamAngle(room, data.view, levelsById[data.stage])
     if not angle or angle > SEAM_TOLERANCE_DEGREES then return end
     data.lastTransfer = os.clock()
     data.seamCrossed = true
@@ -287,63 +428,55 @@ local function traverseSeam(player, room, hit)
     sendState(player)
 end
 
-local function buildSharedRooms()
-    -- The previous server created per-player rooms named Puzzle_<userId>.
-    -- Remove those runtime clones; stage templates in ServerStorage are untouched.
-    for _, child in ipairs(rooms:GetChildren()) do child:Destroy() end
-    for i = 1, MAX_STAGE do
-        local template = templates:FindFirstChild("Stage" .. i)
-        assert(template and template:IsA("Model"), "Missing ServerStorage/ParallaxStages/Stage" .. i)
-        local room = template:Clone()
-        room.Name = "SharedStage" .. i
-        local offset = Vector3.new((i - 1) * 360, 0, 0)
-        for _, part in ipairs(room:GetDescendants()) do
-            if part:IsA("BasePart") then part.CFrame += offset end
-        end
-        room.Parent = rooms
-        stages[i] = { room = room }
-        configureBridges(room)
-        local goal = room:FindFirstChild("GoalPad")
-        if goal then
-            goal.Touched:Connect(function(hit)
-                local character = hit:FindFirstAncestorOfClass("Model")
-                local player = character and Players:GetPlayerFromCharacter(character)
-                local data = player and playerStates[player]
-                if not data or data.stage ~= i then return end
-                local alive = isAlive(player)
-                if not alive then return end
-                if i < MAX_STAGE then
-                    advanceStage(player)
-                elseif data.seamCrossed and not data.finished then
-                    data.finished = true
-                    clearConnections(player)
-                    sendState(player)
-                end
-            end)
-        end
-        local trigger = room:FindFirstChild("SeamTrigger")
-        if i == 4 and trigger then
-            trigger.Touched:Connect(function(hit)
-                local character = hit:FindFirstAncestorOfClass("Model")
-                local player = character and Players:GetPlayerFromCharacter(character)
-                if player then traverseSeam(player, room, hit) end
-            end)
-        end
-        local fall = room:FindFirstChild("FallZone")
-        if fall then
-            fall.Touched:Connect(function(hit)
-                local character = hit:FindFirstAncestorOfClass("Model")
-                local player = character and Players:GetPlayerFromCharacter(character)
-                local data = player and playerStates[player]
-                if data and data.stage == i then
-                    local alive, humanoid = isAlive(player)
-                    if alive then humanoid.Health = 0 end
-                end
-            end)
+-- The folder is reserved for transient rooms. Templates stay in ServerStorage.
+for _, child in ipairs(rooms:GetChildren()) do child:Destroy() end
+
+loadRoom = function(id)
+    if stages[id] then return stages[id] end
+    local level = levelsById[id]
+    local room = templates[level.template]:Clone()
+    room.Name = "SharedStage" .. id
+    -- Preserve the legacy room positions and reuse slots for additional levels.
+    local slot = id <= 4 and id or 5
+    while usedSlots[slot] do slot += 1 end
+    usedSlots[slot] = true
+    local offset = Vector3.new((slot - 1) * 360, 0, 0)
+    for _, part in ipairs(room:GetDescendants()) do
+        if part:IsA("BasePart") then part.CFrame += offset end
+    end
+    configureBridges(room)
+    local stage = { room = room, slot = slot, players = 0 }
+    stages[id] = stage
+
+    local function playerTouching(hit)
+        local character = hit:FindFirstAncestorOfClass("Model")
+        local player = character and Players:GetPlayerFromCharacter(character)
+        local data = player and playerStates[player]
+        if stages[id] == stage and data and data.stage == id and isAlive(player) then
+            return player
         end
     end
+
+    room.GoalPad.Touched:Connect(function(hit)
+        local player = playerTouching(hit)
+        if player then completeLevel(player, id) end
+    end)
+    if level.mechanic == "Seam" then
+        room.SeamTrigger.Touched:Connect(function(hit)
+            local player = playerTouching(hit)
+            if player then traverseSeam(player, room, hit) end
+        end)
+    end
+    room.FallZone.Touched:Connect(function(hit)
+        local player = playerTouching(hit)
+        if player then
+            local _, humanoid = isAlive(player)
+            humanoid.Health = 0
+        end
+    end)
+    room.Parent = rooms
+    return stage
 end
-buildSharedRooms()
 
 local function beginControl(owner, driver)
     if controlledBy[owner] or controlling[owner] or controlledBy[driver] or controlling[driver] then
@@ -517,8 +650,33 @@ end)
 -- Normal rotation changes only the sender. During accepted Control Sync,
 -- the driver's rotation changes exactly the owner + driver viewpoints.
 actionRemote.OnServerEvent:Connect(function(player, action, direction)
+    local requester = playerStates[player]
     if action == "Sync" then
-        sendState(player)
+        if requester and os.clock() - (requester.lastSync or -100) >= 0.3 then
+            requester.lastSync = os.clock()
+            sendState(player, true)
+        end
+        return
+    end
+    if action == "SelectLevel" then
+        if not requester or os.clock() - (requester.lastSelect or -100) < 0.5 then return end
+        requester.lastSelect = os.clock()
+        local id = direction
+        if type(id) ~= "number" or id ~= id or not levelsById[id] then
+            notify(player, "That level is unavailable.")
+            return
+        end
+        local furthest = Progress.resolve(requester.progress, levels)
+        if id ~= furthest and not requester.progress.completed[id] then
+            notify(player, "Complete the preceding levels to unlock this chamber.")
+            return
+        end
+        local alive, _, root = isAlive(player)
+        if not alive or (root.Anchored and not controlling[player]) then
+            notify(player, "Wait until your character is ready before changing levels.")
+            return
+        end
+        enterLevel(player, id, true)
         return
     end
     if action ~= "Rotate" or (direction ~= -1 and direction ~= 1) or controlledBy[player] then return end
@@ -541,7 +699,12 @@ actionRemote.OnServerEvent:Connect(function(player, action, direction)
 end)
 
 local function onPlayerAdded(player)
-    local stage, canSave = loadProgress(player)
+    local progress, canSave = loadProgress(player)
+    if player.Parent ~= Players or playerStates[player] then return end
+    local stage = Progress.resolve(progress, levels)
+    progress.highest = math.max(progress.highest, stage)
+    local room = loadRoom(stage)
+    room.players += 1
     local stats = Instance.new("Folder")
     stats.Name = "leaderstats"
     stats.Parent = player
@@ -550,14 +713,15 @@ local function onPlayerAdded(player)
     stageStat.Value = stage
     stageStat.Parent = stats
     playerStates[player] = {
-        stage = stage, view = 0, canSave = canSave, lastRotate = 0,
+        stage = stage, view = 0, progress = progress, canSave = canSave, lastRotate = 0,
         seamCrossed = false, lastTransfer = -100, finished = false,
     }
     player.CharacterAdded:Connect(function(character)
         clearConnections(player)
         local state = playerStates[player]
-        if state and state.stage == 4 then
+        if state then
             state.seamCrossed = false
+            state.lastTransfer = -100
             state.finished = false
         end
         local humanoid = character:WaitForChild("Humanoid", 10)
@@ -586,14 +750,24 @@ end
 Players.PlayerAdded:Connect(onPlayerAdded)
 Players.PlayerRemoving:Connect(function(player)
     clearConnections(player)
-    saveProgress(player)
+    local data = playerStates[player]
     playerStates[player] = nil
+    if data then releaseRoom(data.stage) end
     lastInvitation[player] = nil
     lastPing[player] = nil
+    if data then saveProgress(player, data) end
 end)
 for _, player in ipairs(Players:GetPlayers()) do task.spawn(onPlayerAdded, player) end
 
 game:BindToClose(function()
-    for _, player in ipairs(Players:GetPlayers()) do task.spawn(saveProgress, player) end
-    task.wait(2)
+    local remaining = 0
+    for player, data in pairs(playerStates) do
+        remaining += 1
+        task.spawn(function()
+            saveProgress(player, data)
+            remaining -= 1
+        end)
+    end
+    local deadline = os.clock() + 25
+    while (remaining > 0 or activeSaves > 0) and os.clock() < deadline do task.wait() end
 end)
