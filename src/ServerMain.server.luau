@@ -1,4 +1,4 @@
--- PARALLAX PATHS v0.6
+-- PARALLAX PATHS v0.7
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
@@ -7,7 +7,9 @@ local PhysicsService = game:GetService("PhysicsService")
 local RunService = game:GetService("RunService")
 
 local registry = require(ReplicatedStorage:WaitForChild("ParallaxLevelRegistry"))
+local Camera = require(ReplicatedStorage:WaitForChild("ParallaxCameraProfile"))
 local Progress = require(script.Parent:WaitForChild("ParallaxProgression"))
+local PuzzleRules = require(script.Parent:WaitForChild("ParallaxPuzzleRules"))
 local progressStore = DataStoreService:GetDataStore("ParallaxPaths_Progress_v1")
 local templates = ServerStorage:WaitForChild("ParallaxStages")
 local remoteFolder = ReplicatedStorage:WaitForChild("ParallaxRemotes")
@@ -35,7 +37,7 @@ for _, level in ipairs(registry) do
         and type(level.height) == "number" and math.abs(level.height) < math.huge
         and type(level.fov) == "number" and level.fov >= 1 and level.fov <= 120,
         "Invalid registry metadata for level " .. level.id)
-    assert(level.mechanic == "Bridge" or level.mechanic == "Walk" or level.mechanic == "Seam",
+    assert(level.mechanic == "Bridge" or level.mechanic == "Walk" or level.mechanic == "Seam" or level.mechanic == "Puzzle",
         "Unknown mechanic for level " .. level.id)
     assert(not registeredTemplates[level.template], "Duplicate template " .. level.template)
     registeredTemplates[level.template] = true
@@ -66,6 +68,10 @@ for _, level in ipairs(registry) do
                     problem = "invalid RequiredView on " .. part:GetFullName()
                     break
                 end
+            end
+            if not problem and level.mechanic == "Puzzle" then
+                local ok, issue = pcall(PuzzleRules.compile, template, level.puzzle)
+                if not ok then problem = tostring(issue) end
             end
         end
         if problem then
@@ -103,11 +109,14 @@ local controlling = {} -- driver -> avatar owner
 local sessions = {} -- avatar owner -> session data
 local lastInvitation = {} -- owner -> last invitation request timestamp
 local lastPing = {} -- player -> last teammate ping timestamp
--- Four character groups and four bridge groups keep Roblox's server physics
--- authoritative even when two people stand on different invisible bridges.
--- Only nine groups are needed including Default (Roblox has a finite group cap).
+-- Legacy view groups coexist with one reusable route group for latched puzzles.
 local CHARACTER_GROUPS = {}
 local BRIDGE_GROUPS = {}
+local SOLVED_CHARACTER_GROUP = "ParallaxPuzzleSolved"
+local PUZZLE_ROUTE_GROUP = "ParallaxPuzzleRoute"
+for _, group in { SOLVED_CHARACTER_GROUP, PUZZLE_ROUTE_GROUP } do
+    if not PhysicsService:IsCollisionGroupRegistered(group) then PhysicsService:RegisterCollisionGroup(group) end
+end
 for view = 0, 3 do
     local characterGroup = "ParallaxCharacter" .. view
     local bridgeGroup = "ParallaxBridge" .. view
@@ -135,13 +144,23 @@ for view = 0, 3 do
     end
     -- Neutral world parts should never collide with an invisible puzzle bridge.
     PhysicsService:CollisionGroupSetCollidable(BRIDGE_GROUPS[view + 1], "Default", false)
+    PhysicsService:CollisionGroupSetCollidable(characterGroup, PUZZLE_ROUTE_GROUP, false)
+    PhysicsService:CollisionGroupSetCollidable(BRIDGE_GROUPS[view + 1], PUZZLE_ROUTE_GROUP, false)
+    PhysicsService:CollisionGroupSetCollidable(BRIDGE_GROUPS[view + 1], SOLVED_CHARACTER_GROUP, false)
+end
+PhysicsService:CollisionGroupSetCollidable(PUZZLE_ROUTE_GROUP, "Default", false)
+PhysicsService:CollisionGroupSetCollidable(PUZZLE_ROUTE_GROUP, PUZZLE_ROUTE_GROUP, false)
+PhysicsService:CollisionGroupSetCollidable(PUZZLE_ROUTE_GROUP, SOLVED_CHARACTER_GROUP, true)
+
+local function characterGroup(data)
+    return data.puzzleSolved and SOLVED_CHARACTER_GROUP or CHARACTER_GROUPS[data.view + 1]
 end
 
 local function setCharacterGroup(player)
     local data = playerStates[player]
     local character = player.Character
     if not data or not character then return end
-    local group = CHARACTER_GROUPS[data.view + 1]
+    local group = characterGroup(data)
     for _, descendant in ipairs(character:GetDescendants()) do
         if descendant:IsA("BasePart") then descendant.CollisionGroup = group end
     end
@@ -196,11 +215,8 @@ local function seamAngle(room, view, level)
     local a = room:FindFirstChild("SeamStart")
     local b = room:FindFirstChild("SeamEnd")
     if not (focus and a and b) then return nil end
-    local theta = math.rad(45 + view * 90)
     -- Stage4 geometry was built for this exact camera origin; keep it fixed.
-    local cameraPos = focus.Position + Vector3.new(
-        math.cos(theta) * level.radius, level.height, math.sin(theta) * level.radius
-    )
+    local cameraPos = Camera.endpoint(level, focus.Position, view).Position
     local da = a.Position - cameraPos
     local db = b.Position - cameraPos
     if da.Magnitude < 0.01 or db.Magnitude < 0.01 then return nil end
@@ -237,6 +253,7 @@ local function sendState(player, includeProgress, entered, completion)
     local seamA = room:FindFirstChild("SeamStart")
     local seamB = room:FindFirstChild("SeamEnd")
     local angle = seamAngle(room, data.view, levelsById[data.stage])
+    local visiblePuzzle = playerStates[controlling[player]] or data
     local progression
     if includeProgress then
         local furthest, allCompleted = Progress.resolve(data.progress, levels)
@@ -255,6 +272,8 @@ local function sendState(player, includeProgress, entered, completion)
         view = data.view,
         focus = focus.Position,
         completed = data.finished == true,
+        puzzleSolved = visiblePuzzle.puzzleSolved == true,
+        dialTurned = visiblePuzzle.dialTurned == true,
         seamStart = seamA and seamA.Position or nil,
         seamEnd = seamB and seamB.Position or nil,
         seamError = angle,
@@ -264,12 +283,12 @@ local function sendState(player, includeProgress, entered, completion)
     })
 end
 
-local function setPlayerView(player, view)
+local function setPlayerView(player, view, deferState)
     local data = playerStates[player]
     if not data then return end
     data.view = view % 4
     setCharacterGroup(player)
-    sendState(player)
+    if not deferState then sendState(player) end
 end
 
 local function teleportToStart(player, entered)
@@ -292,6 +311,30 @@ local function isAlive(player)
     local humanoid = char and char:FindFirstChildOfClass("Humanoid")
     local root = char and char:FindFirstChild("HumanoidRootPart")
     return humanoid ~= nil and root ~= nil and humanoid.Health > 0, humanoid, root
+end
+
+local function discoverPuzzle(player, root)
+    local data = playerStates[player]
+    local stage = data and stages[data.stage]
+    local puzzle = stage and stage.puzzle
+    if not puzzle or data.puzzleSolved or data.finished
+        or not PuzzleRules.near(puzzle.observation, root.Position, Vector3.new(2, 3, 2)) then return false end
+    local level = levelsById[data.stage]
+    local camera = Camera.endpoint(level, stage.room.CameraFocus.Position, data.view)
+    if not PuzzleRules.matches(puzzle, level, camera, data.dialTurned) then return false end
+    data.puzzleSolved = true
+    setCharacterGroup(player)
+    return true
+end
+
+local function sendPuzzleState(player)
+    sendState(player)
+    local driver = controlledBy[player]
+    if driver then sendState(driver) end
+end
+
+local function resetPuzzle(data)
+    data.puzzleSolved, data.dialTurned, data.lastDial = nil, nil, nil
 end
 
 local function notify(player, message)
@@ -365,7 +408,8 @@ local function enterLevel(player, id, resetView)
             data.finished = false
             data.seamCrossed = false
             data.lastTransfer = -100
-            if resetView then setPlayerView(player, 0) end
+            resetPuzzle(data)
+            if resetView then setPlayerView(player, 0, true) end
             teleportToStart(player, true)
         else
             sendState(player, true, true)
@@ -379,6 +423,7 @@ local function enterLevel(player, id, resetView)
     data.seamCrossed = false
     data.lastTransfer = -100
     data.finished = false
+    resetPuzzle(data)
     if resetView then data.view = 0 end
     setCharacterGroup(player)
     local stats = player:FindFirstChild("leaderstats")
@@ -392,6 +437,12 @@ local function completeLevel(player, id)
     local data = playerStates[player]
     if not data or data.stage ~= id or data.finished then return end
     if levelsById[id].mechanic == "Seam" and not data.seamCrossed then return end
+    local stage = stages[id]
+    if stage.puzzle then
+        local alive, _, root = isAlive(player)
+        if not data.puzzleSolved or not alive
+            or not PuzzleRules.near(stage.room.GoalPad, root.Position, Vector3.new(3, 7, 3)) then return end
+    end
     local firstClear = not data.progress.completed[id]
     data.finished = true
     data.progress.completed[id] = true
@@ -436,16 +487,22 @@ loadRoom = function(id)
     local level = levelsById[id]
     local room = templates[level.template]:Clone()
     room.Name = "SharedStage" .. id
+    room:SetAttribute("ParallaxLevelId", id)
     -- Preserve the legacy room positions and reuse slots for additional levels.
     local slot = id <= 4 and id or 5
     while usedSlots[slot] do slot += 1 end
     usedSlots[slot] = true
     local offset = Vector3.new((slot - 1) * 360, 0, 0)
-    for _, part in ipairs(room:GetDescendants()) do
-        if part:IsA("BasePart") then part.CFrame += offset end
-    end
+    room:PivotTo(room:GetPivot() + offset)
     configureBridges(room)
-    local stage = { room = room, slot = slot, players = 0 }
+    local puzzle = level.puzzle and PuzzleRules.compile(room, level.puzzle)
+    if puzzle then
+        for _, part in puzzle.route:GetChildren() do
+            part.CollisionGroup = PUZZLE_ROUTE_GROUP
+            part.CanCollide, part.CanTouch, part.CanQuery = true, false, false
+        end
+    end
+    local stage = { room = room, slot = slot, players = 0, puzzle = puzzle }
     stages[id] = stage
 
     local function playerTouching(hit)
@@ -465,6 +522,13 @@ loadRoom = function(id)
         room.SeamTrigger.Touched:Connect(function(hit)
             local player = playerTouching(hit)
             if player then traverseSeam(player, room, hit) end
+        end)
+    end
+    if puzzle then
+        puzzle.observation.Touched:Connect(function(hit)
+            local player = playerTouching(hit)
+            local root = player and player.Character:FindFirstChild("HumanoidRootPart")
+            if root and discoverPuzzle(player, root) then sendPuzzleState(player) end
         end)
     end
     room.FallZone.Touched:Connect(function(hit)
@@ -629,7 +693,7 @@ RunService.Heartbeat:Connect(function()
             if now - session.lastInput <= 0.25 then
                 x, z = session.x, session.z
             end
-            local theta = math.rad(45 + ownerData.view * 90)
+            local theta = Camera.angle(levelsById[ownerData.stage], ownerData.view)
             local forward = Vector3.new(-math.cos(theta), 0, -math.sin(theta))
             local right = forward:Cross(Vector3.yAxis)
             local direction = forward * z + right * x
@@ -679,6 +743,23 @@ actionRemote.OnServerEvent:Connect(function(player, action, direction)
         enterLevel(player, id, true)
         return
     end
+    if action == "PuzzleInteract" then
+        if direction ~= nil or controlledBy[player] then return end
+        local chosen = controlling[player] or player
+        local data = playerStates[chosen]
+        local stage = data and stages[data.stage]
+        local puzzle = stage and stage.puzzle
+        local alive, _, root = isAlive(chosen)
+        local now = os.clock()
+        if not alive or not puzzle or not puzzle.dial or data.finished or data.dialTurned
+            or now - (data.lastDial or -100) < 0.35 then return end
+        data.lastDial = now
+        if not PuzzleRules.near(puzzle.dial, root.Position, Vector3.new(7, 5, 7)) then return end
+        data.dialTurned = true
+        discoverPuzzle(chosen, root)
+        sendPuzzleState(chosen)
+        return
+    end
     if action ~= "Rotate" or (direction ~= -1 and direction ~= 1) or controlledBy[player] then return end
     local chosen = controlling[player] or player
     local data = playerStates[chosen]
@@ -691,11 +772,13 @@ actionRemote.OnServerEvent:Connect(function(player, action, direction)
     if not alive or not focus or (root.Position - focus.Position).Magnitude > 160 then return end
     data.lastRotate = now
     local nextView = (data.view + direction) % 4
-    setPlayerView(chosen, nextView)
+    setPlayerView(chosen, nextView, true)
+    discoverPuzzle(chosen, root)
     if chosen ~= player then
         -- Player is the authorized driver. No other player is notified.
-        setPlayerView(player, nextView)
+        setPlayerView(player, nextView, true)
     end
+    sendPuzzleState(chosen)
 end)
 
 local function onPlayerAdded(player)
@@ -723,6 +806,8 @@ local function onPlayerAdded(player)
             state.seamCrossed = false
             state.lastTransfer = -100
             state.finished = false
+            if levelsById[state.stage].puzzle then state.view = 0 end
+            resetPuzzle(state)
         end
         local humanoid = character:WaitForChild("Humanoid", 10)
         local root = character:WaitForChild("HumanoidRootPart", 10)
@@ -732,7 +817,7 @@ local function onPlayerAdded(player)
             if descendant:IsA("BasePart") then
                 local current = playerStates[player]
                 if current then
-                    descendant.CollisionGroup = CHARACTER_GROUPS[current.view + 1]
+                    descendant.CollisionGroup = characterGroup(current)
                 end
             end
         end)

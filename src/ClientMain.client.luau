@@ -1,9 +1,10 @@
--- PARALLAX PATHS v0.6
+-- PARALLAX PATHS v0.7
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local registry = require(ReplicatedStorage:WaitForChild("ParallaxLevelRegistry"))
+local CameraProfile = require(ReplicatedStorage:WaitForChild("ParallaxCameraProfile"))
 local Presentation = require(ReplicatedStorage:WaitForChild("ParallaxPresentation"))
 local levelsById = {}
 for _, level in ipairs(registry) do levelsById[level.id] = level end
@@ -129,8 +130,10 @@ seamPill.Visible = false
 local seamLabel = label(seamPill, "Info", "TURN TO ALIGN", UDim2.new(1, -14, 1, 0), UDim2.fromOffset(7, 0), 12, P.peach, true)
 seamLabel.TextXAlignment = Enum.TextXAlignment.Center
 
-local left = button(gui, "RotateLeft", "Q  ↶", UDim2.fromOffset(56, 46), UDim2.new(1, -128, 1, -59))
-local right = button(gui, "RotateRight", "E  ↷", UDim2.fromOffset(56, 46), UDim2.new(1, -65, 1, -59))
+local left = button(gui, "RotateLeft", UserInputService.TouchEnabled and "<" or "Q  <", UDim2.fromOffset(56, 46),
+    UDim2.new(1, -128, 1, -59))
+local right = button(gui, "RotateRight", UserInputService.TouchEnabled and ">" or "E  >", UDim2.fromOffset(56, 46),
+    UDim2.new(1, -65, 1, -59))
 
 local controlBanner = frame(gui, "SyncBanner", UDim2.fromOffset(282, 43), UDim2.new(0, 12, 1, -57), P.navy, 0.06)
 rounded(controlBanner, 10, P.mint)
@@ -318,6 +321,8 @@ local seamLinked, seamCrossed, puzzleFinished = false, false, false
 local availableLevels, completedLevels = {}, {}
 local furthestLevel, allCompleted, saveAvailable
 local showedHint = false
+local hintTier = 0
+local puzzleSolved, dialTurned = false, false
 local hintSerial = 0
 local allCompletedMessage = "You've completed all available levels! More puzzles coming soon."
 
@@ -326,10 +331,41 @@ local allCompletedMessage = "You've completed all available levels! More puzzles
 local roomsFolder = workspace:WaitForChild("ParallaxRooms")
 local AMBER = Color3.fromRGB(255, 168, 105)
 local CYAN = Color3.fromRGB(83, 245, 217)
-local function updateRoomAppearance(room, reveal)
+local dialButton = button(gui, "PuzzleInteract", UserInputService.TouchEnabled and "Turn dial" or "Turn dial  ·  F",
+    UDim2.fromOffset(124, 40), UDim2.new(0.5, -62, 1, -84))
+dialButton.Visible = false
+
+local function highlightClues(level, room, duration, hintClue)
+    if not room then return end
+    for _, name in level.puzzle.clues do
+        local feature = room:FindFirstChild(name, true)
+        if feature then presentation:glow(feature, P.mint, duration, hintClue) end
+    end
+end
+
+local function updateRoomAppearance(room, reveal, discovered)
     if not room:IsA("Model") then return end
-    local active = room.Name == "SharedStage" .. currentStage
-    for _, part in ipairs(room:GetDescendants()) do
+    local id = room:GetAttribute("ParallaxLevelId")
+    local active = id == currentStage
+    local level = levelsById[id]
+    local config = level and level.puzzle
+    if config then
+        local route = room:FindFirstChild(config.route)
+        if route then
+            for _, part in route:GetChildren() do
+                if part:IsA("BasePart") then
+                    presentation:bridge(part, active and puzzleSolved, discovered)
+                    part.Transparency = 0
+                end
+            end
+        end
+        local rotor = config.rotor and room:FindFirstChild(config.rotor)
+        if rotor and rotor.PrimaryPart then
+            presentation:turnRotor(rotor, active and dialTurned and config.turn or 0)
+        end
+        return
+    end
+    for _, part in room:GetDescendants() do
         if part:IsA("BasePart") then
             local requiredView = part:GetAttribute("RequiredView")
             if typeof(requiredView) == "number" then
@@ -348,11 +384,11 @@ local function updateRoomAppearance(room, reveal)
     end
 end
 
-local function updateLocalPuzzleAppearance(previousStage, rotated)
+local function updateLocalPuzzleAppearance(previousStage, rotated, discovered)
     local active = roomsFolder:FindFirstChild("SharedStage" .. currentStage)
     if active then
-        updateRoomAppearance(active, rotated)
-        if rotated then
+        updateRoomAppearance(active, rotated, discovered)
+        if rotated and not levelsById[currentStage].puzzle then
             for _, part in active:GetDescendants() do
                 if part:IsA("BasePart") and part:GetAttribute("RequiredView") == currentView then
                     presentation:cue("Bridge")
@@ -411,14 +447,27 @@ end
 
 local function updateHint()
     local level = levelsById[currentStage]
-    hintButton.Visible = presentation.hints and not showedHint and not puzzleFinished
-    hint.Visible = presentation.hints and showedHint and not puzzleFinished
-    hint.Text = seamCrossed and "Across the seam! Reach the golden goal." or level.hint
-    header.Size = UDim2.fromOffset(header.Size.X.Offset, hint.Visible and 104 or (hintButton.Visible and 82 or 51))
+    local enabled = presentation.hints and not puzzleFinished and not puzzleSolved
+    hintButton.Visible = enabled and (not showedHint or level.hints ~= nil)
+    hint.Visible = enabled and showedHint
+    hint.Text = level.hints and level.hints[math.max(hintTier, 1)]
+        or (seamCrossed and "Across the seam! Reach the golden goal." or level.hint)
+    hintButton.Text = showedHint and (hintTier >= 3 and "Show clue" or "Next hint")
+        or (hintTier > 0 and "More hints" or "Show hint")
+    hintButton.Position = UDim2.fromOffset(10, hint.Visible and 103 or 46)
+    local height = hint.Visible and (hintButton.Visible and 140 or 104) or (hintButton.Visible and 82 or 51)
+    header.Size = UDim2.fromOffset(header.Size.X.Offset, height)
 end
 
 local function showHint()
     if not presentation.hints then return end
+    local level = levelsById[currentStage]
+    if level.hints then
+        hintTier = math.min(hintTier + 1, #level.hints)
+        if hintTier == #level.hints then
+            highlightClues(level, roomsFolder:FindFirstChild("SharedStage" .. currentStage), 4.5, true)
+        end
+    end
     showedHint = true
     hintSerial += 1
     local serial = hintSerial
@@ -528,7 +577,10 @@ option("Camera speed", 4, function() return cameraChoices[cameraChoice][2] end, 
 end)
 option("Tutorial hints", 5, function() return presentation.hints and "On" or "Off" end, function()
     presentation.hints = not presentation.hints
-    if not presentation.hints then showedHint = false end
+    if not presentation.hints then
+        showedHint = false
+        presentation:clearHintOutlines()
+    end
     updateHint()
 end)
 
@@ -698,6 +750,12 @@ local function rotate(direction)
     end
     actionRemote:FireServer("Rotate", direction)
 end
+
+local function interactPuzzle()
+    if dialButton.Visible then actionRemote:FireServer("PuzzleInteract") end
+end
+
+dialButton.Activated:Connect(interactPuzzle)
 left.Activated:Connect(function() rotate(-1) end)
 right.Activated:Connect(function() rotate(1) end)
 UserInputService.InputBegan:Connect(function(input, processed)
@@ -708,6 +766,8 @@ UserInputService.InputBegan:Connect(function(input, processed)
         rotate(1)
     elseif input.KeyCode == Enum.KeyCode.P then
         controlRemote:FireServer("Ping")
+    elseif input.KeyCode == Enum.KeyCode.F or input.KeyCode == Enum.KeyCode.ButtonX then
+        interactPuzzle()
     end
 end)
 
@@ -783,6 +843,8 @@ stateRemote.OnClientEvent:Connect(function(data)
     local firstState = focus == nil
     local rotated = not firstState and not changed and currentView ~= data.view and not data.entered
     local wasAligned = seamLinked
+    local discovered = data.puzzleSolved == true and (changed or not puzzleSolved)
+    local turned = data.dialTurned == true and (changed or not dialTurned)
     local newlyCompletedAll = false
     if data.progression then
         local progress = data.progression
@@ -796,14 +858,17 @@ stateRemote.OnClientEvent:Connect(function(data)
     seamStart = typeof(data.seamStart) == "Vector3" and data.seamStart or nil
     seamEnd = typeof(data.seamEnd) == "Vector3" and data.seamEnd or nil
     seamLinked, seamCrossed, puzzleFinished = data.seamLinked == true, data.seamCrossed == true, data.completed == true
-    updateLocalPuzzleAppearance(previousStage, rotated)
+    puzzleSolved, dialTurned = data.puzzleSolved == true, data.dialTurned == true
+    updateLocalPuzzleAppearance(previousStage, rotated, discovered)
     if rotated then
         presentation:wash(P.mint, 0.93, 0.22)
         presentation:cue("Rotate")
     end
     if seamLinked and not wasAligned then presentation:cue("Align") end
-    if changed then
+    if changed or data.entered then
         showedHint = false
+        hintTier = 0
+        presentation:clearHintOutlines()
         hintSerial += 1
         cameraCFrame = nil
         orbitAngle = nil
@@ -814,6 +879,15 @@ stateRemote.OnClientEvent:Connect(function(data)
         end
     end
     local level = levelsById[currentStage]
+    if discovered then
+        presentation:clearHintOutlines()
+        highlightClues(level, roomsFolder:FindFirstChild("SharedStage" .. currentStage), 0.65, false)
+        presentation:wash(P.mint, 0.94, 0.22)
+        presentation:cue("Align")
+        announce(level.puzzle.feedback)
+    elseif turned then
+        announce("Dial turned. Look through the observatory.")
+    end
     chapterLabel.Text = string.upper(level.chapter)
     stageLabel.Text = currentStage .. "  ·  " .. level.name
     viewLabel.Text = "VIEW " .. (currentView + 1) .. " / 4"
@@ -822,6 +896,7 @@ stateRemote.OnClientEvent:Connect(function(data)
     if data.entered then
         hideCompletion()
         setSelectorOpen(false)
+        if changed then presentation:wash(P.navy, 0.66, 0.25) end
         presentation:cue("Enter")
     elseif data.progression and shade.Visible then
         refreshLevels(false)
@@ -882,22 +957,20 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
             return
         end
     end
-    local theta = math.rad(45 + currentView * 90)
+    local level = levelsById[currentStage]
+    local theta = CameraProfile.angle(level, currentView)
     if orbitAngle and not presentation.reduceMotion then
         local difference = (theta - orbitAngle + math.pi) % (math.pi * 2) - math.pi
         if math.abs(difference) > 0.001 then
-            theta = orbitAngle + difference * (1 - math.exp(-dt * 10 * presentation.cameraSpeed))
+            theta = orbitAngle + difference * (1 - math.exp(-dt * (level.orbitSpeed or 10) * presentation.cameraSpeed))
         end
     end
     orbitAngle = theta
-    local level = levelsById[currentStage]
-    local d, h = level.radius, level.height
-    local cameraPos = focus + Vector3.new(math.cos(theta)*d, h, math.sin(theta)*d)
-    cameraCFrame = CFrame.lookAt(cameraPos, focus)
+    cameraCFrame = CameraProfile.atAngle(level, focus, theta)
     camera.CFrame = cameraCFrame
     camera.Focus = CFrame.new(focus)
     local aspect = camera.ViewportSize.X / math.max(1, camera.ViewportSize.Y)
-    camera.FieldOfView = level.fov + (level.portraitFovBoost or 0) * math.clamp((1 - aspect) / 0.5, 0, 1)
+    camera.FieldOfView = CameraProfile.fov(level, aspect)
     if level.mechanic == "Seam" and seamStart and seamEnd then
         local a, visibleA = camera:WorldToViewportPoint(seamStart)
         local b, visibleB = camera:WorldToViewportPoint(seamEnd)
@@ -920,7 +993,23 @@ end)
 -- from the authorized shared camera view and moves the target Humanoid.
 local accumulator = 0
 local displayedSeconds = -1
+local lastDialPrompt = 0
 RunService.Heartbeat:Connect(function(dt)
+    local now = os.clock()
+    if now - lastDialPrompt >= 0.1 then
+        lastDialPrompt = now
+        local config = levelsById[currentStage].puzzle
+        local show = false
+        if config and config.dial and not dialTurned and not puzzleFinished and not watchingId
+            and role ~= "Owner" and not shade.Visible and not settingsShade.Visible then
+            local room = roomsFolder:FindFirstChild("SharedStage" .. currentStage)
+            local dial = room and room:FindFirstChild(config.dial, true)
+            local subject = role == "Driver" and partnerId and Players:GetPlayerByUserId(partnerId) or player
+            local root = subject.Character and subject.Character:FindFirstChild("HumanoidRootPart")
+            show = dial ~= nil and root ~= nil and (dial.Position - root.Position).Magnitude <= 8
+        end
+        dialButton.Visible = show
+    end
     if role then
         local remaining = math.max(0, math.ceil(syncExpiresAt - os.clock()))
         if remaining ~= displayedSeconds then

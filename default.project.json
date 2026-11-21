@@ -11,6 +11,9 @@
       },
       "ParallaxProgression": {
         "$path": "src/Progression.luau"
+      },
+      "ParallaxPuzzleRules": {
+        "$path": "src/PuzzleRules.luau"
       }
     },
     "StarterPlayer": {
@@ -32,6 +35,9 @@
       },
       "ParallaxLevelRegistry": {
         "$path": "src/LevelRegistry.luau"
+      },
+      "ParallaxCameraProfile": {
+        "$path": "src/CameraProfile.luau"
       }
     }
   }

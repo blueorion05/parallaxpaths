@@ -5,7 +5,7 @@ local levels = table.move(registry, 1, 6, 1, {})
 
 local function expect(highest, allCompleted, progress, catalogue)
     local actualHighest, actualAllCompleted = Progress.resolve(progress, catalogue or levels)
-    assert(actualHighest == highest, "Unexpected Continue level")
+    assert(actualHighest == highest, string.format("Expected Continue at %d, got %s", highest, tostring(actualHighest)))
     assert(actualAllCompleted == allCompleted, "Unexpected completion status")
 end
 
@@ -44,6 +44,12 @@ expect(7, false, returning, registry)
 local current = Progress.merge(saved, returning, registry)
 assert(current.highestUnlocked == 7 and current.completed["6"])
 expect(8, false, { highest = 7, completed = { [7] = true } }, registry)
+local v06Completed = {}
+for id = 1, 8 do v06Completed[tostring(id)] = true end
+local v06Save = { version = 2, stage = 8, highestUnlocked = 8, completed = v06Completed }
+expect(9, false, Progress.read(v06Save), registry)
+local resumed = Progress.merge(v06Save, fresh, registry)
+assert(resumed.highestUnlocked == 9 and resumed.completed["8"] and not resumed.completed["9"])
 expect(100, false, returning, future)
 assert(returning.highest == 6 and not returning.completed[100])
 assert(Progress.merge(saved, returning, future).highestUnlocked == 100)

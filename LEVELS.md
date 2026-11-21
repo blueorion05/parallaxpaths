@@ -1,5 +1,31 @@
 # Parallax Paths levels
 
+## v0.7 illusion chambers
+
+Run `INSTALL_LEVELS_V07.luau` through Studio MCP in Edit mode on a place with Stages 1–8. It adds missing templates only. The stone arch, tiered foundation, ornamental inlay, and portal builders in the installer are reusable examples.
+
+| Level | Discovery | Server rule |
+| --- | --- | --- |
+| 9 · The Broken Staircase | Match two broken stair edges. | Both pairs of 3D feature points must coincide in the authored orbit projection. |
+| 10 · Through the Arch | Find both amber inlays through the foreground stonework. | Each sightline must clear the authored queryable occluders. |
+| 11 · The Turning Tower | Turn the bronze dial and match the observatory sights. | Check the active avatar's distance to the dial. Rotate the marker coordinates by the authored quarter-turn before testing their projection. |
+| 12 · The Reflection Garden | Complete the symbol with its painted reflection. | Project the standing emblem and pool markings into the same camera profile and compare both pairs of points. |
+
+### Author a new illusion
+
+Use `mechanic = "Puzzle"` and a `puzzle` config in the registry. Name the observation zone, route folder, feature points or occlusion probes, and visual hint targets. An alignment tolerance is measured in fractions of the vertical half-screen at the base FOV. This makes the rule independent of screen shape and of portrait framing. For an occlusion puzzle, keep the foreground parts queryable and include them in the named occluder folder. Keep the optional dial rotor anchored and noncollidable with a stable PrimaryPart.
+
+The server derives the camera endpoint from the accepted view and authored focus. The player must discover the puzzle from its observation area. On success the connection stays solid for that player until respawn, replay, or level change. The physics system reuses one solved-character group and one route group across all new levels. A helper in accepted Control Sync sees the controlled player's route and dial state. The helper's own collision and progression stay independent.
+
+### v0.7 Studio checklist
+
+- Run [the illusion template checks](tests/Illusions.studio.luau) through MCP in Edit mode. They check all orbit endpoints, the tower's untouched state, and pad framing at landscape and narrow portrait aspect ratios.
+- Check the new chambers from a DataStore-free fixture. Confirm wrong views keep the route hidden and noncollidable, the correct sightline reveals it, and turning away after discovery leaves the route safe to cross.
+- In the tower, try the right viewpoint before turning the dial and try interacting away from the plinth. Then use the on-screen button and the F key near the dial. Verify respawn and replay reset the rotor and route.
+- Check all three hint tiers and the visual clue in Low effects and Reduce Motion. Check cleanup after discovery and switching levels. Use device emulation and a touch device to inspect portrait and landscape framing and input clearance.
+- In a multi-client session, solve with one avatar while another stays unsolved. Check collision, dial appearance, and saved completion independently. Test both sides stopping accepted Control Sync and verify Watch and Pings.
+- In a separate published test experience, rejoin with a completed v0.6 profile, complete new chambers, replay an older chamber, and rejoin. The existing DataStore identity is unchanged.
+
 ## v0.6 update
 
 Studio owns the stage models. Run `INSTALL_LEVELS_V06.luau` through Studio MCP in Edit mode on a place that already has Stages 1–6. It adds missing Stages 7–8, portal trim on Stages 1–6, and a subtle Lighting color grade. Rojo syncs five scripts/modules, including `ReplicatedStorage/ParallaxPresentation`.

@@ -21,6 +21,8 @@ function Presentation.new(gui)
     self.hints = true
     self.tweens = setmetatable({}, { __mode = "k" })
     self.sounds = {}
+    self.rotors = {}
+    self.hintOutlines = setmetatable({}, { __mode = "kv" })
     local group = Instance.new("SoundGroup")
     group.Name = "ParallaxCues"
     group.Parent = SoundService
@@ -40,6 +42,7 @@ function Presentation.new(gui)
     gui.Destroying:Once(function()
         group:Destroy()
         outlines:Destroy()
+        for _, rotor in self.rotors do rotor.angle:Destroy() end
     end)
     return self
 end
@@ -94,16 +97,50 @@ function Presentation:bridge(part, visible, reveal)
     end
 end
 
-function Presentation:glow(part, color, duration)
-    if self.reduceMotion or self.quality == 1 then return end
+function Presentation:glow(part, color, duration, hint)
+    if not hint and (self.reduceMotion or self.quality == 1) then return end
+    local previous = hint and self.hintOutlines[part]
+    if previous and previous.Parent then previous:Destroy() end
     local outline = Instance.new("Highlight")
     outline.DepthMode = Enum.HighlightDepthMode.Occluded
     outline.Adornee = part
     outline.FillColor, outline.OutlineColor = color, color
     outline.FillTransparency, outline.OutlineTransparency = 0.8, 0.28
     outline.Parent = self.outlines
-    self:animate(outline, duration, { FillTransparency = 1, OutlineTransparency = 1 })
+    if hint then
+        self.hintOutlines[part] = outline
+    else
+        self:animate(outline, duration, { FillTransparency = 1, OutlineTransparency = 1 })
+    end
     Debris:AddItem(outline, duration + 0.1)
+end
+
+function Presentation:clearHintOutlines()
+    for _, outline in self.hintOutlines do outline:Destroy() end
+    table.clear(self.hintOutlines)
+end
+
+function Presentation:turnRotor(model, degrees)
+    local state = self.rotors[model]
+    if not state and degrees == 0 then return end
+    if not state then
+        local angle = Instance.new("NumberValue")
+        local base = model:GetPivot()
+        state = { angle = angle, target = 0 }
+        self.rotors[model] = state
+        angle.Changed:Connect(function(value)
+            model:PivotTo(base * CFrame.Angles(0, math.rad(value), 0))
+        end)
+        model.Destroying:Once(function()
+            local tween = self.tweens[angle]
+            if tween then tween:Cancel() end
+            angle:Destroy()
+            self.rotors[model] = nil
+        end)
+    end
+    if state.target == degrees and not self.reduceMotion then return end
+    state.target = degrees
+    self:animate(state.angle, 0.42, { Value = degrees })
 end
 
 function Presentation:celebrate(goal, color)

@@ -7,7 +7,7 @@ Parallax Paths is a Roblox perspective-puzzle obby inspired by impossible geomet
 
 Last fully Studio-verified version: v0.4.1.
 
-v0.6 expands the catalogue through Level 8. See [the level guide and v0.6 Studio checklist](LEVELS.md) and [the v0.5 regression plan](TEST_PLAN_V05.md).
+v0.7 expands the catalogue through Level 12. See [the level guide and Studio checklist](LEVELS.md) and [the v0.5 regression plan](TEST_PLAN_V05.md).
 
 ## Technology
 
@@ -48,7 +48,7 @@ mandatory cooperative gameplay.
 
 ## Current Features
 
-- Levels 1 through 8, with Hidden Arches and The Mirrored Path added for v0.6
+- Levels 1 through 12, with shape alignment, occlusion, a private tower dial, and a painted reflection clue in Levels 9–12
 - Level Selector with Continue and completed-level replay
 - Perspective camera switching using Q/E
 - Perspective-dependent bridges
@@ -60,6 +60,7 @@ mandatory cooperative gameplay.
 - Player pings
 - Independent POV and collision groups
 - Compact gameplay HUD
+- Optional three-tier environmental hints in illusion chambers
 - Local effects, motion, audio, camera speed and hint settings
 - Server-confirmed completion panel with Replay and Next level
 
@@ -72,6 +73,8 @@ Main source files:
 - src/LevelRegistry.luau
 - src/Progression.luau
 - src/Presentation.luau manages local effects, tweens, audio cues and presentation preferences
+- src/CameraProfile.luau shares authored orbit endpoints and projection math between client and server
+- src/PuzzleRules.luau compiles and validates illusion chamber geometry on the server
 
 Rojo configuration:
 
@@ -81,9 +84,11 @@ Other level geometry is stored inside Roblox Studio.
 
 Do not overwrite Studio-only level geometry. Use `INSTALL_LEVELS_V05.luau` in Edit mode to install missing Levels 5 and 6 in a copy of the existing place.
 Use `INSTALL_LEVELS_V06.luau` through Studio MCP in Edit mode for missing Levels 7–8 and the additive portal trim and color grade. Existing stage models are preserved.
+Use `INSTALL_LEVELS_V07.luau` through Studio MCP in Edit mode for missing Levels 9–12. Its architectural kit keeps decorative parts separate from traversable geometry. Keep observation zones on safe ground and avoid signs that name the solution view.
 For a DataStore-free Studio session, set the numeric `ServerStorage.ParallaxTestStage` attribute before Play and remove it afterward. Published servers ignore it.
 
 Register future levels in ascending ID order and keep published IDs stable. The server validates templates and owns access decisions. Level selection is session-only.
+Illusion solutions and dial state are per attempt and per player. Only a successful server check enables the private route. Control Sync may show the controlled player's puzzle to the helper without granting the helper a solve.
 
 ## Development Rules
 
