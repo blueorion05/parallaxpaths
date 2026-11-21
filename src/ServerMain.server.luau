@@ -1,9 +1,10 @@
--- PARALLAX PATHS v0.3 | Shared chambers, server-validated perspective, consent-based Control Sync.
+-- PARALLAX PATHS v0.4.1 | Independent POV with consent-only Control Sync cameras.
 -- Replace the v0.2 ServerMain.server.luau through Rojo. Do not run the v0.1 installer again.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
 local DataStoreService = game:GetService("DataStoreService")
+local PhysicsService = game:GetService("PhysicsService")
 local RunService = game:GetService("RunService")
 
 Players.CharacterAutoLoads = false
@@ -25,16 +26,63 @@ local CAMERA_HEIGHT = 68
 local SEAM_TOLERANCE_DEGREES = 0.8
 local INVITE_LIFETIME = 20
 local MAX_CONTROL_SECONDS = 90
+local INVITE_COOLDOWN = 8
+local PING_COOLDOWN = 4
 
--- Each stage is one shared physical room. Everyone playing that stage sees
--- each other and uses the same bridge collision state and camera viewpoint.
--- Separate party instances and per-party camera states are future features.
-local stages = {} -- stages[number] = { room = Model, view = number }
-local playerStates = {} -- player -> {stage, room, ...}
+-- Players share the physical room so friends remain visible, but each has an
+-- independent view and collides only with bridges required by that view.
+-- A Control Sync explicitly links exactly one owner with their consenting driver.
+local stages = {} -- stages[number] = { room = Model }
+local playerStates = {} -- player -> {stage, view, ...}
 local pending = {} -- avatar owner -> { driver = Player, expires = time }
 local controlledBy = {} -- avatar owner -> driver
 local controlling = {} -- driver -> avatar owner
 local sessions = {} -- avatar owner -> session data
+local lastInvitation = {} -- owner -> last invitation request timestamp
+local lastPing = {} -- player -> last teammate ping timestamp
+-- Four character groups and four bridge groups keep Roblox's server physics
+-- authoritative even when two people stand on different invisible bridges.
+-- Only nine groups are needed including Default (Roblox has a finite group cap).
+local CHARACTER_GROUPS = {}
+local BRIDGE_GROUPS = {}
+for view = 0, 3 do
+    local characterGroup = "ParallaxCharacter" .. view
+    local bridgeGroup = "ParallaxBridge" .. view
+    CHARACTER_GROUPS[view + 1] = characterGroup
+    BRIDGE_GROUPS[view + 1] = bridgeGroup
+    if not PhysicsService:IsCollisionGroupRegistered(characterGroup) then
+        PhysicsService:RegisterCollisionGroup(characterGroup)
+    end
+    if not PhysicsService:IsCollisionGroupRegistered(bridgeGroup) then
+        PhysicsService:RegisterCollisionGroup(bridgeGroup)
+    end
+end
+for view = 0, 3 do
+    local characterGroup = CHARACTER_GROUPS[view + 1]
+    -- Preserve normal interaction with the floor, walls and other players.
+    PhysicsService:CollisionGroupSetCollidable(characterGroup, "Default", true)
+    for otherView = 0, 3 do
+        PhysicsService:CollisionGroupSetCollidable(characterGroup, CHARACTER_GROUPS[otherView + 1], true)
+        PhysicsService:CollisionGroupSetCollidable(
+            characterGroup, BRIDGE_GROUPS[otherView + 1], view == otherView
+        )
+        PhysicsService:CollisionGroupSetCollidable(
+            BRIDGE_GROUPS[view + 1], BRIDGE_GROUPS[otherView + 1], false
+        )
+    end
+    -- Neutral world parts should never collide with an invisible puzzle bridge.
+    PhysicsService:CollisionGroupSetCollidable(BRIDGE_GROUPS[view + 1], "Default", false)
+end
+
+local function setCharacterGroup(player)
+    local data = playerStates[player]
+    local character = player.Character
+    if not data or not character then return end
+    local group = CHARACTER_GROUPS[data.view + 1]
+    for _, descendant in ipairs(character:GetDescendants()) do
+        if descendant:IsA("BasePart") then descendant.CollisionGroup = group end
+    end
+end
 
 local function loadProgress(player)
     local ok, result = pcall(function()
@@ -77,29 +125,23 @@ local function seamAngle(room, view)
     return math.deg(math.acos(math.clamp(da.Unit:Dot(db.Unit), -1, 1)))
 end
 
-local function updateBridges(room, view)
+local function configureBridges(room)
     for _, part in ipairs(room:GetDescendants()) do
         if part:IsA("BasePart") then
             local requiredView = part:GetAttribute("RequiredView")
             if typeof(requiredView) == "number" then
-                local enabled = requiredView == view
-                part.Transparency = enabled and 0 or 1
-                part.CanCollide = enabled
-                part.CanTouch = enabled
-                part.CanQuery = enabled
+                assert(requiredView % 1 == 0 and requiredView >= 0 and requiredView <= 3,
+                    "Invalid RequiredView on " .. part:GetFullName())
+                part.CollisionGroup = BRIDGE_GROUPS[requiredView + 1]
+                -- Every bridge is physically solid; collision groups select
+                -- WHICH character can stand on it. Clients hide other views.
+                part.Transparency = 0
+                part.CanCollide = true
+                part.CanTouch = false
+                part.CanQuery = true
             end
         end
     end
-end
-
-local function updateSeam(room, view)
-    local a = room:FindFirstChild("SeamStart")
-    local b = room:FindFirstChild("SeamEnd")
-    if not (a and b) then return end
-    local angle = seamAngle(room, view)
-    local linked = angle ~= nil and angle <= SEAM_TOLERANCE_DEGREES
-    local color = linked and Color3.fromRGB(83, 245, 217) or Color3.fromRGB(255, 168, 105)
-    a.Color, b.Color = color, color
 end
 
 local function sendState(player)
@@ -112,10 +154,10 @@ local function sendState(player)
     if not focus then return end
     local seamA = room:FindFirstChild("SeamStart")
     local seamB = room:FindFirstChild("SeamEnd")
-    local angle = seamAngle(room, stage.view)
+    local angle = seamAngle(room, data.view)
     stateRemote:FireClient(player, {
         stage = data.stage,
-        view = stage.view,
+        view = data.view,
         focus = focus.Position,
         completed = data.finished == true,
         seamStart = seamA and seamA.Position or nil,
@@ -123,16 +165,16 @@ local function sendState(player)
         seamError = angle,
         seamLinked = angle ~= nil and angle <= SEAM_TOLERANCE_DEGREES,
         seamCrossed = data.seamCrossed == true,
-        shared = true,
+        shared = controlledBy[player] ~= nil or controlling[player] ~= nil,
     })
 end
 
-local function broadcastStage(stageNumber)
-    for player, data in pairs(playerStates) do
-        if data.stage == stageNumber and player.Parent == Players then
-            sendState(player)
-        end
-    end
+local function setPlayerView(player, view)
+    local data = playerStates[player]
+    if not data then return end
+    data.view = view % 4
+    setCharacterGroup(player)
+    sendState(player)
 end
 
 local function teleportToStart(player)
@@ -183,8 +225,14 @@ local function stopControl(owner, message)
         humanoid:Move(Vector3.zero, false)
         pcall(function() root:SetNetworkOwnershipAuto() end)
     end
+    -- The owner keeps their new viewpoint; the helper returns to the POV
+    -- they had before accepting the request.
+    if playerStates[driver] then
+        setPlayerView(driver, session.driverPreviousView)
+    end
     if owner.Parent == Players then
         controlRemote:FireClient(owner, "Stopped", { message = message or "Control Sync ended." })
+        sendState(owner)
     end
     if driver.Parent == Players then
         controlRemote:FireClient(driver, "Stopped", { message = message or "Control Sync ended." })
@@ -227,7 +275,7 @@ local function traverseSeam(player, room, hit)
     if not (alive and entry and destinationPart and currentStage) then return end
     if os.clock() - (data.lastTransfer or -100) < 2 then return end
     if (root.Position - entry.Position).Magnitude > 11 then return end
-    local angle = seamAngle(room, currentStage.view)
+    local angle = seamAngle(room, data.view)
     if not angle or angle > SEAM_TOLERANCE_DEGREES then return end
     data.lastTransfer = os.clock()
     data.seamCrossed = true
@@ -253,9 +301,8 @@ local function buildSharedRooms()
             if part:IsA("BasePart") then part.CFrame += offset end
         end
         room.Parent = rooms
-        stages[i] = { room = room, view = 0 }
-        updateBridges(room, 0)
-        updateSeam(room, 0)
+        stages[i] = { room = room }
+        configureBridges(room)
         local goal = room:FindFirstChild("GoalPad")
         if goal then
             goal.Touched:Connect(function(hit)
@@ -312,6 +359,7 @@ local function beginControl(owner, driver)
         return
     end
     local session = {
+        driverPreviousView = driverData.view,
         driver = driver,
         expires = os.clock() + MAX_CONTROL_SECONDS,
         lastInput = os.clock(),
@@ -330,6 +378,9 @@ local function beginControl(owner, driver)
     driverRoot.Anchored = true
     driverHumanoid:Move(Vector3.zero, false)
     pcall(function() ownerRoot:SetNetworkOwner(nil) end)
+    -- Only this consenting pair shares a viewpoint during Sync.
+    setPlayerView(driver, ownerData.view)
+    sendState(owner)
     controlRemote:FireClient(owner, "Started", {
         role = "Owner", partnerName = driver.DisplayName, partnerId = driver.UserId,
         seconds = MAX_CONTROL_SECONDS,
@@ -356,12 +407,18 @@ controlRemote.OnServerEvent:Connect(function(player, action, arg1, arg2, arg3)
             notify(player, "A player is already in a Control Sync session.")
             return
         end
+        local now = os.clock()
         local existing = pending[player]
-        if existing and existing.expires > os.clock() then
+        if existing and existing.expires > now then
             notify(player, "You already have a pending request.")
             return
         end
-        pending[player] = { driver = driver, expires = os.clock() + INVITE_LIFETIME }
+        if now - (lastInvitation[player] or -100) < INVITE_COOLDOWN then
+            notify(player, "Wait a few seconds before sending another invite.")
+            return
+        end
+        lastInvitation[player] = now
+        pending[player] = { driver = driver, expires = now + INVITE_LIFETIME }
         controlRemote:FireClient(driver, "Invite", {
             ownerId = player.UserId, ownerName = player.DisplayName, seconds = INVITE_LIFETIME,
         })
@@ -385,6 +442,27 @@ controlRemote.OnServerEvent:Connect(function(player, action, arg1, arg2, arg3)
     elseif action == "Stop" then
         if controlledBy[player] then stopControl(player, "Control Sync released.") end
         if controlling[player] then stopControl(controlling[player], "Control Sync released.") end
+    elseif action == "Ping" then
+        -- A short-lived, server-sourced "I'm here" ping visible to everyone
+        -- in the same chamber. Clients cannot send an arbitrary 3D position.
+        local data = playerStates[player]
+        local alive, _, root = isAlive(player)
+        if not (data and alive) then return end
+        local now = os.clock()
+        if now - (lastPing[player] or -100) < PING_COOLDOWN then return end
+        lastPing[player] = now
+        local room = stages[data.stage].room
+        local focus = room:FindFirstChild("CameraFocus")
+        if not focus or (root.Position - focus.Position).Magnitude > 160 then return end
+        for observer, observerData in pairs(playerStates) do
+            if observer.Parent == Players and observerData.stage == data.stage then
+                controlRemote:FireClient(observer, "Ping", {
+                    senderId = player.UserId,
+                    senderName = player.DisplayName,
+                    position = root.Position + Vector3.new(0, 5, 0),
+                })
+            end
+        end
     elseif action == "Drive" then
         -- Explicit invitation and server-owned movement are required. No position
         -- or velocity sent by the client is trusted.
@@ -418,8 +496,7 @@ RunService.Heartbeat:Connect(function()
             if now - session.lastInput <= 0.25 then
                 x, z = session.x, session.z
             end
-            local view = stages[ownerData.stage].view
-            local theta = math.rad(45 + view * 90)
+            local theta = math.rad(45 + ownerData.view * 90)
             local forward = Vector3.new(-math.cos(theta), 0, -math.sin(theta))
             local right = forward:Cross(Vector3.yAxis)
             local direction = forward * z + right * x
@@ -437,27 +514,30 @@ RunService.Heartbeat:Connect(function()
     end
 end)
 
--- Rotating changes the shared chamber for every player currently inside it.
+-- Normal rotation changes only the sender. During accepted Control Sync,
+-- the driver's rotation changes exactly the owner + driver viewpoints.
 actionRemote.OnServerEvent:Connect(function(player, action, direction)
-    local chosen = controlling[player] or player
-    local data = playerStates[chosen]
-    if not data then return end
     if action == "Sync" then
         sendState(player)
         return
     end
     if action ~= "Rotate" or (direction ~= -1 and direction ~= 1) or controlledBy[player] then return end
+    local chosen = controlling[player] or player
+    local data = playerStates[chosen]
+    if not data then return end
     local now = os.clock()
     if now - (data.lastRotate or 0) < 0.18 then return end
     local alive, _, root = isAlive(chosen)
-    local focus = stages[data.stage].room:FindFirstChild("CameraFocus")
+    local stage = stages[data.stage]
+    local focus = stage and stage.room:FindFirstChild("CameraFocus")
     if not alive or not focus or (root.Position - focus.Position).Magnitude > 160 then return end
     data.lastRotate = now
-    local stage = stages[data.stage]
-    stage.view = (stage.view + direction) % 4
-    updateBridges(stage.room, stage.view)
-    updateSeam(stage.room, stage.view)
-    broadcastStage(data.stage)
+    local nextView = (data.view + direction) % 4
+    setPlayerView(chosen, nextView)
+    if chosen ~= player then
+        -- Player is the authorized driver. No other player is notified.
+        setPlayerView(player, nextView)
+    end
 end)
 
 local function onPlayerAdded(player)
@@ -470,7 +550,7 @@ local function onPlayerAdded(player)
     stageStat.Value = stage
     stageStat.Parent = stats
     playerStates[player] = {
-        stage = stage, canSave = canSave, lastRotate = 0,
+        stage = stage, view = 0, canSave = canSave, lastRotate = 0,
         seamCrossed = false, lastTransfer = -100, finished = false,
     }
     player.CharacterAdded:Connect(function(character)
@@ -483,6 +563,15 @@ local function onPlayerAdded(player)
         local humanoid = character:WaitForChild("Humanoid", 10)
         local root = character:WaitForChild("HumanoidRootPart", 10)
         if not (humanoid and root) then return end
+        setCharacterGroup(player)
+        character.DescendantAdded:Connect(function(descendant)
+            if descendant:IsA("BasePart") then
+                local current = playerStates[player]
+                if current then
+                    descendant.CollisionGroup = CHARACTER_GROUPS[current.view + 1]
+                end
+            end
+        end)
         task.defer(teleportToStart, player)
         humanoid.Died:Connect(function()
             clearConnections(player)
@@ -499,6 +588,8 @@ Players.PlayerRemoving:Connect(function(player)
     clearConnections(player)
     saveProgress(player)
     playerStates[player] = nil
+    lastInvitation[player] = nil
+    lastPing[player] = nil
 end)
 for _, player in ipairs(Players:GetPlayers()) do task.spawn(onPlayerAdded, player) end
 

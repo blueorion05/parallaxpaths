@@ -1,4 +1,4 @@
--- PARALLAX PATHS v0.3 | Compact safe-area HUD + friends + Control Sync.
+-- PARALLAX PATHS v0.4.1 | Independent camera and bridge appearance; consent-based Sync.
 -- Scripts are managed by Rojo; this replaces the v0.2 client.
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
@@ -96,7 +96,9 @@ rounded(viewCard, 11, P.mint)
 local viewLabel = label(viewCard, "ViewValue", "VIEW 1 / 4", UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), 13, P.mint, true)
 viewLabel.TextXAlignment = Enum.TextXAlignment.Center
 
-local friendsButton = button(gui, "FriendsButton", "FRIENDS", UDim2.fromOffset(98, 34), UDim2.new(1, -110, 0, 53))
+local friendsButton = button(gui, "FriendsButton", "PLAYERS", UDim2.fromOffset(98, 34), UDim2.new(1, -110, 0, 53))
+local pingButton = button(gui, "PingButton", "PING  P", UDim2.fromOffset(98, 32), UDim2.new(1, -110, 0, 93))
+pingButton.TextSize = 12
 local seamPill = frame(gui, "SeamStatus", UDim2.fromOffset(250, 34), UDim2.new(0.5, -125, 1, -48), P.navy, 0.07)
 rounded(seamPill, 10, P.peach)
 seamPill.Visible = false
@@ -132,7 +134,7 @@ end
 local roster = frame(gui, "FriendsPanel", UDim2.fromOffset(265, 240), UDim2.new(1, -277, 0, 94), P.navy, 0.04)
 rounded(roster, 13, P.mint)
 roster.Visible = false
-label(roster, "RosterTitle", "LET A FRIEND CONTROL YOU", UDim2.new(1, -16, 0, 25), UDim2.fromOffset(11, 6), 12, P.white, true)
+label(roster, "RosterTitle", "PLAYERS IN YOUR CHAMBER", UDim2.new(1, -16, 0, 25), UDim2.fromOffset(11, 6), 12, P.white, true)
 local rosterInfo = label(roster, "RosterHint", "Players in your chamber", UDim2.new(1, -16, 0, 18), UDim2.fromOffset(11, 31), 11, P.muted)
 local scrolling = Instance.new("ScrollingFrame")
 scrolling.Name = "PlayerRows"
@@ -189,7 +191,57 @@ local currentStage, currentView = 1, 0
 local focus, cameraCFrame = nil, nil
 local seamStart, seamEnd = nil, nil
 local seamLinked, seamCrossed, puzzleFinished = false, false, false
+
+-- Shared rooms are only the geometry. POV visuals and seam colors are PRIVATE.
+-- Server collision groups independently enforce which bridges each player can use.
+local roomsFolder = workspace:WaitForChild("ParallaxRooms")
+local AMBER = Color3.fromRGB(255, 168, 105)
+local CYAN = Color3.fromRGB(83, 245, 217)
+local function updateLocalPuzzleAppearance()
+    local activeName = "SharedStage" .. tostring(currentStage)
+    for _, room in ipairs(roomsFolder:GetChildren()) do
+        if room:IsA("Model") then
+            for _, part in ipairs(room:GetDescendants()) do
+                if part:IsA("BasePart") then
+                    local requiredView = part:GetAttribute("RequiredView")
+                    if typeof(requiredView) == "number" then
+                        part.LocalTransparencyModifier =
+                            (room.Name == activeName and requiredView == currentView) and 0 or 1
+                    end
+                end
+            end
+            if room.Name == activeName then
+                local color = seamLinked and CYAN or AMBER
+                for _, name in ipairs({"SeamStart", "SeamEnd"}) do
+                    local marker = room:FindFirstChild(name)
+                    if marker and marker:IsA("BasePart") then
+                        marker.Color = color -- Local change, not broadcast to peers.
+                    end
+                end
+            end
+        end
+    end
+end
+
+roomsFolder.ChildAdded:Connect(function(room)
+    room.DescendantAdded:Connect(function(descendant)
+        if descendant:IsA("BasePart") then
+            task.defer(updateLocalPuzzleAppearance)
+        end
+    end)
+    task.defer(updateLocalPuzzleAppearance)
+end)
+for _, room in ipairs(roomsFolder:GetChildren()) do
+    room.DescendantAdded:Connect(function(descendant)
+        if descendant:IsA("BasePart") then
+            task.defer(updateLocalPuzzleAppearance)
+        end
+    end)
+end
+
 local role, partnerId = nil, nil -- role is "Owner" (being driven) or "Driver".
+local watchingId = nil -- client-only camera spectate of a chamber teammate.
+local syncExpiresAt = 0
 local controls = nil
 local function getControls()
     if controls then return controls end
@@ -215,20 +267,25 @@ local shortHints = {
 }
 
 local function updateControls()
-    setControlsEnabled(role == nil)
-    controlBanner.Visible = role ~= nil
+    setControlsEnabled(role == nil and watchingId == nil)
+    controlBanner.Visible = role ~= nil or watchingId ~= nil
     touchDrive.Visible = role == "Driver" and UserInputService.TouchEnabled
+    seamPill.Visible = currentStage == 4 and watchingId == nil
+    stopButton.Text = watchingId and "EXIT" or "STOP"
     if role == "Driver" then
         bannerText.Text = "DRIVING " .. (Players:GetPlayerByUserId(partnerId) and Players:GetPlayerByUserId(partnerId).DisplayName or "FRIEND")
     elseif role == "Owner" then
         bannerText.Text = "FRIEND IS DRIVING"
+    elseif watchingId then
+        local target = Players:GetPlayerByUserId(watchingId)
+        bannerText.Text = "WATCHING " .. (target and string.upper(target.DisplayName) or "PLAYER")
     end
     for k in pairs(touchKeys) do touchKeys[k] = false end
 end
 
 local function refreshRoster()
     for _, obj in ipairs(scrolling:GetChildren()) do
-        if obj:IsA("GuiButton") or obj:IsA("TextLabel") then obj:Destroy() end
+        if obj:IsA("GuiObject") then obj:Destroy() end
     end
     local count = 0
     for _, other in ipairs(Players:GetPlayers()) do
@@ -238,23 +295,42 @@ local function refreshRoster()
             local sameStage = stageStat and stageStat.Value == currentStage
             if sameStage then
                 count += 1
-                local row = button(scrolling, "Friend" .. other.UserId,
-                    "LET " .. string.upper(other.DisplayName) .. " DRIVE", UDim2.new(1, -4, 0, 37), UDim2.fromOffset(0, 0))
-                row.LayoutOrder = count
-                row.TextSize = 12
-                row.Activated:Connect(function()
-                    if role then
-                        announce("End your current sync first.")
+                local entry = frame(scrolling, "Member" .. other.UserId,
+                    UDim2.new(1, -4, 0, 53), UDim2.fromOffset(0, 0), P.navyLight, 0.08)
+                rounded(entry, 8)
+                entry.LayoutOrder = count
+                label(entry, "Name", other.DisplayName, UDim2.new(1, -12, 0, 20), UDim2.fromOffset(8, 2), 12, P.white, true)
+                local controlButton = button(entry, "Drive", "LET DRIVE",
+                    UDim2.new(0.60, -10, 0, 25), UDim2.fromOffset(6, 24))
+                local watchButton = button(entry, "Watch", "WATCH",
+                    UDim2.new(0.40, -4, 0, 25), UDim2.new(0.60, 0, 0, 24))
+                controlButton.TextSize = 11
+                watchButton.TextSize = 11
+                controlButton.Activated:Connect(function()
+                    if role or watchingId then
+                        announce("Exit your current mode before requesting control.")
                     else
                         controlRemote:FireServer("Request", other.UserId)
                         roster.Visible = false
+                    end
+                end)
+                watchButton.Activated:Connect(function()
+                    if role then
+                        announce("End Control Sync before watching a teammate.")
+                    else
+                        watchingId = other.UserId
+                        cameraCFrame = nil
+                        roster.Visible = false
+                        updateControls()
+                        announce("Watching " .. other.DisplayName .. ". Press EXIT to return.")
                     end
                 end)
             end
         end
     end
     if count == 0 then
-        local noPlayers = label(scrolling, "Empty", "No one else in this chamber yet.", UDim2.new(1, -4, 0, 45), UDim2.fromOffset(0, 0), 12, P.muted)
+        local noPlayers = label(scrolling, "Empty", "No one else in this chamber yet.",
+            UDim2.new(1, -4, 0, 45), UDim2.fromOffset(0, 0), 12, P.muted)
         noPlayers.TextWrapped = true
     end
     rosterInfo.Text = count .. " other player(s) in your chamber"
@@ -265,7 +341,17 @@ friendsButton.Activated:Connect(function()
     if roster.Visible then refreshRoster() end
 end)
 stopButton.Activated:Connect(function()
-    controlRemote:FireServer("Stop")
+    if watchingId then
+        watchingId = nil
+        cameraCFrame = nil
+        updateControls()
+        announce("Returned to your own character.")
+    else
+        controlRemote:FireServer("Stop")
+    end
+end)
+pingButton.Activated:Connect(function()
+    controlRemote:FireServer("Ping")
 end)
 accept.Activated:Connect(function()
     if incomingOwnerId then controlRemote:FireServer("Accept", incomingOwnerId) end
@@ -279,6 +365,10 @@ decline.Activated:Connect(function()
 end)
 
 local function rotate(direction)
+    if watchingId then
+        announce("Press EXIT to leave watch mode before rotating.")
+        return
+    end
     if role == "Owner" then
         announce("Your friend is steering. Press STOP to regain control.")
         return
@@ -293,6 +383,8 @@ UserInputService.InputBegan:Connect(function(input, processed)
         rotate(-1)
     elseif input.KeyCode == Enum.KeyCode.E then
         rotate(1)
+    elseif input.KeyCode == Enum.KeyCode.P then
+        controlRemote:FireServer("Ping")
     end
 end)
 
@@ -315,6 +407,8 @@ controlRemote.OnClientEvent:Connect(function(event, payload)
             end
         end)
     elseif event == "Started" then
+        if watchingId then watchingId = nil; cameraCFrame = nil end
+        syncExpiresAt = os.clock() + (tonumber(payload.seconds) or 90)
         invite.Visible = false
         incomingOwnerId = nil
         roster.Visible = false
@@ -324,8 +418,34 @@ controlRemote.OnClientEvent:Connect(function(event, payload)
         announce("Control Sync active — STOP to release.")
     elseif event == "Stopped" then
         role, partnerId = nil, nil
+        syncExpiresAt = 0
         updateControls()
         announce(payload.message or "Control Sync ended.")
+    elseif event == "Ping" then
+        if typeof(payload.position) ~= "Vector3" or type(payload.senderName) ~= "string" then return end
+        local marker = Instance.new("Part")
+        marker.Name = "TeammatePing"
+        marker.Size = Vector3.new(0.2, 0.2, 0.2)
+        marker.Position = payload.position
+        marker.Anchored = true
+        marker.CanCollide = false
+        marker.CanTouch = false
+        marker.CanQuery = false
+        marker.Transparency = 1
+        marker.Parent = workspace
+        local billboard = Instance.new("BillboardGui")
+        billboard.Name = "PingLabel"
+        billboard.Adornee = marker
+        billboard.AlwaysOnTop = true
+        billboard.Size = UDim2.fromOffset(150, 43)
+        billboard.MaxDistance = 150
+        billboard.Parent = marker
+        local pill = frame(billboard, "Pill", UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), P.navy, 0.12)
+        rounded(pill, 12, P.mint)
+        local sender = label(pill, "Sender", "● " .. string.sub(payload.senderName, 1, 22) .. " PINGED HERE",
+            UDim2.new(1, -12, 1, 0), UDim2.fromOffset(6, 0), 12, P.mint, true)
+        sender.TextXAlignment = Enum.TextXAlignment.Center
+        task.delay(2.8, function() if marker.Parent then marker:Destroy() end end)
     end
 end)
 
@@ -336,14 +456,19 @@ stateRemote.OnClientEvent:Connect(function(data)
     seamStart = typeof(data.seamStart) == "Vector3" and data.seamStart or nil
     seamEnd = typeof(data.seamEnd) == "Vector3" and data.seamEnd or nil
     seamLinked, seamCrossed, puzzleFinished = data.seamLinked == true, data.seamCrossed == true, data.completed == true
+    updateLocalPuzzleAppearance()
     if changed then
         cameraCFrame = nil
         roster.Visible = false
+        if watchingId then
+            watchingId = nil
+            updateControls()
+        end
     end
     local title = ({[1]="01 • HIDDEN PATH", [2]="02 • TWO VIEWS", [3]="MONUMENT PLAZA", [4]="03 • IMPOSSIBLE SEAM"})[currentStage]
     stageLabel.Text = title or "CHAMBER " .. tostring(currentStage)
     viewLabel.Text = "VIEW " .. (currentView + 1) .. " / 4"
-    seamPill.Visible = currentStage == 4
+    seamPill.Visible = currentStage == 4 and watchingId == nil
     if puzzleFinished then
         hint.Text = "Puzzle complete! You mastered the impossible seam."
     elseif seamCrossed then
@@ -355,6 +480,7 @@ stateRemote.OnClientEvent:Connect(function(data)
 end)
 
 -- Match camera-position geometry in v0.2 Stage4 to preserve the illusion.
+-- Spectate is a local-only alternate camera, not remote control.
 -- Use a narrower FOV instead of moving Stage4's camera off its alignment ray.
 local cameraDistance = {[1]=55, [2]=76, [3]=61, [4]=82}
 local cameraHeight = {[1]=45, [2]=57, [3]=47, [4]=68}
@@ -364,6 +490,27 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
     local camera = workspace.CurrentCamera
     if not camera then return end
     camera.CameraType = Enum.CameraType.Scriptable
+    if watchingId then
+        local target = Players:GetPlayerByUserId(watchingId)
+        local stats = target and target:FindFirstChild("leaderstats")
+        local targetStage = stats and stats:FindFirstChild("Stage")
+        local targetRoot = target and target.Character and target.Character:FindFirstChild("HumanoidRootPart")
+        if not target or not targetStage or targetStage.Value ~= currentStage or not targetRoot then
+            watchingId = nil
+            cameraCFrame = nil
+            updateControls()
+            announce("Spectate ended: teammate left the chamber or respawned.")
+        else
+            local lookAt = targetRoot.Position + Vector3.new(0, 2, 0)
+            local desiredWatch = CFrame.lookAt(lookAt + Vector3.new(16, 12, 16), lookAt)
+            local alphaWatch = math.clamp(dt * 6, 0, 1)
+            cameraCFrame = cameraCFrame and cameraCFrame:Lerp(desiredWatch, alphaWatch) or desiredWatch
+            camera.CFrame = cameraCFrame
+            camera.Focus = CFrame.new(lookAt)
+            camera.FieldOfView += (50 - camera.FieldOfView) * alphaWatch
+            return
+        end
+    end
     local theta = math.rad(45 + currentView * 90)
     local d = cameraDistance[currentStage] or 70
     local h = cameraHeight[currentStage] or 50
@@ -395,7 +542,21 @@ end)
 -- Drivers send input intent, never world positions; the server computes direction
 -- from the authorized shared camera view and moves the target Humanoid.
 local accumulator = 0
+local displayedSeconds = -1
 RunService.Heartbeat:Connect(function(dt)
+    if role then
+        local remaining = math.max(0, math.ceil(syncExpiresAt - os.clock()))
+        if remaining ~= displayedSeconds then
+            displayedSeconds = remaining
+            if role == "Driver" then
+                bannerText.Text = "DRIVING • " .. remaining .. "S LEFT"
+            elseif role == "Owner" then
+                bannerText.Text = "FRIEND DRIVING • " .. remaining .. "S"
+            end
+        end
+    else
+        displayedSeconds = -1
+    end
     if role ~= "Driver" then return end
     accumulator += dt
     if accumulator < 0.075 then return end
