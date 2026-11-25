@@ -1,4 +1,4 @@
--- PARALLAX PATHS v0.7
+-- PARALLAX PATHS v1.1 Phase 1
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
@@ -10,7 +10,14 @@ local registry = require(ReplicatedStorage:WaitForChild("ParallaxLevelRegistry")
 local Camera = require(ReplicatedStorage:WaitForChild("ParallaxCameraProfile"))
 local Progress = require(script.Parent:WaitForChild("ParallaxProgression"))
 local PuzzleRules = require(script.Parent:WaitForChild("ParallaxPuzzleRules"))
-local progressStore = DataStoreService:GetDataStore("ParallaxPaths_Progress_v1")
+local MovementGuard = require(script.Parent:WaitForChild("ParallaxMovementGuard"))
+local GravityController = require(script.Parent:WaitForChild("ParallaxGravityController"))
+local GravityAnimation = require(script.Parent:WaitForChild("ParallaxGravityAnimation"))
+local GravityShift = require(ReplicatedStorage:WaitForChild("ParallaxGravityShift"))
+local InputTrace = require(ReplicatedStorage:WaitForChild("ParallaxInputTrace"))
+local LiveOperations = require(script.Parent:WaitForChild("ParallaxLiveOperations"))
+local RewardRules = require(script.Parent:WaitForChild("ParallaxRewardRules"))
+local progressStore
 local templates = ServerStorage:WaitForChild("ParallaxStages")
 local remoteFolder = ReplicatedStorage:WaitForChild("ParallaxRemotes")
 local actionRemote = remoteFolder:WaitForChild("Action")
@@ -21,6 +28,10 @@ if not controlRemote then
     controlRemote.Name = "ControlSync"
     controlRemote.Parent = remoteFolder
 end
+local operationsRemote = Instance.new("RemoteEvent")
+operationsRemote.Name = "Operations"
+operationsRemote.Parent = remoteFolder
+local operations
 local rooms = workspace:WaitForChild("ParallaxRooms")
 local levels, levelIds, levelsById = {}, {}, {}
 local previousId = 0
@@ -37,7 +48,8 @@ for _, level in ipairs(registry) do
         and type(level.height) == "number" and math.abs(level.height) < math.huge
         and type(level.fov) == "number" and level.fov >= 1 and level.fov <= 120,
         "Invalid registry metadata for level " .. level.id)
-    assert(level.mechanic == "Bridge" or level.mechanic == "Walk" or level.mechanic == "Seam" or level.mechanic == "Puzzle",
+    assert(level.mechanic == "Bridge" or level.mechanic == "Walk" or level.mechanic == "Seam"
+        or level.mechanic == "Puzzle" or level.mechanic == "Gravity",
         "Unknown mechanic for level " .. level.id)
     assert(not registeredTemplates[level.template], "Duplicate template " .. level.template)
     registeredTemplates[level.template] = true
@@ -49,6 +61,34 @@ for _, level in ipairs(registry) do
             table.insert(required, "SeamStart")
             table.insert(required, "SeamEnd")
             table.insert(required, "SeamTrigger")
+        end
+        local gravity = level.gravity
+        if gravity then
+            assert(GravityShift.degrees(gravity, gravity.default) and GravityShift.degrees(gravity, gravity.recovery),
+                "Invalid spawn or recovery frame")
+            if gravity.route then
+                assert(GravityShift.axisAllowed(gravity, gravity.plane) and #gravity.route > 0,
+                    "Missing gravity route or initial axis")
+                for _, checkpoint in gravity.route do
+                    assert(GravityShift.isCardinal(checkpoint.up), "Invalid gravity route normal")
+                    table.insert(required, checkpoint.zone)
+                    table.insert(required, checkpoint.surface)
+                end
+                assert(GravityShift.isCardinal(gravity.goalUp), "Invalid gravity goal normal")
+                for _, fold in gravity.folds or {} do
+                    assert(GravityShift.isCardinal(fold[1]) and GravityShift.isCardinal(fold[2])
+                        and fold[1]:Dot(fold[2]) == 0, "Invalid gravity fold")
+                end
+            else
+                assert(GravityShift.degrees(gravity, gravity.goal) and GravityShift.degrees(gravity, gravity.traverse),
+                    "Invalid orientation for the chamber's gravity plane")
+                table.insert(required, "Traverse")
+                table.insert(required, gravity.traverseSurface)
+            end
+            table.insert(required, gravity.goalSurface)
+            if gravity.bridgeLanding then table.insert(required, gravity.bridgeLanding) end
+            assert(gravity.cooldown == nil or (type(gravity.cooldown) == "number"
+                and gravity.cooldown >= 0.2 and gravity.cooldown < math.huge), "Invalid shift cooldown")
         end
         local problem
         if not template or not template:IsA("Model") then
@@ -73,6 +113,10 @@ for _, level in ipairs(registry) do
                 local ok, issue = pcall(PuzzleRules.compile, template, level.puzzle)
                 if not ok then problem = tostring(issue) end
             end
+            if not problem and level.opticalBridges then
+                local ok, issue = pcall(PuzzleRules.bridgeViews, template, level)
+                if not ok then problem = tostring(issue) end
+            end
         end
         if problem then
             warn("[PARALLAX] Level " .. level.id .. ": " .. problem .. ". Later releases are blocked.")
@@ -91,10 +135,50 @@ local nextLevel = {}
 for index, level in ipairs(levels) do
     nextLevel[level.id] = levelIds[index + 1]
 end
+local isStudio = RunService:IsStudio()
+local studioFixture = isStudio and ServerStorage:GetAttribute("ParallaxTestStage")
+local useMemoryStore = (isStudio and game.PlaceId == 0) or (studioFixture ~= nil and studioFixture ~= false)
+if useMemoryStore then
+    -- Unpublished local play and seeded fixtures exercise the same transactions in memory.
+    local records = {}
+    progressStore = {
+        GetAsync = function(_, key)
+            if not records[key] then
+                local progress = Progress.read(nil)
+                if levelsById[studioFixture] then
+                    progress.highest = studioFixture
+                    for _, id in levelIds do
+                        if id >= studioFixture then break end
+                        progress.completed[id] = true
+                    end
+                end
+                records[key] = Progress.merge(nil, progress, levels)
+                if studioFixture then
+                    local credits = ServerStorage:GetAttribute("ParallaxTestSkips")
+                    local claims = ServerStorage:GetAttribute("ParallaxTestClaims")
+                    local trial = ServerStorage:GetAttribute("ParallaxTestTrialSeconds")
+                    records[key].rewards = { skips = credits, claims = claims,
+                        trials = { Speed = type(trial) == "number" and os.time() + math.clamp(math.floor(trial), 0, 900) or 0 },
+                    }
+                end
+            end
+            return records[key]
+        end,
+        UpdateAsync = function(store, key, callback)
+            local nextRecord = callback(store:GetAsync(key))
+            if nextRecord then records[key] = nextRecord end
+            return nextRecord
+        end,
+    }
+else
+    progressStore = DataStoreService:GetDataStore("ParallaxPaths_Progress_v1")
+end
 local SEAM_TOLERANCE_DEGREES = 0.8
 local INVITE_LIFETIME = 20
 local MAX_CONTROL_SECONDS = 90
 local INVITE_COOLDOWN = 8
+local JUMP_BUFFER_SECONDS = 0.12
+local MIN_JUMP_INTERVAL = 0.20
 local PING_COOLDOWN = 4
 
 -- Players share the physical room so friends remain visible, but each has an
@@ -107,9 +191,16 @@ local pending = {} -- avatar owner -> { driver = Player, expires = time }
 local controlledBy = {} -- avatar owner -> driver
 local controlling = {} -- driver -> avatar owner
 local sessions = {} -- avatar owner -> session data
+local nextGravityTicket = 0
+
+local function renewGravityTicket(data)
+    if not data.gravityFrame then return end
+    nextGravityTicket += 1
+    data.gravityTicket = nextGravityTicket
+end
 local lastInvitation = {} -- owner -> last invitation request timestamp
 local lastPing = {} -- player -> last teammate ping timestamp
--- Legacy view groups coexist with one reusable route group for latched puzzles.
+-- Legacy view groups coexist with one reusable group for active illusion routes.
 local CHARACTER_GROUPS = {}
 local BRIDGE_GROUPS = {}
 local SOLVED_CHARACTER_GROUP = "ParallaxPuzzleSolved"
@@ -131,10 +222,10 @@ for view = 0, 3 do
 end
 for view = 0, 3 do
     local characterGroup = CHARACTER_GROUPS[view + 1]
-    -- Preserve normal interaction with the floor, walls and other players.
+    -- Preserve world and matching-bridge collisions while characters pass through one another.
     PhysicsService:CollisionGroupSetCollidable(characterGroup, "Default", true)
     for otherView = 0, 3 do
-        PhysicsService:CollisionGroupSetCollidable(characterGroup, CHARACTER_GROUPS[otherView + 1], true)
+        PhysicsService:CollisionGroupSetCollidable(characterGroup, CHARACTER_GROUPS[otherView + 1], false)
         PhysicsService:CollisionGroupSetCollidable(
             characterGroup, BRIDGE_GROUPS[otherView + 1], view == otherView
         )
@@ -147,13 +238,15 @@ for view = 0, 3 do
     PhysicsService:CollisionGroupSetCollidable(characterGroup, PUZZLE_ROUTE_GROUP, false)
     PhysicsService:CollisionGroupSetCollidable(BRIDGE_GROUPS[view + 1], PUZZLE_ROUTE_GROUP, false)
     PhysicsService:CollisionGroupSetCollidable(BRIDGE_GROUPS[view + 1], SOLVED_CHARACTER_GROUP, false)
+    PhysicsService:CollisionGroupSetCollidable(characterGroup, SOLVED_CHARACTER_GROUP, false)
 end
+PhysicsService:CollisionGroupSetCollidable(SOLVED_CHARACTER_GROUP, SOLVED_CHARACTER_GROUP, false)
 PhysicsService:CollisionGroupSetCollidable(PUZZLE_ROUTE_GROUP, "Default", false)
 PhysicsService:CollisionGroupSetCollidable(PUZZLE_ROUTE_GROUP, PUZZLE_ROUTE_GROUP, false)
 PhysicsService:CollisionGroupSetCollidable(PUZZLE_ROUTE_GROUP, SOLVED_CHARACTER_GROUP, true)
 
 local function characterGroup(data)
-    return data.puzzleSolved and SOLVED_CHARACTER_GROUP or CHARACTER_GROUPS[data.view + 1]
+    return not data.isDriver and data.routeActive and SOLVED_CHARACTER_GROUP or CHARACTER_GROUPS[data.view + 1]
 end
 
 local function setCharacterGroup(player)
@@ -167,18 +260,6 @@ local function setCharacterGroup(player)
 end
 
 local function loadProgress(player)
-    if RunService:IsStudio() and ServerStorage:GetAttribute("ParallaxTestStage") ~= nil then
-        local id = ServerStorage:GetAttribute("ParallaxTestStage")
-        local progress = Progress.read(nil)
-        if levelsById[id] then
-            progress.highest = id
-            for _, earlierId in ipairs(levelIds) do
-                if earlierId >= id then break end
-                progress.completed[earlierId] = true
-            end
-        end
-        return progress, false
-    end
     local ok, result = pcall(function()
         return progressStore:GetAsync("user_" .. player.UserId)
     end)
@@ -186,27 +267,66 @@ local function loadProgress(player)
         warn("[PARALLAX] Progress load failed:", player.UserId, result)
         return Progress.read(nil), false
     end
-    return Progress.read(result), true
+    return Progress.read(result), true, result
 end
 
 local activeSaves = 0
+local pendingProgress = {}
 local function saveProgress(player, data)
     data = data or playerStates[player]
     if not data or not data.canSave then return end
-    local snapshot = { highest = data.progress.highest, completed = table.clone(data.progress.completed) }
+    local snapshot = { highest = data.progress.highest, completed = table.clone(data.progress.completed),
+        skipped = table.clone(data.progress.skipped) }
+    local pending = table.clone(data.gleamPending or {})
     activeSaves += 1
-    local ok, err
+    local ok, result
     for attempt = 1, 2 do
-        ok, err = pcall(function()
-            progressStore:UpdateAsync("user_" .. player.UserId, function(old)
-                return Progress.merge(old, snapshot, levels)
+        ok, result = pcall(function()
+            return progressStore:UpdateAsync("user_" .. player.UserId, function(old)
+                local record = Progress.merge(old, snapshot, levels)
+                if next(pending) then
+                    local wallet = RewardRules.read(record.rewards)
+                    if RewardRules.applyClears(wallet, pending) > 0 then
+                        wallet.revision += 1
+                        record.rewards = wallet
+                    end
+                end
+                return record
             end)
         end)
         if ok then break end
         if attempt == 1 then task.wait(1) end
     end
     activeSaves -= 1
-    if not ok then warn("[PARALLAX] Progress save failed:", player.UserId, err) end
+    if not ok then
+        warn("[PARALLAX] Progress save failed:", player.UserId, result)
+    elseif playerStates[player] == data then
+        operations:refresh(data, result)
+        operations:send(player)
+    end
+    return ok
+end
+
+local function flushProgress(data)
+    local entry = pendingProgress[data]
+    if not entry or entry.saving then return end
+    entry.saving = true
+    local revision = entry.revision
+    local saved = saveProgress(entry.player, data)
+    entry.saving = false
+    if saved and entry.revision == revision then pendingProgress[data] = nil end
+end
+
+task.spawn(function()
+    while true do
+        task.wait(10)
+        for data in pendingProgress do task.spawn(flushProgress, data) end
+    end
+end)
+
+local function accessibleLevel(data, id)
+    return id ~= nil and (id == Progress.resolve(data.progress, levels)
+        or data.progress.completed[id] or data.progress.skipped[id])
 end
 
 local function seamAngle(room, view, level)
@@ -215,7 +335,7 @@ local function seamAngle(room, view, level)
     local a = room:FindFirstChild("SeamStart")
     local b = room:FindFirstChild("SeamEnd")
     if not (focus and a and b) then return nil end
-    -- Stage4 geometry was built for this exact camera origin; keep it fixed.
+    -- The gameplay camera pans from this origin until the seam is crossed.
     local cameraPos = Camera.endpoint(level, focus.Position, view).Position
     local da = a.Position - cameraPos
     local db = b.Position - cameraPos
@@ -223,11 +343,25 @@ local function seamAngle(room, view, level)
     return math.deg(math.acos(math.clamp(da.Unit:Dot(db.Unit), -1, 1)))
 end
 
-local function configureBridges(room)
+local function configureBridges(room, level)
+    local bridges = {}
+    if level.opticalBridges then
+        for part, view in PuzzleRules.bridgeViews(room, level) do
+            part:SetAttribute("RequiredView", view)
+            part.CanTouch = false
+            if part.CanCollide then
+                bridges[part] = true
+                part.CollisionGroup = BRIDGE_GROUPS[view + 1]
+                part.CanQuery = true
+            end
+        end
+        return bridges
+    end
     for _, part in ipairs(room:GetDescendants()) do
         if part:IsA("BasePart") then
             local requiredView = part:GetAttribute("RequiredView")
             if typeof(requiredView) == "number" then
+                bridges[part] = true
                 assert(requiredView % 1 == 0 and requiredView >= 0 and requiredView <= 3,
                     "Invalid RequiredView on " .. part:GetFullName())
                 part.CollisionGroup = BRIDGE_GROUPS[requiredView + 1]
@@ -240,6 +374,7 @@ local function configureBridges(room)
             end
         end
     end
+    return bridges
 end
 
 local function sendState(player, includeProgress, entered, completion)
@@ -257,14 +392,17 @@ local function sendState(player, includeProgress, entered, completion)
     local progression
     if includeProgress then
         local furthest, allCompleted = Progress.resolve(data.progress, levels)
-        local completed = {}
+        local completed, skipped = {}, {}
         for _, id in ipairs(levelIds) do
             if data.progress.completed[id] then table.insert(completed, id) end
+            if data.progress.skipped[id] then table.insert(skipped, id) end
         end
-        progression = { levels = levelIds, completed = completed, furthest = furthest,
+        progression = { levels = levelIds, completed = completed, skipped = skipped, furthest = furthest,
             allCompleted = allCompleted, saveAvailable = data.canSave }
     end
+    data.stateRevision = (data.stateRevision or 0) + 1
     stateRemote:FireClient(player, {
+        revision = data.stateRevision,
         stage = data.stage,
         progression = progression,
         entered = entered,
@@ -272,23 +410,70 @@ local function sendState(player, includeProgress, entered, completion)
         view = data.view,
         focus = focus.Position,
         completed = data.finished == true,
-        puzzleSolved = visiblePuzzle.puzzleSolved == true,
+        routeActive = visiblePuzzle.routeActive == true,
         dialTurned = visiblePuzzle.dialTurned == true,
+        gravity = visiblePuzzle.gravityOrientation,
+        gravityFrame = visiblePuzzle.gravityFrame,
+        gravityTicket = stage.gravity and stage.gravity.navigator and visiblePuzzle.gravityTicket or nil,
+        gravityCanShift = visiblePuzzle.gravityController and visiblePuzzle.gravityController:canShift() or false,
         seamStart = seamA and seamA.Position or nil,
         seamEnd = seamB and seamB.Position or nil,
         seamError = angle,
         seamLinked = angle ~= nil and angle <= SEAM_TOLERANCE_DEGREES,
-        seamCrossed = data.seamCrossed == true,
+        seamCrossed = visiblePuzzle.seamCrossed == true,
+        cameraReset = visiblePuzzle.cameraReset,
         shared = controlledBy[player] ~= nil or controlling[player] ~= nil,
     })
+    if includeProgress and operations then operations:send(player) end
+end
+
+local function updatePuzzleRoute(data, root)
+    local stage = stages[data.stage]
+    local puzzle = stage and stage.puzzle
+    if not puzzle or not root or data.isDriver then return false end
+    local wasActive = data.routeActive == true
+    -- The observation zone gates discovery. Subsequent camera changes must still
+    -- pass the current alignment check, even from the bridge or far landing.
+    local canObserve = data.routeObserved or (not data.finished
+        and PuzzleRules.near(puzzle.observation, root.Position, Vector3.new(2, 3, 2)))
+    local level = levelsById[data.stage]
+    local camera = Camera.endpoint(level, stage.room.CameraFocus.Position, data.view)
+    local dialAligned = data.dialTurned == true and not data.dialMoving
+    data.routeActive = canObserve == true and PuzzleRules.matches(puzzle, level, camera, dialAligned)
+    if data.routeActive then data.routeObserved = true end
+    return wasActive ~= data.routeActive
 end
 
 local function setPlayerView(player, view, deferState)
     local data = playerStates[player]
     if not data then return end
+    if data.view ~= view % 4 then data.gravitySupport = nil end
     data.view = view % 4
+    local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+    updatePuzzleRoute(data, root)
     setCharacterGroup(player)
     if not deferState then sendState(player) end
+end
+
+local function removeGravity(data, keepAnimation)
+    if data.gravityAnimation and not keepAnimation then
+        data.gravityAnimation:destroy()
+        data.gravityAnimation = nil
+    end
+    if data.gravityController then
+        data.gravityController.root:SetAttribute("ParallaxCameraGravity", nil)
+        data.gravityController.root:SetAttribute("ParallaxCameraFrame", nil)
+        data.gravityController:destroy()
+        data.gravityController = nil
+    end
+    data.gravityOrientation, data.gravitySupport, data.gravityInput = nil, nil, nil
+    data.gravityFrame, data.gravityTicket = nil, nil
+    data.jumpUntil, data.lastJumpRequest = nil, nil
+    data.gravityTraversed, data.gravityShiftAt = nil, nil
+    data.gravityRouteStep = nil
+    data.traceShift = nil
+    data.traceDirection, data.traceMotion = nil, nil
+    data.gravityBridgeCrossed = nil
 end
 
 local function teleportToStart(player, entered)
@@ -299,10 +484,36 @@ local function teleportToStart(player, entered)
     local char = player.Character
     local root = char and char:FindFirstChild("HumanoidRootPart")
     if not (spawn and root) then return end
+    local humanoid = char:FindFirstChildOfClass("Humanoid")
+    if humanoid and humanoid.Health <= 0 then return end
+    local hadGravity = data.gravityController ~= nil and data.gravityController.root == root
+    removeGravity(data, hadGravity and stage.gravity ~= nil)
+    local session = sessions[player]
+    if session then
+        session.x, session.z, session.lastInput = 0, 0, 0
+        session.traceMove = nil
+    end
+    if humanoid and operations then operations:movement(player, data, humanoid) end
     root.AssemblyLinearVelocity = Vector3.zero
     root.AssemblyAngularVelocity = Vector3.zero
     local horizontalSeparation = ((player.UserId % 5) - 2) * 0.9
     root.CFrame = spawn.CFrame + Vector3.new(horizontalSeparation, 5, 0)
+    if stage.gravity and humanoid then
+        local orientation = entered and stage.gravity.default or stage.gravity.recovery
+        data.gravityController = GravityController.new(char, humanoid, root)
+        data.gravityAnimation = data.gravityAnimation or GravityAnimation.new(char)
+        data.gravityOrientation = orientation
+        data.gravityFrame = GravityShift.id(orientation)
+        renewGravityTicket(data)
+        root:SetAttribute("ParallaxCameraGravity", orientation)
+        root:SetAttribute("ParallaxCameraFrame", data.gravityFrame)
+        data.gravityController:setUp(GravityShift.up(data.gravityFrame))
+        if not root.Anchored then root:SetNetworkOwner(nil) end
+    elseif hadGravity and not root.Anchored then
+        root:SetNetworkOwnershipAuto()
+    end
+    MovementGuard.reset(data, root)
+    data.cameraReset = (data.cameraReset or 0) + 1
     sendState(player, true, entered)
 end
 
@@ -313,20 +524,6 @@ local function isAlive(player)
     return humanoid ~= nil and root ~= nil and humanoid.Health > 0, humanoid, root
 end
 
-local function discoverPuzzle(player, root)
-    local data = playerStates[player]
-    local stage = data and stages[data.stage]
-    local puzzle = stage and stage.puzzle
-    if not puzzle or data.puzzleSolved or data.finished
-        or not PuzzleRules.near(puzzle.observation, root.Position, Vector3.new(2, 3, 2)) then return false end
-    local level = levelsById[data.stage]
-    local camera = Camera.endpoint(level, stage.room.CameraFocus.Position, data.view)
-    if not PuzzleRules.matches(puzzle, level, camera, data.dialTurned) then return false end
-    data.puzzleSolved = true
-    setCharacterGroup(player)
-    return true
-end
-
 local function sendPuzzleState(player)
     sendState(player)
     local driver = controlledBy[player]
@@ -334,7 +531,30 @@ local function sendPuzzleState(player)
 end
 
 local function resetPuzzle(data)
-    data.puzzleSolved, data.dialTurned, data.lastDial = nil, nil, nil
+    data.routeActive, data.routeObserved, data.dialTurned, data.lastDial = nil, nil, nil, nil
+    data.dialMoving = nil
+    data.routeCrossed, data.crossedBridges = nil, nil
+end
+
+local function verifyMovement(player, data, stage, root)
+    local ok, reason = MovementGuard.check(data, stage, root, characterGroup(data))
+    if reason then
+        InputTrace.mark("movement.correction", reason, player.UserId)
+        local now = os.clock()
+        if not (stage.gravity and reason == "Outside chamber") and now - (data.lastMovementAlert or -100) > 5 then
+            data.lastMovementAlert = now
+            data.movementStrikes = (data.movementStrikes or 0) + 1
+            warn("[PARALLAX] Movement correction", player.UserId, data.stage, reason)
+            operations:alert("Movement correction", data.stage, reason)
+        end
+        resetPuzzle(data)
+        data.seamCrossed = false
+        setCharacterGroup(player)
+        teleportToStart(player)
+        local driver = controlledBy[player]
+        if driver then sendState(driver) end
+    end
+    return ok
 end
 
 local function notify(player, message)
@@ -348,6 +568,11 @@ local function stopControl(owner, message)
     if not session then return end
     local driver = session.driver
     sessions[owner] = nil
+    local ownerState = playerStates[owner]
+    if ownerState then
+        ownerState.jumpUntil = nil
+        renewGravityTicket(ownerState)
+    end
     controlledBy[owner] = nil
     controlling[driver] = nil
     if session.driverRoot and session.driverRoot.Parent then
@@ -361,19 +586,30 @@ local function stopControl(owner, message)
     local alive, humanoid, root = isAlive(owner)
     if alive then
         humanoid:Move(Vector3.zero, false)
-        pcall(function() root:SetNetworkOwnershipAuto() end)
+        local data = playerStates[owner]
+        if data and data.gravityController then
+            data.gravityInput = nil
+        else
+            pcall(function() root:SetNetworkOwnershipAuto() end)
+        end
     end
     -- The owner keeps their new viewpoint; the helper returns to the POV
     -- they had before accepting the request.
     if playerStates[driver] then
+        playerStates[driver].isDriver = false
+        playerStates[driver].gravityInput = nil
+        renewGravityTicket(playerStates[driver])
+        if session.driverRoot and session.driverRoot.Parent then
+            MovementGuard.reset(playerStates[driver], session.driverRoot)
+        end
         setPlayerView(driver, session.driverPreviousView)
     end
     if owner.Parent == Players then
-        controlRemote:FireClient(owner, "Stopped", { message = message or "Control Sync ended." })
+        controlRemote:FireClient(owner, "Stopped", { message = message or "Drive ended." })
         sendState(owner)
     end
     if driver.Parent == Players then
-        controlRemote:FireClient(driver, "Stopped", { message = message or "Control Sync ended." })
+        controlRemote:FireClient(driver, "Stopped", { message = message or "Drive ended." })
     end
 end
 
@@ -401,6 +637,7 @@ end
 
 local function enterLevel(player, id, resetView)
     local data = playerStates[player]
+    data.advance = nil
     local previous = data.stage
     if previous == id then
         if data.finished then
@@ -417,44 +654,74 @@ local function enterLevel(player, id, resetView)
         return
     end
     clearConnections(player)
+    if previous and not data.finished and not data.progress.completed[previous] then
+        operations:metric(player, "LevelAbandoned", previous)
+    end
     local stage = loadRoom(id)
     stage.players += 1
     data.stage = id
+    data.levelStat.Value = id
     data.seamCrossed = false
     data.lastTransfer = -100
     data.finished = false
     resetPuzzle(data)
     if resetView then data.view = 0 end
     setCharacterGroup(player)
-    local stats = player:FindFirstChild("leaderstats")
-    local stageStat = stats and stats:FindFirstChild("Stage")
-    if stageStat then stageStat.Value = id end
     teleportToStart(player, true)
+    operations:metric(player, "LevelEntered", id)
     if previous then releaseRoom(previous) end
 end
 
 local function completeLevel(player, id)
     local data = playerStates[player]
-    if not data or data.stage ~= id or data.finished then return end
+    if not data or data.stage ~= id or data.finished or data.advance or data.skipPending then return end
     if levelsById[id].mechanic == "Seam" and not data.seamCrossed then return end
     local stage = stages[id]
-    if stage.puzzle then
-        local alive, _, root = isAlive(player)
-        if not data.puzzleSolved or not alive
-            or not PuzzleRules.near(stage.room.GoalPad, root.Position, Vector3.new(3, 7, 3)) then return end
+    local alive, _, root = isAlive(player)
+    if not alive or not verifyMovement(player, data, stage, root)
+        or not PuzzleRules.near(stage.room.GoalPad, root.Position, Vector3.new(3, 7, 3))
+        or not MovementGuard.crossed(data, stage) then return end
+    if stage.gravity then
+        local gravity = stage.gravity
+        local matchesGoal = gravity.goalUp and GravityShift.up(data.gravityFrame) == gravity.goalUp
+            or not gravity.goalUp and data.gravityOrientation == gravity.goal
+        if not matchesGoal or not data.gravityTraversed or data.gravitySupport ~= stage.room[gravity.goalSurface] then return end
     end
     local firstClear = not data.progress.completed[id]
+    if firstClear then
+        data.gleamPending = data.gleamPending or {}
+        data.gleamPending[id] = true
+    end
     data.finished = true
     data.progress.completed[id] = true
-    local furthest = Progress.resolve(data.progress, levels)
+    data.progress.skipped[id] = nil
+    local furthest, allCompleted = Progress.resolve(data.progress, levels)
     data.progress.highest = math.max(data.progress.highest, furthest)
     local successor = nextLevel[id]
+    local advance = accessibleLevel(data, successor) and successor or nil
+    local token = {}
+    data.advance = advance and token or nil
+    if firstClear and data.canSave then
+        local entry = pendingProgress[data] or { player = player, revision = 0 }
+        entry.revision += 1
+        pendingProgress[data] = entry
+    end
     clearConnections(player)
     sendState(player, true, nil, {
         id = id,
-        successor = successor and successor <= furthest and successor or nil,
+        successor = advance,
+        releaseComplete = successor == nil and allCompleted,
+        caughtUp = successor == nil and not allCompleted,
     })
-    if firstClear then task.spawn(saveProgress, player, data) end
+    operations:clear(player, data, not firstClear, id)
+    if advance then
+        task.delay(1.5, function()
+            if playerStates[player] == data and data.advance == token and data.stage == id
+                and accessibleLevel(data, advance) then
+                enterLevel(player, advance, true)
+            end
+        end)
+    end
 end
 
 local function traverseSeam(player, room, hit)
@@ -467,6 +734,7 @@ local function traverseSeam(player, room, hit)
     if not (alive and entry and destinationPart) then return end
     if os.clock() - (data.lastTransfer or -100) < 2 then return end
     if (root.Position - entry.Position).Magnitude > 11 then return end
+    if not verifyMovement(player, data, stages[data.stage], root) then return end
     local angle = seamAngle(room, data.view, levelsById[data.stage])
     if not angle or angle > SEAM_TOLERANCE_DEGREES then return end
     data.lastTransfer = os.clock()
@@ -476,7 +744,9 @@ local function traverseSeam(player, room, hit)
     root.AssemblyLinearVelocity = Vector3.zero
     root.AssemblyAngularVelocity = Vector3.zero
     root.CFrame = CFrame.lookAt(destination, destination + forward)
-    sendState(player)
+    MovementGuard.reset(data, root)
+    data.cameraReset = (data.cameraReset or 0) + 1
+    sendPuzzleState(player)
 end
 
 -- The folder is reserved for transient rooms. Templates stay in ServerStorage.
@@ -494,15 +764,16 @@ loadRoom = function(id)
     usedSlots[slot] = true
     local offset = Vector3.new((slot - 1) * 360, 0, 0)
     room:PivotTo(room:GetPivot() + offset)
-    configureBridges(room)
+    local bridgeParts = configureBridges(room, level)
     local puzzle = level.puzzle and PuzzleRules.compile(room, level.puzzle)
     if puzzle then
         for _, part in puzzle.route:GetChildren() do
             part.CollisionGroup = PUZZLE_ROUTE_GROUP
-            part.CanCollide, part.CanTouch, part.CanQuery = true, false, false
+            part.CanCollide, part.CanTouch, part.CanQuery = true, false, true
         end
     end
-    local stage = { room = room, slot = slot, players = 0, puzzle = puzzle }
+    local stage = { room = room, slot = slot, players = 0, puzzle = puzzle, gravity = level.gravity,
+        bridgeParts = bridgeParts, supportQueries = {} }
     stages[id] = stage
 
     local function playerTouching(hit)
@@ -528,7 +799,11 @@ loadRoom = function(id)
         puzzle.observation.Touched:Connect(function(hit)
             local player = playerTouching(hit)
             local root = player and player.Character:FindFirstChild("HumanoidRootPart")
-            if root and discoverPuzzle(player, root) then sendPuzzleState(player) end
+            if root and verifyMovement(player, playerStates[player], stage, root)
+                and updatePuzzleRoute(playerStates[player], root) then
+                setCharacterGroup(player)
+                sendPuzzleState(player)
+            end
         end)
     end
     room.FallZone.Touched:Connect(function(hit)
@@ -555,12 +830,16 @@ local function beginControl(owner, driver)
         notify(driver, "Both players must be alive in the same chamber.")
         return
     end
+    if ownerData.advance or driverData.advance then
+        notify(driver, "Wait for the level change before starting Drive.")
+        return
+    end
     local session = {
         driverPreviousView = driverData.view,
         driver = driver,
         expires = os.clock() + MAX_CONTROL_SECONDS,
         lastInput = os.clock(),
-        x = 0, z = 0, jumping = false,
+        x = 0, z = 0,
         driverHumanoid = driverHumanoid,
         driverRoot = driverRoot,
         wasAnchored = driverRoot.Anchored,
@@ -569,10 +848,15 @@ local function beginControl(owner, driver)
         jumpHeight = driverHumanoid.JumpHeight,
     }
     sessions[owner] = session
+    ownerData.jumpUntil = nil
+    driverData.jumpUntil = nil
+    renewGravityTicket(ownerData)
+    renewGravityTicket(driverData)
     controlledBy[owner] = driver
     controlling[driver] = owner
     driverRoot.AssemblyLinearVelocity = Vector3.zero
     driverRoot.Anchored = true
+    driverData.isDriver = true
     driverHumanoid:Move(Vector3.zero, false)
     pcall(function() ownerRoot:SetNetworkOwner(nil) end)
     -- Only this consenting pair shares a viewpoint during Sync.
@@ -586,14 +870,29 @@ local function beginControl(owner, driver)
         role = "Driver", partnerName = owner.DisplayName, partnerId = owner.UserId,
         seconds = MAX_CONTROL_SECONDS,
     })
+    operations:metric(owner, "ControlSyncAccepted", ownerData.stage)
 end
 
-controlRemote.OnServerEvent:Connect(function(player, action, arg1, arg2, arg3)
-    if type(action) ~= "string" then return end
+controlRemote.OnServerEvent:Connect(function(player, action, arg1, arg2, arg3, ...)
+    local sender = playerStates[player]
+    if not sender or type(action) ~= "string" or #action > 10 or select("#", ...) ~= 0 then return end
+    if action ~= "Drive" then
+        local now = os.clock()
+        if action == "Stop" or action == "Ping" then
+            if arg1 ~= nil or arg2 ~= nil or arg3 ~= nil then return end
+        elseif action == "Request" or action == "Accept" or action == "Decline" then
+            if type(arg1) ~= "number" or not (math.abs(arg1) < 2 ^ 52) or arg1 % 1 ~= 0
+                or arg2 ~= nil or arg3 ~= nil then return end
+        else
+            return
+        end
+        if action ~= "Stop" and now < (sender.nextSocial or 0) then return end
+        sender.nextSocial = now + 0.15
+    end
     if action == "Request" then
         if typeof(arg1) ~= "number" then return end
         local driver = Players:GetPlayerByUserId(arg1)
-        if not driver or driver == player then return end
+        if not driver or driver == player or operations.flagged[player.UserId] or operations.flagged[arg1] then return end
         local ownerData = playerStates[player]
         local driverData = playerStates[driver]
         if not (ownerData and driverData and ownerData.stage == driverData.stage) then
@@ -624,7 +923,7 @@ controlRemote.OnServerEvent:Connect(function(player, action, arg1, arg2, arg3)
         if typeof(arg1) ~= "number" then return end
         local owner = Players:GetPlayerByUserId(arg1)
         local invite = owner and pending[owner]
-        if not invite or invite.driver ~= player then return end
+        if not invite or invite.driver ~= player or operations.flagged[player.UserId] or operations.flagged[arg1] then return end
         pending[owner] = nil
         if action == "Decline" then
             notify(owner, player.DisplayName .. " declined the request.")
@@ -640,6 +939,7 @@ controlRemote.OnServerEvent:Connect(function(player, action, arg1, arg2, arg3)
         if controlledBy[player] then stopControl(player, "Control Sync released.") end
         if controlling[player] then stopControl(controlling[player], "Control Sync released.") end
     elseif action == "Ping" then
+        if operations.flagged[player.UserId] then return end
         -- A short-lived, server-sourced "I'm here" ping visible to everyone
         -- in the same chamber. Clients cannot send an arbitrary 3D position.
         local data = playerStates[player]
@@ -666,20 +966,122 @@ controlRemote.OnServerEvent:Connect(function(player, action, arg1, arg2, arg3)
         local owner = controlling[player]
         local session = owner and sessions[owner]
         if not session or session.driver ~= player then return end
-        if typeof(arg1) ~= "number" or typeof(arg2) ~= "number" or typeof(arg3) ~= "boolean" then return end
+        if typeof(arg1) ~= "number" or typeof(arg2) ~= "number" or arg3 ~= nil then return end
         if arg1 ~= arg1 or arg2 ~= arg2 or math.abs(arg1) > 1.01 or math.abs(arg2) > 1.01 then return end
         local now = os.clock()
-        if now - (session.lastPacket or -100) < 0.045 then return end
+        if now - (session.lastPacket or -100) < 0.045 then
+            InputTrace.mark("drive.rejected", "rate", player.UserId)
+            return
+        end
         session.lastPacket = now
         session.lastInput = now
+        if arg1 ~= session.x or arg2 ~= session.z then
+            session.traceMove = InputTrace.enabled
+            InputTrace.mark("drive.accepted", nil, player.UserId)
+        end
         session.x = math.clamp(arg1, -1, 1)
         session.z = math.clamp(arg2, -1, 1)
-        session.jumping = arg3
     end
 end)
 
+local nextMotionCheck = 0
+RunService.PreSimulation:Connect(function()
+    local now = os.clock()
+    for player, data in playerStates do
+        local controller = data.gravityController
+        if not controller or controller.humanoid.Health <= 0 then continue end
+        local root = controller.root
+        if not root:IsDescendantOf(workspace) then continue end
+        if root.Anchored then
+            data.gravityAnimation:update(now, Vector3.zero, controller.up, data.gravitySupport ~= nil, false)
+            continue
+        end
+        if root:GetNetworkOwner() then root:SetNetworkOwner(nil) end
+        local input = sessions[player] or data.gravityInput
+        local direction = Vector3.zero
+        if input and now - input.lastInput <= 0.25 and not data.finished then
+            local theta = Camera.angle(levelsById[data.stage], data.view)
+            direction = GravityShift.direction(theta, data.gravityFrame, input.x, input.z)
+        end
+        local jump = not data.finished and now <= (data.jumpUntil or -1)
+        if data.jumpUntil and not jump then
+            InputTrace.mark("jump.expired", nil, player.UserId)
+            data.jumpUntil = nil
+        end
+        local couldShift = controller:canShift()
+        local support, launched = controller:step(direction, jump, data.allowedSpeed or 16)
+        if InputTrace.enabled then
+            if direction ~= data.traceDirection then
+                local probe = InputTrace.motion(root, data.traceDirection or Vector3.zero,
+                    direction, data.allowedSpeed or 16)
+                data.traceMotion = InputTrace.track(data.traceMotion, probe, "move.physics", player.UserId)
+                data.traceDirection = direction
+            end
+            if input and input.traceMove then
+                input.traceMove = nil
+                InputTrace.mark("move.applied", nil, player.UserId)
+            end
+        end
+        if data.traceShift then
+            data.traceShift = nil
+            InputTrace.mark("shift.applied", data.gravityOrientation or data.gravityFrame, player.UserId)
+        end
+        if launched then
+            data.jumpUntil = nil
+            InputTrace.mark("jump.applied", data.gravityOrientation, player.UserId)
+        end
+        data.gravitySupport = support
+        data.gravityAnimation:update(now, root.AssemblyLinearVelocity, controller.up, support ~= nil, launched)
+        if not couldShift and controller:canShift() then sendPuzzleState(player) end
+    end
+end)
+
+if InputTrace.enabled then
+    RunService.PostSimulation:Connect(function()
+        for player, data in playerStates do
+            if data.traceMotion then
+                local root = data.gravityController and data.gravityController.root
+                data.traceMotion = InputTrace.sample(data.traceMotion, root, "move.physics", nil, player.UserId)
+            end
+        end
+    end)
+end
+
 RunService.Heartbeat:Connect(function()
     local now = os.clock()
+    if now >= nextMotionCheck then
+        nextMotionCheck = now + 0.14
+        for player, data in playerStates do
+            local alive, humanoid, root = isAlive(player)
+            if alive then
+                operations:tick(player, data, humanoid)
+                local stage = stages[data.stage]
+                if not data.isDriver and stage and verifyMovement(player, data, stage, root) and stage.gravity then
+                    if not data.gravityTraversed and (not stage.gravity.bridgeLanding or data.gravityBridgeCrossed) then
+                        local route = stage.gravity.route
+                        if route then
+                            local index = (data.gravityRouteStep or 0) + 1
+                            local checkpoint = route[index]
+                            if data.gravitySupport == stage.room[checkpoint.surface]
+                                and GravityShift.up(data.gravityFrame) == checkpoint.up
+                                and PuzzleRules.near(stage.room[checkpoint.zone], root.Position, Vector3.zero) then
+                                data.gravityRouteStep = index
+                                data.gravityTraversed = index == #route
+                            end
+                        elseif data.gravityOrientation == stage.gravity.traverse
+                            and data.gravitySupport == stage.room[stage.gravity.traverseSurface]
+                            and PuzzleRules.near(stage.room.Traverse, root.Position, Vector3.zero) then
+                            data.gravityTraversed = true
+                        end
+                    end
+                    if data.gravityTraversed
+                        and PuzzleRules.near(stage.room.GoalPad, root.Position, Vector3.new(3, 7, 3)) then
+                        completeLevel(player, data.stage)
+                    end
+                end
+            end
+        end
+    end
     for owner, session in pairs(sessions) do
         local driver = session.driver
         local ownerData = playerStates[owner]
@@ -688,7 +1090,7 @@ RunService.Heartbeat:Connect(function()
         if not alive or not ownerData or not driverData or ownerData.stage ~= driverData.stage
             or now >= session.expires or driver.Parent ~= Players or owner.Parent ~= Players then
             stopControl(owner, "Control Sync ended or timed out.")
-        else
+        elseif not ownerData.gravityController then
             local x, z = 0, 0
             if now - session.lastInput <= 0.25 then
                 x, z = session.x, session.z
@@ -699,8 +1101,18 @@ RunService.Heartbeat:Connect(function()
             local direction = forward * z + right * x
             if direction.Magnitude > 1 then direction = direction.Unit end
             humanoid:Move(direction, false)
-            if now - session.lastInput <= 0.25 and session.jumping then
+            if session.traceMove then
+                session.traceMove = nil
+                InputTrace.mark("move.applied", nil, owner.UserId)
+            end
+            if now <= (ownerData.jumpUntil or -1) and not ownerData.finished
+                and humanoid.FloorMaterial ~= Enum.Material.Air then
+                ownerData.jumpUntil = nil
                 humanoid.Jump = true
+                InputTrace.mark("jump.applied", "normal", owner.UserId)
+            elseif ownerData.jumpUntil and now > ownerData.jumpUntil then
+                ownerData.jumpUntil = nil
+                InputTrace.mark("jump.expired", "normal", owner.UserId)
             end
             -- Keep direct movement server-authoritative during the grant.
             if now - (session.lastOwnership or -100) > 2 then
@@ -713,25 +1125,130 @@ end)
 
 -- Normal rotation changes only the sender. During accepted Control Sync,
 -- the driver's rotation changes exactly the owner + driver viewpoints.
-actionRemote.OnServerEvent:Connect(function(player, action, direction)
+actionRemote.OnServerEvent:Connect(function(player, action, direction, ...)
     local requester = playerStates[player]
+    if not requester or type(action) ~= "string" or #action > 16 or select("#", ...) ~= 0 then return end
     if action == "Sync" then
+        if direction ~= nil then return end
         if requester and os.clock() - (requester.lastSync or -100) >= 0.3 then
             requester.lastSync = os.clock()
             sendState(player, true)
         end
         return
     end
+    if action == "GravityMove" then
+        if InputTrace.enabled then InputTrace.mark("move.received", nil, player.UserId) end
+        if not requester.gravityController or controlledBy[player] or requester.isDriver
+            or typeof(direction) ~= "Vector3" then return end
+        local x, z = direction.X, direction.Z
+        if x ~= x or z ~= z or math.abs(x) > 1.01 or math.abs(z) > 1.01
+            or direction.Y ~= 0 then return end
+        local now = os.clock()
+        local input = requester.gravityInput
+        if input and now - input.lastInput < 0.035 then
+            InputTrace.mark("move.rejected", "rate", player.UserId)
+            return
+        end
+        if not input then
+            input = { x = 0, z = 0 }
+            requester.gravityInput = input
+        end
+        if x ~= input.x or z ~= input.z then
+            input.traceMove = InputTrace.enabled
+            InputTrace.mark("move.accepted", nil, player.UserId)
+        end
+        input.x, input.z, input.lastInput = x, z, now
+        return
+    end
+    if action == "MoveJump" then
+        if direction ~= nil or controlledBy[player] then return end
+        local owner = controlling[player] or player
+        local data = playerStates[owner]
+        local session = sessions[owner]
+        if not data or data.finished or data.skipPending or data.isDriver
+            or (owner ~= player and (not session or session.driver ~= player))
+            or (owner == player and not data.gravityController) then
+            InputTrace.mark("jump.rejected", "context", owner.UserId)
+            return
+        end
+        local alive, _, root = isAlive(owner)
+        if not alive or root.Anchored then return end
+        local now = os.clock()
+        if now - (data.lastJumpRequest or -100) < MIN_JUMP_INTERVAL then
+            InputTrace.mark("jump.rejected", "rate", owner.UserId)
+            return
+        end
+        data.lastJumpRequest = now
+        data.jumpUntil = now + JUMP_BUFFER_SECONDS
+        InputTrace.mark("jump.accepted", nil, owner.UserId)
+        return
+    end
+    if action == "GravityShift" then
+        if controlledBy[player] then
+            InputTrace.mark("shift.rejected", "input or role", player.UserId)
+            return
+        end
+        local chosen = controlling[player] or player
+        local data = playerStates[chosen]
+        local stage = data and stages[data.stage]
+        local alive, _, root = isAlive(chosen)
+        if not alive or root.Anchored or not stage or not stage.gravity or not data.gravityController
+            or data.gravityController.root ~= root
+            or data.finished or data.skipPending then
+            InputTrace.mark("shift.rejected", "context", chosen.UserId)
+            return
+        end
+        local config = stage.gravity
+        local axis, quarter = config.plane, direction
+        if config.navigator then
+            if type(direction) ~= "table" or direction.ticket ~= data.gravityTicket
+                or direction.frame ~= data.gravityFrame then
+                InputTrace.mark("shift.rejected", "attempt or frame", chosen.UserId)
+                return
+            end
+            axis, quarter = direction.axis, direction.quarter
+        end
+        local nextFrame, destination = GravityShift.nextFrame(config, data.gravityOrientation, data.gravityFrame, axis, quarter)
+        if not nextFrame then
+            InputTrace.mark("shift.rejected", "transition", chosen.UserId)
+            return
+        end
+        local now = os.clock()
+        if now - (data.gravityShiftAt or -100) < (stage.gravity.cooldown or 0.3) then
+            InputTrace.mark("shift.rejected", "cooldown", chosen.UserId)
+            return
+        end
+        data.gravityShiftAt = now
+        if not verifyMovement(chosen, data, stage, root) then
+            InputTrace.mark("shift.rejected", "movement", chosen.UserId)
+            return
+        end
+        local nextPose = GravityShift.frame(nextFrame)
+        local changingDown = nextPose.UpVector ~= GravityShift.up(data.gravityFrame)
+        if not data.gravityController:shift(nextPose.UpVector, not changingDown and nextPose.LookVector or nil) then
+            InputTrace.mark("shift.rejected", "air limit", chosen.UserId)
+            notify(player, "Land before shifting again.")
+            return
+        end
+        if changingDown then data.gravitySupport = nil end
+        data.gravityOrientation, data.gravityFrame = destination, nextFrame
+        renewGravityTicket(data)
+        data.traceShift = InputTrace.enabled
+        InputTrace.mark("shift.accepted", destination or nextFrame, chosen.UserId)
+        root:SetAttribute("ParallaxCameraGravity", destination)
+        root:SetAttribute("ParallaxCameraFrame", nextFrame)
+        sendPuzzleState(chosen)
+        return
+    end
     if action == "SelectLevel" then
-        if not requester or os.clock() - (requester.lastSelect or -100) < 0.5 then return end
+        if requester.skipPending or os.clock() - (requester.lastSelect or -100) < 0.5 then return end
         requester.lastSelect = os.clock()
         local id = direction
         if type(id) ~= "number" or id ~= id or not levelsById[id] then
             notify(player, "That level is unavailable.")
             return
         end
-        local furthest = Progress.resolve(requester.progress, levels)
-        if id ~= furthest and not requester.progress.completed[id] then
+        if not accessibleLevel(requester, id) then
             notify(player, "Complete the preceding levels to unlock this chamber.")
             return
         end
@@ -746,18 +1263,32 @@ actionRemote.OnServerEvent:Connect(function(player, action, direction)
     if action == "PuzzleInteract" then
         if direction ~= nil or controlledBy[player] then return end
         local chosen = controlling[player] or player
+        if chosen ~= player and (not sessions[chosen] or sessions[chosen].driver ~= player) then return end
         local data = playerStates[chosen]
         local stage = data and stages[data.stage]
         local puzzle = stage and stage.puzzle
         local alive, _, root = isAlive(chosen)
         local now = os.clock()
-        if not alive or not puzzle or not puzzle.dial or data.finished or data.dialTurned
-            or now - (data.lastDial or -100) < 0.35 then return end
+        if not alive or root.Anchored or not puzzle or not puzzle.dial or data.finished or data.skipPending
+            or not puzzle.dial:IsDescendantOf(stage.room) or data.dialMoving
+            or (root.Position - puzzle.dial.Position).Magnitude > puzzle.interactionDistance
+            or now - (data.lastDial or -100) < puzzle.turnDuration then return end
         data.lastDial = now
-        if not PuzzleRules.near(puzzle.dial, root.Position, Vector3.new(7, 5, 7)) then return end
-        data.dialTurned = true
-        discoverPuzzle(chosen, root)
+        if not verifyMovement(chosen, data, stage, root) then return end
+        data.dialTurned = not data.dialTurned
+        data.dialMoving = true
+        if not data.dialTurned then data.routeCrossed = nil end
+        if updatePuzzleRoute(data, root) then setCharacterGroup(chosen) end
         sendPuzzleState(chosen)
+        task.delay(puzzle.turnDuration, function()
+            if playerStates[chosen] ~= data or stages[data.stage] ~= stage or data.lastDial ~= now then return end
+            data.dialMoving = nil
+            local currentAlive, _, currentRoot = isAlive(chosen)
+            if currentAlive and currentRoot == root and updatePuzzleRoute(data, root) then
+                setCharacterGroup(chosen)
+                sendPuzzleState(chosen)
+            end
+        end)
         return
     end
     if action ~= "Rotate" or (direction ~= -1 and direction ~= 1) or controlledBy[player] then return end
@@ -770,10 +1301,10 @@ actionRemote.OnServerEvent:Connect(function(player, action, direction)
     local stage = stages[data.stage]
     local focus = stage and stage.room:FindFirstChild("CameraFocus")
     if not alive or not focus or (root.Position - focus.Position).Magnitude > 160 then return end
+    if not verifyMovement(chosen, data, stage, root) then return end
     data.lastRotate = now
     local nextView = (data.view + direction) % 4
     setPlayerView(chosen, nextView, true)
-    discoverPuzzle(chosen, root)
     if chosen ~= player then
         -- Player is the authorized driver. No other player is notified.
         setPlayerView(player, nextView, true)
@@ -781,8 +1312,20 @@ actionRemote.OnServerEvent:Connect(function(player, action, direction)
     sendPuzzleState(chosen)
 end)
 
+operations = LiveOperations.new({
+    state = function(player) return playerStates[player] end,
+    store = progressStore, levels = levels, successor = nextLevel, byId = levelsById,
+    fixture = useMemoryStore,
+    testOwner = studioFixture and ServerStorage:GetAttribute("ParallaxTestOwner"),
+    saveDelta = function(delta) activeSaves += delta end,
+    eligible = function(player)
+        return not controlling[player] and not controlledBy[player] and isAlive(player)
+    end,
+    enter = function(player, id) enterLevel(player, id, true) end,
+}, operationsRemote)
+
 local function onPlayerAdded(player)
-    local progress, canSave = loadProgress(player)
+    local progress, canSave, profile = loadProgress(player)
     if player.Parent ~= Players or playerStates[player] then return end
     local stage = Progress.resolve(progress, levels)
     progress.highest = math.max(progress.highest, stage)
@@ -790,19 +1333,22 @@ local function onPlayerAdded(player)
     room.players += 1
     local stats = Instance.new("Folder")
     stats.Name = "leaderstats"
+    local levelStat = Instance.new("IntValue")
+    levelStat.Name = "Level"
+    levelStat.Value = stage
+    levelStat.Parent = stats
     stats.Parent = player
-    local stageStat = Instance.new("IntValue")
-    stageStat.Name = "Stage"
-    stageStat.Value = stage
-    stageStat.Parent = stats
     playerStates[player] = {
-        stage = stage, view = 0, progress = progress, canSave = canSave, lastRotate = 0,
+        stage = stage, levelStat = levelStat, view = 0, progress = progress, canSave = canSave, lastRotate = 0,
         seamCrossed = false, lastTransfer = -100, finished = false,
     }
+    operations:join(player, playerStates[player], profile)
+    operations:metric(player, "LevelEntered", stage)
     player.CharacterAdded:Connect(function(character)
         clearConnections(player)
         local state = playerStates[player]
         if state then
+            state.levelStat.Value = state.stage
             state.seamCrossed = false
             state.lastTransfer = -100
             state.finished = false
@@ -822,11 +1368,22 @@ local function onPlayerAdded(player)
             end
         end)
         task.defer(teleportToStart, player)
-        humanoid.Died:Connect(function()
+        local recovering = false
+        local function onDeath()
+            if recovering or player.Character ~= character then return end
+            recovering = true
             clearConnections(player)
+            local data = playerStates[player]
+            if data then removeGravity(data) end
             task.delay(1.8, function()
-                if player.Parent == Players then player:LoadCharacter() end
+                if player.Parent == Players and player.Character == character then player:LoadCharacter() end
             end)
+        end
+        humanoid.Died:Connect(onDeath)
+        -- Disabling the Humanoid state machine also disables its automatic Dead transition.
+        humanoid.HealthChanged:Connect(function(health)
+            local data = playerStates[player]
+            if health <= 0 and data and data.gravityController then onDeath() end
         end)
     end)
     player:LoadCharacter()
@@ -836,23 +1393,24 @@ Players.PlayerAdded:Connect(onPlayerAdded)
 Players.PlayerRemoving:Connect(function(player)
     clearConnections(player)
     local data = playerStates[player]
+    if data then removeGravity(data) end
+    if data and not data.finished and not data.progress.completed[data.stage] then
+        operations:metric(player, "LevelAbandoned", data.stage)
+    end
     playerStates[player] = nil
     if data then releaseRoom(data.stage) end
     lastInvitation[player] = nil
     lastPing[player] = nil
-    if data then saveProgress(player, data) end
+    if data then flushProgress(data) end
 end)
 for _, player in ipairs(Players:GetPlayers()) do task.spawn(onPlayerAdded, player) end
 
 game:BindToClose(function()
-    local remaining = 0
-    for player, data in pairs(playerStates) do
-        remaining += 1
-        task.spawn(function()
-            saveProgress(player, data)
-            remaining -= 1
-        end)
-    end
     local deadline = os.clock() + 25
-    while (remaining > 0 or activeSaves > 0) and os.clock() < deadline do task.wait() end
+    repeat
+        for data in pendingProgress do task.spawn(flushProgress, data) end
+        if not next(pendingProgress) and activeSaves == 0 then break end
+        task.wait(1)
+    until os.clock() >= deadline
+    if next(pendingProgress) then warn("[PARALLAX] Shutdown with unsaved progress writes remaining") end
 end)

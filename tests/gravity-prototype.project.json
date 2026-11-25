@@ -1,0 +1,24 @@
+{
+  "name": "ParallaxGravityPrototype",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "ParallaxGravityOrientation": {
+        "$path": "../src/GravityOrientation.luau"
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "GravityController": {
+        "$path": "../src/GravityController.luau"
+      },
+      "GravityShift": {
+        "$path": "../src/GravityShift.luau"
+      },
+      "GravityPrototype": {
+        "$path": "GravityPrototype.server.luau"
+      }
+    }
+  }
+}

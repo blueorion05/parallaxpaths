@@ -20,7 +20,14 @@ function Progress.read(record)
         -- The legacy game persisted reaching Stage 4, but never clearing it.
         for id = 1, math.min(highest - 1, 3) do completed[id] = true end
     end
-    return { highest = highest, completed = completed }
+    local skipped = {}
+    if type(record.skipped) == "table" then
+        for key, value in pairs(record.skipped) do
+            local id = levelId(key)
+            if id and value == true and not completed[id] then skipped[id] = true end
+        end
+    end
+    return { highest = highest, completed = completed, skipped = skipped }
 end
 
 function Progress.resolve(progress, levels)
@@ -39,6 +46,7 @@ function Progress.merge(old, snapshot, levels)
     local merged = Progress.read(old)
     merged.highest = math.max(merged.highest, snapshot.highest)
     for id in pairs(snapshot.completed) do merged.completed[id] = true end
+    for id in pairs(snapshot.skipped or {}) do merged.skipped[id] = true end
     merged.highest = math.max(merged.highest, Progress.resolve(merged, levels) or 1)
 
     local record = type(old) == "table" and table.clone(old) or {}
@@ -47,8 +55,30 @@ function Progress.merge(old, snapshot, levels)
     record.highestUnlocked = merged.highest
     record.completed = {}
     for id in pairs(merged.completed) do record.completed[tostring(id)] = true end
+    record.skipped = {}
+    for id in pairs(merged.skipped) do
+        if not merged.completed[id] then record.skipped[tostring(id)] = true end
+    end
     record.lastPlayed = os.time()
     return record
+end
+
+function Progress.spendSkip(record, wallet, levels, current)
+    local progress = Progress.read(record)
+    if Progress.resolve(progress, levels) ~= current or progress.completed[current] or wallet.skips < 1 then
+        return false, "No eligible skip credit."
+    end
+    for index, level in ipairs(levels) do
+        if level.id ~= current then continue end
+        local successor = levels[index + 1]
+        if not successor then return false, "No released successor." end
+        wallet.skips -= 1
+        record.skipped = table.clone(record.skipped or {})
+        record.skipped[tostring(current)] = true
+        record.stage, record.highestUnlocked = successor.id, successor.id
+        return true, "Level skipped. Replay it anytime to solve it."
+    end
+    return false, "Level is unavailable."
 end
 
 return Progress

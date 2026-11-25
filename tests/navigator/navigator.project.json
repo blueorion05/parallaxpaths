@@ -1,0 +1,33 @@
+{
+  "name": "ParallaxGravityNavigator",
+  "tree": {
+    "$className": "DataModel",
+    "StarterGui": {
+      "$className": "StarterGui",
+      "$properties": { "ScreenOrientation": "LandscapeSensor" }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "NavigatorOrientation": { "$path": "Orientation.luau" },
+      "NavigatorCameraProfile": { "$path": "../../src/CameraProfile.luau" },
+      "NavigatorRig": { "$path": "Rig.luau" },
+      "ParallaxInputTrace": { "$path": "../../src/InputTrace.luau" },
+      "NavigatorInterface": { "$path": "../../src/Interface.luau" },
+      "NavigatorHud": { "$path": "NavigatorHud.luau" }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "NavigatorServer": { "$path": "Navigator.server.luau" },
+      "NavigatorGravityController": { "$path": "../../src/GravityController.luau" },
+      "NavigatorGravityAnimation": { "$path": "../../src/GravityAnimation.luau" }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "NavigatorAnimationClient": { "$path": "../../src/GravityAnimation.client.luau" },
+        "NavigatorClient": { "$path": "Navigator.client.luau" }
+      }
+    }
+  }
+}

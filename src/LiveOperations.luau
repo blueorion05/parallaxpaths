@@ -1,0 +1,573 @@
+local Analytics = game:GetService("AnalyticsService")
+local Badges = game:GetService("BadgeService")
+local DataStore = game:GetService("DataStoreService")
+local Http = game:GetService("HttpService")
+local Market = game:GetService("MarketplaceService")
+local Players = game:GetService("Players")
+local Run = game:GetService("RunService")
+
+local Config = require(script.Parent.ParallaxProductRegistry)
+local Hints = require(script.Parent.ParallaxPuzzleHints)
+local Journal = require(script.Parent.ParallaxReceiptJournal)
+local Progress = require(script.Parent.ParallaxProgression)
+local Rules = require(script.Parent.ParallaxRewardRules)
+local Coils = require(script.Parent.ParallaxCoilTools)
+
+local Operations = {}
+Operations.__index = Operations
+
+local function validId(id)
+    return type(id) == "number" and id > 0 and id < 2 ^ 52 and id % 1 == 0
+end
+
+local function copyProgress(progress)
+    return { highest = progress.highest, completed = table.clone(progress.completed), skipped = table.clone(progress.skipped) }
+end
+
+function Operations.new(context, remote)
+    local self = setmetatable({
+        context = context, remote = remote, flagged = {}, alerts = {}, audit = {}, cooldown = {},
+        products = {}, options = {}, passes = {}, receiptViews = {}, event = nil,
+        flags = { Rewards = true, Hints = true, Skips = true, Shop = true, Social = true, Events = true },
+    }, Operations)
+    if not context.fixture then
+        self.receipts = DataStore:GetDataStore("ParallaxPaths_ReceiptLedger_v1")
+        self.auditStore = DataStore:GetDataStore("ParallaxPaths_AdminAudit_v1")
+    end
+    for _, product in Config.products do
+        if validId(product.id) then
+            assert(not self.products[product.id], "Duplicate Parallax developer product ID")
+            self.products[product.id] = product
+        end
+        self.options[product.key] = product
+    end
+    for _, pass in Config.passes do
+        self.passes[pass.key] = pass
+        self.options[pass.key] = pass
+    end
+    remote.OnServerEvent:Connect(function(player, action, first, second, ...)
+        if select("#", ...) ~= 0 then return end
+        self:receive(player, action, first, second)
+    end)
+    Market.ProcessReceipt = function(info)
+        return self:receipt(info)
+    end
+    Market.PromptGamePassPurchaseFinished:Connect(function(player, passId, purchased)
+        local data = context.state(player)
+        if not data or not purchased then return end
+        for _, pass in Config.passes do
+            if validId(pass.id) and pass.id == passId then
+                self:checkPass(player, data, pass.key, true)
+                self:send(player)
+                break
+            end
+        end
+    end)
+    return self
+end
+
+function Operations:metric(player, name, level)
+    if Run:IsStudio() or player.Parent ~= Players then return end
+    local fields = level and { [Enum.AnalyticsCustomFieldKeys.CustomField01.Name] = tostring(level) } or nil
+    pcall(function() Analytics:LogCustomEvent(player, name, 1, fields) end)
+end
+
+function Operations:owner(player)
+    if Run:IsStudio() and self.context.fixture and self.context.testOwner == player.UserId then return true end
+    for _, userId in Config.ownerUserIds do
+        if validId(userId) and player.UserId == userId then return true end
+    end
+    return false
+end
+
+function Operations:refresh(data, record)
+    if type(record) ~= "table" then return end
+    local wallet = Rules.read(record.rewards)
+    if not data.wallet or wallet.revision >= data.wallet.revision then data.wallet = wallet end
+    for id in data.gleamPending or {} do
+        if wallet.gleamClears[tostring(id)] then data.gleamPending[id] = nil end
+    end
+    local progress = Progress.read(record)
+    data.progress.highest = math.max(data.progress.highest, progress.highest)
+    for id in progress.completed do data.progress.completed[id] = true end
+    for id in progress.skipped do data.progress.skipped[id] = true end
+    for id in data.progress.completed do data.progress.skipped[id] = nil end
+end
+
+function Operations:change(player, data, transform)
+    if not data.canSave then return false, "Saved features are unavailable this session." end
+    local snapshot = copyProgress(data.progress)
+    local pending = table.clone(data.gleamPending or {})
+    local accepted, message, latest, payload
+    local now = os.time()
+    self.context.saveDelta(1)
+    local ok, issue = pcall(function()
+        self.context.store:UpdateAsync("user_" .. player.UserId, function(old)
+            local record = Progress.merge(old, snapshot, self.context.levels)
+            local wallet = Rules.read(record.rewards)
+            local expired = wallet.pendingPrank and wallet.pendingPrank.expires <= now
+            if expired then
+                wallet.pranks += 1
+                wallet.pendingPrank = nil
+            end
+            local awarded = Rules.applyClears(wallet, pending)
+            accepted, message, payload = transform(record, wallet, now, awarded)
+            latest = old
+            if not accepted and not expired and awarded == 0 then return nil end
+            wallet.revision += 1
+            record.rewards = wallet
+            latest = record
+            return record
+        end)
+    end)
+    self.context.saveDelta(-1)
+    if not ok then
+        self:alert("Profile write", data.stage, tostring(issue))
+        return false, "Save service unavailable. Try again shortly.", nil, true
+    end
+    self:refresh(data, latest)
+    return accepted == true, message, payload
+end
+
+function Operations:receipt(info)
+    if Run:IsStudio() or type(info) ~= "table" then return Enum.ProductPurchaseDecision.NotProcessedYet end
+    local product = self.products[info.ProductId]
+    if not product then return Enum.ProductPurchaseDecision.NotProcessedYet end
+    self.context.saveDelta(1)
+    local ok, granted, record, finalized = pcall(Journal.process, self.context.store, self.receipts, Rules, info, product)
+    self.context.saveDelta(-1)
+    if not ok or not granted then
+        self:alert("Purchase pending", 0, ok and product.key or "DataStore unavailable")
+        return Enum.ProductPurchaseDecision.NotProcessedYet
+    end
+    local player = Players:GetPlayerByUserId(info.PlayerId)
+    local data = player and self.context.state(player)
+    if data and record then
+        self:refresh(data, record)
+        self:send(player, "Purchase credited.")
+        if finalized then self:metric(player, "PurchaseCredited") end
+    elseif player and record then
+        self.receiptViews[player] = record
+        task.delay(30, function()
+            if self.receiptViews[player] == record then self.receiptViews[player] = nil end
+        end)
+    end
+    return Enum.ProductPurchaseDecision.PurchaseGranted
+end
+
+function Operations:canSkip(data)
+    local highest = Progress.resolve(data.progress, self.context.levels)
+    return self.flags.Skips and data.canSave and not data.finished and data.stage == highest
+        and not data.progress.completed[data.stage] and self.context.successor[data.stage] ~= nil
+end
+
+function Operations:inSocial(player, data)
+    local level = self.context.byId[data.stage]
+    return self.flags.Social and not self.flagged[player.UserId] and level.socialReplay == true
+        and data.progress.completed[data.stage] == true and self.context.eligible(player)
+end
+
+function Operations:checkPass(player, data, key, force)
+    local pass = self.passes[key]
+    if not pass or not validId(pass.id) then return false end
+    local now = os.time()
+    data.entitlements = data.entitlements or {}
+    local cached = data.entitlements[key]
+    if not force and cached and cached.expires > now then return cached.owned end
+    local ok, ownership = pcall(function() return Market:GetPassOwnershipAsync(player, pass.id) end)
+    local owned = ok and type(ownership) == "table" and ownership.Owned == true
+    data.entitlements[key] = { owned = owned, expires = now + (ok and 90 or 15) }
+    if key == "VIP" and player.Parent == Players then player:SetAttribute("ParallaxVIP", owned) end
+    return owned
+end
+
+function Operations:movement(player, data, humanoid)
+    local now = os.time()
+    data.coilTools = data.coilTools or {}
+    data.coilEligibility = data.coilEligibility or {}
+    local usable = self:inSocial(player, data)
+    for _, key in Coils.keys do
+        local cached = data.entitlements and data.entitlements[key]
+        data.coilEligibility[key] = Rules.hasTrial(data.wallet, key, now)
+            or (cached and cached.owned and cached.expires > now) or false
+    end
+    local coil = Coils.reconcile(player, data.coilTools, data.coilEligibility, usable)
+    if data.isDriver then return end
+    local enabled = coil and usable
+    local fast = enabled and (coil == "Speed" or coil == "Dual")
+    local high = enabled and (coil == "Jump" or coil == "Dual")
+    data.allowedSpeed, data.allowedRise = fast and 22 or 16, high and 16 or 12
+    if humanoid.WalkSpeed ~= data.allowedSpeed then humanoid.WalkSpeed = data.allowedSpeed end
+    local power, height = high and 66 or 50, high and 11 or 7.2
+    if humanoid.JumpPower ~= power then humanoid.JumpPower = power end
+    if humanoid.JumpHeight ~= height then humanoid.JumpHeight = height end
+end
+
+function Operations:public(data)
+    local wallet = data.wallet
+    local now = os.time()
+    local day = Rules.day(now)
+    local reward = Rules.nextReward(wallet)
+    local hint = Hints[data.stage]
+    return {
+        tickets = wallet.tickets, skips = wallet.skips, pranks = wallet.pranks, title = wallet.title,
+        optIn = wallet.optIn, trial = wallet.trials, stage = data.stage,
+        gleams = wallet.gleams, gleamTitle = wallet.gleamTitle, gleamTitleCost = Rules.gleamTitleCost,
+        schedule = Rules.schedule, dailyGleams = Rules.dailyGleams, challengeGleams = Rules.challengeGleams,
+        streak = Rules.streak(wallet, day),
+        hintCount = hint and #hint.text or 0, hintTier = wallet.hints[tostring(data.stage)] or 0,
+        hintCost = Rules.hintCost, canSkip = self:canSkip(data), save = data.canSave,
+        nextStage = self.context.successor[data.stage],
+        claimable = self.flags.Rewards and wallet.lastDay < day, resetAt = (day + 1) * Rules.daySeconds,
+        claimNumber = wallet.claims % #Rules.schedule + 1, claimDays = #Rules.schedule,
+        reward = reward, challenge = Rules.challengeMode(day), challengeDone = wallet.challengeDay >= day,
+        shop = self.flags.Shop and Config.purchasesEnabled and not Run:IsStudio(),
+    }
+end
+
+function Operations:send(player, message, tier, stageId)
+    local data = self.context.state(player)
+    if not data or player.Parent ~= Players then return end
+    local view = self:public(data)
+    view.owner = self:owner(player)
+    view.canSkip = view.canSkip and self.context.eligible(player)
+    view.social = self:inSocial(player, data)
+    view.catalogue = {}
+    for _, entry in Config.products do
+        if entry.key ~= "Skip" or self:canSkip(data) then
+            table.insert(view.catalogue, { key = entry.key, name = entry.label, ready = view.shop and validId(entry.id),
+                id = view.shop and entry.id or nil })
+        end
+    end
+    for _, entry in Config.passes do
+        local cached = data.entitlements and data.entitlements[entry.key]
+        table.insert(view.catalogue, { key = entry.key, name = entry.label, pass = true,
+            ready = view.shop and validId(entry.id), id = view.shop and entry.id or nil,
+            owned = cached and cached.owned and cached.expires > os.time() })
+    end
+    if tier and Hints[stageId] and data.stage == stageId and (data.wallet.hints[tostring(stageId)] or 0) >= tier then
+        local hint = Hints[stageId]
+        view.hint = { tier = tier, text = hint.text[tier], clues = tier == #hint.text and hint.clues or nil }
+    end
+    self.remote:FireClient(player, "State", view, message)
+end
+
+function Operations:join(player, data, profile)
+    data.wallet = Rules.read(profile and profile.rewards)
+    if self.receiptViews[player] then
+        self:refresh(data, self.receiptViews[player])
+        self.receiptViews[player] = nil
+    end
+    self:send(player)
+    if type(profile) == "table" and profile.lastPlayed then self:metric(player, "ReturningPlayer") end
+    task.spawn(function()
+        for _, pass in Config.passes do
+            if player.Parent ~= Players then return end
+            self:checkPass(player, data, pass.key, false)
+        end
+        local latest = self.context.levels[#self.context.levels].id
+        local returning = data.wallet.seenRelease > 0 and data.wallet.seenRelease < latest
+        if data.wallet.seenRelease < latest or data.wallet.pendingPrank then
+            self:change(player, data, function(_, wallet)
+                if wallet.seenRelease >= latest then return false end
+                wallet.seenRelease = latest
+                return true
+            end)
+        end
+        self:send(player, returning and ("Welcome back! Released levels now reach Level " .. latest .. ".") or nil)
+        self:badge(player, data)
+        self:recoverPrank(player, data)
+    end)
+end
+
+function Operations:recoverPrank(player, data)
+    local pending = data.wallet.pendingPrank
+    if not pending then return end
+    task.delay(math.max(1, pending.expires - os.time() + 1), function()
+        if self.context.state(player) ~= data then return end
+        self:change(player, data, function() return false end)
+        self:send(player)
+    end)
+end
+
+function Operations:badge(player, data)
+    if Run:IsStudio() or not validId(Config.currentBadgeId) or data.badgeChecked then return end
+    for id = 1, 12 do
+        if not data.progress.completed[id] then return end
+    end
+    data.badgeChecked = true
+    local ok, owned = pcall(function() return Badges:UserHasBadgeAsync(player.UserId, Config.currentBadgeId) end)
+    if ok and not owned then pcall(function() Badges:AwardBadgeAsync(player.UserId, Config.currentBadgeId) end) end
+end
+
+function Operations:clear(player, data, replay, id)
+    self:metric(player, replay and "LevelReplayed" or "LevelSolved", id)
+    if replay and (not self.flags.Rewards or data.wallet.challengeDay >= Rules.day(os.time())) then return end
+    task.spawn(function()
+        local function recordClear(_, wallet, now, awarded)
+            local challenged = self.flags.Rewards and Rules.onClear(wallet, now, replay)
+            return not replay or challenged, challenged and "Daily challenge complete. +1 ticket and +5 Gleams."
+                or (awarded > 0 and ("+" .. awarded * Rules.clearGleams .. " Gleams for first solves.") or nil)
+        end
+        local _, message, _payload, retry = self:change(player, data, recordClear)
+        for attempt = 1, 2 do
+            if not retry then break end
+            task.wait(attempt)
+            _, message, _payload, retry = self:change(player, data, recordClear)
+        end
+        self:send(player, message)
+        self:badge(player, data)
+    end)
+end
+
+function Operations:alert(kind, level, detail)
+    table.insert(self.alerts, 1, os.date("!%H:%M") .. "  " .. kind .. " · L" .. level .. " · " .. string.sub(detail, 1, 120))
+    if #self.alerts > 25 then table.remove(self.alerts) end
+end
+
+function Operations:prompt(player, data, key, expectedStage)
+    local item = self.options[key]
+    if not self.flags.Shop or not Config.purchasesEnabled or Run:IsStudio() or not item or not validId(item.id)
+        or not data.canSave or (key == "Skip" and (expectedStage ~= data.stage or not self:canSkip(data)
+            or not self.context.eligible(player) or data.wallet.skips ~= 0)) then
+        return "This item is unavailable."
+    end
+    local ok = pcall(function()
+        if item.balance then
+            Market:PromptProductPurchase(player, item.id)
+        elseif not self:checkPass(player, data, key, true) then
+            Market:PromptGamePassPurchase(player, item.id)
+        end
+    end)
+    if not ok then return "Roblox purchase prompt unavailable." end
+end
+
+function Operations:prank(player, data, userId)
+    local target = Players:GetPlayerByUserId(userId)
+    local other = target and self.context.state(target)
+    local now = os.time()
+    local function eligible()
+        return self.context.state(player) == data and target and target.Parent == Players and player.Parent == Players
+            and other and target ~= player and data.stage == other.stage and other.wallet.optIn
+            and self:inSocial(player, data) and self:inSocial(target, other)
+    end
+    if not eligible() or now < (data.nextPrank or 0) or now < (other.nextReceivedPrank or 0) then
+        return "Confetti is limited to opted-in players in the Plaza replay."
+    end
+    local token = Http:GenerateGUID(false)
+    data.nextPrank, other.nextReceivedPrank = now + 15, now + 15
+    local reserved, message = self:change(player, data, function(_, wallet, stamp)
+        if wallet.pranks < 1 or wallet.pendingPrank then return false, "No available confetti charge." end
+        wallet.pranks -= 1
+        wallet.pendingPrank = { token = token, expires = stamp + 120 }
+        return true
+    end)
+    if not reserved then return message end
+    local fired = false
+    if eligible() then
+        fired = pcall(function() self.remote:FireClient(target, "Confetti") end)
+    end
+    local settled = self:change(player, data, function(_, wallet)
+        if not wallet.pendingPrank or wallet.pendingPrank.token ~= token then return false end
+        wallet.pendingPrank = nil
+        if not fired then wallet.pranks += 1 end
+        return true
+    end)
+    if not settled then self:recoverPrank(player, data) end
+    return fired and "Confetti sent." or "Confetti cancelled. Credit returned or queued for recovery."
+end
+
+function Operations:adminView(player)
+    local levels, users = {}, {}
+    for _, level in self.context.levels do table.insert(levels, level.id .. " · " .. level.name) end
+    for _, other in Players:GetPlayers() do
+        local data = self.context.state(other)
+        if data then
+            table.insert(users, { id = other.UserId, name = other.DisplayName, stage = data.stage,
+                save = data.canSave, strikes = data.movementStrikes or 0, paused = self.flagged[other.UserId] == true })
+        end
+    end
+    self.remote:FireClient(player, "Admin", { flags = self.flags, audit = self.audit, alerts = self.alerts,
+        levels = levels, users = users, event = self.event and self.event.expires > os.time() and self.event.name or nil })
+end
+
+function Operations:admin(player, action, argument)
+    if not self:owner(player) then return end
+    if action == "Inspect" and argument == nil then self:adminView(player); return end
+    local isFlag = action == "Flag" and type(argument) == "string" and self.flags[argument] ~= nil
+    local isPause = action == "PauseSocial" and type(argument) == "number" and argument % 1 == 0
+        and Players:GetPlayerByUserId(argument) ~= nil and player.UserId ~= argument
+    local presets = { Lanterns = "Lantern festival", Celebrate = "Plaza celebration", Stop = "End event",
+        Bonus = "Daily bonus ticket", Announce = "New puzzles are waiting. Explore your Levels menu!" }
+    if not isFlag and not isPause and (not presets[action] or argument ~= nil) then return end
+    if action == "Stop" and not self.event then self:adminView(player); return end
+    local now = os.time()
+    local cooldownKey = action == "Bonus" and "Bonus" or "Admin"
+    if action ~= "Stop" and now < (self.cooldown[cooldownKey] or 0) then return end
+    if action == "Stop" then self.event = nil end
+    self.cooldown[cooldownKey] = now + (action == "Bonus" and 300 or 2)
+    local entry = { at = now, owner = player.UserId, action = action, detail = argument,
+        reason = isPause and "Owner review of social access" or "Creator operations" }
+    if not Run:IsStudio() then
+        local saved = pcall(function() self.auditStore:SetAsync(Http:GenerateGUID(false), entry) end)
+        if not saved then self:send(player, "Audit unavailable. Changes paused."); return end
+    elseif not self.context.fixture then
+        return
+    end
+    table.insert(self.audit, 1, os.date("!%H:%M", now) .. "  " .. action .. (argument and (" · " .. tostring(argument)) or ""))
+    if #self.audit > 25 then table.remove(self.audit) end
+    if isFlag then
+        self.flags[argument] = not self.flags[argument]
+        if argument == "Events" and not self.flags.Events then self.event = nil end
+    elseif isPause then
+        self.flagged[argument] = not self.flagged[argument]
+    elseif action == "Announce" then
+        for _, other in Players:GetPlayers() do self:send(other, presets.Announce) end
+    elseif self.flags.Events and (action == "Lanterns" or action == "Celebrate") then
+        self.event = { name = action, expires = now + 60 }
+    elseif self.flags.Events and action == "Bonus" then
+        for _, other in Players:GetPlayers() do
+            local data = self.context.state(other)
+            if data and self:inSocial(other, data) and data.wallet.optIn then
+                task.spawn(function()
+                    local ok = self:change(other, data, function(_, wallet, stamp)
+                        local day = Rules.day(stamp)
+                        if wallet.lastBonus >= day then return false end
+                        wallet.lastBonus = day
+                        wallet.tickets += 1
+                        wallet.gleams += 5
+                        return true
+                    end)
+                    self:send(other, ok and "Plaza bonus. +1 ticket and +5 Gleams." or nil)
+                end)
+            end
+        end
+    end
+    self:adminView(player)
+end
+
+function Operations:tick(player, data, humanoid)
+    self:movement(player, data, humanoid)
+    local social = data.wallet.optIn and self:inSocial(player, data)
+    if player:GetAttribute("ParallaxSocialEffects") ~= social then
+        player:SetAttribute("ParallaxSocialEffects", social)
+    end
+    local head = humanoid.Parent:FindFirstChild("Head")
+    local label = head and head:FindFirstChild("ParallaxTitle")
+    local vip = player:GetAttribute("ParallaxVIP")
+    local title = data.wallet.gleamTitle and (vip and "VIP · GLEAMKEEPER" or "GLEAMKEEPER")
+        or (vip and "VIP EXPLORER") or (data.wallet.title and "TRAILBLAZER")
+    if head and title and not label then
+        label = Instance.new("BillboardGui")
+        label.Name, label.Size = "ParallaxTitle", UDim2.fromOffset(110, 18)
+        label.StudsOffsetWorldSpace = Vector3.new(0, 2.15, 0)
+        label.MaxDistance = 45
+        local text = Instance.new("TextLabel")
+        text.Size, text.BackgroundTransparency = UDim2.fromScale(1, 1), 1
+        text.TextColor3, text.TextStrokeTransparency = Color3.fromRGB(255, 211, 146), 0.45
+        text.Font, text.TextSize = Enum.Font.GothamBold, 11
+        text.Text = title
+        text.Parent, label.Parent = label, head
+    elseif label and not title then
+        label:Destroy()
+    elseif label and label.TextLabel.Text ~= title then
+        label.TextLabel.Text = title
+    end
+    local now = os.time()
+    local visual = self.event and self.event.expires > now and self.flags.Events and data.wallet.optIn
+        and self:inSocial(player, data) and self.event.name or nil
+    if data.eventVisual ~= visual then
+        data.eventVisual = visual
+        self.remote:FireClient(player, "Event", visual)
+    end
+    if now >= (data.nextEntitlementRefresh or 0) then
+        data.nextEntitlementRefresh = now + 60
+        task.spawn(function()
+            for key in self.passes do
+                if player.Parent ~= Players then return end
+                self:checkPass(player, data, key, true)
+            end
+        end)
+    end
+end
+
+function Operations:receive(player, action, first, second)
+    local data = self.context.state(player)
+    if not data or not data.wallet or type(action) ~= "string" or #action > 18 then return end
+    local stamp = os.clock()
+    if stamp < (data.nextOps or 0) then return end
+    data.nextOps = stamp + 0.25
+    if action == "Open" and first == nil and second == nil then self:send(player); return end
+    if action == "Admin" and type(first) == "string" and #first <= 16 then self:admin(player, first, second); return end
+    if data.opsBusy then return end
+    data.opsBusy = true
+    local message, shownTier, expected
+    if action == "Claim" and first == nil and second == nil and self.flags.Rewards then
+        if data.wallet.lastDay >= Rules.day(os.time()) then
+            message = "Already claimed today."
+        elseif stamp < (data.nextClaimWrite or 0) then
+            message = "Try claiming again in a moment."
+        else
+            data.nextClaimWrite = stamp + 3
+            local ok
+            ok, message = self:change(player, data, function(_, wallet, now) return Rules.claim(wallet, now) end)
+            if ok then self:metric(player, "DailyClaim") end
+        end
+    elseif action == "Hint" and first == data.stage and type(second) == "number"
+        and second >= 1 and second % 1 == 0 and Hints[first] and second <= #Hints[first].text then
+        local tier = data.wallet.hints[tostring(first)] or 0
+        if tier >= second then
+            shownTier, expected = second, first
+        elseif second ~= tier + 1 then
+            message = "Unlock the earlier hint first."
+        elseif data.wallet.tickets < Rules.hintCost then
+            message = "Claim a daily reward to earn more tickets."
+        elseif self.flags.Hints and self.context.eligible(player) then
+            local ok
+            ok, message = self:change(player, data, function(_, wallet)
+                return Rules.hint(wallet, first, second, #Hints[first].text)
+            end)
+            if (data.wallet.hints[tostring(first)] or 0) >= second then shownTier, expected = second, first end
+            if ok then self:metric(player, "HintUnlocked", first) end
+        end
+    elseif action == "Skip" and first == data.stage and second == nil and data.wallet.skips > 0
+        and self:canSkip(data) and self.context.eligible(player) then
+        data.skipPending = true
+        local nextId = self.context.successor[first]
+        local ok
+        ok, message = self:change(player, data, function(record, wallet)
+            return Progress.spendSkip(record, wallet, self.context.levels, first)
+        end)
+        data.skipPending = false
+        if ok and self.context.state(player) == data then
+            self:metric(player, "LevelSkipped", first)
+            self.context.enter(player, nextId)
+        end
+    elseif action == "Purchase" and type(first) == "string" and #first <= 12
+        and ((first == "Skip" and type(second) == "number") or (first ~= "Skip" and second == nil)) then
+        message = self:prompt(player, data, first, second)
+    elseif action == "BuyTitle" and first == nil and second == nil then
+        if data.wallet.gleams >= Rules.gleamTitleCost and not data.wallet.gleamTitle then
+            local _
+            _, message = self:change(player, data, function(_, wallet) return Rules.buyTitle(wallet) end)
+        else
+            message = "Gleamkeeper is unavailable."
+        end
+    elseif action == "OptIn" and type(first) == "boolean" and second == nil and first ~= data.wallet.optIn
+        and (not first or stamp >= (data.nextOptIn or 0)) then
+        if first then data.nextOptIn = stamp + 4 end
+        local _
+        _, message = self:change(player, data, function(_, wallet)
+            if wallet.optIn == first then return false end
+            wallet.optIn = first
+            return true
+        end)
+    elseif action == "Prank" and type(first) == "number" and math.abs(first) < 2 ^ 52
+        and first % 1 == 0 and second == nil and data.wallet.pranks > 0 then
+        message = self:prank(player, data, first)
+    end
+    data.opsBusy = false
+    self:send(player, message, shownTier, expected)
+end
+
+return Operations

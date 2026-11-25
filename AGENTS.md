@@ -7,7 +7,27 @@ Parallax Paths is a Roblox perspective-puzzle obby inspired by impossible geomet
 
 Last fully Studio-verified version: v0.4.1.
 
-v0.7 expands the catalogue through Level 12. See [the level guide and Studio checklist](LEVELS.md) and [the v0.5 regression plan](TEST_PLAN_V05.md).
+v0.9 keeps the twelve-level catalogue and adds centered navigation, native Backpack coils and Gleams. See [the level guide](LEVELS.md) and [the operations runbook](LIVE_OPERATIONS.md).
+
+v1.0 adds per-character Gravity Shift and Levels 13–16. See [Gravity Shift](GRAVITY_SHIFT.md) for the controller design, Studio test fixture and verification checklist.
+
+v1.0.1 allows the configured shifts across each gravity chamber and drives avatar animations from actual local-plane velocity and surface contact.
+
+v1.0.2 follows the active avatar across all chambers and displays the server's current level in the native player list.
+
+The v1.0.2 puzzle update adds cyclic quarter-turn gravity, a contextual Tower dial, and architectural clues that follow each player's reversible route state.
+
+v1.1 Phase 1 adds change-driven gravity and Drive input, bounded server jump buffering, gamepad Drive input, and landscape mobile configuration. Keep the existing level catalogue during Phase 1. See [Gravity Shift](GRAVITY_SHIFT.md) for local fixture and timing checks.
+
+v1.1 Phase 1.1 increases the grounded planar motor force cap and adds client/server motion measurements. Keep gravity network ownership and the airborne force cap intact when reviewing the paired Studio benchmark.
+
+v1.1 Phase 3 establishes a warm limestone and bronze art direction, a cooler atmospheric horizon, a shared HUD icon style, and quality-scaled goal feedback. See [the level guide](LEVELS.md) for the art pass and release checks.
+
+v1.1 Phase 4B added the Gravity Navigator to Levels 13–16.
+
+v1.1 Phase 4C keeps Level 13 on Z, adds X and Z routes to Levels 14–15, and uses reversible X/Y/Z folds in Level 16. Apply [the Phase 4C installer](INSTALL_LEVELS_PHASE4C.luau) in a local copy after backing up the Phase 4B place. Synchronize its registry before installing Stages 14, 15 and 16. Keep each original under `ServerStorage.ParallaxBeforePhase4C`. See [Gravity Shift](GRAVITY_SHIFT.md) for authorization and test coverage.
+
+v1.1 Phase 5 fixes Studio movement observations that were lost on key release and limits room appearance refreshes to relevant state changes. Keep movement tracing opt-in and run [the trace regression](tests/InputTrace.studio.luau) when changing probe scheduling. See [the release checks](LEVELS.md#phase-5-release-checks) for the local playthrough and device checklist.
 
 ## Technology
 
@@ -38,6 +58,7 @@ mandatory cooperative gameplay.
 - Rotating one player's camera must NEVER rotate another
   player's camera under normal gameplay.
 - Bridge visibility and collision must be player-specific.
+- Avatars pass through one another across all character collision groups.
 - Control Sync requires explicit acceptance.
 - During accepted Control Sync, the helper temporarily
   controls the requesting player's character.
@@ -48,9 +69,16 @@ mandatory cooperative gameplay.
 
 ## Current Features
 
-- Levels 1 through 12, with shape alignment, occlusion, a private tower dial, and a painted reflection clue in Levels 9–12
+- Phase 2A gives Hidden Path and Two Views limestone routes with carved alignment marks and an occluding arch. The server derives each valid view from authored geometry. View groups keep visibility and support private, and each traversable deck contributes separate finish evidence.
+- Phase 2B extends the geometry-derived routes to Stages 5–8 with mosaic, cornice, layered arch and folded frieze clues. The server validates seven new connections through the existing optical bridge rules.
+
+- Levels 1 through 16, with shape alignment, occlusion, a private tower dial, and a painted reflection clue in Levels 9–12
 - Level Selector with Continue and completed-level replay
 - Perspective camera switching using Q/E
+- A following camera with authored sightlines for optical puzzles and gravity-aware Watch and Drive
+- A native `Level` stat for the active chamber
+- Full-circle Gravity Shift in Levels 13–16 using R/F or the contextual touch buttons
+- Contextual Tower interaction using G, Button X, or the native on-screen prompt
 - Perspective-dependent bridges
 - Stage 4 optical alignment puzzle
 - Saved highest unlock and per-level completion, compatible with v0.4.1 saves
@@ -63,6 +91,9 @@ mandatory cooperative gameplay.
 - Optional three-tier environmental hints in illusion chambers
 - Local effects, motion, audio, camera speed and hint settings
 - Server-confirmed completion panel with Replay and Next level
+- Genuine release wins, skipped-level replay, UTC daily rewards and hint tickets
+- Disabled-by-default commerce, scoped coil equipment, opt-in Plaza effects and owner-only creator controls
+- Dedicated Daily Rewards, Shop, Friends, Settings and Level Selector destinations
 
 ## Project Architecture
 
@@ -73,8 +104,21 @@ Main source files:
 - src/LevelRegistry.luau
 - src/Progression.luau
 - src/Presentation.luau manages local effects, tweens, audio cues and presentation preferences
-- src/CameraProfile.luau shares authored orbit endpoints and projection math between client and server
+- src/CameraProfile.luau shares authored orbit, following targets, and projection math between client and server
 - src/PuzzleRules.luau compiles and validates illusion chamber geometry on the server
+- src/MovementGuard.luau tracks server-observed movement and crossing evidence
+- src/GravityController.luau owns character-scoped gravity, surface contact and movement on the server
+- src/GravityAnimation.luau selects gravity locomotion states on the server
+- src/GravityAnimation.client.luau plays the avatar's existing clips while gravity physics is active and restores Animate on exit
+- src/GravityShift.luau defines discrete orientation frames shared by input and camera logic
+- src/GravityOrientation.luau enumerates the 24 signed-axis frames and world-axis quarter-turns
+- src/GravityNavigator.luau projects the current frame and authorized destinations inside the existing gravity HUD
+- src/InputTrace.luau records bounded client and server timing samples in opt-in Studio sessions
+- src/RewardRules.luau, src/PuzzleHints.luau, src/ReceiptJournal.luau and src/LiveOperations.luau drive reward transactions
+- src/ProductRegistry.luau contains server-only purchase IDs and the owner allowlist
+- src/OperationsUI.luau builds Daily Rewards, Shop, skip and hint confirmation, and Creator panels
+- src/Interface.luau supplies the HUD icons and noninteractive full-screen modal scrim
+- src/CoilTools.luau reconciles server-issued Tools with entitlement state and the native Backpack
 
 Rojo configuration:
 
@@ -82,13 +126,24 @@ Rojo configuration:
 
 Other level geometry is stored inside Roblox Studio.
 
-Do not overwrite Studio-only level geometry. Use `INSTALL_LEVELS_V05.luau` in Edit mode to install missing Levels 5 and 6 in a copy of the existing place.
+Do not overwrite Studio-only level geometry. In a local copy, sync Phase 2A with Rojo and run `INSTALL_LEVELS_PHASE2A.luau` in Edit mode. It validates the new Stage1 and Stage2 before moving the originals into `ServerStorage.ParallaxBeforePhase2A`. Install the matching code and geometry together. Run `tests/EarlyOptics.studio.luau` against the installed models.
+To apply Phase 2B, first save a separate backup of the place. Sync the matching registry and run `INSTALL_LEVELS_PHASE2B.luau` in Edit mode once per stage, setting `INSTALL_LEVEL` to 5, 6, 7 and 8 in order. The installer validates each replacement before swapping it into `ServerStorage.ParallaxStages`. Run `tests/ChapterOptics.studio.luau` after installation. Roll back source and templates together.
+For Phase 3, save an external backup and apply `INSTALL_PHASE3_ATMOSPHERE.luau` followed by `INSTALL_PHASE3_MATERIALS.luau` in Edit mode on the local Phase 2B place. Sync the matching source. Keep `Workspace.ParallaxHorizon` silhouette parts anchored and excluded from collision, touch, query, and shadow casting. Keep effective physical properties when swapping materials on collision surfaces.
+Use `INSTALL_LEVELS_V05.luau` in Edit mode to install missing Levels 5 and 6 in a copy of the existing place.
 Use `INSTALL_LEVELS_V06.luau` through Studio MCP in Edit mode for missing Levels 7–8 and the additive portal trim and color grade. Existing stage models are preserved.
-Use `INSTALL_LEVELS_V07.luau` through Studio MCP in Edit mode for missing Levels 9–12. Its architectural kit keeps decorative parts separate from traversable geometry. Keep observation zones on safe ground and avoid signs that name the solution view.
-For a DataStore-free Studio session, set the numeric `ServerStorage.ParallaxTestStage` attribute before Play and remove it afterward. Published servers ignore it.
+Use `INSTALL_LEVELS_V07.luau` through Studio MCP in Edit mode for missing Levels 9–12 and the additive Tower linkage. Use `REFINE_PERSPECTIVE.luau` after syncing Rojo to add the seam tracks, arch sightline cues, and painted reflection guides to the existing Levels 4, 10, and 12. Keep decorative parts separate from traversable geometry. Keep observation zones on safe ground and avoid signs that name the solution view.
+Use `INSTALL_LEVELS_V10.luau` through Studio MCP in Edit mode for missing Levels 13–16 and the additive gravity surfaces. Verify the isolated gravity prototype when changing its physics. Inlays can mark useful places to shift.
+Unpublished Studio copies start with a fresh in-memory profile each Play session. To seed a level for replay testing, set the numeric `ServerStorage.ParallaxTestStage` attribute before Play. Set `Workspace.ParallaxTraceInput` to true before Play to collect input timing. Remove fixture and trace attributes before saving. Published servers ignore them. Test paid transactions with the in-memory receipt suite and a separate published test experience.
 
 Register future levels in ascending ID order and keep published IDs stable. The server validates templates and owns access decisions. Level selection is session-only.
+Keep `leaderstats.Level` tied to the server's active chamber. The saved unlock and completion maps remain independent of replays, Watch, and Drive.
 Illusion solutions and dial state are per attempt and per player. Only a successful server check enables the private route. Control Sync may show the controlled player's puzzle to the helper without granting the helper a solve.
+Keep the rendered optical camera at the authored ray origin while it pans toward the avatar. The server validates the authored orbit endpoint for the authorized view.
+Keep Lighting shared across rooms. `Presentation:applyQuality()` enables dynamic clouds locally on High. Reuse `Presentation:celebrate()` for server-confirmed completion feedback and keep the 1.5-second auto-advance. The completion cue accepts an approved, working asset through the existing sound configuration.
+Perspective-dependent traversal exists only while its required viewpoint or alignment condition remains valid. Discovering a viewpoint must never permanently activate a bridge.
+Gravity Shift is per character and server-authoritative. Keep Workspace.Gravity at its authored value. Authorize discrete quarter-turns through the level's rotation plane, cooldown, and airborne limit. Apply geometry checks to route and goal evidence. Reset gravity on respawn and level changes.
+Validate Navigator shift requests against the server frame and ticket of the authorized avatar. Rotate the ticket after accepted shifts, respawn, level entry, and Drive handoffs. Keep the authored traversal and goal evidence independent of the navigation heading. Run [the orientation suite](tests/GravityOrientation.studio.luau) with the installed Rojo modules before enabling a new stage's Navigator.
+For multi-axis rooms, require observed support on each configured course in order. Use the authored face normal and a separate course volume. Keep trim out of support queries and keep shift authorization independent of position. Test the installed templates with [the route geometry suite](tests/GravityRoutes.studio.luau).
 
 ## Development Rules
 
@@ -115,6 +170,17 @@ Illusion solutions and dial state are per attempt and per player. Only a success
 - Synchronize using Rojo.
 - Verify behavior in Roblox Studio.
 - Commit only after successful testing.
+
+## Native UI and Safe Areas
+
+- Rojo sets `StarterGui.ScreenOrientation` to `LandscapeSensor`. Verify both landscape directions on physical phones and tablets.
+
+- Use a dedicated `TopbarSafeInsets` ScreenGui for Daily, Shop, Sync, Level, Settings, Hint and Skip. Size the row from its safe area's `AbsoluteSize` and use `GuiService.TopbarInset` to center the level group. Put the Gleams counter below the native bar and reserve clearance for the player list when the safe area can fit both.
+- Keep the vertical Q/POV/E cluster at mid-right and contextual hint text and centered dialogs in `CoreUISafeInsets`. Reserve space above mobile jump and use compact shortcut icons or scrollable overflow when needed.
+- Keep the full-screen visual scrim in a separate, lower-order `ScreenInsets.None` ScreenGui with passive content. Keep one custom dialog open at a time and hide the gameplay HUD while it is open.
+- Leave native CoreGui and chat settings alone. Use anchored groups and scrollable dialog content. Support gamepad selection and Back.
+- Verify resize, chat focus, Backpack, Roblox menu, touch controls, and Control Sync in Studio after changing HUD layout.
+- Advance the character owner after a server-validated clear and a short celebration. Use registered successors and existing level entry, cancel a pending advance on manual entry, and end Drive before changing chambers. Only show the release completion dialog when there is no successor.
 
 ## Current Priority
 

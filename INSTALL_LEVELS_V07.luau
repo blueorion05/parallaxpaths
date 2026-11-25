@@ -220,6 +220,63 @@ local function dialTower(room)
     inlay(decor, "SightB", b, Vector3.new(0.6, 0.5, 0.55), cyan)
 end
 
+local function refineDialTower(room)
+    local rotor = room:FindFirstChild("DialRotor")
+    local dial = room:FindFirstChild("TowerDial")
+    local routeFolder = room:FindFirstChild("PuzzleRoute")
+    local approach = routeFolder and routeFolder:FindFirstChild("Route1")
+    local nextStep = routeFolder and routeFolder:FindFirstChild("Route2")
+    local decor = room:FindFirstChild("Decor")
+    if not (rotor and rotor:IsA("Model") and rotor.PrimaryPart and dial and dial:IsA("BasePart")
+        and approach and approach:IsA("BasePart") and nextStep and nextStep:IsA("BasePart") and decor) then
+        return "Skipped tower linkage; missing its authored parts"
+    end
+    if rotor:FindFirstChild("BridgeYoke") or decor:FindFirstChild("BridgeControls") then
+        return "Preserved tower linkage"
+    end
+
+    local forward = nextStep.Position - approach.Position
+    forward = Vector3.new(forward.X, 0, forward.Z)
+    if forward.Magnitude < 0.01 then return "Skipped tower linkage; missing its bridge direction" end
+    forward = forward.Unit
+    local across = forward:Cross(Vector3.yAxis)
+    local up = Vector3.yAxis
+    local pivot = rotor:GetPivot()
+    local quarterTurn = pivot * CFrame.Angles(0, math.pi / 2, 0)
+    local mouth = approach.Position - forward * (approach.Size.X / 2) + up * (approach.Size.Y / 2)
+    local bearing = Vector3.new(pivot.Position.X, mouth.Y + 0.22, pivot.Position.Z)
+    local yoke = Instance.new("Model")
+    yoke.Name = "BridgeYoke"
+    local controls = Instance.new("Model")
+    controls.Name = "BridgeControls"
+    local function beam(parent, name, a, b, width, height, color, material, moving)
+        local pose = CFrame.lookAt(a:Lerp(b, 0.5), b)
+        if moving then pose = pivot * quarterTurn:ToObjectSpace(pose) end
+        block(parent, name, Vector3.new(width, height, (b - a).Magnitude), pose, color, false, material)
+    end
+
+    for _, side in { -1, 1 } do
+        local edge = across * (approach.Size.Z / 2 + 0.25) * side
+        local receiver = mouth + edge - forward * 0.1 + up * 0.26
+        local elbow = receiver - forward * 5.5
+        beam(yoke, "BronzeLinkage", bearing, elbow, 0.52, 0.28, amber, Enum.Material.Metal, true)
+        beam(yoke, "GuideArm", elbow, receiver, 0.56, 0.36, slate, Enum.Material.Metal, true)
+        beam(yoke, "GuideInlay", elbow + up * 0.2, receiver + up * 0.2, 0.22, 0.06, cyan, Enum.Material.Neon, true)
+        local socket = mouth + edge - forward * 0.95 + up * 0.05
+        block(controls, "BridgeReceiver", Vector3.new(0.95, 0.12, 1.9),
+            CFrame.lookAt(socket, socket + forward), amber, false, Enum.Material.Metal)
+    end
+
+    local controlPoint = Vector3.new(dial.Position.X, mouth.Y + 0.055, dial.Position.Z)
+    local towerPoint = Vector3.new(bearing.X, controlPoint.Y, bearing.Z)
+    if (towerPoint - controlPoint).Magnitude > 0.01 then
+        beam(controls, "DialConduit", controlPoint, towerPoint, 0.29, 0.1, amber, Enum.Material.Metal)
+    end
+    controls.Parent = decor
+    yoke.Parent = rotor
+    return "Refined Stage11 tower linkage"
+end
+
 local function line(parent, name, a, b, width, color)
     return block(parent, name, Vector3.new(width, width, (b - a).Magnitude),
         CFrame.lookAt(a:Lerp(b, 0.5), b), color, false, Enum.Material.Neon)
@@ -292,5 +349,6 @@ local function install(id, build)
     return "Installed " .. name
 end
 
-return table.concat({ install(9, staircase), install(10, courtyard),
-    install(11, dialTower), install(12, garden) }, ", ")
+local results = { install(9, staircase), install(10, courtyard), install(11, dialTower), install(12, garden) }
+table.insert(results, refineDialTower(stages.Stage11))
+return table.concat(results, ", ")

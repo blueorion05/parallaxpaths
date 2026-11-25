@@ -1,0 +1,33 @@
+{
+  "name": "ParallaxAuthorityLab",
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": {
+      "$className": "Workspace",
+      "$properties": {
+        "AuthorityMode": "Server",
+        "StreamingEnabled": true
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "AuthorityLab": { "$path": "AuthorityLab.server.luau" },
+      "GravityController": { "$path": "../../src/GravityController.luau" },
+      "GravityAnimation": { "$path": "../../src/GravityAnimation.luau" },
+      "AuthorityAnimation": { "$path": "AuthorityAnimation.luau" }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "AuthoritySimulation": { "$path": "AuthoritySimulation.luau" },
+      "ParallaxGravityShift": { "$path": "../../src/GravityShift.luau" },
+      "ParallaxInputTrace": { "$path": "../../src/InputTrace.luau" }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "AuthorityLabClient": { "$path": "AuthorityLab.client.luau" }
+      }
+    }
+  }
+}

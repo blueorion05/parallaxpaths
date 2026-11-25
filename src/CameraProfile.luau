@@ -14,7 +14,33 @@ function CameraProfile.endpoint(level, focus, view)
 end
 
 function CameraProfile.fov(level, aspect)
-    return level.fov + (level.portraitFovBoost or 0) * math.clamp((1 - aspect) / 0.5, 0, 1)
+    return level.fov + (level.portraitFovBoost or 24) * math.clamp((1 - aspect) / 0.5, 0, 1)
+end
+
+CameraProfile.watch = { radius = 21, height = 13, fov = 50, camera = { weight = 1, offset = Vector3.new(0, 1, 0) } }
+
+function CameraProfile.followTarget(level, focus, position, frame, lockOrigin)
+    if not position then return focus end
+    local config = level.camera or {}
+    local weight = config.weight or (lockOrigin and 0.36 or level.gravity and 0.55 or 0.65)
+    local offset = frame:VectorToWorldSpace(config.offset or Vector3.zero)
+    local delta = (position + offset - focus) * weight
+    if lockOrigin then
+        local limit = config.panLimit or 12
+        -- Keep both ends of the illusion on screen without hard stops in the pan.
+        delta *= limit / (limit + delta.Magnitude)
+    end
+    return focus + delta
+end
+
+function CameraProfile.followPose(level, focus, aim, angle, frame, lockOrigin)
+    if lockOrigin then
+        return CFrame.lookAt(CameraProfile.atAngle(level, focus, angle).Position, aim, Vector3.yAxis)
+    end
+    local config = level.camera or {}
+    local radius = config.radius or level.radius
+    local arm = Vector3.new(math.cos(angle) * radius, config.height or level.height, math.sin(angle) * radius)
+    return CFrame.lookAt(aim + frame:VectorToWorldSpace(arm), aim, frame.UpVector)
 end
 
 -- Measure both axes in vertical half-screen units. This makes the tolerance independent

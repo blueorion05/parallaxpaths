@@ -3,6 +3,13 @@
   "tree": {
     "$className": "DataModel",
     "$ignoreUnknownInstances": true,
+    "StarterGui": {
+      "$className": "StarterGui",
+      "$ignoreUnknownInstances": true,
+      "$properties": {
+        "ScreenOrientation": "LandscapeSensor"
+      }
+    },
     "ServerScriptService": {
       "$className": "ServerScriptService",
       "$ignoreUnknownInstances": true,
@@ -14,6 +21,33 @@
       },
       "ParallaxPuzzleRules": {
         "$path": "src/PuzzleRules.luau"
+      },
+      "ParallaxMovementGuard": {
+        "$path": "src/MovementGuard.luau"
+      },
+      "ParallaxGravityController": {
+        "$path": "src/GravityController.luau"
+      },
+      "ParallaxGravityAnimation": {
+        "$path": "src/GravityAnimation.luau"
+      },
+      "ParallaxProductRegistry": {
+        "$path": "src/ProductRegistry.luau"
+      },
+      "ParallaxRewardRules": {
+        "$path": "src/RewardRules.luau"
+      },
+      "ParallaxReceiptJournal": {
+        "$path": "src/ReceiptJournal.luau"
+      },
+      "ParallaxPuzzleHints": {
+        "$path": "src/PuzzleHints.luau"
+      },
+      "ParallaxLiveOperations": {
+        "$path": "src/LiveOperations.luau"
+      },
+      "ParallaxCoilTools": {
+        "$path": "src/CoilTools.luau"
       }
     },
     "StarterPlayer": {
@@ -24,6 +58,9 @@
         "$ignoreUnknownInstances": true,
         "ParallaxClient": {
           "$path": "src/ClientMain.client.luau"
+        },
+        "ParallaxGravityAnimationClient": {
+          "$path": "src/GravityAnimation.client.luau"
         }
       }
     },
@@ -38,6 +75,24 @@
       },
       "ParallaxCameraProfile": {
         "$path": "src/CameraProfile.luau"
+      },
+      "ParallaxGravityShift": {
+        "$path": "src/GravityShift.luau"
+      },
+      "ParallaxGravityOrientation": {
+        "$path": "src/GravityOrientation.luau"
+      },
+      "ParallaxGravityNavigator": {
+        "$path": "src/GravityNavigator.luau"
+      },
+      "ParallaxInputTrace": {
+        "$path": "src/InputTrace.luau"
+      },
+      "ParallaxInterface": {
+        "$path": "src/Interface.luau"
+      },
+      "ParallaxOperationsUI": {
+        "$path": "src/OperationsUI.luau"
       }
     }
   }

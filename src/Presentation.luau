@@ -9,7 +9,7 @@ Presentation.__index = Presentation
 -- Add approved, experience-accessible rbxassetid:// values here. Empty cues are silent.
 local soundIds = {
     Rotate = "", Align = "", Bridge = "", Complete = "", Button = "",
-    Enter = "", Invite = "", Accept = "",
+    Enter = "", Invite = "", Accept = "", Tower = "rbxasset://sounds/action_jump_land.mp3",
 }
 
 function Presentation.new(gui)
@@ -40,6 +40,7 @@ function Presentation.new(gui)
     outlines.Parent = workspace
     self.outlines = outlines
     gui.Destroying:Once(function()
+        self:clearCelebration()
         group:Destroy()
         outlines:Destroy()
         for _, rotor in self.rotors do rotor.angle:Destroy() end
@@ -113,6 +114,7 @@ function Presentation:glow(part, color, duration, hint)
         self:animate(outline, duration, { FillTransparency = 1, OutlineTransparency = 1 })
     end
     Debris:AddItem(outline, duration + 0.1)
+    return outline
 end
 
 function Presentation:clearHintOutlines()
@@ -120,7 +122,7 @@ function Presentation:clearHintOutlines()
     table.clear(self.hintOutlines)
 end
 
-function Presentation:turnRotor(model, degrees)
+function Presentation:turnRotor(model, degrees, duration)
     local state = self.rotors[model]
     if not state and degrees == 0 then return end
     if not state then
@@ -140,33 +142,74 @@ function Presentation:turnRotor(model, degrees)
     end
     if state.target == degrees and not self.reduceMotion then return end
     state.target = degrees
-    self:animate(state.angle, 0.42, { Value = degrees })
+    self:animate(state.angle, duration, { Value = degrees })
 end
 
-function Presentation:celebrate(goal, color)
-    if not goal then return end
-    self:glow(goal, color, 0.75)
-    if self.reduceMotion or self.quality ~= 3 then return end
-    local attachment = Instance.new("Attachment")
-    attachment.Position = Vector3.new(0, 0.7, 0)
-    attachment.Parent = goal
+local function burst(attachment, color, count, speed, size, light, spread)
     local sparks = Instance.new("ParticleEmitter")
+    sparks.Name = "Sparks"
     sparks.Rate = 0
-    sparks.Color = ColorSequence.new(color)
-    sparks.LightEmission = 0.65
-    sparks.Lifetime = NumberRange.new(0.35, 0.65)
-    sparks.Speed = NumberRange.new(5, 10)
-    sparks.SpreadAngle = Vector2.new(60, 60)
+    sparks.Color = color
+    sparks.LightEmission, sparks.LightInfluence = light, 0.28
+    sparks.Lifetime = NumberRange.new(0.28, 0.56)
+    sparks.Speed = speed
+    sparks.Drag = 3.2
+    sparks.SpreadAngle = Vector2.new(spread, spread)
     sparks.Size = NumberSequence.new({
-        NumberSequenceKeypoint.new(0, 0.55), NumberSequenceKeypoint.new(1, 0),
+        NumberSequenceKeypoint.new(0, size), NumberSequenceKeypoint.new(1, 0.09),
+    })
+    sparks.Transparency = NumberSequence.new({
+        NumberSequenceKeypoint.new(0, 0.12), NumberSequenceKeypoint.new(0.55, 0.27),
+        NumberSequenceKeypoint.new(1, 1),
     })
     sparks.Parent = attachment
-    sparks:Emit(18)
-    Debris:AddItem(attachment, 0.9)
+    sparks:Emit(count)
+end
+
+function Presentation:clearCelebration()
+    if self.goalCelebration then
+        self.goalCelebration:Destroy()
+        self.goalCelebration = nil
+    end
+end
+
+function Presentation:celebrate(goal, color, confirmed)
+    if not goal then return end
+    local still = self.reduceMotion or self.quality == 1
+    if not confirmed and self.quality < 3 then
+        self:glow(goal, color, 0.75)
+        return
+    end
+    if confirmed and self.goalCelebration and self.goalCelebration.Parent then return end
+
+    local attachment = Instance.new("Attachment")
+    attachment.Name = confirmed and "GoalCelebration" or "ParallaxCelebration"
+    attachment.Position = Vector3.new(0, goal.Size.Y / 2 + 0.18, 0)
+    attachment.Parent = goal
+    local halo = Instance.new("Highlight")
+    halo.Name = "GoalAccent"
+    halo.Adornee = goal
+    halo.DepthMode = Enum.HighlightDepthMode.Occluded
+    halo.FillColor, halo.OutlineColor = color, color
+    halo.FillTransparency, halo.OutlineTransparency = 0.92, 0.22
+    halo.Parent = attachment
+    if confirmed then self.goalCelebration = attachment end
+    if not still then
+        self:animate(halo, 0.7, { FillTransparency = 1, OutlineTransparency = 1 })
+        burst(attachment, ColorSequence.new(color, Color3.fromRGB(252, 237, 190)),
+            self.quality == 3 and 13 or 8, NumberRange.new(4, 8), 0.38, 0.24, 57)
+        if self.quality == 3 then
+            burst(attachment, ColorSequence.new(Color3.fromRGB(221, 199, 158), color),
+                6, NumberRange.new(2, 5), 0.24, 0.03, 73)
+        end
+    end
+    Debris:AddItem(attachment, 0.95)
 end
 
 function Presentation:applyQuality()
     local lighting = game:GetService("Lighting")
+    local clouds = workspace.Terrain:FindFirstChild("ParallaxClouds")
+    if clouds then clouds.Enabled = self.quality == 3 end
     local bloom = lighting:FindFirstChildOfClass("BloomEffect")
     if bloom then bloom.Enabled = self.quality >= 2 end
     local grade = lighting:FindFirstChild("ParallaxColor")
@@ -192,6 +235,7 @@ function Presentation:bindRespawn()
     end
     local player = Players.LocalPlayer
     local connection = player.CharacterAdded:Connect(function(character)
+        self:clearCelebration()
         self:wash(Color3.fromRGB(13, 23, 44), 0.62, 0.26)
         bind(character)
     end)

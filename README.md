@@ -1,6 +1,6 @@
 # PARALLAX PATHS — The Impossible Obby
 
-**Working on v0.7?** Follow the [level guide and Studio checklist](LEVELS.md) to bring an existing place up to twelve stages. The prototype instructions below describe the historical v0.1 starter.
+**Working on v1.1 Phase 1?** See [Gravity Shift](GRAVITY_SHIFT.md) for input changes, local timing and verification, the [level guide](LEVELS.md) for the 16-level catalogue, and the [operations runbook](LIVE_OPERATIONS.md) for playtest fixtures and rewards. The prototype instructions below describe the historical v0.1 starter.
 
 A **Roblox Studio vertical-slice prototype** for a perspective-based puzzle obby. This starter includes working gameplay, not a finished commercial experience.
 
