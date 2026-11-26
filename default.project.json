@@ -15,6 +15,14 @@
         "ScreenOrientation": "LandscapeSensor"
       }
     },
+    "ServerStorage": {
+      "$className": "ServerStorage",
+      "$ignoreUnknownInstances": true,
+      "ParallaxLevelBuilders": {
+        "$className": "Folder",
+        "FirstAlignment": { "$path": "src/levels/FirstAlignment.luau" }
+      }
+    },
     "ServerScriptService": {
       "$className": "ServerScriptService",
       "$ignoreUnknownInstances": true,

@@ -576,6 +576,7 @@ local function resetPuzzle(data)
     data.routeActive, data.routeObserved, data.dialTurned, data.lastDial = nil, nil, nil, nil
     data.dialMoving = nil
     data.routeCrossed, data.crossedBridges = nil, nil
+    data.opticalCrossing = nil
 end
 
 local function verifyMovement(player, data, stage, root)
@@ -729,7 +730,7 @@ local function completeLevel(player, id)
     local alive, _, root = isAlive(player)
     if not alive or not verifyMovement(player, data, stage, root)
         or not PuzzleRules.near(stage.room.GoalPad, root.Position, Vector3.new(3, 7, 3))
-        or not MovementGuard.crossed(data, stage) then return end
+        or not MovementGuard.crossed(data, stage) or not MovementGuard.goalSupported(data, stage, root) then return end
     if stage.gravity then
         local gravity = stage.gravity
         local matchesGoal = gravity.goalUp and GravityShift.up(data.gravityFrame) == gravity.goalUp

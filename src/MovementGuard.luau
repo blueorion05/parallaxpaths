@@ -1,5 +1,43 @@
 local Guard = {}
 
+local function inZone(zone, position)
+    local p = zone.CFrame:PointToObjectSpace(position)
+    local h = zone.Size / 2
+    return math.abs(p.X) <= h.X and math.abs(p.Y) <= h.Y and math.abs(p.Z) <= h.Z
+end
+
+-- Optional content evidence. Sphere/gravity authorization remains universal.
+function Guard.recordCrossing(data, stage, root, now)
+    local config = stage.level and stage.level.crossing
+    if not config then return end
+    local s, support = data.continuous, data.gravitySupport
+    if not s or s.hold or data.isDriver or not data.routeActive then data.opticalCrossing = nil; return end
+    local state = data.opticalCrossing
+    if state and state.complete then return end
+    local top = support and support.CFrame:PointToObjectSpace(root.Position)
+    local controller = data.gravityController
+    local onDeck = support and stage.bridgeParts[support] and top.Y > support.Size.Y/2
+        and top.Y < support.Size.Y/2+7 and controller and controller.up:Dot(Vector3.yAxis)>0.65
+        and math.abs(top.X) <= support.Size.X/2 and math.abs(top.Z) <= support.Size.Z/2
+        and support.CFrame.UpVector:Dot(Vector3.yAxis)>0.999
+    if not onDeck then data.opticalCrossing = nil; return end
+    if not state and inZone(stage.room[config.entry], root.Position) then
+        state = { started = now }
+        data.opticalCrossing = state
+    end
+    if state and now-state.started >= 0.25 and inZone(stage.room[config.exit], root.Position) then state.complete = true end
+end
+
+function Guard.goalSupported(data, stage, root)
+    local config = stage.level and stage.level.crossing
+    if not config then return true end
+    local support = stage.room[config.goalSurface]
+    local p = support.CFrame:PointToObjectSpace(root.Position)
+    return data.gravitySupport == support and p.Y > support.Size.Y/2 and p.Y < support.Size.Y/2+7
+        and math.abs(p.X) <= support.Size.X/2 and math.abs(p.Z) <= support.Size.Z/2
+        and data.gravityController.up:Dot(Vector3.yAxis)>0.65
+end
+
 local function standingOn(stage, root, group)
     local params = stage.supportQueries[group]
     if not params then
@@ -36,6 +74,7 @@ local function checkGravity(data, stage, root, motion, now)
     end
     local support = data.gravitySupport
     if data.continuous and data.continuous.physics then
+        Guard.recordCrossing(data, stage, root, now)
         if support and not data.continuous.hold and stage.bridgeParts[support] then
             local index=support:GetAttribute("ContinuousRoute")
             if index and data.continuous.active[index] then
@@ -110,6 +149,7 @@ function Guard.check(data, stage, root, group)
 end
 
 function Guard.crossed(data, stage)
+    if stage.level and stage.level.crossing and not (data.opticalCrossing and data.opticalCrossing.complete) then return false end
     if stage.puzzle and not stage.continuousRoutes then return data.routeActive == true and data.routeCrossed == true end
     if stage.puzzle and data.routeActive~=true then return false end
     for part in stage.bridgeParts do

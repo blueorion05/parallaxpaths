@@ -673,6 +673,19 @@ local function updateHint()
     local tutorial = touch and level.touchTutorial or level.tutorial
     local freeHint = level.hintSteps and level.hintSteps[hintTier] or tutorial or level.hint
     hint.Text = paidHintText or (seamCrossed and "Across the seam! Reach the golden goal." or freeHint)
+    if level.progressiveTutorial then
+        local s = gravity.continuous
+        if s and gravity.tutorialEpoch ~= s.epoch then
+            gravity.tutorialEpoch, gravity.tutorialTurned = s.epoch, false
+        end
+        if s and math.abs(s.frame.LookVector.X) > 0.06 then gravity.tutorialTurned = true end
+        hintCard.Visible = presentation.hints and not puzzleFinished and s ~= nil and not watchingId and role ~= "Owner" and role ~= "Driver"
+        hint.Text = s and s.active[1] and "Walk to the portal."
+            or gravity.tutorialTurned and "Align the paths." or "Drag the blue sphere sideways."
+        if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad and not gravity.tutorialTurned then
+            hint.Text = "Rotate the blue sphere sideways."
+        end
+    end
     local cost = ops.state.stage == currentStage and ops.state.hintCost
     hintButton:SetAttribute("Tooltip", paid and cost and ("Hint: " .. cost .. " tickets") or "Hint")
 end
@@ -1262,6 +1275,7 @@ remoteFolder:WaitForChild("SphereState").OnClientEvent:Connect(function(snapshot
     gravity.continuous=snapshot
     gravity.continuousSphere:sync(snapshot)
     if snapshot.seamError~=nil then seamLinked=snapshot.seamError<=0.8 end
+    if levelsById[currentStage].progressiveTutorial then updateHint() end
 end)
 
 player.CharacterRemoving:Connect(function() gravity.sphere:reset();ContinuousHold:clear() end)
@@ -1500,6 +1514,7 @@ stateRemote.OnClientEvent:Connect(function(data)
         end
     end
     local level = levelsById[currentStage]
+    if firstState or changed or data.entered then presentation:applyEnvironment(level.environment) end
     if level.tutorial and presentation.hints and (firstState or changed or data.entered) and not puzzleFinished then
         displayHint()
     end
@@ -1643,7 +1658,11 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
         cameraRig.camera,cameraRig.root,cameraRig.aim=camera,root,aim
         local held=not watchingId and subject==player and gravity.continuousSphere.start~=nil
         local proposedDown=snapshot.physical and -frame.UpVector or -Vector3.yAxis
-        pose=ContinuousHold:cameraPose(character,pose,held,proposedDown,dt)
+        -- Optical previews and server validation must use the same rays during a
+        -- hold. The upright avatar proxy still uses this unmodified camera.
+        if not (level.camera and level.camera.lockOrigin) then
+            pose=ContinuousHold:cameraPose(character,pose,held,proposedDown,dt)
+        end
         camera.CFrame,camera.Focus=pose,CFrame.new(aim)
         camera.FieldOfView=level.fov
         ContinuousHold:update(character,camera,held,proposedDown,dt)

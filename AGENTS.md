@@ -2,7 +2,18 @@
 # Parallax Paths — Development Instructions
 
 
-## Active development direction — PP-MECH-004R-CLOUD, 26 November 2026
+## Active development direction — PP-LV01-BUILD-001, 26 November 2026
+
+The user authorized redesigned Level 1 — First Alignment in the main cloud-backed
+development place. This supersedes the previous zero-content/no-level-design
+restriction for Level 1 only. Use the prompt and supplied Celestial Ruins artwork
+as the confirmed design reference. See FIRST_ALIGNMENT.md for geometry, installation,
+verified results and pending device/multiplayer tests. Only ID 1 is registered;
+historical IDs 2–16 and their save records remain reserved. Do not publish.
+Keep the production continuous sphere, physical gravity, optical evaluator and
+private traversal systems. Do not restore legacy levels or enable prototypes.
+
+## Previous mechanics milestone — PP-MECH-004R-CLOUD, 26 November 2026
 
 The user's authorized clean-slate migration supersedes the historical catalogue
 freeze and local-only workflow below. Main place 127176765363804, universe
@@ -213,8 +224,9 @@ For multi-axis rooms, require observed support on each configured course in orde
 
 ## Current Priority
 
-Develop the zero-content production runtime in the main cloud-backed place.
-Cloud version 136 contains the verified migration. Do not publish or design levels.
+Develop and verify First Alignment in the main cloud-backed place. Cloud version
+136 is the verified pre-level migration recovery point. Do not publish or add
+other levels without a new user request. See FIRST_ALIGNMENT.md.
 
 Do not implement mandatory co-op puzzles or party-based
 progression.

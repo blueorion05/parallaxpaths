@@ -40,12 +40,34 @@ function Presentation.new(gui)
     outlines.Parent = workspace
     self.outlines = outlines
     gui.Destroying:Once(function()
+        if self.environmentBaseline then self:applyEnvironment(nil) end
         self:clearCelebration()
         group:Destroy()
         outlines:Destroy()
         for _, rotor in self.rotors do rotor.angle:Destroy() end
     end)
     return self
+end
+
+-- Per-player content lighting; restore the authored baseline on other content.
+function Presentation:applyEnvironment(profile)
+    local lighting = game:GetService("Lighting")
+    local atmosphere = lighting:FindFirstChildOfClass("Atmosphere")
+    local sky = lighting:FindFirstChildOfClass("Sky")
+    if not self.environmentBaseline then
+        self.environmentBaseline = { clock = lighting.ClockTime, ambient = lighting.Ambient,
+            atmosphere = atmosphere, density = atmosphere and atmosphere.Density,
+            sky = sky, bodies = sky and sky.CelestialBodiesShown }
+    end
+    local original = self.environmentBaseline
+    lighting.ClockTime = profile and profile.clock or original.clock
+    lighting.Ambient = profile and profile.ambient or original.ambient
+    if original.atmosphere and original.atmosphere.Parent then
+        original.atmosphere.Density = profile and profile.density or original.density
+    end
+    if original.sky and original.sky.Parent then
+        original.sky.CelestialBodiesShown = if profile then false else original.bodies
+    end
 end
 
 function Presentation:animate(instance, duration, properties)

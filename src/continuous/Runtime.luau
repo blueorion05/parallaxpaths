@@ -256,6 +256,7 @@ function Runtime.step(data,stage,root,now)
     if stage.puzzle then
         data.routeActive=s.active[1]==true
         if data.routeActive then data.routeObserved=true end
+        if not data.routeActive and stage.level.crossing then data.opticalCrossing=nil end
     end
     root:SetAttribute("ParallaxContinuousFrame",s.protocol.frame)
     return oldMask~=s.mask or oldRoute~=data.routeActive
