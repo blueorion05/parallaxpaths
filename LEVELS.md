@@ -1,5 +1,15 @@
 # Parallax Paths levels
 
+## Active development direction — 26 November 2026
+
+Level work and catalogue migration are frozen. Preserve all 16 levels and the
+Levels 1–12 continuous integration at `3d3961d`. Develop the core engine in the
+local `ParallaxContinuousRuntime.rbxl` using the reusable
+[Mechanics Playground](MECHANICS_PLAYGROUND.md). Do not modify or publish the
+cloud-backed experience. This direction supersedes historical rollout and
+new-place instructions below. Next priority: arbitrary-angle suspension and recovery.
+
+
 ## Phase 6 sphere verification
 
 The main development place reopened at version 123 with all 24 Rojo-managed scripts matching the repository and all 16 stage templates present. The pre-Phase-6 backup is `ParallaxPaths-main-v117-before-sphere.rbxl` in Documents. Git tag `phase6-before-sphere` preserves source checkpoint `76900c0`.

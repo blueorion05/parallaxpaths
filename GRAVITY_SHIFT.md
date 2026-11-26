@@ -1,5 +1,15 @@
 # Gravity Shift
 
+## Active development direction — 26 November 2026
+
+Level work and catalogue migration are frozen. Preserve all 16 levels and the
+Levels 1–12 continuous integration at `3d3961d`. Develop the core engine in the
+local `ParallaxContinuousRuntime.rbxl` using the reusable
+[Mechanics Playground](MECHANICS_PLAYGROUND.md). Do not modify or publish the
+cloud-backed experience. This direction supersedes historical rollout and
+new-place instructions below. Next priority: arbitrary-angle suspension and recovery.
+
+
 Gravity Shift runs in Levels 13–16. Turn around fixed world axes to walk on the room's walls, floor or ceiling. Hold the center of the mid-right sphere to see available roll directions. Drag along a guide to preview the destination, then release to commit. The camera follows the active avatar within the authored chamber framing, and WASD follows the orbit in the new walking plane. Reduce Motion applies the destination orientation immediately.
 
 ## Gravity Navigator

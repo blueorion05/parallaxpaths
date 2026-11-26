@@ -1,5 +1,15 @@
 # PARALLAX PATHS — The Impossible Obby
 
+## Active development direction — 26 November 2026
+
+Level work and catalogue migration are frozen. Preserve all 16 levels and the
+Levels 1–12 continuous integration at `3d3961d`. Develop the core engine in the
+local `ParallaxContinuousRuntime.rbxl` using the reusable
+[Mechanics Playground](MECHANICS_PLAYGROUND.md). Do not modify or publish the
+cloud-backed experience. This direction supersedes historical rollout and
+new-place instructions below. Next priority: arbitrary-angle suspension and recovery.
+
+
 **Working on v1.1 Phase 1?** See [Gravity Shift](GRAVITY_SHIFT.md) for input changes, local timing and verification, the [level guide](LEVELS.md) for the 16-level catalogue, and the [operations runbook](LIVE_OPERATIONS.md) for playtest fixtures and rewards. The prototype instructions below describe the historical v0.1 starter.
 
 A **Roblox Studio vertical-slice prototype** for a perspective-based puzzle obby. This starter includes working gameplay, not a finished commercial experience.

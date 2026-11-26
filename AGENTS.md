@@ -1,6 +1,33 @@
 
 # Parallax Paths — Development Instructions
 
+
+## Active development direction — 26 November 2026
+
+Core engine work supersedes the historical level rollout instructions below.
+Freeze all level-specific development and catalogue migration, including continuous
+integration of Levels 13–16. Preserve all 16 templates and the completed Levels
+1–12 integration at `3d3961d`; do not undo, delete or redesign them.
+
+Use the existing repository and **`ParallaxContinuousRuntime.rbxl`** as the single
+canonical local development place. Never modify, save to or publish the main
+cloud-backed experience (place `127176765363804`, universe `10772215833`).
+Use [the Mechanics Playground workflow](MECHANICS_PLAYGROUND.md) and reuse the
+completed prototype/pilot systems. Historical installers and instructions to
+create milestone places or migrate the catalogue are inactive.
+
+Priorities: continuous sphere camera and arbitrary-angle gravity; smooth suspension
+and recovery; real-time geometric alignment and private dynamic bridge collision;
+obstruction transparency; independent multiplayer, consent-based Drive and Watch;
+default blue sphere and cosmetic support; desktop, touch, gamepad, performance and
+server security. Next: verify and refine arbitrary-angle suspension and recovery
+in the Playground, without changing level controllers or geometry.
+
+Use targeted tests first, focused diffs and Git checkpoints after successful tests.
+Reuse one verified full-place backup when needed; do not create a new `.rbxl` for
+each milestone. Keep reports concise and distinguish device/multiplayer tests
+actually performed from pending checks.
+
 ## Project
 
 Parallax Paths is a Roblox perspective-puzzle obby inspired by impossible geometry and optical illusions.
@@ -184,8 +211,8 @@ For multi-axis rooms, require observed support on each configured course in orde
 
 ## Current Priority
 
-Improve perspective puzzle mechanics, camera feel,
-level design, UI polish and optional friend assistance.
+Develop the core continuous-sphere gameplay engine in the Mechanics Playground.
+Level-specific work and catalogue migration are frozen.
 
 Do not implement mandatory co-op puzzles or party-based
 progression.

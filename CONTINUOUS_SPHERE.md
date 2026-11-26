@@ -1,5 +1,15 @@
 # Continuous sphere development report — 26 November 2026
 
+## Active development direction — 26 November 2026
+
+Level work and catalogue migration are frozen. Preserve all 16 levels and the
+Levels 1–12 continuous integration at `3d3961d`. Develop the core engine in the
+local `ParallaxContinuousRuntime.rbxl` using the reusable
+[Mechanics Playground](MECHANICS_PLAYGROUND.md). Do not modify or publish the
+cloud-backed experience. This direction supersedes historical rollout and
+new-place instructions below. Next priority: arbitrary-angle suspension and recovery.
+
+
 ## Status
 
 Levels 1–12 now use the continuous sphere in the actual game runtime and have
