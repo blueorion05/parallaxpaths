@@ -475,31 +475,6 @@ ops.onOpening = function()
     completionPanel.Visible = false
 end
 
--- Four mobile-only driving buttons while controlling another player's avatar.
-local touchDrive = frame(hud, "TouchDrive", UDim2.fromOffset(170, 126), UDim2.new(0, 12, 1, -193), P.navy, 0.18)
-rounded(touchDrive, 12)
-touchDrive.Visible = false
-local touchKeys = { W = false, A = false, S = false, D = false, Space = false }
-local function touchKey(text, name, position)
-    local b = button(touchDrive, name, text, UDim2.fromOffset(49, 35), position)
-    b.InputBegan:Connect(function(input)
-        if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
-            touchKeys[name] = true
-            if name == "Space" then gravity.requestJump() end
-        end
-    end)
-    b.InputEnded:Connect(function(input)
-        if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
-            touchKeys[name] = false
-        end
-    end)
-end
-touchKey("↑", "W", UDim2.fromOffset(57, 8))
-touchKey("←", "A", UDim2.fromOffset(5, 46))
-touchKey("↓", "S", UDim2.fromOffset(57, 46))
-touchKey("→", "D", UDim2.fromOffset(109, 46))
-touchKey("JUMP", "Space", UDim2.fromOffset(57, 85))
-
 local currentStage, currentView = if emptyContent then 0 else registry[1].id, 0
 local focus
 local cameraRig = { obstacles = RaycastParams.new() }
@@ -652,9 +627,30 @@ local function getControls()
     if controls then return controls end
     local playerScripts = player:FindFirstChild("PlayerScripts")
     local module = playerScripts and playerScripts:FindFirstChild("PlayerModule")
-    if not module then return nil end
-    local ok, result = pcall(function() return require(module):GetControls() end)
-    if ok then controls = result end
+    if module then
+        local ok, result = pcall(function() return require(module):GetControls() end)
+        if ok then controls = result end
+    else
+        -- Current Roblox player scripts expose a public enable flag and native
+        -- input actions, rather than PlayerScripts.PlayerModule:GetControls().
+        local ok, api = pcall(function() return require("@rbx/PlayerModule") end)
+        local native = game:GetService("StarterPlayer"):FindFirstChild("PlayerModule")
+        local contexts = player:FindFirstChild("InputContexts") or (native and native:FindFirstChild("InputContexts"))
+        local character = contexts and contexts:FindFirstChild("CharacterContext")
+        local move = character and character:FindFirstChild("MoveAction")
+        local jump = character and character:FindFirstChild("JumpAction")
+        if ok and api.ControlModule and move and jump then
+            controls = {
+                Enable = function() api.ControlModule.Enabled = true end,
+                Disable = function() api.ControlModule.Enabled = false end,
+                GetMoveVector = function()
+                    local motion = move:GetState()
+                    return Vector3.new(motion.X, 0, -motion.Y)
+                end,
+                GetJumpState = function() return jump:GetState() end,
+            }
+        end
+    end
     return controls
 end
 local function setControlsEnabled(enabled)
@@ -836,11 +832,12 @@ local function updateControls()
             or (completionPanel.Visible and completionLevels) or (wasModal and levelsButton)
         if target then GuiService.SelectedObject = target end
     end
-    setControlsEnabled(role == nil and watchingId == nil and not modal)
+    -- A consenting driver's own root is anchored by the server. Keep native
+    -- touch controls available to collect intent for the controlled avatar.
+    setControlsEnabled((role == nil or role == "Driver") and watchingId == nil and not modal)
     gravity.refresh()
     dialInteraction.update()
     controlBanner.Visible = role ~= nil or watchingId ~= nil
-    touchDrive.Visible = (role == "Driver" or (gravity.continuous~=nil and not getControls())) and UserInputService.TouchEnabled
     seamPill.Visible = levelsById[currentStage].mechanic == "Seam" and watchingId == nil
     stopButton.Text = watchingId and "Exit Watch" or "Stop Drive"
     rosterStop.Visible, rosterStop.Text = controlBanner.Visible, stopButton.Text
@@ -852,7 +849,6 @@ local function updateControls()
         local target = Players:GetPlayerByUserId(watchingId)
         bannerText.Text = "WATCHING " .. (target and string.upper(target.DisplayName) or "PLAYER")
     end
-    for k in pairs(touchKeys) do touchKeys[k] = false end
     if refreshNavigation then refreshNavigation() end
 end
 ops.onModal = updateControls
@@ -1315,9 +1311,10 @@ function gravity.requestJump()
 end
 
 UserInputService.JumpRequest:Connect(function()
-    -- Discrete key/button presses are handled below. The native touch control
-    -- supplies its jump intent through JumpRequest.
-    if not role and UserInputService.PreferredInput == Enum.PreferredInput.Touch then
+    -- Legacy native touch jump. Modern touch jump is sampled from JumpAction
+    -- below; keyboard/gamepad keep their existing discrete handlers.
+    local c = getControls()
+    if (not c or not c.GetJumpState) and UserInputService.PreferredInput == Enum.PreferredInput.Touch then
         gravity.requestJump()
     end
 end)
@@ -1676,9 +1673,9 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
         camera.FieldOfView=level.fov
         ContinuousHold:update(character,camera,held,proposedDown,dt)
         if not snapshot.physical and not role and not watchingId and not getControls() and not suppressMovement then
-            local function down(key,code) return touchKeys[key] or UserInputService:IsKeyDown(code) end
-            local move=Vector2.new((down("D",Enum.KeyCode.D) and 1 or 0)-(down("A",Enum.KeyCode.A) and 1 or 0),
-                (down("W",Enum.KeyCode.W) and 1 or 0)-(down("S",Enum.KeyCode.S) and 1 or 0))
+            local function down(code) return UserInputService:IsKeyDown(code) end
+            local move=Vector2.new((down(Enum.KeyCode.D) and 1 or 0)-(down(Enum.KeyCode.A) and 1 or 0),
+                (down(Enum.KeyCode.W) and 1 or 0)-(down(Enum.KeyCode.S) and 1 or 0))
             if move.Magnitude==0 and gravity.driveStick.Magnitude>=0.15 then move=gravity.driveStick end
             local humanoid=character:FindFirstChildOfClass("Humanoid")
             if humanoid then humanoid:Move(ContinuousCamera.direction(frame,level,move,Vector3.yAxis),false) end
@@ -1804,6 +1801,15 @@ local displayedSeconds = -1
 local lastContextRefresh = 0
 RunService.Heartbeat:Connect(function()
     local now = os.clock()
+    local native = getControls()
+    if native and native.GetJumpState then
+        local jumping = native:GetJumpState()
+        local pressed = jumping and not gravity.nativeJumpDown
+        gravity.nativeJumpDown = jumping
+        if pressed and UserInputService.PreferredInput == Enum.PreferredInput.Touch then
+            gravity.requestJump()
+        end
+    end
     if now - lastContextRefresh >= 0.1 then
         lastContextRefresh = now
         gravity.refresh()
@@ -1833,12 +1839,13 @@ RunService.Heartbeat:Connect(function()
     local x, forward = 0, 0
     local active = not gravity.dragging and (mode == "Drive" or not puzzleFinished) and not scrim.Enabled and not GuiService.MenuIsOpen
         and not UserInputService:GetFocusedTextBox() and not (chatInput and chatInput.IsFocused)
-    if active and (mode == "Drive" or (physical and not getControls())) then
-        local function down(key, code)
-            return touchKeys[key] or UserInputService:IsKeyDown(code)
+    if active and ((mode == "Drive" and UserInputService.PreferredInput ~= Enum.PreferredInput.Touch)
+        or (physical and not native)) then
+        local function down(code)
+            return UserInputService:IsKeyDown(code)
         end
-        x = (down("D", Enum.KeyCode.D) and 1 or 0) - (down("A", Enum.KeyCode.A) and 1 or 0)
-        forward = (down("W", Enum.KeyCode.W) and 1 or 0) - (down("S", Enum.KeyCode.S) and 1 or 0)
+        x = (down(Enum.KeyCode.D) and 1 or 0) - (down(Enum.KeyCode.A) and 1 or 0)
+        forward = (down(Enum.KeyCode.W) and 1 or 0) - (down(Enum.KeyCode.S) and 1 or 0)
         if x == 0 and forward == 0 and gravity.driveStick.Magnitude >= 0.15
             and UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then
             x, forward = gravity.driveStick.X, gravity.driveStick.Y
