@@ -1,6 +1,14 @@
 
 # Parallax Paths — Development Instructions
 
+## Active development direction — PP-LV03-BUILD-002, 27 November 2026
+
+The user authorized Level 3 — The Celestial Ring, superseding Sideways Sanctuary.
+IDs 1–3 are registered in the main cloud-backed development place. Preserve Levels
+1 and 2 and shared mechanics, controls, physics and UI. See CELESTIAL_RING.md for
+construction and verification. Historical IDs 4–16 and saves remain reserved.
+Do not publish or add further levels without a new request.
+
 
 ## Active development direction — PP-LV02-BUILD-001, 27 November 2026
 
@@ -232,7 +240,7 @@ For multi-axis rooms, require observed support on each configured course in orde
 
 ## Current Priority
 
-Develop and verify First Alignment and The Rising Path in the main cloud-backed place. Cloud version
+Develop and verify First Alignment, The Rising Path and The Celestial Ring in the main cloud-backed place. Cloud version
 136 is the verified pre-level migration recovery point. Do not publish or add
 other levels without a new user request. See FIRST_ALIGNMENT.md and RISING_PATH.md.
 

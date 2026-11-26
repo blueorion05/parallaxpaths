@@ -1,4 +1,4 @@
--- PP-LV02-BUILD-001. Historical IDs 3–16 remain reserved in existing saves.
+-- PP-LV03-BUILD-002. Historical IDs 4–16 remain reserved in existing saves.
 return {
     {
         id = 1, template = "Stage1", name = "First Alignment", available = true,
@@ -25,6 +25,16 @@ return {
         camera = { lockOrigin = true, weight = 0.25, panLimit = 12 },
         hint = "The azure path continues up the wall.",
         tutorial = "Walk to the wall, then drag the sphere vertically and release.",
+        environment = { clock = 13.2, ambient = Color3.fromRGB(155, 161, 172), density = 0.16 },
+    },
+    {
+        id = 3, template = "Stage3", name = "The Celestial Ring", available = true,
+        chapter = "Celestial Ruins", difficulty = "Very Easy", mechanic = "Gravity",
+        description = "Roll your view to land on the right inner surface. Walk to the golden portal.",
+        radius = 112, height = 12, yaw = 90, fov = 50,
+        camera = { lockOrigin = true, weight = 0.18, panLimit = 8 },
+        hint = "The azure path wraps around all four inner surfaces.",
+        tutorial = "Rotate the sphere circularly, release onto the right surface, then walk to the portal.",
         environment = { clock = 13.2, ambient = Color3.fromRGB(155, 161, 172), density = 0.16 },
     },
 }

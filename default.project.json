@@ -21,7 +21,8 @@
       "ParallaxLevelBuilders": {
         "$className": "Folder",
         "FirstAlignment": { "$path": "src/levels/FirstAlignment.luau" },
-        "RisingPath": { "$path": "src/levels/RisingPath.luau" }
+        "RisingPath": { "$path": "src/levels/RisingPath.luau" },
+        "CelestialRing": { "$path": "src/levels/CelestialRing.luau" }
       }
     },
     "ServerScriptService": {
