@@ -252,6 +252,10 @@ function Panel:render(resetScroll)
                 buy.Activated:Connect(action)
             end
         end
+        if self.category == "Cosmetics" or self.category == "Featured" then
+            productCard("StarterSphere", "Starter Blue Sphere", "Your original perspective sphere.",
+                "Included", "StarterSphere", nil)
+        end
         if (self.category == "Cosmetics" or self.category == "Featured") and state.gleamTitleCost then
             productCard("Gleamkeeper", "Gleamkeeper", "A gold nameplate for puzzle explorers.",
                 state.gleamTitle and "Owned" or (state.gleamTitleCost .. " Gleams · Balance " .. state.gleams), "Gem",

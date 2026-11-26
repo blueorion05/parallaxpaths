@@ -1,0 +1,192 @@
+﻿{
+    "DailyRewards":  {
+                         "size":  512,
+                         "assetId":  "rbxassetid://72907113044358",
+                         "sourceCell":  [
+                                            30,
+                                            65,
+                                            429,
+                                            380
+                                        ],
+                         "padding":  32,
+                         "contentBounds":  [
+                                               23,
+                                               15,
+                                               388,
+                                               341
+                                           ],
+                         "file":  "DailyRewards.png",
+                         "decalAssetId":  "124109393501495"
+                     },
+    "Shop":  {
+                 "size":  512,
+                 "assetId":  "rbxassetid://104760660343956",
+                 "sourceCell":  [
+                                    459,
+                                    85,
+                                    415,
+                                    360
+                                ],
+                 "padding":  32,
+                 "contentBounds":  [
+                                       9,
+                                       23,
+                                       375,
+                                       309
+                                   ],
+                 "file":  "Shop.png",
+                 "decalAssetId":  "131931503795584"
+             },
+    "Sync":  {
+                 "size":  512,
+                 "assetId":  "rbxassetid://93556758911855",
+                 "sourceCell":  [
+                                    875,
+                                    78,
+                                    390,
+                                    374
+                                ],
+                 "padding":  32,
+                 "contentBounds":  [
+                                       7,
+                                       20,
+                                       362,
+                                       332
+                                   ],
+                 "file":  "Sync.png",
+                 "decalAssetId":  "94722080428075"
+             },
+    "PreviousLevel":  {
+                          "size":  512,
+                          "assetId":  "rbxassetid://118934093638667",
+                          "sourceCell":  [
+                                             1265,
+                                             115,
+                                             230,
+                                             325
+                                         ],
+                          "padding":  32,
+                          "contentBounds":  [
+                                                12,
+                                                22,
+                                                184,
+                                                264
+                                            ],
+                          "file":  "PreviousLevel.png",
+                          "decalAssetId":  "77147301978492"
+                      },
+    "NextLevel":  {
+                      "size":  512,
+                      "assetId":  "rbxassetid://140627179471375",
+                      "sourceCell":  [
+                                         1500,
+                                         115,
+                                         240,
+                                         325
+                                     ],
+                      "padding":  32,
+                      "contentBounds":  [
+                                            33,
+                                            23,
+                                            185,
+                                            263
+                                        ],
+                      "file":  "NextLevel.png",
+                      "decalAssetId":  "92634967290335"
+                  },
+    "Settings":  {
+                     "size":  512,
+                     "assetId":  "rbxassetid://105334980266915",
+                     "sourceCell":  [
+                                        30,
+                                        475,
+                                        360,
+                                        355
+                                    ],
+                     "padding":  32,
+                     "contentBounds":  [
+                                           23,
+                                           34,
+                                           314,
+                                           297
+                                       ],
+                     "file":  "Settings.png",
+                     "decalAssetId":  "84251716790360"
+                 },
+    "Hint":  {
+                 "size":  512,
+                 "assetId":  "rbxassetid://81719347308728",
+                 "sourceCell":  [
+                                    390,
+                                    440,
+                                    280,
+                                    390
+                                ],
+                 "padding":  32,
+                 "contentBounds":  [
+                                       22,
+                                       34,
+                                       228,
+                                       334
+                                   ],
+                 "file":  "Hint.png",
+                 "decalAssetId":  "98151074004268"
+             },
+    "Skip":  {
+                 "size":  512,
+                 "assetId":  "rbxassetid://117009789734268",
+                 "sourceCell":  [
+                                    685,
+                                    525,
+                                    300,
+                                    285
+                                ],
+                 "padding":  32,
+                 "contentBounds":  [
+                                       25,
+                                       23,
+                                       248,
+                                       206
+                                   ],
+                 "file":  "Skip.png",
+                 "decalAssetId":  "71004038444240"
+             },
+    "Gleams":  {
+                   "size":  512,
+                   "assetId":  "rbxassetid://72959246940595",
+                   "sourceCell":  [
+                                      995,
+                                      490,
+                                      388,
+                                      335
+                                  ],
+                   "padding":  32,
+                   "contentBounds":  [
+                                         23,
+                                         40,
+                                         347,
+                                         261
+                                     ],
+                   "file":  "Gleams.png",
+                   "decalAssetId":  "126415534603103"
+               },
+    "StarterBlueSphere":  {
+                              "size":  512,
+                              "assetId":  "rbxassetid://114219391307927",
+                              "sourceCell":  [
+                                                 1383,
+                                                 475,
+                                                 391,
+                                                 355
+                                             ],
+                              "padding":  32,
+                              "contentBounds":  [
+                                                    3,
+                                                    27,
+                                                    360,
+                                                    299
+                                                ],
+                              "file":  "StarterBlueSphere.png",
+                              "decalAssetId":  "133069840806095"
+                          }
+}

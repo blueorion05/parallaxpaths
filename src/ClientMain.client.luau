@@ -152,23 +152,27 @@ local afterLevel, afterLayout = shortcutGroup("RightShortcuts")
 local shortcutTooltip = label(hud, "ShortcutTooltip", "", UDim2.fromOffset(94, 24), UDim2.fromOffset(0, 0), 11, P.white, true)
 shortcutTooltip.BackgroundColor3, shortcutTooltip.BackgroundTransparency = P.navy, 0.08
 shortcutTooltip.TextXAlignment, shortcutTooltip.Visible, shortcutTooltip.ZIndex = Enum.TextXAlignment.Center, false, 5
+shortcutTooltip.TextTruncate = Enum.TextTruncate.None
 rounded(shortcutTooltip, 7)
 local shortcuts = {}
 local function shortcut(group, name, caption, iconKind)
-    local action = button(group, name, "", UDim2.fromOffset(52, 40), UDim2.fromOffset(0, 0))
+    local action = button(group, name, "", UDim2.fromOffset(40, 40), UDim2.fromOffset(0, 0))
     action.LayoutOrder = #shortcuts + 1
-    local icon = Interface.icon(action, iconKind, P.mint, 18, UDim2.new(0.5, 0, 0, 4))
-    icon.AnchorPoint = Vector2.new(0.5, 0)
-    local title = label(action, "Caption", caption, UDim2.new(1, -4, 0, 14), UDim2.new(0.5, 0, 1, -16), 10, P.white, true)
-    title.AnchorPoint = Vector2.new(0.5, 0)
-    title.TextXAlignment = Enum.TextXAlignment.Center
-    table.insert(shortcuts, { button = action, icon = icon, title = title })
+    action:SetAttribute("IconOnly", true)
+    action:SetAttribute("Tooltip", caption)
+    action.AutoButtonColor = false
+    local icon = Interface.icon(action, iconKind, P.mint, 36, UDim2.fromScale(0.5, 0.5))
+    icon.AnchorPoint = Vector2.one / 2
+    table.insert(shortcuts, { button = action, icon = icon })
     local function showTooltip()
-        if title.Visible or not action.Interactable then return end
+        if gui:GetAttribute("HoverTooltips") == false or UserInputService.PreferredInput == Enum.PreferredInput.Touch then return end
         local point = action.AbsolutePosition - safeRoot.AbsolutePosition
-        local x = math.clamp(point.X + action.AbsoluteSize.X / 2 - 47, 0, math.max(0, safeRoot.AbsoluteSize.X - 94))
-        shortcutTooltip.Text = action:GetAttribute("Tooltip") or caption
-        shortcutTooltip.Position = UDim2.fromOffset(x, math.max(0, point.Y + action.AbsoluteSize.Y + 6))
+        local text = action:GetAttribute("Tooltip") or caption
+        if not action.Interactable then text ..= " (unavailable)" end
+        local width = math.min(math.max(94, #text * 7 + 16), safeRoot.AbsoluteSize.X)
+        local x = math.clamp(point.X + action.AbsoluteSize.X / 2 - width / 2, 0, math.max(0, safeRoot.AbsoluteSize.X - width))
+        shortcutTooltip.Text, shortcutTooltip.Size = text, UDim2.fromOffset(width, 24)
+        shortcutTooltip.Position = UDim2.fromOffset(x, math.clamp(point.Y + action.AbsoluteSize.Y + 6, 0, math.max(0, safeRoot.AbsoluteSize.Y - 24)))
         shortcutTooltip.Visible = true
     end
     local function hideTooltip() shortcutTooltip.Visible = false end
@@ -176,9 +180,11 @@ local function shortcut(group, name, caption, iconKind)
     action.MouseLeave:Connect(hideTooltip)
     action.SelectionGained:Connect(showTooltip)
     action.SelectionLost:Connect(hideTooltip)
+    action.Activated:Connect(hideTooltip)
+    hud:GetPropertyChangedSignal("Visible"):Connect(hideTooltip)
     return action
 end
-local rewardsButton = shortcut(beforeLevel, "DailyRewards", "Daily", "Gift")
+local rewardsButton = shortcut(beforeLevel, "DailyRewards", "Daily Rewards", "Gift")
 local shopButton = shortcut(beforeLevel, "Shop", "Shop", "Shop")
 local syncButton = shortcut(beforeLevel, "Sync", "Sync", "Friends")
 local settingsButton = shortcut(afterLevel, "Settings", "Settings", "Settings")
@@ -189,8 +195,10 @@ skipButton.Selectable = false
 
 local currency = button(hud, "Gleams", "", UDim2.fromOffset(110, 36), UDim2.new(1, -8, 0, 6))
 currency.AnchorPoint = Vector2.new(1, 0)
-Interface.icon(currency, "Gem", P.peach, 16, UDim2.new(0, 8, 0.5, -8))
-local currencyText = label(currency, "Balance", "Loading", UDim2.new(1, -32, 1, 0), UDim2.fromOffset(28, 0), 11, P.white, true)
+currency:SetAttribute("ShowLock", false)
+currency.BackgroundTransparency = 0.65
+Interface.icon(currency, "Gem", P.peach, 32, UDim2.new(0, 2, 0.5, -16))
+local currencyText = label(currency, "Balance", "Loading", UDim2.new(1, -38, 1, 0), UDim2.fromOffset(36, 0), 12, P.white, true)
 currency.Interactable, currency.Selectable = false, false
 
 local levelNav = frame(dock, "LevelNavigation", UDim2.fromOffset(144, 40), UDim2.fromScale(0.5, 0.5), P.navy, 0.08)
@@ -200,7 +208,9 @@ local prevStage = button(levelNav, "PreviousLevel", "", UDim2.fromOffset(32, 40)
 local levelsButton = button(levelNav, "CurrentLevel", "Level 1", UDim2.new(1, -64, 1, 0), UDim2.fromOffset(32, 0))
 local nextStage = button(levelNav, "NextLevel", "", UDim2.fromOffset(32, 40), UDim2.new(1, -32, 0, 0))
 for index, arrow in { prevStage, nextStage } do
-    local icon = Interface.icon(arrow, index == 1 and "Left" or "Right", P.mint, 18, UDim2.fromScale(0.5, 0.5))
+    arrow:SetAttribute("IconOnly", true)
+    arrow.AutoButtonColor = false
+    local icon = Interface.icon(arrow, index == 1 and "Left" or "Right", P.mint, 30, UDim2.fromScale(0.5, 0.5))
     icon.AnchorPoint = Vector2.new(0.5, 0.5)
 end
 
@@ -667,7 +677,6 @@ local function updateHint()
     local paid = currentStage >= 9
     local enabled = currentStage ~= 0 and presentation.hints and not puzzleFinished and not routeActive
     hintButton.Interactable, hintButton.Selectable = enabled, enabled
-    hintButton.BackgroundTransparency = enabled and 0 or 0.55
     hintCard.Visible = enabled and showedHint
     local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
     local tutorial = touch and level.touchTutorial or level.tutorial
@@ -1113,11 +1122,11 @@ end
 refreshNavigation = function()
     local previous, successor = neighbors()
     prevStage.Interactable = accessible(previous) == true
-    prevStage.BackgroundTransparency = prevStage.Interactable and 0 or 0.6
+    prevStage.Selectable = prevStage.Interactable
+    nextStage:SetAttribute("Locked", accessible(successor) ~= true)
     local showSkip = offerSkip(successor) and not accessible(successor)
     skipButton.Interactable = showSkip == true
     skipButton.Selectable = skipButton.Interactable
-    skipButton.BackgroundTransparency = skipButton.Interactable and 0 or 0.55
     levelsButton.Text = if currentStage == 0 then "Mechanics" else "Level " .. currentStage
 end
 prevStage.Activated:Connect(function()
@@ -1162,7 +1171,7 @@ ops.onState = function(state)
         currencyText.Text = "Unavailable"
         currency.Interactable, currency.Selectable = false, false
     elseif type(state.gleams) == "number" then
-        currencyText.Text = formatGleams(state.gleams) .. " Gleams"
+        currencyText.Text = formatGleams(state.gleams)
         currency.Interactable, currency.Selectable = true, true
     end
     updateHint()
@@ -1910,11 +1919,12 @@ local function isChatOpen()
 end
 local chatOpen = isChatOpen()
 local function updateSizes()
+    shortcutTooltip.Visible = false
     local available = topArea.AbsoluteSize
     local safeWidth = safeRoot.AbsoluteSize.X
     if safeWidth <= 0 then return end
     local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
-    local target = touch and 44 or 32
+    local target = touch and 44 or 40
     local height = touch and 44 or math.clamp(available.Y - 8, 32, 40)
     local levelWidth = target * 2 + 72
     local currencyWidth = 110
@@ -1922,7 +1932,7 @@ local function updateSizes()
     local usable = available.X - barPadding * 2
     local canUseBar = available.Y >= height and usable >= levelWidth
     local width = canUseBar and usable or safeWidth - barPadding * 2
-    local labeledWidth = touch and 54 or 52
+    local labeledWidth = target
     local function rowWidth(itemWidth, spacing)
         return itemWidth * 6 + spacing * 4 + levelWidth + spacing * 2
     end
@@ -1931,7 +1941,6 @@ local function updateSizes()
     local itemWidth = compact and target or labeledWidth
     local below = rowWidth(itemWidth, gap) > width
     if below then itemWidth = labeledWidth end
-    local showLabels = not compact or below
     local groupWidth = itemWidth * 3 + gap * 2
     local groupHeight = below and (touch and 44 or 38) or height
 
@@ -1953,8 +1962,9 @@ local function updateSizes()
     beforeLayout.Padding, afterLayout.Padding = UDim.new(0, gap), UDim.new(0, gap)
     for _, entry in shortcuts do
         entry.button.Size = UDim2.fromOffset(itemWidth, groupHeight)
-        entry.title.Visible = showLabels
-        entry.icon.Position = UDim2.new(0.5, 0, showLabels and 0 or 0.5, showLabels and 4 or -9)
+        local iconSize = math.min(itemWidth, groupHeight) - 4
+        entry.icon.Size = UDim2.fromOffset(iconSize, iconSize)
+        entry.icon.Position = UDim2.fromScale(0.5, 0.5)
     end
 
     local screenCenter = canUseBar and (GuiService.TopbarInset.Min.X + GuiService.TopbarInset.Max.X) / 2

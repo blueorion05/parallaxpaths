@@ -24,9 +24,22 @@ function Renderer.new(parent, id)
         return p
     end
     model.PrimaryPart = part(Vector3.one*2, CFrame.identity, skin.color, true)
-    -- One shaded blue body. A small pearl keeps drag direction perceptible
-    -- without suggesting geographical axes on a freely rotating sphere.
+    -- The official artwork's blue body, pearl highlights and cyan tilted orbit.
+    -- All visual geometry remains noninteractive; input still uses the same grip.
     part(Vector3.one*0.065,CFrame.new(0,0,1.01),Color3.new(0.85,0.95,1),true)
+    if skin.ringColor then
+        local tilt = CFrame.Angles(0, 0, skin.ringTilt or 0) * CFrame.Angles(math.rad(68), 0, 0)
+        local radius = skin.ringRadius or 1.12
+        local previous = tilt * Vector3.new(radius, 0, 0)
+        for i = 1, 64 do
+            local angle = i * math.pi / 32
+            local point = tilt * Vector3.new(math.cos(angle) * radius, math.sin(angle) * radius, 0)
+            local segment = part(Vector3.new(0.075, 0.075, (point-previous).Magnitude + 0.012),
+                CFrame.lookAt((point+previous)/2,point), skin.ringColor, false)
+            segment.Material = Enum.Material.Neon
+            previous = point
+        end
+    end
     local rim=Instance.new("Frame")
     rim.Name,rim.AnchorPoint,rim.Position="RollRim",Vector2.one/2,UDim2.fromScale(0.5,0.5)
     rim.Size,rim.BackgroundTransparency,rim.Parent=UDim2.fromScale(0.7,0.7),1,parent

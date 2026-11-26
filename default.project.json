@@ -119,6 +119,9 @@
       "ParallaxInterface": {
         "$path": "src/Interface.luau"
       },
+      "ParallaxUIAssets": {
+        "$path": "src/UIAssets.luau"
+      },
       "ParallaxOperationsUI": {
         "$path": "src/OperationsUI.luau"
       },
