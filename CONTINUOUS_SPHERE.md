@@ -724,3 +724,97 @@ Drive/Watch/private-bridge checks remain pending. Existing plugin warnings and
 asset-type mismatch 203785492 remain. Transient test-guard, strict float-equality,
 and line-ending-comparison harness errors were corrected and checks rerun.
 Full transfer evidence: backups/PP004-cloud-transfer-verification.json.
+
+
+## PP-SYNC-001 — Drive and Watch integration, 27 November 2026
+
+Implemented in the existing main cloud-backed place 127176765363804, universe
+10772215833. Rojo 7.7.1 was connected to this repository's default.project.json
+at localhost:34872. The initial script-only preview was reviewed before acceptance;
+the other preview differences were line endings/trailing whitespace. No historical
+place was opened, no geometry installer ran, no backup was created and no publish
+was performed.
+
+### Causes and focused repairs
+
+- Both the assisted player's and helper's periodic SphereState packets reached
+  the helper. Their different epochs repeatedly reset the production navigator.
+  ServerMain now suppresses the helper body's independent stream during Drive,
+  tags snapshots with their subject, and ClientMain filters the controlled subject.
+- The helper's own completed-attempt flag disabled their sphere, and hold
+  presentation was restricted to the local avatar. Completed helpers can now
+  manipulate the assisted sphere; suspension still uses the existing server
+  physics assembly and upright appearance remains a local cosmetic proxy.
+- Watch constructed a generic follow camera. SyncCameraServer now authorizes
+  same-chamber observation, tracks recipients and forwards the actual rendered
+  CFrame, Focus and FOV. Drive forwards the helper's controlled camera to the owner.
+  SyncCamera uses a bounded eight-packet buffer and 75 ms interpolation, without
+  extrapolation. The unreliable stream runs only with recipients, at at most
+  20 Hz; sender, subject, character, stage, epoch, sequence, finite pose, bounds
+  and rate are checked. Uploaded camera poses never grant optical support or
+  progress. Route appearance can match the target while watcher collision remains
+  their own.
+- STOP now cancels pending invitations and dismisses the recipient dialog.
+  Watch stops for either participant, death/respawn, disconnect, chamber changes,
+  90-second expiry or a three-second stalled source. Drive retains its existing
+  consent, server movement, hold watchdog and 90-second grant.
+- Handoffs clear movement/jump intent and reticket the continuous protocol.
+  Stale sphere epochs cannot reject a new controller's hold. Helpers and watchers
+  cannot complete their own attempt through a stray touch while assisting.
+- Attempt entry refreshes input after closing the completion dialog, fixing the
+  replay restoration failure found during an assisted clear.
+
+### Actual Studio verification
+
+The saved scenarios in tests/Sync*.luau use real Studio multiplayer clients and
+the existing production navigator/render loop/remotes. A temporary RemoteFunction
+and appended client test dispatcher drive the existing methods and collect state;
+they do not replace the gravity, camera or Sync controllers. These are scripted
+integration tests, not a physical-device or full manual UI certification.
+
+- Four clients: **35/35 checks passed**, including simultaneous independent
+  Drive/Watch pairs; movement/jump; center/rim continuous rotation; arbitrary
+  gravity release; suspension and upright presentation on both participants;
+  rejection of conflicting owner input; stable epochs; independent sphere state;
+  private collision groups; STOP from both sides; cancellation; death/respawn;
+  and Watch disconnect cleanup.
+- Two-client lifecycle: consent decline, cancellation and real 20-second invite
+  expiry; exact optical camera position/orientation/Focus/FOV agreement; a
+  stalled Watch stream; private bridge raycasts using the two actual character
+  collision groups; supported assisted completion; and actual 90-second Drive
+  timeout plus helper disconnect restoration passed. The owner received **15
+  Gleams and completion**, while the helper retained **0 Gleams and no completion**.
+  This run found replay input restoration failing; that failure is retained in
+  tests/Sync.results.json rather than hidden.
+- Final two-client regression: **13/13 passed** after the replay fix. Repeated
+  the assisted clear/reward isolation and verified nonidentity orientation
+  handoff, a previously completed helper's center drag, replay input and sphere
+  reset, retained earned progress, rim input and cancellation.
+- Final clean production Play: FirstAlignment geometry/crossing regressions and
+  continuous SO(3)/protocol regressions passed. Exactly one gravity attachment
+  and one physical body existed on the avatar. Existing Assistant plugin errors
+  and asset-type mismatch 203785492 remain unrelated to this change.
+- Rojo build and git diff --check passed. Final Edit inspection: all **42 mapped
+  sources match** after line-ending normalization, only the three production
+  scripts are enabled, one Stage1 template remains, rooms are empty, and all
+  temporary test objects/hooks/fixture attributes are removed. All Studio
+  profiles used the existing in-memory store.
+
+Initial test attempts also exposed harness issues: insufficient client startup
+time, comparing an uninitialized camera instead of the independent sphere,
+a disconnect wait shorter than Studio teardown, and an automated walk continuing
+after its Drive grant ended. Those harness problems were corrected and rerun.
+No passing result is inferred from those incomplete attempts.
+
+### Remaining checks
+
+- Physical touch/gamepad, phone/tablet safe areas, and prolonged WAN/jitter testing.
+- Distinct-level transitions cannot be exercised with only ID 1 registered.
+  Completion, replay, death/respawn and session transitions were exercised;
+  no additional level was registered for testing.
+- Live purchases/persistence were intentionally not exercised in Studio.
+
+Full machine-readable evidence: tests/Sync.results.json. The four-client and
+focused replay runs passed independently; the long lifecycle run was not repeated
+after its isolated replay refresh fix because the focused final regression covers
+that failure.

@@ -28,6 +28,12 @@ local actionRemote = remoteFolder:WaitForChild("Action")
 local stateRemote = remoteFolder:WaitForChild("State")
 local controlRemote = remoteFolder:WaitForChild("ControlSync")
 local operationsRemote = remoteFolder:WaitForChild("Operations")
+local cameraRemote=remoteFolder:WaitForChild("SyncCamera")
+local SyncCamera=require(ReplicatedStorage:WaitForChild("ParallaxSyncCamera"))
+local sharedCamera=SyncCamera.new()
+local cameraBroadcast=false
+local cameraSequence=0
+local watchedBy=""
 
 local P = {
     navy = Color3.fromRGB(19, 32, 57),
@@ -614,9 +620,10 @@ roomsFolder.ChildAdded:Connect(observeRoom)
 for _, room in ipairs(roomsFolder:GetChildren()) do observeRoom(room) end
 
 local role, partnerId = nil, nil -- role is "Owner" (being driven) or "Driver".
-local watchingId = nil -- client-only camera spectate of a chamber teammate.
+local watchingId = nil -- server-authorized observation.
 function cameraRig.clearWatch()
     watchingId = nil
+    sharedCamera:clear()
     cameraRig.watchedCharacter, cameraRig.watcherCharacter = nil, nil
     cameraRig.reset()
 end
@@ -837,9 +844,9 @@ local function updateControls()
     setControlsEnabled((role == nil or role == "Driver") and watchingId == nil and not modal)
     gravity.refresh()
     dialInteraction.update()
-    controlBanner.Visible = role ~= nil or watchingId ~= nil
+    controlBanner.Visible = role ~= nil or watchingId ~= nil or watchedBy ~= ""
     seamPill.Visible = levelsById[currentStage].mechanic == "Seam" and watchingId == nil
-    stopButton.Text = watchingId and "Exit Watch" or "Stop Drive"
+    stopButton.Text = (watchingId or watchedBy ~= "") and "STOP" or "Stop Drive"
     rosterStop.Visible, rosterStop.Text = controlBanner.Visible, stopButton.Text
     if role == "Driver" then
         bannerText.Text = "DRIVING " .. (Players:GetPlayerByUserId(partnerId) and Players:GetPlayerByUserId(partnerId).DisplayName or "FRIEND")
@@ -848,6 +855,8 @@ local function updateControls()
     elseif watchingId then
         local target = Players:GetPlayerByUserId(watchingId)
         bannerText.Text = "WATCHING " .. (target and string.upper(target.DisplayName) or "PLAYER")
+    elseif watchedBy ~= "" then
+        bannerText.Text = "WATCHED BY " .. watchedBy
     end
     if refreshNavigation then refreshNavigation() end
 end
@@ -1014,13 +1023,7 @@ function cameraRig.watch(other)
         announce("End Control Sync before watching a teammate.")
         return
     end
-    watchingId = other.UserId
-    cameraRig.watchedCharacter = other.Character
-    cameraRig.watcherCharacter = player.Character
-    cameraRig.reset()
-    friendsShade.Visible = false
-    updateControls()
-    announce("Watching " .. other.DisplayName .. ". Use Exit Watch to return.")
+    controlRemote:FireServer("Watch",other.UserId)
 end
 
 refreshRoster = function()
@@ -1204,12 +1207,7 @@ closeFriends.Activated:Connect(function()
 end)
 local function stopAssistance()
     friendsShade.Visible = false
-    if watchingId then
-        cameraRig.clearWatch()
-        announce("Returned to your own character.")
-    else
-        controlRemote:FireServer("Stop")
-    end
+    controlRemote:FireServer("Stop")
     updateControls()
 end
 stopButton.Activated:Connect(stopAssistance)
@@ -1231,6 +1229,9 @@ decline.Activated:Connect(function()
 end)
 
 local LegacySphere=require(ReplicatedStorage:WaitForChild("ParallaxGravityNavigator"))
+local function controlledSubjectId()
+    return role == "Driver" and partnerId or player.UserId
+end
 local function sphereState(continuous)
     local usesContinuous=true
     local visible = usesContinuous==continuous and not watchingId and role ~= "Owner"
@@ -1241,7 +1242,7 @@ local function sphereState(continuous)
         view = currentView, frame = gravity.orientation, name = gravity.orientationName, config = config,profile=levelsById[currentStage],
         sensitivity=presentation.cameraSpeed,
         visible = visible, enabled = visible and humanoid ~= nil and humanoid.Health > 0
-            and focus ~= nil and not puzzleFinished and hud.Visible
+            and focus ~= nil and (not puzzleFinished or role == "Driver") and hud.Visible
             and gravity.continuous~=nil and not scrim.Enabled and not GuiService.MenuIsOpen
             and not UserInputService:GetFocusedTextBox() and not (chatInput and chatInput.IsFocused),
         ready = gravity.canShift and gravity.ticket ~= nil, ticket = gravity.ticket,
@@ -1276,7 +1277,7 @@ gravity.continuousSphere=require(ReplicatedStorage.Continuous.Navigator).new(rot
 gravity.sphere=gravity.continuousSphere
 gravity.refresh()
 remoteFolder:WaitForChild("SphereState").OnClientEvent:Connect(function(snapshot)
-    if type(snapshot)~="table" or snapshot.stage~=currentStage then return end
+    if type(snapshot)~="table" or snapshot.stage~=currentStage or snapshot.subjectId~=controlledSubjectId() then return end
     gravity.continuous=snapshot
     gravity.continuousSphere:sync(snapshot)
     if snapshot.seamError~=nil then seamLinked=snapshot.seamError<=0.8 end
@@ -1295,7 +1296,7 @@ function gravity.sampleMotion(kind)
 end
 
 function gravity.requestJump()
-    if gravity.dragging or scrim.Enabled or GuiService.MenuIsOpen or UserInputService:GetFocusedTextBox()
+    if watchingId or gravity.dragging or scrim.Enabled or GuiService.MenuIsOpen or UserInputService:GetFocusedTextBox()
         or (chatInput and chatInput.IsFocused) or (role ~= "Driver" and puzzleFinished) then return end
     local physical=gravity.continuous and gravity.continuous.physical
     if not physical and not role and not watchingId and not suppressMovement then
@@ -1393,6 +1394,30 @@ controlRemote.OnClientEvent:Connect(function(event, payload)
                 updateControls()
             end
         end)
+    elseif event == "InviteCancelled" then
+        if incomingOwnerId==payload.ownerId then
+            incomingOwnerId=nil
+            invite.Visible=false
+            updateControls()
+        end
+    elseif event == "CameraAudience" then
+        cameraBroadcast=payload.enabled==true
+    elseif event == "WatchAudience" then
+        watchedBy=payload.names or ""
+        updateControls()
+    elseif event == "WatchStarted" then
+        gravity.sphere:reset()
+        ContinuousHold:clear()
+        sharedCamera:clear()
+        watchingId=payload.partnerId
+        cameraRig.reset()
+        friendsShade.Visible=false
+        updateControls()
+    elseif event == "WatchStopped" then
+        cameraRig.clearWatch()
+        ContinuousHold:clear()
+        updateControls()
+        announce(payload.message or "Watch ended.")
     elseif event == "Started" then
         ops:close()
         presentation:cue("Accept")
@@ -1403,12 +1428,20 @@ controlRemote.OnClientEvent:Connect(function(event, payload)
         invite.Visible = false
         incomingOwnerId = nil
         friendsShade.Visible = false
+        gravity.sphere:reset()
+        sharedCamera:clear()
+        ContinuousHold:clear()
         role = payload.role
         partnerId = payload.partnerId
+        actionRemote:FireServer("Sync")
         updateControls()
         announce("Drive active — Stop Drive to release.")
     elseif event == "Stopped" then
+        gravity.sphere:reset()
+        sharedCamera:clear()
+        ContinuousHold:clear()
         role, partnerId = nil, nil
+        actionRemote:FireServer("Sync")
         cameraRig.reset()
         syncExpiresAt = 0
         updateControls()
@@ -1476,8 +1509,10 @@ stateRemote.OnClientEvent:Connect(function(data)
     currentStage, currentView, focus = data.stage, data.view, data.focus
     if changed then gravity.sphere:reset();ContinuousVisibility:clear();ContinuousHold:clear() end
     gravity.sphere=gravity.continuousSphere
-    gravity.continuous=data.continuous
-    if data.continuous then gravity.continuousSphere:sync(data.continuous) end
+    if data.subjectId==controlledSubjectId() then
+        gravity.continuous=data.continuous
+        if data.continuous then gravity.continuousSphere:sync(data.continuous) end
+    end
     local nextGravityFrame = GravityShift.frame(data.gravityFrame) and data.gravityFrame or GravityShift.id(data.gravity)
     if gravity.orientation and nextGravityFrame and gravity.orientation ~= nextGravityFrame and not changed then
         InputTrace.mark("shift.state", data.gravity or nextGravityFrame)
@@ -1569,7 +1604,7 @@ stateRemote.OnClientEvent:Connect(function(data)
     elseif newlyCompletedAll then
         announce(allCompletedMessage)
     end
-    if changed or firstState then updateControls() else refreshNavigation() end
+    if changed or firstState or data.entered then updateControls() else refreshNavigation() end
     if friendsShade.Visible then refreshRoster() end
 end)
 
@@ -1607,6 +1642,52 @@ function cameraRig.avoidObstacles(pose, aim, room, root, config, dt, snap)
     return CFrame.lookAt(target + arm * ratio, look, up)
 end
 
+function cameraRig.paintRoutes(room,level,pose,snapshot,dt)
+        if cameraRig.continuousRoom~=room then
+            local ready,routes=pcall(ContinuousCatalogue.compile,room,level)
+            if not ready then return end -- room descendants may still be replicating
+            cameraRig.continuousRoutes=routes
+            cameraRig.continuousRoom=room
+        end
+        local previews={}
+        for index,puzzle in cameraRig.continuousRoutes do
+            local score=ContinuousCatalogue.evaluate(puzzle,level,pose,snapshot.dialTurned,false,false)
+            previews[index]=math.clamp(1-score/4,0,1)
+        end
+        for _,p in room:GetDescendants() do
+            local index=p:IsA("BasePart") and p:GetAttribute("ContinuousRoute")
+            if index then
+                local active=snapshot.active and snapshot.active[index]==true
+                local target=active and 0 or 1-0.55*(previews[index] or 0)
+                if level.puzzle and not snapshot.routeActive then target=math.max(target,0.55) end
+                p.LocalTransparencyModifier+=(target-p.LocalTransparencyModifier)*(1-math.exp(-dt*18))
+            end
+        end
+end
+
+cameraRemote.OnClientEvent:Connect(function(packet)
+    local subjectId=watchingId or (role == "Owner" and player.UserId)
+    local target=subjectId and Players:GetPlayerByUserId(subjectId)
+    local root=target and target.Character and target.Character:FindFirstChild("HumanoidRootPart")
+    if type(packet)~="table" or packet.subjectId~=subjectId or packet.stage~=currentStage
+        or packet.character~=(target and target.Character) or not root or not SyncCamera.valid(packet,root) then return end
+    if role == "Owner" and gravity.continuous and packet.epoch~=gravity.continuous.epoch then return end
+    sharedCamera:push(packet,os.clock())
+end)
+local lastCameraPacket=0
+RunService:BindToRenderStep("ParallaxCameraBroadcast",Enum.RenderPriority.Camera.Value+2,function()
+    local now=os.clock()
+    if not cameraBroadcast or watchingId or role=="Owner" or now-lastCameraPacket<0.05 then return end
+    local subject=Players:GetPlayerByUserId(controlledSubjectId())
+    local camera=workspace.CurrentCamera
+    local snapshot=gravity.continuous
+    if not subject or not subject.Character or not camera or not snapshot then return end
+    lastCameraPacket=now;cameraSequence+=1
+    cameraRemote:FireServer({subjectId=subject.UserId,character=subject.Character,stage=currentStage,
+        epoch=snapshot.epoch,sequence=cameraSequence,pose=camera.CFrame,focus=camera.Focus,
+        fov=camera.FieldOfView,frame=gravity.continuousSphere.frame})
+end)
+
 RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value + 1, function(dt)
     if suppressMovement and not controls and role ~= "Owner" then
         local character = player.Character
@@ -1623,22 +1704,20 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
     local level = levelsById[currentStage]
     local profile, view, orientation = level, currentView, gravity.orientation
     local subject = role == "Driver" and Players:GetPlayerByUserId(partnerId) or player
-    if watchingId then
-        local target = Players:GetPlayerByUserId(watchingId)
-        local stats = target and target:FindFirstChild("leaderstats")
-        local targetLevel = stats and stats:FindFirstChild("Level")
-        local targetCharacter = target and target.Character
-        local targetRoot = targetCharacter and targetCharacter:FindFirstChild("HumanoidRootPart")
-        if not targetRoot or not targetLevel or targetLevel.Value ~= currentStage
-            or targetCharacter ~= cameraRig.watchedCharacter or player.Character ~= cameraRig.watcherCharacter then
-            cameraRig.clearWatch()
-            updateControls()
-            announce("Spectate ended: teammate left the chamber or respawned.")
-        else
-            subject, profile, view = target, CameraProfile.watch, 0
-            orientation = targetRoot:GetAttribute("ParallaxCameraFrame")
-                or targetRoot:GetAttribute("ParallaxCameraGravity")
-        end
+    if watchingId or role == "Owner" then
+        local target=watchingId and Players:GetPlayerByUserId(watchingId) or player
+        local sample=sharedCamera:sample(os.clock())
+        if sample and target and sample.character==target.Character then
+            camera.CFrame,camera.Focus,camera.FieldOfView=sample.pose,sample.focus,sample.fov
+            ContinuousHold:update(target.Character,camera,sample.holding,-sample.frame.UpVector,dt)
+            local room=roomsFolder:FindFirstChild("SharedStage"..currentStage)
+            local targetRoot=target.Character and target.Character:FindFirstChild("HumanoidRootPart")
+            if room and targetRoot then
+                ContinuousVisibility:update(camera,targetRoot,room,dt)
+                cameraRig.paintRoutes(room,level,sample.pose,sample,dt)
+            end
+        else ContinuousHold:clear() end
+        return
     end
     local character = subject and subject.Character
     local root = character and character:FindFirstChild("HumanoidRootPart")
@@ -1662,7 +1741,7 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
             if hit then pose=CFrame.new(position+arm.Unit*math.max(1,hit.Distance-0.3))*pose.Rotation end
         end
         cameraRig.camera,cameraRig.root,cameraRig.aim=camera,root,aim
-        local held=not watchingId and subject==player and gravity.continuousSphere.start~=nil
+        local held=role ~= "Owner" and gravity.continuousSphere.start~=nil
         local proposedDown=snapshot.physical and -frame.UpVector or -Vector3.yAxis
         -- Optical previews and server validation must use the same rays during a
         -- hold. The upright avatar proxy still uses this unmodified camera.
@@ -1681,26 +1760,7 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
             if humanoid then humanoid:Move(ContinuousCamera.direction(frame,level,move,Vector3.yAxis),false) end
         end
         ContinuousVisibility:update(camera,root,room,dt)
-        if cameraRig.continuousRoom~=room then
-            local ready,routes=pcall(ContinuousCatalogue.compile,room,level)
-            if not ready then return end -- room descendants may still be replicating
-            cameraRig.continuousRoutes=routes
-            cameraRig.continuousRoom=room
-        end
-        local previews={}
-        for index,puzzle in cameraRig.continuousRoutes do
-            local score=ContinuousCatalogue.evaluate(puzzle,level,pose,dialTurned,false,false)
-            previews[index]=math.clamp(1-score/4,0,1)
-        end
-        for _,p in room:GetDescendants() do
-            local index=p:IsA("BasePart") and p:GetAttribute("ContinuousRoute")
-            if index then
-                local active=not watchingId and snapshot.active[index]==true
-                local target=active and 0 or 1-0.55*(previews[index] or 0)
-                if level.puzzle and not routeActive then target=math.max(target,0.55) end
-                p.LocalTransparencyModifier+=(target-p.LocalTransparencyModifier)*(1-math.exp(-dt*18))
-            end
-        end
+        cameraRig.paintRoutes(room,level,pose,{active=snapshot.active,routeActive=routeActive,dialTurned=dialTurned},dt)
         if level.mechanic=="Seam" then
             seamLabel.Text=seamCrossed and "SEAM CROSSED • FIND THE GOAL"
                 or (seamLinked and "ALIGNED! STEP ON THE CYAN TILE" or "ROTATE TO ALIGN THE TRACKS")
@@ -1793,6 +1853,7 @@ end)
 
 script.Destroying:Once(function()
     RunService:UnbindFromRenderStep("ParallaxCamera")
+    RunService:UnbindFromRenderStep("ParallaxCameraBroadcast")
 end)
 
 -- Drivers send input intent, never world positions; the server computes direction
@@ -1829,7 +1890,7 @@ RunService.Heartbeat:Connect(function()
         displayedSeconds = -1
     end
     local physical=gravity.continuous and gravity.continuous.physical
-    local mode = role == "Driver" and "Drive" or (not role and (gravity.orientation or physical) and "GravityMove" or nil)
+    local mode = not watchingId and (role == "Driver" and "Drive" or (not role and (gravity.orientation or physical) and "GravityMove" or nil))
     if gravity.moveMode ~= mode then
         gravity.moveMode = mode
         gravity.sentMove, gravity.sentAt, gravity.desiredMove, gravity.stopRetry = nil, nil, nil, nil

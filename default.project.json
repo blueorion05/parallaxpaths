@@ -26,6 +26,7 @@
     "ServerScriptService": {
       "$className": "ServerScriptService",
       "$ignoreUnknownInstances": true,
+      "ParallaxSyncCameraServer": { "$path": "src/SyncCameraServer.luau" },
       "ParallaxServer": {
         "$path": "src/ServerMain.server.luau"
       },
@@ -92,6 +93,7 @@
         "Action": { "$className": "RemoteEvent" },
         "State": { "$className": "RemoteEvent" }
       },
+      "ParallaxSyncCamera": { "$path": "src/SyncCamera.luau" },
       "ParallaxPresentation": {
         "$path": "src/Presentation.luau"
       },

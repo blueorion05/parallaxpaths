@@ -197,6 +197,10 @@ local pending = {} -- avatar owner -> { driver = Player, expires = time }
 local controlledBy = {} -- avatar owner -> driver
 local controlling = {} -- driver -> avatar owner
 local sessions = {} -- avatar owner -> session data
+local cameraRemote=Instance.new("UnreliableRemoteEvent")
+cameraRemote.Name,cameraRemote.Parent="SyncCamera",remoteFolder
+local cameraRelay=require(script.Parent.ParallaxSyncCameraServer).new(cameraRemote,controlRemote,playerStates,controlling,controlledBy)
+cameraRemote.OnServerEvent:Connect(function(p,packet) cameraRelay:receive(p,packet,os.clock()) end)
 local nextGravityTicket = 0
 
 local function renewGravityTicket(data)
@@ -428,6 +432,7 @@ local function sendState(player, includeProgress, entered, completion)
         completion = completion,
         view = data.view,
         continuous = Continuous.snapshot(visiblePuzzle),
+        subjectId = subject.UserId,
         focus = focus.Position,
         completed = data.finished == true,
         routeActive = visiblePuzzle.routeActive == true,
@@ -558,11 +563,12 @@ local function sendPuzzleState(player)
 end
 local function sendSphereState(player)
     local data=playerStates[player]
-    if not data or not data.continuous then return end
+    if not data or not data.continuous or data.isDriver then return end
     local now=os.clock()
     if now<(data.continuous.nextAck or 0) then return end
     data.continuous.nextAck=now+0.04
     local snapshot=Continuous.snapshot(data)
+    snapshot.subjectId=player.UserId
     if levelsById[data.stage].mechanic=="Seam" then
         local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
         snapshot.seamError=root and seamAngle(stages[data.stage].room,data.view,levelsById[data.stage],data,root)
@@ -616,7 +622,7 @@ local function stopControl(owner, message)
     sessions[owner] = nil
     local ownerState = playerStates[owner]
     if ownerState then
-        ownerState.jumpUntil = nil
+        ownerState.jumpUntil,ownerState.gravityInput = nil,nil
         renewGravityTicket(ownerState)
         Continuous.reticket(ownerState)
         if ownerState.continuous then ownerState.continuous.serverOwned=nil end
@@ -651,7 +657,7 @@ local function stopControl(owner, message)
         if session.driverRoot and session.driverRoot.Parent then
             MovementGuard.reset(playerStates[driver], session.driverRoot)
         end
-        setPlayerView(driver, session.driverPreviousView)
+        setPlayerView(driver, session.driverPreviousView, true)
     end
     if owner.Parent == Players then
         controlRemote:FireClient(owner, "Stopped", { message = message or "Drive ended." })
@@ -659,15 +665,25 @@ local function stopControl(owner, message)
     end
     if driver.Parent == Players then
         controlRemote:FireClient(driver, "Stopped", { message = message or "Drive ended." })
+        sendState(driver)
     end
+    cameraRelay.packets[driver]=nil
+    cameraRelay:audience()
 end
 
 local function clearConnections(player)
+    cameraRelay:clear(player)
     if controlledBy[player] then stopControl(player, "Sync ended: player changed or left.") end
     if controlling[player] then stopControl(controlling[player], "Sync ended: player changed or left.") end
-    pending[player] = nil
-    for owner, invite in pairs(pending) do
-        if invite.driver == player then pending[owner] = nil end
+    local function cancelInvite(owner,invite)
+        pending[owner]=nil
+        if invite.driver.Parent==Players then
+            controlRemote:FireClient(invite.driver,"InviteCancelled",{ownerId=owner.UserId})
+        end
+    end
+    if pending[player] then cancelInvite(player,pending[player]) end
+    for owner,invite in pairs(pending) do
+        if invite.driver==player then cancelInvite(owner,invite) end
     end
 end
 
@@ -723,7 +739,8 @@ end
 
 local function completeLevel(player, id)
     local data = playerStates[player]
-    if not data or id == 0 or data.stage ~= id or data.finished or data.advance or data.skipPending then return end
+    if not data or data.isDriver or cameraRelay.watching[player] or id == 0 or data.stage ~= id
+        or data.finished or data.advance or data.skipPending then return end
     if data.continuous and data.continuous.hold then return end
     if levelsById[id].mechanic == "Seam" and not data.seamCrossed then return end
     local stage = stages[id]
@@ -895,6 +912,8 @@ local function beginControl(owner, driver)
         notify(driver, "Wait for the level change before starting Drive.")
         return
     end
+    cameraRelay:clear(owner)
+    cameraRelay:clear(driver)
     local session = {
         driverPreviousView = driverData.view,
         driver = driver,
@@ -909,8 +928,8 @@ local function beginControl(owner, driver)
         jumpHeight = driverHumanoid.JumpHeight,
     }
     sessions[owner] = session
-    ownerData.jumpUntil = nil
-    driverData.jumpUntil = nil
+    ownerData.jumpUntil,ownerData.gravityInput = nil,nil
+    driverData.jumpUntil,driverData.gravityInput = nil,nil
     renewGravityTicket(ownerData)
     renewGravityTicket(driverData)
     Continuous.reticket(ownerData)
@@ -934,6 +953,8 @@ local function beginControl(owner, driver)
         role = "Driver", partnerName = owner.DisplayName, partnerId = owner.UserId,
         seconds = MAX_CONTROL_SECONDS,
     })
+    cameraRelay:audience()
+    sendState(driver)
     operations:metric(owner, "ControlSyncAccepted", ownerData.stage)
 end
 
@@ -944,7 +965,7 @@ controlRemote.OnServerEvent:Connect(function(player, action, arg1, arg2, arg3, .
         local now = os.clock()
         if action == "Stop" or action == "Ping" then
             if arg1 ~= nil or arg2 ~= nil or arg3 ~= nil then return end
-        elseif action == "Request" or action == "Accept" or action == "Decline" then
+        elseif action == "Request" or action == "Accept" or action == "Decline" or action == "Watch" then
             if type(arg1) ~= "number" or not (math.abs(arg1) < 2 ^ 52) or arg1 % 1 ~= 0
                 or arg2 ~= nil or arg3 ~= nil then return end
         else
@@ -953,7 +974,14 @@ controlRemote.OnServerEvent:Connect(function(player, action, arg1, arg2, arg3, .
         if action ~= "Stop" and now < (sender.nextSocial or 0) then return end
         sender.nextSocial = now + 0.15
     end
-    if action == "Request" then
+    if action == "Watch" then
+        local target=Players:GetPlayerByUserId(arg1)
+        if target and cameraRelay:watch(player,target) then
+            Continuous.reticket(sender)
+            sender.gravityInput,sender.jumpUntil=nil,nil
+            sendState(player)
+        end
+    elseif action == "Request" then
         if typeof(arg1) ~= "number" then return end
         local driver = Players:GetPlayerByUserId(arg1)
         if not driver or driver == player or operations.flagged[player.UserId] or operations.flagged[arg1] then return end
@@ -1000,8 +1028,7 @@ controlRemote.OnServerEvent:Connect(function(player, action, arg1, arg2, arg3, .
         end
         beginControl(owner, player)
     elseif action == "Stop" then
-        if controlledBy[player] then stopControl(player, "Control Sync released.") end
-        if controlling[player] then stopControl(controlling[player], "Control Sync released.") end
+        clearConnections(player)
     elseif action == "Ping" then
         if operations.flagged[player.UserId] then return end
         -- A short-lived, server-sourced "I'm here" ping visible to everyone
@@ -1112,6 +1139,7 @@ end)
 
 RunService.PreSimulation:Connect(function()
     local now=os.clock()
+    cameraRelay:step(now)
     for player,data in playerStates do
         local s=data.continuous
         local stage=stages[data.stage]
@@ -1222,6 +1250,7 @@ end)
 actionRemote.OnServerEvent:Connect(function(player, action, direction, ...)
     local requester = playerStates[player]
     if not requester or type(action) ~= "string" or #action > 16 or select("#", ...) ~= 0 then return end
+    if cameraRelay.watching[player] and action ~= "Sync" then return end
     if action=="Sphere" then
         if controlledBy[player] then return end
         local owner=controlling[player] or player
@@ -1230,6 +1259,7 @@ actionRemote.OnServerEvent:Connect(function(player, action, direction, ...)
         local alive,_,root=isAlive(owner)
         if not alive or not stage or not data.continuous or data.isDriver or root.Anchored then return end
         if not verifyMovement(owner,data,stage,root) then return end
+        if type(direction)~="table" or direction.epoch~=data.continuous.protocol.epoch then return end
         local ok=Continuous.message(data,root,direction,os.clock())
         if not ok then data.continuous.rejected=true end
         sendSphereState(owner)
@@ -1447,7 +1477,7 @@ operations = LiveOperations.new({
     testOwner = studioFixture and ServerStorage:GetAttribute("ParallaxTestOwner"),
     saveDelta = function(delta) activeSaves += delta end,
     eligible = function(player)
-        return not controlling[player] and not controlledBy[player] and isAlive(player)
+        return not cameraRelay.watching[player] and not controlling[player] and not controlledBy[player] and isAlive(player)
     end,
     enter = function(player, id) enterLevel(player, id, true) end,
 }, operationsRemote)

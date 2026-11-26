@@ -1,0 +1,347 @@
+{
+  "fourClient": {
+    "ok": true,
+    "result": {
+      "players": {
+        "1": -1,
+        "2": -2,
+        "3": -3,
+        "4": -4
+      },
+      "errorCount": 0,
+      "failures": [],
+      "checks": {
+        "1": {
+          "name": "Drive consent roles",
+          "passed": true
+        },
+        "2": {
+          "name": "Delegated sphere epoch stays stable",
+          "passed": true
+        },
+        "3": {
+          "name": "Drive movement",
+          "passed": true
+        },
+        "4": {
+          "name": "Drive jump",
+          "passed": true
+        },
+        "5": {
+          "name": "Drive center begins",
+          "passed": true
+        },
+        "6": {
+          "name": "Continuous center rotation",
+          "passed": true
+        },
+        "7": {
+          "name": "Remote suspension",
+          "passed": true
+        },
+        "8": {
+          "name": "Remote upright presentation",
+          "passed": true
+        },
+        "9": {
+          "name": "Owner cannot conflict",
+          "passed": true
+        },
+        "10": {
+          "name": "Gravity release at arbitrary angle",
+          "passed": true
+        },
+        "11": {
+          "name": "No sphere snapping",
+          "passed": true
+        },
+        "12": {
+          "name": "Unrelated viewpoint stays independent",
+          "passed": true
+        },
+        "13": {
+          "name": "Drive camera stationary match",
+          "passed": true
+        },
+        "14": {
+          "name": "Avatar collision isolation",
+          "passed": true
+        },
+        "15": {
+          "name": "Helper has no bridge support",
+          "passed": true
+        },
+        "16": {
+          "name": "Owner STOP restores both",
+          "passed": true
+        },
+        "17": {
+          "name": "Helper restores original sphere",
+          "passed": true
+        },
+        "18": {
+          "name": "Watch begins",
+          "passed": true
+        },
+        "19": {
+          "name": "Watch has no controls",
+          "passed": true
+        },
+        "20": {
+          "name": "Drive consent roles",
+          "passed": true
+        },
+        "21": {
+          "name": "Simultaneous independent sessions",
+          "passed": true
+        },
+        "22": {
+          "name": "Helper STOP restores pair",
+          "passed": true
+        },
+        "23": {
+          "name": "Watch center begins",
+          "passed": true
+        },
+        "24": {
+          "name": "Watch receives rendered camera",
+          "passed": true
+        },
+        "25": {
+          "name": "Watch interpolated camera matches",
+          "passed": true
+        },
+        "26": {
+          "name": "Cancelled hold releases suspension",
+          "passed": true
+        },
+        "27": {
+          "name": "Watched target STOP",
+          "passed": true
+        },
+        "28": {
+          "name": "Watcher STOP",
+          "passed": true
+        },
+        "29": {
+          "name": "Drive consent roles",
+          "passed": true
+        },
+        "30": {
+          "name": "Drive rim begins",
+          "passed": true
+        },
+        "31": {
+          "name": "Drive rim rotates",
+          "passed": true
+        },
+        "32": {
+          "name": "Death ends Drive and releases hold",
+          "passed": true
+        },
+        "33": {
+          "name": "Respawn restores independent sphere",
+          "passed": true
+        },
+        "34": {
+          "name": "Death ends Watch",
+          "passed": true
+        },
+        "35": {
+          "name": "Disconnect ends Watch",
+          "passed": true,
+          "detail": {
+            "connected": false
+          }
+        }
+      }
+    }
+  },
+  "lifecycleBeforeReplayFix": {
+    "ok": true,
+    "result": {
+      "errorCount": 0,
+      "failures": {
+        "1": "Replay restores independent sphere"
+      },
+      "checks": {
+        "1": {
+          "name": "Declined invite cannot grant Drive",
+          "passed": true
+        },
+        "2": {
+          "name": "STOP cancels pending invite",
+          "passed": true
+        },
+        "3": {
+          "name": "Watch starts during pending consent",
+          "passed": true
+        },
+        "4": {
+          "name": "Optical sphere begins after cancelled invite",
+          "passed": true
+        },
+        "5": {
+          "name": "Real private bridge collision isolation",
+          "passed": true,
+          "detail": {
+            "ownerGroup": "ParallaxContinuous1",
+            "watcherGroup": "ParallaxContinuous0"
+          }
+        },
+        "6": {
+          "name": "Watch position orientation focus FOV match",
+          "passed": true
+        },
+        "7": {
+          "name": "Stalled Watch restores control",
+          "passed": true
+        },
+        "8": {
+          "name": "Expired invite cannot grant Drive",
+          "passed": true
+        },
+        "9": {
+          "name": "Assisted supported crossing completes owner",
+          "passed": true,
+          "detail": {
+            "position": "23.574785232543945, 2.6861302852630615, -10.048847198486328"
+          }
+        },
+        "10": {
+          "name": "Completion ends Drive",
+          "passed": true
+        },
+        "11": {
+          "name": "Helper receives no completion or reward",
+          "passed": true,
+          "detail": {
+            "before": 0,
+            "owner": 15,
+            "after": 0
+          }
+        },
+        "12": {
+          "name": "Replay restores independent sphere",
+          "passed": false
+        },
+        "13": {
+          "name": "Drive remains active within grant",
+          "passed": true
+        },
+        "14": {
+          "name": "Drive timeout restores both",
+          "passed": true
+        },
+        "15": {
+          "name": "Helper disconnect restores owner control",
+          "passed": true
+        }
+      }
+    }
+  },
+  "finalReplayRegression": {
+    "ok": true,
+    "result": {
+      "failures": [],
+      "checks": {
+        "1": {
+          "name": "Own optical sphere",
+          "passed": true
+        },
+        "2": {
+          "name": "Target route active",
+          "passed": true
+        },
+        "3": {
+          "name": "Helper inherits continuous orientation",
+          "passed": true
+        },
+        "4": {
+          "name": "Assisted clear",
+          "passed": true
+        },
+        "5": {
+          "name": "Rewards stay with owner",
+          "passed": true
+        },
+        "6": {
+          "name": "Clear ends Drive",
+          "passed": true
+        },
+        "7": {
+          "name": "Completed helper can begin sphere",
+          "passed": true
+        },
+        "8": {
+          "name": "Completed helper rotates assisted sphere",
+          "passed": true
+        },
+        "9": {
+          "name": "Replay closes dialog and restores controls",
+          "passed": true
+        },
+        "10": {
+          "name": "Replay preserves progress and currency",
+          "passed": true
+        },
+        "11": {
+          "name": "Replay resets own continuous sphere",
+          "passed": true
+        },
+        "12": {
+          "name": "Replay sphere accepts input",
+          "passed": true
+        },
+        "13": {
+          "name": "Cancelled replay hold restores control",
+          "passed": true
+        }
+      }
+    }
+  },
+  "finalInstalledRegressions": {
+    "optics": {
+      "bestScore": 0.7813559735522551,
+      "horizontalWindowDegrees": 24,
+      "checks": {
+        "1": "geometry-derived alignment",
+        "2": "spawn disabled",
+        "3": "walk-stable optics",
+        "4": "fixed world transforms",
+        "5": "matching edges and elevation",
+        "6": "level continuous route",
+        "7": "ordered supported crossing",
+        "8": "underside/air/hold/inactive rejection",
+        "9": "supported goal"
+      }
+    },
+    "controllers": {
+      "blueorion05": {
+        "bodies": 1,
+        "attachments": 1
+      }
+    },
+    "protocol": "Continuous SO(3), drift, camera release, heading, epoch, replay, rate and malformed-data checks passed",
+    "errors": {
+      "1": "Failed to load plugin {type=BuiltInStandalone filepath=Assistant_25212.rbxm OTA pluginVersionId=25212} in datamodel PlayServer",
+      "2": "Failed to load plugin {type=BuiltInStandalone filepath=Assistant_25212.rbxm OTA pluginVersionId=25212} in datamodel PlayClient"
+    }
+  },
+  "finalEditComparison": {
+    "place": 127176765363804,
+    "testScript": false,
+    "testAttributes": [],
+    "enabledScripts": {
+      "1": "StarterPlayer.StarterPlayerScripts.ParallaxClient",
+      "2": "StarterPlayer.StarterPlayerScripts.ParallaxGravityAnimationClient",
+      "3": "ServerScriptService.ParallaxServer"
+    },
+    "count": 42,
+    "testRemote": false,
+    "templates": 1,
+    "rooms": 0,
+    "universe": 10772215833,
+    "mismatches": []
+  }
+}
