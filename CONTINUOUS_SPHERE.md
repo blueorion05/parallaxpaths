@@ -1,5 +1,58 @@
 # Continuous sphere development report — 26 November 2026
 
+## Authorized cloud development save — 26 November 2026
+
+The user's explicit request authorized this one integration into place
+`127176765363804`, universe `10772215833`, superseding the local-only restriction
+for this task. Studio saved the verified development result as **version 135**
+(`TeamCreate`, `Saved`). Nothing was published. Ongoing core development still
+uses the local Mechanics Playground workflow below.
+
+- Inspected HEAD `706bfe3` and checkpoint `3d3961d`; no newer gameplay integration
+  commit existed. Preserved unrelated working-tree edits without resetting or
+  stashing them. Git snapshot `d60a83845b4421d4b73061507c5aa5e5eba118c9`, tagged
+  `checkpoint/before-cloud-integration-20261126`, plus
+  `before-cloud-integration-20261126.patch`, preserves the pre-edit state.
+- Downloaded the destination's full place before editing:
+  `Parallax-before-cloud-integration-20261126.rbxl`, SHA-256
+  `38763513C6D62DB8BA1CDE1F7B0264D54983033D9CC61233AB1E4F8ABF991EBC`.
+  Existing backups and `ParallaxContinuousRuntime.rbxl` were left untouched.
+- The destination already contained almost all of the continuous integration.
+  Applied only the missing verified Level 6 slope-evidence fix in
+  `ParallaxMovementGuard` and replication retry in `ParallaxClient`, matching
+  the existing repository implementation. Preserved the destination's correct
+  Unicode UI text instead of copying encoding damage from the local place.
+  No new engine implementation or level redesign was needed.
+- Compared all 16 destination templates with the local runtime: descendant
+  paths/classes, attributes, part transforms, sizes, colors/materials, physical
+  flags and collision groups matched. No template or persistence code was edited.
+  The destination contains no prototype controllers; the existing per-level gate
+  enables the continuous sphere for 1–12 and retains legacy controls for 13–16.
+- Rojo default build passed. Targeted Studio suites passed: Continuous,
+  Continuous Optics, EarlyOptics, ChapterOptics, Illusions and Progression.
+  Progression ran through a temporary ModuleScript with installed-module imports
+  and an appended return value; its original script's missing return initially
+  produced a harness error after its assertions passed. The corrected harness
+  passed. Temporary test modules were removed.
+- Fresh Level 1 startup used the existing memory-only fixture with no seeded
+  unlocks; it exercised normal entry while avoiding live progression writes.
+  Observed the default blue sphere, real mouse rotation and noncardinal frame,
+  unanchored suspension under W/Space (zero measured displacement), release and
+  retained orientation (zero measured basis drift). World gravity stayed 196.2.
+  A temporary obstruction faded to 0.699 and restored to zero after moving away.
+  All Level 1–12 runtime route compilations and private collision-mask assertions
+  passed. The previously recorded real Level 1–12 clears were reused, not repeated.
+- Stopped Play and removed the fixture before saving. Only ParallaxServer,
+  ParallaxClient and the existing gravity animation client remain enabled.
+  Studio emitted existing plugin warnings and an asset-type warning for
+  `203785492`; these did not prevent the checked mechanics or cloud save.
+
+**Still incomplete:** arbitrary-angle physical gravity remains isolated
+prototype/pilot work; integrated Levels 1–12 retain world gravity and Levels
+13–16 retain legacy controllers. Drive/Watch, physical touch/gamepad devices,
+two-client privacy and persistence save/rejoin were not newly verified. This save
+does not claim full sixteen-level continuous-gravity acceptance.
+
 ## Active development direction — 26 November 2026
 
 Level work and catalogue migration are frozen. Preserve all 16 levels and the
