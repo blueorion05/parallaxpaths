@@ -19,6 +19,7 @@
       "ParallaxGravityController": {"$path": "../../src/GravityController.luau"},
       "Continuous": {"$className": "Folder", "$ignoreUnknownInstances": true,
         "Physics": {"$path": "../../src/continuous/Physics.luau"},
+        "Runtime": {"$path": "../../src/continuous/Runtime.luau"},
         "Session": {"$path": "../../src/continuous/Session.luau"}
       },
       "ContinuousPrototype": {"$path": "Prototype.server.luau"}

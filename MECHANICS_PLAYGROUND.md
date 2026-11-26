@@ -35,8 +35,9 @@ require(game.ServerStorage.MechanicsPlayground).configure(false)
 
 The launcher remembers and restores the original main scripts' enabled states.
 It removes stale pilot, test-stage and input-trace attributes. Its persistent
-`ParallaxMechanicsPlayground` marker is intentional. The saved canonical file is
-left ready for Playground testing. Playground assertions grant no progression.
+`ParallaxMechanicsPlayground` marker is intentional while configured. PP-MECH-002
+leaves the saved canonical file in normal main-runtime mode; configure true when
+Playground testing is wanted. Playground assertions grant no progression.
 
 The current Playground covers physics, camera, suspension, recovery and sphere
 input. Existing synthetic optics tests cover geometric alignment. It does not
@@ -68,10 +69,15 @@ Targeted checklist, performed on 26 November 2026:
 - Stop Play removed transient fixtures. No level clear, cloud save or publish
   was attempted. Physical devices and two-client behavior were not tested here.
 
-The arbitrary-angle refinement is recorded at the top of `CONTINUOUS_SPHERE.md`.
-It fixes demonstrated multi-face corner support, moving contact under tilted
-gravity, and Playground death recovery. The expanded physical suite, actual
-desktop sphere gameplay, menu release, midair budget use and death/boundary
-respawn passed. Main-runtime arbitrary-gravity activation still needs explicit
-adapter/lifecycle wiring and a focused runtime regression; no catalogue migration
-is authorized. Physical devices and focus-loss input remain pending.
+PP-MECH-001 and PP-MECH-002 are recorded in `CONTINUOUS_SPHERE.md`. The Playground
+now calls the main Runtime's physical attach/message/motion/cleanup APIs around
+the existing Physics adapter. `ContinuousRuntimePhysicalTests` exercises that
+authority/lifecycle path; `ContinuousPhysicalTests` retains the 18 contact and
+budget checks. There is no new catalogue entry or progression in the fixture.
+
+Main-runtime physics wiring is implemented but gated for all existing levels.
+Levels 1–12 remain world-down and 13–16 remain legacy. Future server-authored
+physical content requires an explicit opt-in and a focused activation test;
+no catalogue migration is authorized. Physical devices and focus-loss input
+remain pending. Use center grabs for orbit and outer-rim grabs for deliberate
+free roll; the existing Camera speed setting adjusts main-game sensitivity.

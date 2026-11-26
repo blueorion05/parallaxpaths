@@ -13,6 +13,7 @@
     "ServerScriptService": {
       "ParallaxGravityController": {"$path": "../../src/GravityController.luau"},
       "Continuous": {"$className": "Folder",
+        "Runtime": {"$path": "../../src/continuous/Runtime.luau"},
         "Physics": {"$path": "../../src/continuous/Physics.luau"},
         "Session": {"$path": "../../src/continuous/Session.luau"}
       },

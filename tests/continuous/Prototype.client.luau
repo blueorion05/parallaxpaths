@@ -89,6 +89,7 @@ end
 local function begin(point)
     if dragging or awaiting or queuedEnd or not state.epoch or Gui.MenuIsOpen or Input:GetFocusedTextBox() then return end
     dragging,awaiting,previous=true,true,point
+    state.freeGrab=point.Magnitude>=O.freeGrabRadius
     send("Begin",state.authorized)
     beginSequence=state.sequence
 end
@@ -106,7 +107,7 @@ Input.InputChanged:Connect(function(input)
     if input==pointer or (pointer.UserInputType==Enum.UserInputType.MouseButton1 and input.UserInputType==Enum.UserInputType.MouseMovement) then
         local p=point(input)
         if (p-previous).Magnitude<O.inputFilter then return end
-        state.desired=if pilotLevel then Camera.drag(state.desired,pilotLevel,previous,p) else O.drag(state.desired,previous,p)
+        state.desired=if pilotLevel then Camera.drag(state.desired,pilotLevel,previous,p,state.freeGrab) else O.drag(state.desired,previous,p,state.freeGrab)
         previous,inputAt=p,os.clock()
     end
 end)
@@ -181,8 +182,8 @@ Run:BindToRenderStep("ContinuousSphereCamera",Enum.RenderPriority.Camera.Value+1
     end
     if dragging and padStick and padStick.Magnitude>0.15 then
         local point=padStick*math.min(dt,0.05)*2.8
-        state.desired=if pilotLevel then Camera.drag(state.desired,pilotLevel,Vector2.zero,point)
-            else O.drag(state.desired,Vector2.zero,point)
+        state.desired=if pilotLevel then Camera.drag(state.desired,pilotLevel,Vector2.zero,point,state.freeGrab)
+            else O.drag(state.desired,Vector2.zero,point,state.freeGrab)
         inputAt=os.clock()
     end
     if dragging then

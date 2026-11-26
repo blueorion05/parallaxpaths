@@ -1208,12 +1208,14 @@ end)
 
 local LegacySphere=require(ReplicatedStorage:WaitForChild("ParallaxGravityNavigator"))
 local function sphereState(continuous)
-    local visible = (currentStage<=12)==continuous and not watchingId and role ~= "Owner"
+    local usesContinuous=currentStage<=12 or gravity.continuous~=nil
+    local visible = usesContinuous==continuous and not watchingId and role ~= "Owner"
     local config = levelsById[currentStage].gravity
     local subject = role == "Driver" and partnerId and Players:GetPlayerByUserId(partnerId) or player
     local humanoid = subject and subject.Character and subject.Character:FindFirstChildOfClass("Humanoid")
     return {
         view = currentView, frame = gravity.orientation, name = gravity.orientationName, config = config,profile=levelsById[currentStage],
+        sensitivity=presentation.cameraSpeed,
         visible = visible, enabled = visible and humanoid ~= nil and humanoid.Health > 0
             and focus ~= nil and not puzzleFinished and hud.Visible
             and (not continuous or gravity.continuous~=nil) and (not config or gravity.orientation ~= nil) and not scrim.Enabled and not GuiService.MenuIsOpen
@@ -1271,12 +1273,13 @@ end
 function gravity.requestJump()
     if gravity.dragging or scrim.Enabled or GuiService.MenuIsOpen or UserInputService:GetFocusedTextBox()
         or (chatInput and chatInput.IsFocused) or (role ~= "Driver" and puzzleFinished) then return end
-    if currentStage<=12 and not role and not watchingId and not suppressMovement then
+    local physical=gravity.continuous and gravity.continuous.physical
+    if currentStage<=12 and not physical and not role and not watchingId and not suppressMovement then
         local humanoid=player.Character and player.Character:FindFirstChildOfClass("Humanoid")
         if humanoid then humanoid.Jump=true end
         return
     end
-    if role ~= "Driver" and (role or not gravity.orientation or suppressMovement) then return end
+    if role ~= "Driver" and (role or (not gravity.orientation and not physical) or suppressMovement) then return end
     InputTrace.mark("jump.capture")
     gravity.sampleMotion("jumpProbe")
     actionRemote:FireServer("MoveJump")
@@ -1447,7 +1450,7 @@ stateRemote.OnClientEvent:Connect(function(data)
     end
     currentStage, currentView, focus = data.stage, data.view, data.focus
     if changed then gravity.sphere:reset();ContinuousVisibility:clear() end
-    gravity.sphere=currentStage<=12 and gravity.continuousSphere or gravity.legacySphere
+    gravity.sphere=(currentStage<=12 or data.continuous) and gravity.continuousSphere or gravity.legacySphere
     gravity.continuous=data.continuous
     if data.continuous then gravity.continuousSphere:sync(data.continuous) end
     local nextGravityFrame = GravityShift.frame(data.gravityFrame) and data.gravityFrame or GravityShift.id(data.gravity)
@@ -1614,7 +1617,7 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
     local character = subject and subject.Character
     local root = character and character:FindFirstChild("HumanoidRootPart")
     local position = root and root.Position
-    if currentStage<=12 then
+    if currentStage<=12 or gravity.continuous then
         if not root or not gravity.continuous then ContinuousVisibility:clear();return end
         local snapshot=gravity.continuous
         local frame
@@ -1635,7 +1638,7 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
         cameraRig.camera,cameraRig.root,cameraRig.aim=camera,root,aim
         camera.CFrame,camera.Focus=pose,CFrame.new(aim)
         camera.FieldOfView=level.fov
-        if not role and not watchingId and not getControls() and not suppressMovement then
+        if not snapshot.physical and not role and not watchingId and not getControls() and not suppressMovement then
             local function down(key,code) return touchKeys[key] or UserInputService:IsKeyDown(code) end
             local move=Vector2.new((down("D",Enum.KeyCode.D) and 1 or 0)-(down("A",Enum.KeyCode.A) and 1 or 0),
                 (down("W",Enum.KeyCode.W) and 1 or 0)-(down("S",Enum.KeyCode.S) and 1 or 0))
@@ -1781,7 +1784,8 @@ RunService.Heartbeat:Connect(function()
     else
         displayedSeconds = -1
     end
-    local mode = role == "Driver" and "Drive" or (not role and gravity.orientation and "GravityMove" or nil)
+    local physical=gravity.continuous and gravity.continuous.physical
+    local mode = role == "Driver" and "Drive" or (not role and (gravity.orientation or physical) and "GravityMove" or nil)
     if gravity.moveMode ~= mode then
         gravity.moveMode = mode
         gravity.sentMove, gravity.sentAt, gravity.desiredMove, gravity.stopRetry = nil, nil, nil, nil
@@ -1791,7 +1795,7 @@ RunService.Heartbeat:Connect(function()
     local x, forward = 0, 0
     local active = not gravity.dragging and (mode == "Drive" or not puzzleFinished) and not scrim.Enabled and not GuiService.MenuIsOpen
         and not UserInputService:GetFocusedTextBox() and not (chatInput and chatInput.IsFocused)
-    if active and mode == "Drive" then
+    if active and (mode == "Drive" or (physical and not getControls())) then
         local function down(key, code)
             return touchKeys[key] or UserInputService:IsKeyDown(code)
         end

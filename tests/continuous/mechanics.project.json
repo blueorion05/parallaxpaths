@@ -36,6 +36,7 @@
                                              "Continuous":  {
                                                                 "$className":  "Folder",
                                                                 "$ignoreUnknownInstances":  true,
+                                                                "Runtime": { "$path": "../../src/continuous/Runtime.luau" },
                                                                 "Physics":  {
                                                                                 "$path":  "../../src/continuous/Physics.luau"
                                                                             },
@@ -58,6 +59,7 @@
                                    },
                  "ServerStorage":  {
                                        "$ignoreUnknownInstances":  true,
+                                       "ContinuousRuntimePhysicalTests": { "$path": "RuntimePhysical.studio.luau" },
                                        "ContinuousTests":  {
                                                                "$path":  "Continuous.studio.luau"
                                                            },

@@ -475,8 +475,7 @@ local function setPlayerView(player, view, deferState)
 end
 
 local function removeGravity(data, keepAnimation)
-    Continuous.release(data,os.clock())
-    data.continuous=nil
+    Continuous.destroy(data)
     if data.gravityAnimation and not keepAnimation then
         data.gravityAnimation:destroy()
         data.gravityAnimation = nil
@@ -508,7 +507,7 @@ local function teleportToStart(player, entered)
     local humanoid = char:FindFirstChildOfClass("Humanoid")
     if humanoid and humanoid.Health <= 0 then return end
     local hadGravity = data.gravityController ~= nil and data.gravityController.root == root
-    removeGravity(data, hadGravity and stage.gravity ~= nil)
+    removeGravity(data, hadGravity and stage.gravity ~= nil and not Continuous.physicalLevel(stage.level))
     local session = sessions[player]
     if session then
         session.x, session.z, session.lastInput = 0, 0, 0
@@ -519,7 +518,7 @@ local function teleportToStart(player, entered)
     root.AssemblyAngularVelocity = Vector3.zero
     local horizontalSeparation = ((player.UserId % 5) - 2) * 0.9
     root.CFrame = spawn.CFrame + Vector3.new(horizontalSeparation, 5, 0)
-    if stage.gravity and humanoid then
+    if stage.gravity and humanoid and not Continuous.physicalLevel(stage.level) then
         local orientation = entered and stage.gravity.default or stage.gravity.recovery
         data.gravityController = GravityController.new(char, humanoid, root)
         data.gravityAnimation = data.gravityAnimation or GravityAnimation.new(char)
@@ -533,7 +532,10 @@ local function teleportToStart(player, entered)
     elseif hadGravity and not root.Anchored then
         root:SetNetworkOwnershipAuto()
     end
-    Continuous.reset(data,root)
+    Continuous.reset(data,root,stage.level)
+    if data.continuous and data.continuous.physics then
+        data.gravityAnimation=GravityAnimation.new(char)
+    end
     setCharacterGroup(player)
     MovementGuard.reset(data, root)
     data.cameraReset = (data.cameraReset or 0) + 1
@@ -819,7 +821,7 @@ loadRoom = function(id)
         end
     end
     local continuousRoutes
-    if id<=12 then continuousRoutes,bridgeParts=Continuous.compile(room,level) end
+    if Continuous.enabled(level) then continuousRoutes,bridgeParts=Continuous.compile(room,level) end
     local stage = { room = room, slot = slot, players = 0, puzzle = puzzle, gravity = level.gravity,level=level,
         continuousRoutes=continuousRoutes,
         bridgeParts = bridgeParts, supportQueries = {} }
@@ -1037,7 +1039,7 @@ controlRemote.OnServerEvent:Connect(function(player, action, arg1, arg2, arg3, .
 end)
 
 local nextMotionCheck = 0
-RunService.PreSimulation:Connect(function()
+RunService.PreSimulation:Connect(function(dt)
     local now = os.clock()
     for player, data in playerStates do
         local controller = data.gravityController
@@ -1050,10 +1052,15 @@ RunService.PreSimulation:Connect(function()
         end
         if root:GetNetworkOwner() then root:SetNetworkOwner(nil) end
         local input = sessions[player] or data.gravityInput
+        local physical=data.continuous and data.continuous.physics
         local direction = Vector3.zero
         if input and now - input.lastInput <= 0.25 and not data.finished then
-            local theta = Camera.angle(levelsById[data.stage], data.view)
-            direction = GravityShift.direction(theta, data.gravityFrame, input.x, input.z)
+            if physical then
+                direction=ContinuousCamera.direction(data.continuous.protocol.frame,levelsById[data.stage],Vector2.new(input.x,input.z),controller.up)
+            else
+                local theta = Camera.angle(levelsById[data.stage], data.view)
+                direction = GravityShift.direction(theta, data.gravityFrame, input.x, input.z)
+            end
         end
         local jump = not data.finished and now <= (data.jumpUntil or -1)
         if data.jumpUntil and not jump then
@@ -1061,7 +1068,12 @@ RunService.PreSimulation:Connect(function()
             data.jumpUntil = nil
         end
         local couldShift = controller:canShift()
-        local support, launched = controller:step(direction, jump, data.allowedSpeed or 16)
+        local support, launched
+        if physical then
+            support,launched=Continuous.motion(data,dt,direction,jump,now,data.allowedSpeed or 16)
+        else
+            support,launched=controller:step(direction,jump,data.allowedSpeed or 16)
+        end
         if InputTrace.enabled then
             if direction ~= data.traceDirection then
                 local probe = InputTrace.motion(root, data.traceDirection or Vector3.zero,
@@ -1290,7 +1302,7 @@ actionRemote.OnServerEvent:Connect(function(player, action, direction, ...)
         local stage = data and stages[data.stage]
         local alive, _, root = isAlive(chosen)
         if not alive or root.Anchored or not stage or not stage.gravity or not data.gravityController
-            or data.gravityController.root ~= root
+            or data.gravityController.root ~= root or (data.continuous and data.continuous.physics)
             or data.finished or data.skipPending then
             InputTrace.mark("shift.rejected", "context", chosen.UserId)
             return

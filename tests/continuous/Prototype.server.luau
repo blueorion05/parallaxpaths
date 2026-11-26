@@ -6,6 +6,7 @@ local O = require(game.ReplicatedStorage.Continuous.Orientation)
 local Skins = require(game.ReplicatedStorage.Continuous.Skins)
 local Physics = require(script.Parent.Continuous.Physics)
 local Session = require(script.Parent.Continuous.Session)
+local Runtime = require(script.Parent.Continuous.Runtime)
 local pilotId=workspace:GetAttribute("ContinuousPilotLevel")
 local pilotLevel,pilotRoutes,pilotRoom,pilotBridgeParts
 local Camera,Optics
@@ -78,7 +79,7 @@ local function cleanup(player)
         if s.added then s.added:Disconnect() end
         if s.died then s.died:Disconnect() end
         if s.healthChanged then s.healthChanged:Disconnect() end
-        s.physics:destroy()
+        if s.continuous then Runtime.destroy(s) else s.physics:destroy() end
     end
 end
 local function added(player)
@@ -92,9 +93,19 @@ local function added(player)
             root.CFrame=pilotRoom.StartPad.CFrame+Vector3.yAxis*4
             root.AssemblyLinearVelocity=Vector3.zero
         end
-        local s={physics=Physics.new(character),protocol=Session.new(Http:GenerateGUID(false),os.clock()),
+        local s={
             move=Vector2.zero,moveAt=0,sendAt=0,crossed={},
             equippedSphereId=Skins.equip(player.UserId,Skins.defaultId)}
+        if not pilotId then
+            -- The same Runtime API used by ServerMain, with no catalogue entry
+            -- or progression. The Playground supplies only chamber/input fixtures.
+            s.stage=17
+            Runtime.reset(s,root,{id=17,continuousGravity=true})
+            s.physics,s.protocol=s.continuous.physics,s.continuous.protocol
+        else
+            s.physics=Physics.new(character)
+            s.protocol=Session.new(Http:GenerateGUID(false),os.clock())
+        end
         if pilotRoutes then
             s.alignments,s.authorized,s.mask={},{},0
             local function assign(part) if part:IsA("BasePart") then part.CollisionGroup="ContinuousMask"..s.mask end end
@@ -129,6 +140,12 @@ remote.OnServerEvent:Connect(function(player,m)
     local now=os.clock()
     -- Invalid state transitions must not mutate protocol orientation.
     if m.action~="Begin" and m.action~="Update" and m.action~="End" and m.action~="Move" then return end
+    if s.continuous and m.action~="Move" then
+        if m.action=="Begin" then s.move,s.jump=Vector2.zero,false end
+        local accepted=Runtime.message(s,s.physics.base.root,m,now)
+        status(player,s,if accepted then nil else "rejected")
+        return
+    end
     if m.action=="Move" or m.action=="Begin" then
         if not O.valid(m.frame) or (m.frame.RightVector-s.protocol.frame.RightVector).Magnitude>1e-4
             or (m.frame.UpVector-s.protocol.frame.UpVector).Magnitude>1e-4 then return end
@@ -161,7 +178,8 @@ Run.PreSimulation:Connect(function(dt)
             move=if pilotLevel then Camera.direction(s.protocol.frame,pilotLevel,s.move,s.physics.base.up)
                 else O.direction(s.protocol.frame,s.move)
         end
-        local support=s.physics:step(dt,move,s.jump,now)
+        local support=if s.continuous then Runtime.motion(s,dt,move,s.jump,now,16)
+            else s.physics:step(dt,move,s.jump,now)
         s.jump=false
         if pilotRoutes then
             local pose=Camera.pose(pilotLevel,pilotRoom.CameraFocus.Position,root.Position,s.protocol.frame)

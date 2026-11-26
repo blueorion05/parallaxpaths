@@ -50,6 +50,7 @@ function Navigator:begin(point)
     local state=self.getState()
     if self.start or not state.enabled or not self.session or self.ending then return false end
     self.start,self.previous=state,point
+    self.freeGrab=point.Magnitude>=O.freeGrabRadius
     if workspace:GetAttribute("ParallaxTraceInput") then self.grip:SetAttribute("ArcBegin",point) end
     self:packet("Begin",self.session.frame)
     self.beginSequence=self.sequence
@@ -66,7 +67,7 @@ function Navigator:drag(point)
         self.grip:SetAttribute("ArcPoint",point)
         self.grip:SetAttribute("ArcBefore",self.target)
     end
-    self.target=Camera.drag(self.target,self.start.profile,self.previous,point)
+    self.target=Camera.drag(self.target,self.start.profile,self.previous,point,self.freeGrab,self.start.sensitivity)
     self.previous=point
 end
 
@@ -89,7 +90,7 @@ function Navigator:tick(dt)
     local state=self.getState()
     if self.start and (not state.enabled or self.start.context~=state.context) then self:cancel() end
     if self.start and self.stick then
-        self.target=Camera.drag(self.target,state.profile,Vector2.zero,self.stick*(2.8*math.min(dt,0.05)))
+        self.target=Camera.drag(self.target,state.profile,Vector2.zero,self.stick*(2.8*math.min(dt,0.05)),self.freeGrab,self.start.sensitivity)
     end
     if self.start then
         self.frame=O.smooth(self.frame,self.target,dt)

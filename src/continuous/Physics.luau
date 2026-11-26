@@ -46,8 +46,9 @@ function Physics:finish(frame, now)
     return true
 end
 
-function Physics:step(dt, direction, jump, now)
+function Physics:step(dt, direction, jump, now, speed)
     local base = self.base
+    speed = speed or 16
     if self.holding and (now > self.deadline or now-self.lastPacket > 0.6
         or base.humanoid.Health <= 0 or (base.root.Position-self.hold.Position).Magnitude > 6) then
         self:finish(nil, now)
@@ -62,7 +63,7 @@ function Physics:step(dt, direction, jump, now)
     local frame = self.frame:Lerp(self.target, 1-math.exp(-dt*18)):Orthonormalize()
     self.frame = frame
     base.up, base.facing = frame.UpVector, frame.LookVector
-    local support, launched = base:step(direction, jump, 16)
+    local support, launched = base:step(direction, jump, speed)
     if support then
         if base.supportNormal then
             local normal=base.supportNormal
@@ -72,7 +73,7 @@ function Physics:step(dt, direction, jump, now)
                 forward=forward.Unit
                 local right=forward:Cross(normal).Unit
                 local move=direction-normal*direction:Dot(normal)
-                local target=move/math.max(1,move.Magnitude)*16
+                local target=move/math.max(1,move.Magnitude)*speed
                 base.motor.PrimaryTangentAxis,base.motor.SecondaryTangentAxis=forward,right
                 base.motor.PlaneVelocity=Vector2.new(target:Dot(forward),target:Dot(right))
             end

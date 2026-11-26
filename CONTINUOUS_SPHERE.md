@@ -1,5 +1,95 @@
 # Continuous sphere development report — 26 November 2026
 
+## PP-MECH-002 — sphere controls and runtime gravity integration
+
+Continued from `2f0f2d7` in the same local `ParallaxContinuousRuntime.rbxl`.
+Verified place/universe zero, all 16 templates, and a disconnected Rojo plugin.
+Source synchronization used targeted Studio MCP writes at the existing Rojo
+paths. Cloud place `127176765363804`, development version 135, was untouched.
+
+### Controls to evaluate personally
+
+- The camera's inverse orbit was also rendered directly on the ball, making its
+  visible markings move against the pointer. The ball now displays the inverse
+  of that camera-relative transform; camera and sphere use the same displayed
+  frame every render update.
+- The old projected arcball varied gain/axis across the ball and introduced
+  off-center twist. Camera-up yaw also tilted the horizon because the authored
+  camera looks down. Ordinary grabs now yaw about navigation up and pitch about
+  camera right. Normal chapters use world up; physical gravity uses its frame up.
+  Authored tracking pan preserves the chosen roll without adding horizon tilt.
+- Grab the **center** for predictable horizontal/vertical orbit. Grab the
+  **outer rim** for free arcball rotation and deliberate roll/circular gestures.
+  The mode is chosen at grab start (normalized radius >= 0.7), so crossing the
+  rim during an ordinary drag does not unexpectedly switch behavior. There is
+  no pole clamp, cardinal orientation, or release snap.
+- Standard gain: **0.35 radians per sphere-radius of pointer travel**. The
+  existing Camera speed setting scales gain: Slow 0.7x, Standard 1x, Fast 1.5x.
+  The 94-pixel main sphere measured about **4.26 degrees per 10 pixels** at
+  Standard; the 126-pixel Playground sphere measured about 3.18 degrees, versus
+  about 9 degrees before. Gain no longer accelerates near the rim.
+- Subpixel input accumulates until 0.004 normalized radius (about 0.19 pixels on
+  the main sphere). Set `Orientation.inputFilter=0` to disable this filter.
+  Render response uses a 45/s exponential blend (22 ms time constant) and a
+  4 rad/s catch-up cap. These are configured values, not input-to-photon timings.
+  Release retains the currently displayed pose and discards any trailing target.
+
+### Gravity integration and activation gate
+
+`Runtime` now owns the existing Physics adapter's attach, validated sphere
+messages, movement step, cancellation, watchdog, reticket and cleanup. ServerMain
+routes physical movement/jump input through it and reuses the same production
+assembly for ownership, movement validation, animation and death/recovery.
+ClientMain selects movement/jump handling from the server's physical snapshot.
+Private crossing evidence requires current authorization and actual support;
+suspension cannot count. No second physical body/controller is created.
+
+Activation is deliberately **gated for the entire existing catalogue**. Levels
+1–12 retain normal world gravity; 13–16 retain legacy controllers. A trusted
+future configuration must explicitly opt into `continuousGravity`, with ID >16.
+No such level was registered or created. The Playground's in-memory fixture
+calls these same Runtime APIs and is physically active only during its Play
+session. The full ServerMain physical branch is wired but has no eligible
+catalogue content to activate; its future end-to-end activation needs a focused
+test when content is authorized. There is no client-controlled activation flag.
+
+### Verification actually performed
+
+- Actual mouse input: up/down/left/right move visible ball markings consistently;
+  small drags are proportional; off-center horizontal rotation is stable.
+  Final main-game horizontal sweeps measured camera RightVector.Y = 0, including
+  three approximately 90-degree drags. Rim circles produced deliberate roll;
+  released orientation drift was zero after one second. Diagonal drags passed.
+- Main Level 1: real mouse drags aligned the carvings, enabled private collision,
+  and W traversal crossed the bridge, reached the goal, and advanced to Level 2.
+  World gravity stayed 196.2, with the stock Humanoid and no physical gravity body.
+  W/Space under main-runtime suspension produced zero velocity; menu cancellation
+  removed the hold and restored Humanoid state evaluation without anchoring.
+- Shared Runtime Playground: actual drags, movement, jumps and landings at
+  noncardinal wall/corner/ceiling orientations passed. Local jump speed reached
+  about 45.25 studs/s; recorded grounded hold drift was <=0.261 studs. Death during
+  suspension removed the old constraints/body; respawn and chamber-boundary
+  recovery restored healthy, unanchored world-up avatars.
+- The existing physical suite passed all 18 checks. The new runtime physical
+  fixture passed 12 checks covering unchanged catalogue gates, one assembly,
+  supported movement/jump/landing, cancel, validated release, timeout, reticket,
+  private crossing evidence and cleanup. Pointer/horizon/sensitivity, SO(3),
+  malformed matrix, epoch/replay and packet/angular budget assertions passed.
+- Default, mechanics, prototype and pilot Rojo builds passed. The latter two
+  received only the Runtime dependency mapping required by their shared server.
+
+The saved local file is left in **normal main-runtime mode**, with prototype
+scripts disabled. Stop Play and use `MechanicsPlayground.configure(true)` to
+return to the reusable chamber. No level geometry, level registry, persistence,
+production data, cloud save or publishing was changed in this milestone.
+Existing backups and unrelated edits were preserved.
+
+Personal feedback is still needed on gain, rim discoverability, smoothing and
+large mixed gestures. Direction/stability tests do not establish subjective
+intuitiveness. Physical touch/gamepad devices, multiplayer and the future
+catalogue physical-activation path were not exercised. Unrelated plugin/asset
+warnings remain. Controls checkpoint: `1162eb3`; final checkpoint follows it.
+
 ## Arbitrary-angle mechanics refinement — 26 November 2026
 
 Tested only in local `ParallaxContinuousRuntime.rbxl` (place/universe zero),

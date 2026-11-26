@@ -6,6 +6,7 @@ O.base = CFrame.lookAt(Vector3.new(20, 15, 25), Vector3.zero)
 -- disable the subpixel accumulator in the pointer adapters.
 O.dragSensitivity = 0.35
 O.inputFilter = 0.004
+O.freeGrabRadius = 0.7
 
 local function project(p)
     local r = p.Magnitude
@@ -20,19 +21,33 @@ function O.arc(a, b)
     return CFrame.fromAxisAngle(axis.Unit, math.atan2(axis.Magnitude, from:Dot(to)))
 end
 
-function O.drag(frame, a, b)
-    local camera = frame * O.base.Rotation
-    return (camera * O.controlArc(a, b):Inverse() * camera:Inverse() * frame):Orthonormalize()
+function O.drag(frame, a, b, freeGrab)
+    return O.navigate(frame,O.base.Rotation,a,b,frame.UpVector,freeGrab)
 end
 
-function O.controlArc(a, b)
+function O.controlArc(a, b, freeGrab, sensitivity)
     -- A grab moves the front of the ball with the pointer: Y down in the UI,
     -- Y up in the viewport. Ordinary deltas have no screen-Z twist. Unlike
     -- surface projection, this gain/axis does not depend on where the grab began.
     -- Composing pitch/yaw still spans SO(3), including deliberate circular roll.
     local delta = b-a
     if delta.Magnitude < 1e-8 then return CFrame.identity end
-    return CFrame.fromAxisAngle(Vector3.new(delta.Y,delta.X,0).Unit, delta.Magnitude*O.dragSensitivity)
+    local axis=Vector3.new(delta.Y,delta.X,0).Unit
+    if freeGrab then axis=O.arc(a,b):ToAxisAngle() end
+    return CFrame.fromAxisAngle(axis,delta.Magnitude*O.dragSensitivity*(sensitivity or 1))
+end
+
+function O.navigate(frame,base,a,b,up,freeGrab,sensitivity)
+    sensitivity=math.clamp(sensitivity or 1,0.25,2)
+    if freeGrab then
+        return (frame*base*O.controlArc(a,b,true,sensitivity):Inverse()*base:Inverse()):Orthonormalize()
+    end
+    local delta=(b-a)*O.dragSensitivity*sensitivity
+    -- Heading around navigation up keeps ordinary horizontal drags level.
+    -- Pitch follows the camera's right axis, with no pole clamp or preset frame.
+    local yaw=CFrame.fromAxisAngle(up,-delta.X)
+    local right=(yaw*frame*base).RightVector
+    return (CFrame.fromAxisAngle(right,-delta.Y)*yaw*frame):Orthonormalize()
 end
 
 function O.sphere(frame, base)

@@ -1,4 +1,5 @@
--- Levels 1-12 only. Progress, rewards, entry and consent remain in ServerMain.
+-- Progress, rewards, entry and consent remain in ServerMain. Existing chapters
+-- retain their controllers; physical gravity is an explicit future-content opt-in.
 local Storage=game:GetService("ReplicatedStorage")
 local Http=game:GetService("HttpService")
 local PhysicsService=game:GetService("PhysicsService")
@@ -6,7 +7,16 @@ local Session=require(script.Parent.Session)
 local O=require(Storage.Continuous.Orientation)
 local Camera=require(Storage.Continuous.Camera)
 local Catalogue=require(Storage.Continuous.OpticalCatalogue)
+local Physics=require(script.Parent.Physics)
 local Runtime={}
+
+function Runtime.physicalLevel(level)
+    return level.id>16 and level.continuousGravity==true
+end
+
+function Runtime.enabled(level)
+    return level.id<=12 or Runtime.physicalLevel(level)
+end
 
 function Runtime.groups(legacy)
     local function register(n) if not PhysicsService:IsCollisionGroupRegistered(n) then PhysicsService:RegisterCollisionGroup(n) end end
@@ -63,6 +73,14 @@ function Runtime.release(data,now)
     local s=data.continuous
     local hold=s and s.hold
     if not hold then return end
+    if s.physics then
+        -- Cancellation, timeout and handoff retain the last released gravity.
+        s.physics:finish(nil,now)
+        s.protocol.frame=s.physics.target
+        s.hold=nil
+        s.lastEnd,s.released=now,true
+        return
+    end
     if hold.air then s.air=math.max(0,s.air-(now-hold.started)) end
     hold.attachment:Destroy()
     if hold.humanoid.Parent then
@@ -77,12 +95,30 @@ function Runtime.release(data,now)
     s.lastEnd,s.released=now,true
 end
 
-function Runtime.reset(data,root)
+function Runtime.destroy(data)
+    local s=data.continuous
     Runtime.release(data,os.clock())
+    if s and s.physics then
+        if data.gravityController==s.physics.base then data.gravityController=nil end
+        s.physics:destroy()
+        if s.physics.base.root.Parent then s.physics.base.root:SetAttribute("ParallaxContinuousUp",nil) end
+    end
     data.continuous=nil
+end
+
+function Runtime.reset(data,root,level)
+    Runtime.destroy(data)
     root:SetAttribute("ParallaxContinuousFrame",nil)
-    if data.stage>12 then return end
+    local physical=level and level.id==data.stage and Runtime.physicalLevel(level)
+    if data.stage>12 and not physical then return end
     data.continuous={protocol=Session.new(Http:GenerateGUID(false),os.clock()),mask=0,active={},scores={},air=1.25,lastEnd=-100}
+    if physical then
+        data.continuous.physics=Physics.new(root.Parent)
+        -- Alias the SAME production assembly for movement validation, animation,
+        -- network ownership and the existing health/recovery lifecycle.
+        data.gravityController=data.continuous.physics.base
+        root:SetAttribute("ParallaxContinuousUp",Vector3.yAxis)
+    end
     root:SetAttribute("ParallaxContinuousFrame",CFrame.identity)
 end
 
@@ -99,7 +135,9 @@ function Runtime.snapshot(data)
     local s=data and data.continuous
     if not s then return nil end
     return {stage=data.stage,epoch=s.protocol.epoch,sequence=s.protocol.sequence,frame=s.protocol.frame,
-        active=s.active,scores=s.scores,mask=s.mask,holding=s.hold~=nil,air=s.air,rejected=s.rejected}
+        active=s.active,scores=s.scores,mask=s.mask,holding=s.hold~=nil,
+        physical=s.physics~=nil,up=s.physics and s.physics.base.up,
+        air=s.physics and s.physics.airRemaining or s.air,rejected=s.rejected}
 end
 
 function Runtime.message(data,root,message,now)
@@ -116,6 +154,12 @@ function Runtime.message(data,root,message,now)
         if s.hold or now-s.lastEnd<0.25 or data.finished or data.skipPending then return false end
         local humanoid=root.Parent:FindFirstChildOfClass("Humanoid")
         if not humanoid or humanoid.Health<=0 or root.Anchored then return false end
+        if s.physics then
+            if s.physics.base.root~=root or not s.physics:begin(now) then return false end
+            s.hold={root=root,position=s.physics.hold.Position}
+            data.jumpUntil=nil
+            return true
+        end
         local air=humanoid.FloorMaterial==Enum.Material.Air
         if air and s.air<=0 then return false end
         local attachment=Instance.new("Attachment")
@@ -140,9 +184,25 @@ function Runtime.message(data,root,message,now)
         humanoid.Jump=false
         root:SetNetworkOwner(nil)
         data.jumpUntil=nil
-    elseif action=="End" or action=="Cancel" then Runtime.release(data,now)
-    elseif s.hold then s.hold.lastPacket=now end
+    elseif action=="End" or action=="Cancel" then
+        if action=="End" and s.physics then s.physics:finish(s.protocol.frame,now) end
+        Runtime.release(data,now)
+    elseif s.hold then
+        if s.physics then s.physics.lastPacket=now else s.hold.lastPacket=now end
+    end
     return true
+end
+
+function Runtime.motion(data,dt,direction,jump,now,speed)
+    local s=data.continuous
+    assert(s and s.physics,"Continuous physics was not authorized at entry")
+    local support,launched=s.physics:step(dt,direction,jump,now,speed)
+    if s.physics.expired then
+        s.physics.expired=nil
+        Runtime.release(data,now)
+    end
+    s.physics.base.root:SetAttribute("ParallaxContinuousUp",s.physics.base.up)
+    return support,launched
 end
 
 function Runtime.seamError(data,stage,root)
@@ -162,7 +222,10 @@ function Runtime.step(data,stage,root,now)
     if not s then return false end
     local oldMask,oldRoute=s.mask,data.routeActive
     local humanoid=root.Parent:FindFirstChildOfClass("Humanoid")
-    if s.hold then
+    if s.physics then
+        -- Physical support/budget/watchdog are owned by the shared adapter.
+        s.air=s.physics.airRemaining
+    elseif s.hold then
         local h=s.hold
         if h.root~=root or not humanoid or humanoid.Health<=0 or now>h.deadline
             or now-h.lastPacket>0.6 or (root.Position-h.position).Magnitude>6 then Runtime.release(data,now) end

@@ -35,6 +35,16 @@ local function checkGravity(data, stage, root, motion, now)
         motion.position, motion.time, motion.velocity = position, now, velocity
     end
     local support = data.gravitySupport
+    if data.continuous and data.continuous.physics then
+        if support and not data.continuous.hold and stage.bridgeParts[support] then
+            local index=support:GetAttribute("ContinuousRoute")
+            if index and data.continuous.active[index] then
+                data.crossedBridges=data.crossedBridges or {}
+                data.crossedBridges[support]=true
+            end
+        end
+        return true
+    end
     if data.gravityController.up == Vector3.yAxis and support then
         if stage.bridgeParts[support] then
             data.crossedBridges = data.crossedBridges or {}
