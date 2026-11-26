@@ -3,6 +3,11 @@
   "tree": {
     "$className": "DataModel",
     "$ignoreUnknownInstances": true,
+    "Workspace": {
+      "$className": "Workspace",
+      "$ignoreUnknownInstances": true,
+      "ParallaxRooms": { "$className": "Folder", "$ignoreUnknownInstances": true }
+    },
     "StarterGui": {
       "$className": "StarterGui",
       "$ignoreUnknownInstances": true,
@@ -74,6 +79,11 @@
     "ReplicatedStorage": {
       "$className": "ReplicatedStorage",
       "$ignoreUnknownInstances": true,
+      "ParallaxRemotes": {
+        "$className": "Folder", "$ignoreUnknownInstances": true,
+        "Action": { "$className": "RemoteEvent" },
+        "State": { "$className": "RemoteEvent" }
+      },
       "ParallaxPresentation": {
         "$path": "src/Presentation.luau"
       },
@@ -114,6 +124,7 @@
         "Renderer": { "$path": "src/continuous/Renderer.luau" },
         "HoldPresentation": { "$path": "src/continuous/HoldPresentation.luau" },
         "GravityPolicy": { "$path": "src/continuous/GravityPolicy.luau" },
+        "Development": { "$path": "src/continuous/Development.luau" },
         "Skins": { "$path": "src/continuous/Skins.luau" },
         "Navigator": { "$path": "src/continuous/Navigator.luau" },
         "Visibility": { "$path": "src/continuous/Visibility.luau" }

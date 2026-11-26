@@ -1,0 +1,502 @@
+{
+  "prompt": "PP-MECH-004R",
+  "date": "2026-11-26",
+  "baseGitCheckpoint": "c79b5b8765bc9a4b3d159ee17d099361db9e65ca",
+  "mechanicsCheckpoint": "8f2579b",
+  "main": {
+    "placeId": 127176765363804,
+    "universeId": 10772215833,
+    "lastObservedSavedVersion": 135,
+    "dataModelPlaceVersion": 132,
+    "sourceUnchanged": true,
+    "geometryUnchanged": true,
+    "cloudSave": false,
+    "publish": false,
+    "versionNote": "History showed latest save 135; DataModel retained 132. Only the two source changes documented for 135 differ from the pre-integration backup; geometry and horizon match. Stale session metadata is the supported explanation, not an independently downloaded 135 snapshot."
+  },
+  "backupManifest": {
+    "horizon": {
+      "signature": "2026572355",
+      "descendants": 60
+    },
+    "universe": 0,
+    "version": 0,
+    "place": 0,
+    "ParallaxStages": {
+      "Stage2": {
+        "signature": "3806945168",
+        "descendants": 99
+      },
+      "Stage16": {
+        "signature": "2314571031",
+        "descendants": 78
+      },
+      "Stage11": {
+        "signature": "1678810418",
+        "descendants": 104
+      },
+      "Stage10": {
+        "signature": "3220115758",
+        "descendants": 121
+      },
+      "Stage13": {
+        "signature": "626509990",
+        "descendants": 102
+      },
+      "Stage15": {
+        "signature": "2705529829",
+        "descendants": 77
+      },
+      "Stage4": {
+        "signature": "2806772027",
+        "descendants": 27
+      },
+      "Stage14": {
+        "signature": "1114344187",
+        "descendants": 78
+      },
+      "Stage1": {
+        "signature": "2259243762",
+        "descendants": 68
+      },
+      "Stage7": {
+        "signature": "1681595506",
+        "descendants": 56
+      },
+      "Stage9": {
+        "signature": "2978968404",
+        "descendants": 102
+      },
+      "Stage12": {
+        "signature": "2411704414",
+        "descendants": 130
+      },
+      "Stage6": {
+        "signature": "1801414747",
+        "descendants": 80
+      },
+      "Stage8": {
+        "signature": "3620250586",
+        "descendants": 125
+      },
+      "Stage5": {
+        "signature": "1281434626",
+        "descendants": 115
+      },
+      "Stage3": {
+        "signature": "419760169",
+        "descendants": 20
+      }
+    },
+    "ParallaxStages_PrePhase5": {
+      "Stage2": {
+        "signature": "1635477310",
+        "descendants": 34
+      },
+      "Stage16": {
+        "signature": "3050587341",
+        "descendants": 112
+      },
+      "Stage11": {
+        "signature": "2712849353",
+        "descendants": 104
+      },
+      "Stage10": {
+        "signature": "2099507379",
+        "descendants": 121
+      },
+      "Stage13": {
+        "signature": "2557243152",
+        "descendants": 102
+      },
+      "Stage15": {
+        "signature": "633972368",
+        "descendants": 84
+      },
+      "Stage4": {
+        "signature": "4180904827",
+        "descendants": 27
+      },
+      "Stage14": {
+        "signature": "3589654837",
+        "descendants": 115
+      },
+      "Stage1": {
+        "signature": "2815885237",
+        "descendants": 26
+      },
+      "Stage7": {
+        "signature": "1532460758",
+        "descendants": 72
+      },
+      "Stage9": {
+        "signature": "2685777493",
+        "descendants": 102
+      },
+      "Stage12": {
+        "signature": "493756783",
+        "descendants": 130
+      },
+      "Stage6": {
+        "signature": "3028051184",
+        "descendants": 31
+      },
+      "Stage8": {
+        "signature": "2049638195",
+        "descendants": 72
+      },
+      "Stage5": {
+        "signature": "1784252131",
+        "descendants": 47
+      },
+      "Stage3": {
+        "signature": "1743147550",
+        "descendants": 20
+      }
+    }
+  },
+  "mainManifest": {
+    "horizon": {
+      "signature": "2026572355",
+      "descendants": 60
+    },
+    "universe": 10772215833,
+    "version": 132,
+    "place": 127176765363804,
+    "ParallaxStages": {
+      "Stage2": {
+        "signature": "3806945168",
+        "descendants": 99
+      },
+      "Stage16": {
+        "signature": "2314571031",
+        "descendants": 78
+      },
+      "Stage11": {
+        "signature": "1678810418",
+        "descendants": 104
+      },
+      "Stage10": {
+        "signature": "3220115758",
+        "descendants": 121
+      },
+      "Stage13": {
+        "signature": "626509990",
+        "descendants": 102
+      },
+      "Stage15": {
+        "signature": "2705529829",
+        "descendants": 77
+      },
+      "Stage4": {
+        "signature": "2806772027",
+        "descendants": 27
+      },
+      "Stage14": {
+        "signature": "1114344187",
+        "descendants": 78
+      },
+      "Stage1": {
+        "signature": "2259243762",
+        "descendants": 68
+      },
+      "Stage7": {
+        "signature": "1681595506",
+        "descendants": 56
+      },
+      "Stage9": {
+        "signature": "2978968404",
+        "descendants": 102
+      },
+      "Stage12": {
+        "signature": "2411704414",
+        "descendants": 130
+      },
+      "Stage6": {
+        "signature": "1801414747",
+        "descendants": 80
+      },
+      "Stage8": {
+        "signature": "3620250586",
+        "descendants": 125
+      },
+      "Stage5": {
+        "signature": "1281434626",
+        "descendants": 115
+      },
+      "Stage3": {
+        "signature": "419760169",
+        "descendants": 20
+      }
+    },
+    "ParallaxStages_PrePhase5": {
+      "Stage2": {
+        "signature": "1635477310",
+        "descendants": 34
+      },
+      "Stage16": {
+        "signature": "3050587341",
+        "descendants": 112
+      },
+      "Stage11": {
+        "signature": "2712849353",
+        "descendants": 104
+      },
+      "Stage10": {
+        "signature": "2099507379",
+        "descendants": 121
+      },
+      "Stage13": {
+        "signature": "2557243152",
+        "descendants": 102
+      },
+      "Stage15": {
+        "signature": "633972368",
+        "descendants": 84
+      },
+      "Stage4": {
+        "signature": "4180904827",
+        "descendants": 27
+      },
+      "Stage14": {
+        "signature": "3589654837",
+        "descendants": 115
+      },
+      "Stage1": {
+        "signature": "2815885237",
+        "descendants": 26
+      },
+      "Stage7": {
+        "signature": "1532460758",
+        "descendants": 72
+      },
+      "Stage9": {
+        "signature": "2685777493",
+        "descendants": 102
+      },
+      "Stage12": {
+        "signature": "493756783",
+        "descendants": 130
+      },
+      "Stage6": {
+        "signature": "3028051184",
+        "descendants": 31
+      },
+      "Stage8": {
+        "signature": "2049638195",
+        "descendants": 72
+      },
+      "Stage5": {
+        "signature": "1784252131",
+        "descendants": 47
+      },
+      "Stage3": {
+        "signature": "1743147550",
+        "descendants": 20
+      }
+    }
+  },
+  "mainScriptsBeforeWork": {
+    "ReplicatedStorage.Continuous.Renderer": {
+      "bytes": 2078,
+      "hash": "3533455437"
+    },
+    "ReplicatedStorage.ParallaxLevelRegistry": {
+      "bytes": 14212,
+      "hash": "2675271438"
+    },
+    "ServerScriptService.ParallaxGravityController": {
+      "bytes": 6700,
+      "hash": "363592029"
+    },
+    "ServerScriptService.ParallaxProgression": {
+      "bytes": 3351,
+      "hash": "3980275123"
+    },
+    "StarterPlayer.StarterPlayerScripts.ParallaxClient": {
+      "bytes": 95299,
+      "hash": "3506142877"
+    },
+    "ReplicatedStorage.ParallaxGravityNavigator": {
+      "bytes": 10100,
+      "hash": "854444953"
+    },
+    "ServerScriptService.ParallaxMovementGuard": {
+      "bytes": 4785,
+      "hash": "736904235"
+    },
+    "ServerScriptService.ParallaxPuzzleHints": {
+      "bytes": 2734,
+      "hash": "1732675326"
+    },
+    "ServerScriptService.ParallaxReceiptJournal": {
+      "bytes": 3673,
+      "hash": "3967458075"
+    },
+    "ReplicatedStorage.ParallaxPresentation": {
+      "bytes": 9228,
+      "hash": "2421114774"
+    },
+    "ServerScriptService.ParallaxRewardRules": {
+      "bytes": 5010,
+      "hash": "157656255"
+    },
+    "ServerScriptService.ParallaxPuzzleRules": {
+      "bytes": 7457,
+      "hash": "2361233479"
+    },
+    "ReplicatedStorage.Continuous.Camera": {
+      "bytes": 1881,
+      "hash": "1128914296"
+    },
+    "ReplicatedStorage.ParallaxOperationsUI": {
+      "bytes": 17107,
+      "hash": "1235666004"
+    },
+    "ServerScriptService.ParallaxGravityAnimation": {
+      "bytes": 1990,
+      "hash": "562618583"
+    },
+    "ReplicatedStorage.ParallaxCameraProfile": {
+      "bytes": 2317,
+      "hash": "182199803"
+    },
+    "ServerScriptService.ParallaxLiveOperations": {
+      "bytes": 27929,
+      "hash": "3616426553"
+    },
+    "ServerScriptService.Continuous.Runtime": {
+      "bytes": 9571,
+      "hash": "635566442"
+    },
+    "ServerScriptService.Continuous.Session": {
+      "bytes": 1211,
+      "hash": "641479805"
+    },
+    "ServerScriptService.ParallaxProductRegistry": {
+      "bytes": 796,
+      "hash": "4089406516"
+    },
+    "ReplicatedStorage.ParallaxInterface": {
+      "bytes": 4599,
+      "hash": "1043620227"
+    },
+    "ReplicatedStorage.ParallaxGravityOrientation": {
+      "bytes": 3077,
+      "hash": "901530241"
+    },
+    "ReplicatedStorage.Continuous.Skins": {
+      "bytes": 535,
+      "hash": "2387265868"
+    },
+    "ReplicatedStorage.ParallaxInputTrace": {
+      "bytes": 4488,
+      "hash": "2915664787"
+    },
+    "ReplicatedStorage.Continuous.Navigator": {
+      "bytes": 4011,
+      "hash": "1394023758"
+    },
+    "ReplicatedStorage.Continuous.Visibility": {
+      "bytes": 1478,
+      "hash": "2724167638"
+    },
+    "StarterPlayer.StarterPlayerScripts.ParallaxGravityAnimationClient": {
+      "bytes": 4428,
+      "hash": "3871468862"
+    },
+    "ReplicatedStorage.Continuous.Orientation": {
+      "bytes": 1919,
+      "hash": "1585893538"
+    },
+    "ReplicatedStorage.ParallaxSphereGesture": {
+      "bytes": 2719,
+      "hash": "212177912"
+    },
+    "ServerScriptService.ParallaxCoilTools": {
+      "bytes": 2492,
+      "hash": "1805103485"
+    },
+    "ReplicatedStorage.Continuous.Optics": {
+      "bytes": 4682,
+      "hash": "971384920"
+    },
+    "ReplicatedStorage.Continuous.OpticalCatalogue": {
+      "bytes": 5696,
+      "hash": "2314350400"
+    },
+    "ServerScriptService.ParallaxServer": {
+      "bytes": 69409,
+      "hash": "3727683466"
+    },
+    "ReplicatedStorage.ParallaxGravityShift": {
+      "bytes": 3460,
+      "hash": "253437407"
+    }
+  },
+  "mainBackupScriptDifferences": [
+    "StarterPlayer.StarterPlayerScripts.ParallaxClient",
+    "ServerScriptService.ParallaxMovementGuard"
+  ],
+  "removedFromCandidate": [
+    "ServerStorage.ParallaxStages.Stage1-Stage16",
+    "ServerStorage.ParallaxStages_PrePhase5.Stage1-Stage16"
+  ],
+  "passed": [
+    "Reopened permanent PP003 source; all core mechanics including UTF-8 prototype client match repository",
+    "Reopened original main geometry backup and compared all 32 stage models and horizon",
+    "Reopened integrated full-place backup with all stages and continuous modules",
+    "Rojo default build",
+    "38 production script sources matched repository",
+    "Continuous SO(3), protocol, camera release and malformed packets suite",
+    "Continuous geometric optics suite",
+    "Progression compatibility regression",
+    "CleanSlate: zero levels, retained records/inventory/rewards, skip rejection, generic geometry occlusion",
+    "RuntimePhysical: 12 authority/lifecycle checks",
+    "Physical: 18 support/movement/jump/diagonal/corner/air-budget checks",
+    "Real mouse center hold under W/Space: displacement 0.0000024314 studs, screen-space up Y 1.00000048",
+    "Release sampler observed 16 blend frames",
+    "Real rim grab at radius 0.834 changed orientation by 0.23586 radians",
+    "Real production avatar remote-authorized floor, east wall and ceiling landings; cancellation",
+    "Real keyboard W moved 14.0148 studs; Space rose 5.6485 studs then landed",
+    "Death/respawn reset world-down with one physical body",
+    "Fresh boot after removing all stage containers, empty selector, legacy selections rejected, one sphere"
+  ],
+  "pending": [
+    "Physical touch and gamepad",
+    "Two-client Drive/Watch and private bridge behavior",
+    "Actual cloud-place integration/gameplay after transfer authorization",
+    "Live persistence/save-rejoin (not exercised; all Studio sessions use memory profiles)"
+  ],
+  "remainingWarnings": [
+    "Pre-existing plugin warnings",
+    "Pre-existing asset type mismatch rbxassetid://203785492"
+  ],
+  "resolvedHarnessIssues": [
+    "Progression fixture formerly depended on live registry; now self-contained historical IDs",
+    "First manual hold sample exceeded the bounded hold duration; corrected single-call test passed",
+    "UI inspector used Rotation property instead of child lookup; corrected rim test passed"
+  ],
+  "files": [
+    {
+      "file": "backups/PP003-mechanics-source.rbxl",
+      "bytes": 53367,
+      "sha256": "1EB4E7E90D24E61B93C40642A1D75EC622D851D2068BD658F189EBC44CE556B1"
+    },
+    {
+      "file": "Parallax-before-cloud-integration-20261126.rbxl",
+      "bytes": 205614,
+      "sha256": "38763513C6D62DB8BA1CDE1F7B0264D54983033D9CC61233AB1E4F8ABF991EBC"
+    },
+    {
+      "file": "backups/PP004-integrated-before-clean-slate.rbxl",
+      "bytes": 216916,
+      "sha256": "1BB12BD02CA6E73AF69CE87C178F9E8E4072AE88963405DD205E593F0FC6102E"
+    },
+    {
+      "file": "PP004-migration-candidate.rbxl",
+      "bytes": 185192,
+      "sha256": "CD5C1FF309A1EAA551C8B948344DFFBE82D9F9A03C93B4DF8E2E01172CA079B9"
+    }
+  ]
+}

@@ -581,3 +581,94 @@ Next work is to integrate all-level authority,
 collision masks, progression and consent-based assistance before retiring the
 legacy controls. Retain the existing default runtime until those correctness
 checks pass. Publishing remains prohibited.
+
+
+## PP-MECH-004R — verified migration candidate, 26 November 2026
+
+**Status:** PP004-migration-candidate.rbxl is saved locally with the production
+runtime, universal arbitrary-angle gravity and zero playable levels. Main place
+127176765363804 / universe 10772215833 was not edited, cloud-saved or published.
+Transfer requires the user's explicit authorization because Team Create autosaves.
+No new levels were designed.
+
+### Recovery and source of truth
+
+Recovered the user's personally verified temporary PP003-mechanics.rbxl into
+backups/PP003-mechanics-source.rbxl. SHA-256 matched the original. Reopened the copy;
+Orientation, Camera, Physics, HoldPresentation, Renderer, Session, GravityController,
+Skins and both prototype entry scripts match repository implementation after UTF-8
+normalization. Gameplay was integrated into the existing production scripts, not
+left on the isolated prototype controllers.
+
+Parallax-before-cloud-integration-20261126.rbxl was reopened and every Stage1–Stage16
+model in ParallaxStages and ParallaxStages_PrePhase5 inspected. Both geometry
+manifests and the 60-descendant horizon matched the connected main place. Version
+History showed save 135 while DataModel.PlaceVersion stayed 132; only the two source
+changes recorded for save 135 (ParallaxClient retry and ParallaxMovementGuard slope
+fix) differ from that backup. This supports stale loaded-session metadata rather
+than an older geometry baseline; a separately downloaded 135 snapshot was not used.
+All main source fingerprints remained unchanged during this task.
+
+Before deletion, the integrated candidate was saved in full and copied to
+backups/PP004-integrated-before-clean-slate.rbxl. That backup was reopened and all
+32 stage models plus the new continuous dependencies verified. File paths, full
+SHA-256 values, manifests and test evidence are in backups/PP004-verification.json.
+The earlier complete backups and ParallaxContinuousRuntime.rbxl remain intact.
+
+### Candidate changes
+
+- Removed ServerStorage.ParallaxStages.Stage1–Stage16 and
+  ServerStorage.ParallaxStages_PrePhase5.Stage1–Stage16, then both empty containers.
+  No other Studio-owned assets were deleted. The horizon remains intact.
+- LevelRegistry and PuzzleHints now contain no legacy content. OpticalCatalogue
+  retains geometry-derived alignment, private dynamic collision masks, occlusion
+  and rotor interaction support, with authored XY aperture geometry replacing
+  stage-number-specific landmark branches. Optics fails closed without apertures.
+- ServerMain and ClientMain boot without templates or a Level 1 assumption.
+  Development creates a neutral six-surface test chamber, diagonal and spawn during
+  Play. Session context/leaderstats 0 never grants completion, progression or rewards.
+  Selector has an explicit empty state; Continue, hints/skips and old selection
+  requests are handled without missing-model errors.
+- GravityPolicy/Runtime select continuous physics regardless of ID or legacy gravity
+  metadata. Future content can begin at any positive registered ID. The legacy
+  sphere instance is retired; Navigator reuses its input binding class exactly once.
+  No prototype scripts are active and each avatar has one physical assembly.
+- LiveOperations handles empty content without automatic release/badge writes.
+  Studio always uses in-memory profiles, including main-place testing. Progression,
+  rewards, currency, inventory, purchase configuration, DataStore keys and schemas
+  were not reset or migrated. default.project.json supplies core containers/remotes
+  and the production continuous modules without replacing unknown Studio assets.
+
+### Actual verification
+
+- Rojo build and focused diff checks passed. All 38 production script sources were
+  compared with repository source in the candidate. Targeted MCP synchronization
+  followed the Rojo mapping; automatic plugin synchronization was not exercised.
+- Continuous SO(3)/camera/protocol, geometric Optics, historical Progression and new
+  CleanSlate regressions passed. CleanSlate covers retained historical account data,
+  zero levels, skip rejection and generic aperture occlusion with a future content ID.
+- RuntimePhysical passed 12 authority/lifecycle checks. Physical passed 18 support,
+  moving jump/landing, 35-degree slope, diagonal/three-face corner, falling, watchdog
+  and cumulative suspension-budget checks. These use real Studio physics fixtures.
+- Real mouse center input changed a noncardinal frame. While held under W/Space,
+  measured body displacement was 0.0000024314 studs and displayed avatar screen-up
+  Y was 1.00000048. A release sampler observed 16 blend frames. Real rim input began
+  at normalized radius 0.834 and rotated 0.23586 radians.
+- MainRuntime.client.studio.luau drove the real production avatar through validated
+  sphere remotes: floor, east wall, ceiling, cancellation retaining released gravity,
+  and floor recovery passed. Real W moved 14.0148 studs; Space rose 5.6485 studs and
+  landed. Death/respawn reset down and retained one physical body.
+- Fresh production boot after deleting all stage containers passed. The empty selector
+  hid Continue, old level IDs and discrete shifts were rejected, and only one blue
+  sphere existed. Final Edit mode has no transient rooms or test attributes.
+
+Initial harness errors (historical regression relying on the live catalogue,
+manual hold measurement after its time limit, and a Rotation child/property name
+collision in an inspector) were corrected and affected checks rerun successfully.
+Remaining warnings are existing plugin warnings and asset-type mismatch 203785492.
+Physical touch/gamepad, two-client Drive/Watch/private bridges, live persistence and
+actual cloud-place gameplay after authorized transfer remain untested.
+
+Base Git checkpoint: c79b5b8765bc9a4b3d159ee17d099361db9e65ca, following 8f2579b.
+The migration checkpoint includes the candidate, immutable recovered/integrated
+backups, verification manifest, focused code changes and regression fixtures.

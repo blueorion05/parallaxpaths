@@ -1,4 +1,4 @@
--- Opt-in adapter around the production constraint assembly. No second body.
+-- Continuous adapter around the production constraint assembly. No second body.
 local Base = require(script.Parent.Parent.ParallaxGravityController)
 local Physics = {}
 Physics.__index = Physics

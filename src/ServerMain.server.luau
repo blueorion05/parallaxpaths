@@ -16,11 +16,12 @@ local GravityAnimation = require(script.Parent:WaitForChild("ParallaxGravityAnim
 local GravityShift = require(ReplicatedStorage:WaitForChild("ParallaxGravityShift"))
 local Continuous = require(script.Parent.Continuous.Runtime)
 local ContinuousCamera = require(ReplicatedStorage.Continuous.Camera)
+local Development = require(ReplicatedStorage.Continuous.Development)
 local InputTrace = require(ReplicatedStorage:WaitForChild("ParallaxInputTrace"))
 local LiveOperations = require(script.Parent:WaitForChild("ParallaxLiveOperations"))
 local RewardRules = require(script.Parent:WaitForChild("ParallaxRewardRules"))
 local progressStore
-local templates = ServerStorage:WaitForChild("ParallaxStages")
+local templates = ServerStorage:FindFirstChild("ParallaxStages")
 local remoteFolder = ReplicatedStorage:WaitForChild("ParallaxRemotes")
 local actionRemote = remoteFolder:WaitForChild("Action")
 local stateRemote = remoteFolder:WaitForChild("State")
@@ -59,14 +60,14 @@ for _, level in ipairs(registry) do
     registeredTemplates[level.template] = true
     previousId = level.id
     if level.available then
-        local template = templates:FindFirstChild(level.template)
+        local template = templates and templates:FindFirstChild(level.template)
         local required = {"StartPad", "CameraFocus", "GoalPad", "FallZone"}
         if level.mechanic == "Seam" then
             table.insert(required, "SeamStart")
             table.insert(required, "SeamEnd")
             table.insert(required, "SeamTrigger")
         end
-        local gravity = level.gravity
+        local gravity = if Continuous.physicalLevel(level) then nil else level.gravity
         if gravity then
             assert(GravityShift.degrees(gravity, gravity.default) and GravityShift.degrees(gravity, gravity.recovery),
                 "Invalid spawn or recovery frame")
@@ -132,7 +133,8 @@ for _, level in ipairs(registry) do
         end
     end
 end
-assert(levelIds[1] == 1, "Parallax requires an available Level 1")
+local emptyContent = #levels == 0
+if emptyContent then levelsById[0] = Development.profile end
 Players.CharacterAutoLoads = false
 
 local nextLevel = {}
@@ -141,7 +143,7 @@ for index, level in ipairs(levels) do
 end
 local isStudio = RunService:IsStudio()
 local studioFixture = isStudio and ServerStorage:GetAttribute("ParallaxTestStage")
-local useMemoryStore = (isStudio and game.PlaceId == 0) or (studioFixture ~= nil and studioFixture ~= false)
+local useMemoryStore = isStudio -- Never access live player records in Studio, including the main place.
 if useMemoryStore then
     -- Unpublished local play and seeded fixtures exercise the same transactions in memory.
     local records = {}
@@ -359,7 +361,7 @@ end
 
 local function configureBridges(room, level)
     local bridges = {}
-    if level.id<=12 then return bridges end
+    if Continuous.enabled(level) then return bridges end
     if level.opticalBridges then
         for part, view in PuzzleRules.bridgeViews(room, level) do
             part:SetAttribute("RequiredView", view)
@@ -676,7 +678,7 @@ local function releaseRoom(id)
     stage.players -= 1
     if stage.players == 0 then
         stages[id] = nil
-        usedSlots[stage.slot] = nil
+        if stage.slot then usedSlots[stage.slot] = nil end
         stage.room:Destroy()
     end
 end
@@ -720,7 +722,7 @@ end
 
 local function completeLevel(player, id)
     local data = playerStates[player]
-    if not data or data.stage ~= id or data.finished or data.advance or data.skipPending then return end
+    if not data or id == 0 or data.stage ~= id or data.finished or data.advance or data.skipPending then return end
     if data.continuous and data.continuous.hold then return end
     if levelsById[id].mechanic == "Seam" and not data.seamCrossed then return end
     local stage = stages[id]
@@ -802,6 +804,12 @@ for _, child in ipairs(rooms:GetChildren()) do child:Destroy() end
 
 loadRoom = function(id)
     if stages[id] then return stages[id] end
+    if id == 0 and emptyContent then
+        local stage = { room = Development.create(rooms), level = Development.profile, players = 0,
+            development = true, bridgeParts = {}, supportQueries = {}, continuousRoutes = {} }
+        stages[0] = stage
+        return stage
+    end
     local level = levelsById[id]
     local room = templates[level.template]:Clone()
     room.Name = "SharedStage" .. id
@@ -814,7 +822,7 @@ loadRoom = function(id)
     room:PivotTo(room:GetPivot() + offset)
     local bridgeParts = configureBridges(room, level)
     local puzzle = level.puzzle and PuzzleRules.compile(room, level.puzzle)
-    if puzzle and id>12 then
+    if puzzle and not Continuous.enabled(level) then
         for _, part in puzzle.route:GetChildren() do
             part.CollisionGroup = PUZZLE_ROUTE_GROUP
             part.CanCollide, part.CanTouch, part.CanQuery = true, false, true
@@ -822,7 +830,8 @@ loadRoom = function(id)
     end
     local continuousRoutes
     if Continuous.enabled(level) then continuousRoutes,bridgeParts=Continuous.compile(room,level) end
-    local stage = { room = room, slot = slot, players = 0, puzzle = puzzle, gravity = level.gravity,level=level,
+    local stage = { room = room, slot = slot, players = 0, puzzle = puzzle,
+        gravity = if Continuous.physicalLevel(level) then nil else level.gravity, level=level,
         continuousRoutes=continuousRoutes,
         bridgeParts = bridgeParts, supportQueries = {} }
     stages[id] = stage
@@ -1134,7 +1143,7 @@ RunService.Heartbeat:Connect(function()
                 operations:tick(player, data, humanoid)
                 local stage = stages[data.stage]
                 if data.continuous and not data.isDriver and stage then
-                    if verifyMovement(player,data,stage,root)
+                    if verifyMovement(player,data,stage,root) and not stage.development
                         and PuzzleRules.near(stage.room.GoalPad,root.Position,Vector3.new(3,7,3)) then completeLevel(player,data.stage) end
                 elseif not data.isDriver and stage and verifyMovement(player, data, stage, root) and stage.gravity then
                     if not data.gravityTraversed and (not stage.gravity.bridgeLanding or data.gravityBridgeCrossed) then
@@ -1353,7 +1362,7 @@ actionRemote.OnServerEvent:Connect(function(player, action, direction, ...)
         if requester.skipPending or os.clock() - (requester.lastSelect or -100) < 0.5 then return end
         requester.lastSelect = os.clock()
         local id = direction
-        if type(id) ~= "number" or id ~= id or not levelsById[id] then
+        if type(id) ~= "number" or id ~= id or id == 0 or not levelsById[id] then
             notify(player, "That level is unavailable.")
             return
         end
@@ -1445,8 +1454,8 @@ operations = LiveOperations.new({
 local function onPlayerAdded(player)
     local progress, canSave, profile = loadProgress(player)
     if player.Parent ~= Players or playerStates[player] then return end
-    local stage = Progress.resolve(progress, levels)
-    progress.highest = math.max(progress.highest, stage)
+    local stage = Progress.resolve(progress, levels) or levelIds[1] or 0
+    if stage ~= 0 then progress.highest = math.max(progress.highest, stage) end
     local room = loadRoom(stage)
     room.players += 1
     local stats = Instance.new("Folder")

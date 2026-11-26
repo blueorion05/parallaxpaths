@@ -4,10 +4,10 @@ assert(Run:IsStudio() and game.PlaceId==0 and Run:IsRunning())
 local Runtime=require(game.ServerScriptService.Continuous.Runtime)
 local O=require(game.ReplicatedStorage.Continuous.Orientation)
 local Guard=require(game.ServerScriptService.ParallaxMovementGuard)
-for _,level in require(game.ReplicatedStorage.ParallaxLevelRegistry) do
-    assert(not Runtime.physicalLevel(level),"Existing chapter opted into physical gravity")
-    assert(Runtime.enabled(level)==(level.id<=12),"Legacy chapter gate changed")
+for _,level in {{id=0},{id=1},{id=13},{id=16},{id=17},{}} do
+    assert(Runtime.physicalLevel(level) and Runtime.enabled(level),"Gravity depends on content ID")
 end
+assert(Runtime.physicalLevel(nil),"Empty content requires a controller")
 local player=game.Players:GetPlayers()[1]
 assert(player and player.Character,"Wait for the player to spawn")
 local original=player.Character
@@ -44,7 +44,7 @@ local connection=Run.PreSimulation:Connect(function(dt)
     jump=false
     Runtime.step(data,stage,root,os.clock())
 end)
-local passed={"catalogue gates unchanged","single production assembly"}
+local passed={"universal gravity without legacy IDs","single production assembly"}
 local function waitFor(name,predicate,timeout)
     local deadline=os.clock()+(timeout or 3)
     repeat if predicate() then table.insert(passed,name);return end;task.wait() until os.clock()>deadline

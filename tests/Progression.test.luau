@@ -1,7 +1,9 @@
 local Progress = require("../src/Progression")
-local registry = require("../src/LevelRegistry")
--- Keep the v0.5 catalogue as a migration fixture as the live registry grows.
-local levels = table.move(registry, 1, 6, 1, {})
+-- Historical numeric IDs are data-compatibility fixtures, independent of content.
+local levels = {}
+for id = 1, 6 do table.insert(levels, { id = id }) end
+local registry = {}
+for id = 1, 16 do table.insert(registry, { id = id }) end
 
 local function expect(highest, allCompleted, progress, catalogue)
     local actualHighest, actualAllCompleted = Progress.resolve(progress, catalogue or levels)

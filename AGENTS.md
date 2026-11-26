@@ -2,31 +2,32 @@
 # Parallax Paths — Development Instructions
 
 
-## Active development direction — 26 November 2026
+## Active development direction — PP-MECH-004R, 26 November 2026
 
-Core engine work supersedes the historical level rollout instructions below.
-Freeze all level-specific development and catalogue migration, including continuous
-integration of Levels 13–16. Preserve all 16 templates and the completed Levels
-1–12 integration at `3d3961d`; do not undo, delete or redesign them.
+The user's authorized clean-slate migration supersedes the historical catalogue
+freeze and local-only workflow below. The intended destination is main place
+127176765363804, universe 10772215833. Do not publish. Do not overwrite or cloud-save
+the main place until the user explicitly authorizes transfer of the verified candidate.
+Team Create autosaves, so prepare changes in the single PP004-migration-candidate.rbxl
+until transfer is authorized. ParallaxContinuousRuntime.rbxl is a reference only.
 
-Use the existing repository and **`ParallaxContinuousRuntime.rbxl`** as the single
-canonical local development place. Never modify, save to or publish the main
-cloud-backed experience (place `127176765363804`, universe `10772215833`).
-Use [the Mechanics Playground workflow](MECHANICS_PLAYGROUND.md) and reuse the
-completed prototype/pilot systems. Historical installers and instructions to
-create milestone places or migrate the catalogue are inactive.
+Mechanics source: backups/PP003-mechanics-source.rbxl, recovered byte-for-byte from
+the user's verified temporary PP003 file, plus repository implementation at 8f2579b
+and subsequent focused changes. Use the existing production runtime and continuous
+modules; do not enable prototype controllers alongside ParallaxServer/ParallaxClient.
 
-Priorities: continuous sphere camera and arbitrary-angle gravity; smooth suspension
-and recovery; real-time geometric alignment and private dynamic bridge collision;
-obstruction transparency; independent multiplayer, consent-based Drive and Watch;
-default blue sphere and cosmetic support; desktop, touch, gamepad, performance and
-server security. Next: verify and refine arbitrary-angle suspension and recovery
-in the Playground, without changing level controllers or geometry.
+The candidate has zero registered playable levels. Its neutral runtime-created
+mechanics area uses session context 0, never progression. Physical arbitrary-angle
+gravity is universal and independent of content IDs. Preserve save schemas, currency,
+inventory, purchases, private bridge support, independent POV and consent-based Sync.
+All Studio sessions must use memory profiles, including cloud-backed place testing.
 
-Use targeted tests first, focused diffs and Git checkpoints after successful tests.
-Reuse one verified full-place backup when needed; do not create a new `.rbxl` for
-each milestone. Keep reports concise and distinguish device/multiplayer tests
-actually performed from pending checks.
+Stage1–Stage16 and their PrePhase5 archive are removed only from the candidate after
+verified external backup restoration and production-runtime tests. Keep the complete
+external backups; Git alone does not preserve Studio-owned geometry. See
+MECHANICS_PLAYGROUND.md and the PP-MECH-004R report in CONTINUOUS_SPHERE.md.
+Historical installers/catalogue instructions below are inactive. Do not design levels
+in this milestone. Use focused tests, review diffs, then make a Git checkpoint.
 
 ## Project
 
@@ -211,8 +212,8 @@ For multi-axis rooms, require observed support on each configured course in orde
 
 ## Current Priority
 
-Develop the core continuous-sphere gameplay engine in the Mechanics Playground.
-Level-specific work and catalogue migration are frozen.
+Validate the zero-content production runtime in PP004-migration-candidate.rbxl.
+Main-place transfer requires explicit cloud-save authorization. Do not design levels.
 
 Do not implement mandatory co-op puzzles or party-based
 progression.

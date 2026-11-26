@@ -1,5 +1,5 @@
--- Progress, rewards, entry and consent remain in ServerMain. Existing chapters
--- retain their controllers; physical gravity is the default for future content.
+-- Progress, rewards, entry and consent remain in ServerMain. Physical gravity
+-- is the shared controller, including the unregistered development area.
 local Storage=game:GetService("ReplicatedStorage")
 local Http=game:GetService("HttpService")
 local PhysicsService=game:GetService("PhysicsService")
@@ -111,8 +111,7 @@ end
 function Runtime.reset(data,root,level)
     Runtime.destroy(data)
     root:SetAttribute("ParallaxContinuousFrame",nil)
-    local physical=level and level.id==data.stage and Runtime.physicalLevel(level)
-    if data.stage>12 and not physical then return end
+    local physical=Runtime.physicalLevel(level)
     data.continuous={protocol=Session.new(Http:GenerateGUID(false),os.clock()),mask=0,active={},scores={},air=1.25,lastEnd=-100}
     if physical then
         data.continuous.physics=Physics.new(root.Parent)

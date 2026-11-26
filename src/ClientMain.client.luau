@@ -19,6 +19,8 @@ local OperationsUI = require(ReplicatedStorage:WaitForChild("ParallaxOperationsU
 local Interface = require(ReplicatedStorage:WaitForChild("ParallaxInterface"))
 local levelsById = {}
 for _, level in ipairs(registry) do levelsById[level.id] = level end
+local emptyContent = #registry == 0
+if emptyContent then levelsById[0] = require(ReplicatedStorage.Continuous.Development).profile end
 
 local player = Players.LocalPlayer
 local remoteFolder = ReplicatedStorage:WaitForChild("ParallaxRemotes")
@@ -488,7 +490,7 @@ touchKey("↓", "S", UDim2.fromOffset(57, 46))
 touchKey("→", "D", UDim2.fromOffset(109, 46))
 touchKey("JUMP", "Space", UDim2.fromOffset(57, 85))
 
-local currentStage, currentView = 1, 0
+local currentStage, currentView = if emptyContent then 0 else registry[1].id, 0
 local focus
 local cameraRig = { obstacles = RaycastParams.new() }
 cameraRig.obstacles.FilterType = Enum.RaycastFilterType.Include
@@ -545,7 +547,7 @@ local function updateRoomAppearance(room, reveal)
     local active = id == currentStage
     local level = levelsById[id]
     local config = level and level.puzzle
-    if id and id<=12 and not active then
+    if id and not active then
         for _,p in room:GetDescendants() do if p:IsA("BasePart") and p:GetAttribute("ContinuousRoute") then p.LocalTransparencyModifier=1 end end
     end
     if config then
@@ -663,7 +665,7 @@ end
 local function updateHint()
     local level = levelsById[currentStage]
     local paid = currentStage >= 9
-    local enabled = presentation.hints and not puzzleFinished and not routeActive
+    local enabled = currentStage ~= 0 and presentation.hints and not puzzleFinished and not routeActive
     hintButton.Interactable, hintButton.Selectable = enabled, enabled
     hintButton.BackgroundTransparency = enabled and 0 or 0.55
     hintCard.Visible = enabled and showedHint
@@ -690,6 +692,7 @@ local function displayHint()
     end)
 end
 local function showHint()
+    if currentStage == 0 then return end
     if not presentation.hints then return end
     if currentStage >= 9 then
         ops:hint(currentStage, math.min(hintTier + 1, 3))
@@ -815,7 +818,7 @@ local function updateControls()
     gravity.refresh()
     dialInteraction.update()
     controlBanner.Visible = role ~= nil or watchingId ~= nil
-    touchDrive.Visible = (role == "Driver" or (currentStage<=12 and not getControls())) and UserInputService.TouchEnabled
+    touchDrive.Visible = (role == "Driver" or (gravity.continuous~=nil and not getControls())) and UserInputService.TouchEnabled
     seamPill.Visible = levelsById[currentStage].mechanic == "Seam" and watchingId == nil
     stopButton.Text = watchingId and "Exit Watch" or "Stop Drive"
     rosterStop.Visible, rosterStop.Text = controlBanner.Visible, stopButton.Text
@@ -954,7 +957,9 @@ local function refreshLevels(resetScroll)
     previousPage.Visible = page > 1
     nextPage.Visible = page < pages
     continueLevel.Visible = furthestLevel ~= nil
-    if not furthestLevel then
+    if emptyContent then
+        levelSummary.Text = "No playable levels. Mechanics development is active."
+    elseif not furthestLevel then
         levelSummary.Text = "Loading progress…"
     elseif allCompleted then
         levelSummary.Text = allCompletedMessage
@@ -1100,7 +1105,7 @@ refreshNavigation = function()
     skipButton.Interactable = showSkip == true
     skipButton.Selectable = skipButton.Interactable
     skipButton.BackgroundTransparency = skipButton.Interactable and 0 or 0.55
-    levelsButton.Text = "Level " .. currentStage
+    levelsButton.Text = if currentStage == 0 then "Mechanics" else "Level " .. currentStage
 end
 prevStage.Activated:Connect(function()
     local previous = neighbors()
@@ -1209,7 +1214,7 @@ end)
 
 local LegacySphere=require(ReplicatedStorage:WaitForChild("ParallaxGravityNavigator"))
 local function sphereState(continuous)
-    local usesContinuous=currentStage<=12 or gravity.continuous~=nil
+    local usesContinuous=true
     local visible = usesContinuous==continuous and not watchingId and role ~= "Owner"
     local config = levelsById[currentStage].gravity
     local subject = role == "Driver" and partnerId and Players:GetPlayerByUserId(partnerId) or player
@@ -1219,7 +1224,7 @@ local function sphereState(continuous)
         sensitivity=presentation.cameraSpeed,
         visible = visible, enabled = visible and humanoid ~= nil and humanoid.Health > 0
             and focus ~= nil and not puzzleFinished and hud.Visible
-            and (not continuous or gravity.continuous~=nil) and (not config or gravity.orientation ~= nil) and not scrim.Enabled and not GuiService.MenuIsOpen
+            and gravity.continuous~=nil and not scrim.Enabled and not GuiService.MenuIsOpen
             and not UserInputService:GetFocusedTextBox() and not (chatInput and chatInput.IsFocused),
         ready = gravity.canShift and gravity.ticket ~= nil, ticket = gravity.ticket,
         context = table.concat({currentStage, continuous and tostring(gravity.continuous and gravity.continuous.epoch) or currentView, tostring(role), tostring(partnerId),
@@ -1248,7 +1253,6 @@ local function suspendSphere(dragging)
         gravity.sentMove, gravity.desiredMove, gravity.moveProbe = nil, nil, nil
     end
 end
-gravity.legacySphere=LegacySphere.new(rotation,label,function() return sphereState(false) end,legacySphereSend,suspendSphere)
 gravity.continuousSphere=require(ReplicatedStorage.Continuous.Navigator).new(rotation,label,
     function() return sphereState(true) end,function(message) actionRemote:FireServer("Sphere",message) end,suspendSphere,LegacySphere)
 gravity.sphere=gravity.continuousSphere
@@ -1275,7 +1279,7 @@ function gravity.requestJump()
     if gravity.dragging or scrim.Enabled or GuiService.MenuIsOpen or UserInputService:GetFocusedTextBox()
         or (chatInput and chatInput.IsFocused) or (role ~= "Driver" and puzzleFinished) then return end
     local physical=gravity.continuous and gravity.continuous.physical
-    if currentStage<=12 and not physical and not role and not watchingId and not suppressMovement then
+    if not physical and not role and not watchingId and not suppressMovement then
         local humanoid=player.Character and player.Character:FindFirstChildOfClass("Humanoid")
         if humanoid then humanoid.Jump=true end
         return
@@ -1451,7 +1455,7 @@ stateRemote.OnClientEvent:Connect(function(data)
     end
     currentStage, currentView, focus = data.stage, data.view, data.focus
     if changed then gravity.sphere:reset();ContinuousVisibility:clear();ContinuousHold:clear() end
-    gravity.sphere=(currentStage<=12 or data.continuous) and gravity.continuousSphere or gravity.legacySphere
+    gravity.sphere=gravity.continuousSphere
     gravity.continuous=data.continuous
     if data.continuous then gravity.continuousSphere:sync(data.continuous) end
     local nextGravityFrame = GravityShift.frame(data.gravityFrame) and data.gravityFrame or GravityShift.id(data.gravity)
@@ -1618,7 +1622,7 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
     local character = subject and subject.Character
     local root = character and character:FindFirstChild("HumanoidRootPart")
     local position = root and root.Position
-    if currentStage<=12 or gravity.continuous then
+    if gravity.continuous then
         if not root or not gravity.continuous then ContinuousVisibility:clear();ContinuousHold:clear();return end
         local snapshot=gravity.continuous
         local frame

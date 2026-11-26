@@ -1,90 +1,61 @@
-# Core engine development
+# Core engine development — PP-MECH-004R
 
-The canonical development place is `ParallaxContinuousRuntime.rbxl` in this
-repository, opened as a local file with place ID zero. The integrated Levels 1–12
-checkpoint is `3d3961d`. All 16 levels are preserved. Level-specific development,
-Levels 13–16 integration, redesign and catalogue migration are frozen.
-Never modify or publish the cloud-backed main experience (`127176765363804`).
+The intended sole destination is main place 127176765363804, universe 10772215833.
+Cloud transfer remains pending explicit user authorization; do not publish.
+Team Create autosaves. Use the single PP004-migration-candidate.rbxl for validation
+until its transfer is approved. ParallaxContinuousRuntime.rbxl is backup/reference.
 
-## Reusable Playground
+The user's verified PP003 source was recovered from their temporary file to
+backups/PP003-mechanics-source.rbxl. Keep it unchanged. Orientation, Physics,
+HoldPresentation, Renderer, Camera, Session and GravityController were compared
+with the repository source. The UTF-8 prototype client also matches; an initial console encoding mismatch was resolved.
 
-The Playground reuses `tests/continuous/Prototype.server.luau` and
-`Prototype.client.luau`, the existing continuous Physics/Session/Orientation,
-Camera/Optics modules, blue Renderer and Skins. No mechanics were rebuilt.
-Its existing six-sided chamber, diagonal slope, spawn and recovery boundary are
-created only during Play; no level template is cloned, replaced or edited.
-The default sphere remains `sphere.blue.v1`.
+Use default.project.json for the production runtime. It provisions the remotes,
+room container and continuous modules while preserving unknown Studio assets.
+Do not sync or enable the historical prototype/pilot overlay into the candidate.
+Only ParallaxServer, ParallaxClient and ParallaxGravityAnimationClient are active.
+The Navigator reuses the existing input binding class once; no legacy sphere or
+second gravity assembly is active.
 
-Sync the additive `tests/continuous/mechanics.project.json` overlay to the local
-canonical place only. It preserves unknown instances and supplies the existing
-prototype modules, targeted suites and `ServerStorage.MechanicsPlayground`.
-Use `default.project.json` for subsequent production-source edits in that same
-local place. Never run the default and prototype controllers simultaneously.
+LevelRegistry and PuzzleHints are empty. Development creates the neutral PP003-sized
+six-surface chamber, diagonal contact surface and neutral spawn at runtime. Context
+0 is not a playable level, unlock, completion or reward. GravityPolicy is universal,
+including profiles with no ID. Retain historical IDs in saved records; never reset,
+renumber or overwrite them. All Studio play uses memory profiles. Empty content
+performs no automatic release-reward writes. Existing currency/inventory and
+explicit daily operations remain available through the unchanged schemas.
 
-In the Edit-mode Command Bar:
+# Backups and restore
 
-```lua
-require(game.ServerStorage.MechanicsPlayground).configure(true) -- then Play
-```
+- Parallax-before-cloud-integration-20261126.rbxl: reopened in Studio, all 16 stages
+  and 16 archived stages inspected. Geometry signatures and the horizon matched
+  the connected main place. SHA-256: 38763513C6D62DB8BA1CDE1F7B0264D54983033D9CC61233AB1E4F8ABF991EBC.
+- backups/PP004-integrated-before-clean-slate.rbxl: complete candidate after mechanics
+  integration and gameplay verification, before geometry removal. Reopened with all
+  32 stage models and continuous modules inspected. SHA-256:
+  1BB12BD02CA6E73AF69CE87C178F9E8E4072AE88963405DD205E593F0FC6102E.
+- backups/PP003-mechanics-source.rbxl: reopened and scripts inspected. SHA-256:
+  1EB4E7E90D24E61B93C40642A1D75EC622D851D2068BD658F189EBC44CE556B1.
 
-Stop Play before switching back to the integrated game:
+Restore a backup by opening that file in Studio. Keep backups immutable; copy to the
+single candidate if restoration is needed. Geometry recovery does not rely on Git.
+Full manifest and final candidate hash are in backups/PP004-verification.json.
 
-```lua
-require(game.ServerStorage.MechanicsPlayground).configure(false)
-```
+# Targeted verification
 
-The launcher remembers and restores the original main scripts' enabled states.
-It removes stale pilot, test-stage and input-trace attributes. Its persistent
-`ParallaxMechanicsPlayground` marker is intentional while configured. PP-MECH-002
-leaves the saved canonical file in normal main-runtime mode; configure true when
-Playground testing is wanted. Playground assertions grant no progression.
+Rojo build and git diff --check passed. Sources were synchronized by targeted Studio
+MCP edits according to default.project.json; automatic Rojo plugin sync was not tested.
+Run the existing Continuous/Optics suites and Progression regression in Play.
+CleanSlate.studio.luau checks empty boot, ID-independent policy, data preservation,
+skip rejection and geometry-driven occlusion. Physical.studio.luau and
+RuntimePhysical.studio.luau cover support, movement, jump/landing, diagonal/corner
+recovery, bounded suspension, watchdog, cancellation, reticket and cleanup.
+MainRuntime.client.studio.luau uses real remotes and the real production avatar for
+floor/wall/ceiling transitions and cancellation; respawn afterwards to renew tickets.
 
-The current Playground covers physics, camera, suspension, recovery and sphere
-input. Existing synthetic optics tests cover geometric alignment. It does not
-yet provide a live synthetic bridge course or Drive/Watch UI; use the existing
-systems when adding those engine fixtures, without adapting catalogue levels.
-
-## Checkpoints and verification
-
-Use focused Git diffs and commit tested changes. Preserve unrelated working-tree
-edits. Do not create a new place for every milestone. Before this setup, the saved
-canonical file was copied once to `Parallax-before-mechanics.rbxl`; source and
-backup SHA-256 matched:
-`150EF75D1C1126CE8D649401A247759C2F7C44E3E5D8C43787399019331A6276`.
-Retain that full-place backup and the older artifacts; do not delete them.
-
-Targeted checklist, performed on 26 November 2026:
-
-- Rojo overlay build passed (temporary build artifact, not a new development place).
-- Launcher installed through targeted Studio MCP source synchronization using the
-  overlay's module path; automatic Rojo plugin synchronization was not exercised.
-- Repeated enable and restore passed; the two main scripts restored enabled and
-  both prototype scripts restored disabled. All 16 templates remained present.
-- Existing ContinuousTests and ContinuousOpticsTests passed in Studio Edit mode.
-- Play created ContinuousChamber with no pilot room and with the game server off.
-- Existing ContinuousPhysicalTests passed: support, diagonal slope/corner,
-  walking, braking, jumping/landing, falling, watchdog and cumulative air budget.
-- Client blue sphere appeared; a real diagonal mouse drag changed the continuous
-  frame and released with the avatar unanchored. Workspace.Gravity stayed 196.2.
-- Stop Play removed transient fixtures. No level clear, cloud save or publish
-  was attempted. Physical devices and two-client behavior were not tested here.
-
-PP-MECH-001 and PP-MECH-002 are recorded in `CONTINUOUS_SPHERE.md`. The Playground
-now calls the main Runtime's physical attach/message/motion/cleanup APIs around
-the existing Physics adapter. `ContinuousRuntimePhysicalTests` exercises that
-authority/lifecycle path; `ContinuousPhysicalTests` retains the 18 contact and
-budget checks. There is no new catalogue entry or progression in the fixture.
-
-Main-runtime physics wiring is implemented but gated for all existing levels.
-Levels 1–12 remain world-down and 13–16 remain legacy. PP-MECH-003 makes physical
-gravity the shared default for future content beyond that protected catalogue;
-there is no per-stage opt-in. No new level or catalogue migration is authorized.
-Physical devices and focus-loss input remain pending. Use center grabs for orbit
-and outer-rim grabs for deliberate free roll; the existing Camera speed setting
-adjusts main-game sensitivity.
-
-The shared `HoldPresentation` centers and freezes a local, non-colliding avatar
-visual during manipulation, indicates proposed down, and blends back on release.
-It never controls the real body or rotates geometry. The grid-free blue sphere
-uses a faint rim cue without adding instructions. See the PP-MECH-003 report in
-`CONTINUOUS_SPHERE.md` for actual mouse tests, limits and visual compromises.
+Actual mouse checks passed for center dragging, rim input, stationary hold under
+W/Space, screen-upright visual and release blending. Actual W/Space movement,
+jump/landing and death/respawn passed. Post-removal boot, selector and invalid-level
+requests passed. Studio emitted pre-existing plugin warnings and asset-type warning
+203785492. Physical touch/gamepad, multiplayer Drive/Watch and cloud-place gameplay
+are pending; no cloud save or publish was performed.

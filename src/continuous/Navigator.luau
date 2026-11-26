@@ -1,5 +1,5 @@
--- Reuse the established pointer/touch/gamepad bindings; replace only the
--- preset resolver and rendering for the integrated normal-gravity chapters.
+-- Reuse the established pointer/touch/gamepad bindings with continuous input
+-- and the blue sphere. No discrete resolver or second active navigator.
 local Camera=require(script.Parent.Camera)
 local O=require(script.Parent.Orientation)
 local Renderer=require(script.Parent.Renderer)

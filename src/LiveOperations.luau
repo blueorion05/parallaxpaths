@@ -163,7 +163,7 @@ end
 
 function Operations:inSocial(player, data)
     local level = self.context.byId[data.stage]
-    return self.flags.Social and not self.flagged[player.UserId] and level.socialReplay == true
+    return self.flags.Social and not self.flagged[player.UserId] and level ~= nil and level.socialReplay == true
         and data.progress.completed[data.stage] == true and self.context.eligible(player)
 end
 
@@ -265,7 +265,9 @@ function Operations:join(player, data, profile)
             if player.Parent ~= Players then return end
             self:checkPass(player, data, pass.key, false)
         end
-        local latest = self.context.levels[#self.context.levels].id
+        local release = self.context.levels[#self.context.levels]
+        if not release then return end -- No automatic release writes with empty content.
+        local latest = release.id
         local returning = data.wallet.seenRelease > 0 and data.wallet.seenRelease < latest
         if data.wallet.seenRelease < latest or data.wallet.pendingPrank then
             self:change(player, data, function(_, wallet)
@@ -291,6 +293,7 @@ function Operations:recoverPrank(player, data)
 end
 
 function Operations:badge(player, data)
+    if #self.context.levels == 0 then return end
     if Run:IsStudio() or not validId(Config.currentBadgeId) or data.badgeChecked then return end
     for id = 1, 12 do
         if not data.progress.completed[id] then return end
