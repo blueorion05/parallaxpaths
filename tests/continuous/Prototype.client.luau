@@ -27,16 +27,7 @@ grip.Name,grip.Image,grip.BackgroundTransparency="BlueSphere","",1
 grip.Size,grip.AnchorPoint,grip.Position=UDim2.fromOffset(126,126),Vector2.new(1,0.5),UDim2.new(1,-20,0.44,0)
 grip.Parent=screen
 local renderer=Renderer.new(grip,Skins.defaultId)
-local preview=Instance.new("Part")
-preview.Name,preview.Anchored,preview.CanCollide,preview.CanQuery,preview.CanTouch="ProposedGravity",true,false,false,false
-preview.Size,preview.Color,preview.Material=Vector3.new(0.09,0.09,4),Color3.fromRGB(118,226,211),Enum.Material.Neon
-preview.Transparency,preview.CastShadow=1,false
-preview.Parent=workspace
-local tip=Instance.new("Part")
-tip.Name,tip.Shape,tip.Size="ProposedGravityTip",Enum.PartType.Ball,Vector3.one*0.25
-tip.Anchored,tip.CanCollide,tip.CanQuery,tip.CanTouch=true,false,false,false
-tip.Color,tip.Material,tip.Transparency,tip.CastShadow=preview.Color,preview.Material,1,false
-tip.Parent=workspace
+local heldAvatar=require(modules.HoldPresentation).new()
 local label=Instance.new("TextLabel")
 label.Size,label.Position=UDim2.new(1,-32,0,65),UDim2.fromOffset(16,10)
 label.BackgroundTransparency,label.TextColor3,label.TextWrapped=0.25,Color3.new(1,1,1),true
@@ -78,16 +69,15 @@ local function send(action,frame,move,jump)
     state.sequence+=1
     remote:FireServer({epoch=state.epoch,sequence=state.sequence,action=action,frame=frame,move=move,jump=jump})
 end
-local function finish()
+local function finish(commit)
     if not dragging and not awaiting then return end
     dragging,pointer,padStick=false,nil,nil
-    preview.Transparency,tip.Transparency=1,1
     -- End is transmitted after the final visual pose catches up; no preset blend.
     state.desired=state.frame
-    queuedEnd=true
+    queuedEnd=if commit==false then "Cancel" else "End"
 end
 local function begin(point)
-    if dragging or awaiting or queuedEnd or not state.epoch or Gui.MenuIsOpen or Input:GetFocusedTextBox() then return end
+    if dragging or awaiting or queuedEnd or state.reverting or not state.epoch or Gui.MenuIsOpen or Input:GetFocusedTextBox() then return end
     dragging,awaiting,previous=true,true,point
     state.freeGrab=point.Magnitude>=O.freeGrabRadius
     send("Begin",state.authorized)
@@ -111,13 +101,14 @@ Input.InputChanged:Connect(function(input)
         previous,inputAt=p,os.clock()
     end
 end)
-Input.InputEnded:Connect(function(input) if input==pointer then finish() end end)
-Input.WindowFocusReleased:Connect(finish)
-Input.TextBoxFocused:Connect(finish)
-Input.GamepadDisconnected:Connect(finish)
-Gui.MenuOpened:Connect(finish)
-player.CharacterRemoving:Connect(finish)
-grip.Destroying:Connect(finish)
+Input.InputEnded:Connect(function(input) if input==pointer then finish(input.UserInputState~=Enum.UserInputState.Cancel) end end)
+local function cancel() finish(false) end
+Input.WindowFocusReleased:Connect(cancel)
+Input.TextBoxFocused:Connect(cancel)
+Input.GamepadDisconnected:Connect(cancel)
+Gui.MenuOpened:Connect(cancel)
+player.CharacterRemoving:Connect(function() cancel();heldAvatar:clear() end)
+grip.Destroying:Connect(cancel)
 local function jump()
     if not dragging and not awaiting then state.jump=true end
 end
@@ -128,7 +119,7 @@ end)
 Actions:BindActionAtPriority("ContinuousSphere",function(_,phase,input)
     if input.KeyCode==Enum.KeyCode.ButtonY and phase==Enum.UserInputState.Begin then
         if dragging then finish() else begin(Vector2.zero) end
-    elseif input.KeyCode==Enum.KeyCode.ButtonB and phase==Enum.UserInputState.Begin then finish()
+    elseif input.KeyCode==Enum.KeyCode.ButtonB and phase==Enum.UserInputState.Begin then cancel()
     elseif input.KeyCode==Enum.KeyCode.Thumbstick2 then
         if not dragging then return Enum.ContextActionResult.Pass end
         padStick=if phase==Enum.UserInputState.End then Vector2.zero else Vector2.new(input.Position.X,-input.Position.Y)
@@ -139,6 +130,7 @@ remote.OnClientEvent:Connect(function(m)
     if m.epoch~=state.epoch then
         state.epoch,state.sequence=m.epoch,0
         state.frame,state.desired=m.frame,m.frame
+        state.reverting=false
         dragging,awaiting,pointer,queuedEnd=false,false,nil,false
     end
     state.authorized,state.air=m.frame,m.air
@@ -148,12 +140,14 @@ remote.OnClientEvent:Connect(function(m)
     if awaiting and m.sequence<beginSequence then return end
     if awaiting then
         awaiting=false
-        if not m.holding then dragging,pointer,queuedEnd=false,nil,false; state.frame,state.desired=m.frame,m.frame end
+        if not m.holding then dragging,pointer,queuedEnd=false,nil,false;state.desired=m.frame;state.reverting=O.angle(state.frame,m.frame)>0.001 end
     elseif not m.holding and dragging then
         dragging,pointer=false,nil
-        state.frame,state.desired=m.frame,m.frame
+        state.desired=m.frame;state.reverting=O.angle(state.frame,m.frame)>0.001
     elseif m.reason=="rejected" or m.reason=="hold expired" then
-        state.frame,state.desired=m.frame,m.frame
+        state.desired=m.frame;state.reverting=O.angle(state.frame,m.frame)>0.001
+    elseif not m.holding and not dragging and not queuedEnd then
+        state.desired=m.frame;state.reverting=O.angle(state.frame,m.frame)>0.001
     end
     state.holding=m.holding
 end)
@@ -169,25 +163,20 @@ Run:BindToRenderStep("ContinuousSphereCamera",Enum.RenderPriority.Camera.Value+1
     local character=player.Character
     local root=character and character:FindFirstChild("HumanoidRootPart")
     local camera=workspace.CurrentCamera
-    if not root or not camera then restore(); return end
+    if not root or not camera then restore();heldAvatar:clear();return end
     -- Stock input stays enabled. EvaluateStateMachine=false prevents its Humanoid
     -- movement from competing with the server constraints.
     local humanoid=character:FindFirstChildOfClass("Humanoid")
-    if not humanoid or humanoid.Health<=0 then finish(); return end
-    preview.Transparency,tip.Transparency=if dragging then 0.25 else 1,if dragging then 0.15 else 1
-    if dragging then
-        local down=if pilotLevel and not pilotLevel.gravity then -Vector3.yAxis else -state.frame.UpVector
-        preview.CFrame=CFrame.lookAt(root.Position,root.Position+down)*CFrame.new(0,0,-2)
-        tip.Position=root.Position+down*4
-    end
+    if not humanoid or humanoid.Health<=0 then cancel();heldAvatar:clear();return end
     if dragging and padStick and padStick.Magnitude>0.15 then
         local point=padStick*math.min(dt,0.05)*2.8
         state.desired=if pilotLevel then Camera.drag(state.desired,pilotLevel,Vector2.zero,point,state.freeGrab)
             else O.drag(state.desired,Vector2.zero,point,state.freeGrab)
         inputAt=os.clock()
     end
-    if dragging then
+    if dragging or state.reverting then
         state.frame=O.smooth(state.frame,state.desired,dt)
+        if state.reverting and O.angle(state.frame,state.desired)<0.001 then state.frame=state.desired;state.reverting=false end
     end
     local pivot=root.Position
     local pilotRoom=pilotId and workspace:FindFirstChild("ContinuousPilotRoom")
@@ -199,8 +188,11 @@ Run:BindToRenderStep("ContinuousSphereCamera",Enum.RenderPriority.Camera.Value+1
     if hit and not (pilotLevel and pilotLevel.camera and pilotLevel.camera.lockOrigin) then
         pose=CFrame.new(pivot+arm.Unit*math.max(1,hit.Distance-0.3))*pose.Rotation
     end
+    local proposedDown=if pilotLevel and not pilotLevel.gravity then -Vector3.yAxis else -state.frame.UpVector
+    pose=heldAvatar:cameraPose(character,pose,dragging,proposedDown,dt)
     camera.CameraType,camera.CFrame,camera.Focus,camera.FieldOfView=Enum.CameraType.Scriptable,pose,CFrame.new(pivot),if pilotLevel then pilotLevel.fov else 55
-    renderer:paint(O.sphere(state.frame))
+    renderer:paint(O.sphere(state.frame),dragging,state.freeGrab)
+    heldAvatar:update(character,camera,dragging,proposedDown,dt)
     -- Fade only blockers between the final camera and avatar. Never affect collision.
     local active={}
     for _,part in camera:GetPartsObscuringTarget({pivot,pivot+root.CFrame.UpVector*1.5},{character}) do
@@ -252,7 +244,7 @@ Run:BindToRenderStep("ContinuousSphereCamera",Enum.RenderPriority.Camera.Value+1
     local now=os.clock()
     if now-sentAt<0.05 or awaiting then return end
     sentAt=now
-    if queuedEnd then send("End",state.frame); queuedEnd=false
+    if queuedEnd then send(queuedEnd,queuedEnd=="Cancel" and state.authorized or state.frame);queuedEnd=false
     elseif dragging then send("Update",state.frame)
     else
         -- Read PlayerModule even with its movement application disabled.
@@ -273,14 +265,13 @@ Run:BindToRenderStep("ContinuousSphereCamera",Enum.RenderPriority.Camera.Value+1
 end)
 script.Destroying:Connect(function()
     finish()
-    if queuedEnd then send("End",state.frame) end
+    if queuedEnd then send("Cancel",state.authorized) end
     restore()
     if controls then controls:Enable() end
     Run:UnbindFromRenderStep("ContinuousSphereCamera")
     Actions:UnbindAction("ContinuousSphere")
     Actions:UnbindAction("ContinuousJump")
     renderer:destroy()
-    preview:Destroy()
-    tip:Destroy()
+    heldAvatar:clear()
     screen:Destroy()
 end)

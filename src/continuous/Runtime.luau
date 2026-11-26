@@ -1,5 +1,5 @@
 -- Progress, rewards, entry and consent remain in ServerMain. Existing chapters
--- retain their controllers; physical gravity is an explicit future-content opt-in.
+-- retain their controllers; physical gravity is the default for future content.
 local Storage=game:GetService("ReplicatedStorage")
 local Http=game:GetService("HttpService")
 local PhysicsService=game:GetService("PhysicsService")
@@ -8,14 +8,15 @@ local O=require(Storage.Continuous.Orientation)
 local Camera=require(Storage.Continuous.Camera)
 local Catalogue=require(Storage.Continuous.OpticalCatalogue)
 local Physics=require(script.Parent.Physics)
+local Policy=require(Storage.Continuous.GravityPolicy)
 local Runtime={}
 
 function Runtime.physicalLevel(level)
-    return level.id>16 and level.continuousGravity==true
+    return Policy.usesPhysics(level)
 end
 
 function Runtime.enabled(level)
-    return level.id<=12 or Runtime.physicalLevel(level)
+    return Policy.usesSphere(level)
 end
 
 function Runtime.groups(legacy)
@@ -69,7 +70,7 @@ function Runtime.compile(room,level)
     return routes,parts
 end
 
-function Runtime.release(data,now)
+function Runtime.release(data,now,commit)
     local s=data.continuous
     local hold=s and s.hold
     if not hold then return end
@@ -81,6 +82,7 @@ function Runtime.release(data,now)
         s.lastEnd,s.released=now,true
         return
     end
+    if not commit and hold.frame then s.protocol.frame=hold.frame end
     if hold.air then s.air=math.max(0,s.air-(now-hold.started)) end
     hold.attachment:Destroy()
     if hold.humanoid.Parent then
@@ -144,9 +146,14 @@ function Runtime.message(data,root,message,now)
     local s=data.continuous
     if not s or type(message)~="table" or not table.find({"Begin","Update","End","Cancel"},message.action) then return false end
     local action=message.action
-    if action=="Begin" or action=="Cancel" then
+    if action=="Begin" then
         if not O.valid(message.frame) or (message.frame.RightVector-s.protocol.frame.RightVector).Magnitude>1e-4
             or (message.frame.UpVector-s.protocol.frame.UpVector).Magnitude>1e-4 then return false end
+        message.frame=s.protocol.frame
+    elseif action=="Cancel" then
+        if not s.hold or not O.valid(message.frame) then return false end
+        -- Cancellation never proposes orientation. Use trusted state so that
+        -- an in-flight Update/ack cannot prevent the player from cancelling.
         message.frame=s.protocol.frame
     elseif not s.hold then return false end
     if not s.protocol:accept(message,now) then return false end
@@ -177,7 +184,7 @@ function Runtime.message(data,root,message,now)
         orientation.Mode,orientation.Attachment0=Enum.OrientationAlignmentMode.OneAttachment,attachment
         orientation.CFrame,orientation.MaxTorque,orientation.Responsiveness=root.CFrame.Rotation,100000,30
         orientation.Parent=attachment
-        s.hold={attachment=attachment,root=root,humanoid=humanoid,position=root.Position,started=now,lastPacket=now,
+        s.hold={attachment=attachment,root=root,humanoid=humanoid,frame=s.protocol.frame,position=root.Position,started=now,lastPacket=now,
             deadline=now+(if air then s.air else 12),air=air,stateMachine=humanoid.EvaluateStateMachine,autoRotate=humanoid.AutoRotate}
         humanoid.EvaluateStateMachine,humanoid.AutoRotate=false,false
         humanoid:Move(Vector3.zero,false)
@@ -186,7 +193,7 @@ function Runtime.message(data,root,message,now)
         data.jumpUntil=nil
     elseif action=="End" or action=="Cancel" then
         if action=="End" and s.physics then s.physics:finish(s.protocol.frame,now) end
-        Runtime.release(data,now)
+        Runtime.release(data,now,action=="End")
     elseif s.hold then
         if s.physics then s.physics.lastPacket=now else s.hold.lastPacket=now end
     end

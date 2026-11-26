@@ -12,6 +12,7 @@ local GravityShift = require(ReplicatedStorage:WaitForChild("ParallaxGravityShif
 local ContinuousCamera=require(ReplicatedStorage.Continuous.Camera)
 local ContinuousCatalogue=require(ReplicatedStorage.Continuous.OpticalCatalogue)
 local ContinuousVisibility=require(ReplicatedStorage.Continuous.Visibility).new()
+local ContinuousHold=require(ReplicatedStorage.Continuous.HoldPresentation).new()
 local InputTrace = require(ReplicatedStorage:WaitForChild("ParallaxInputTrace"))
 local Presentation = require(ReplicatedStorage:WaitForChild("ParallaxPresentation"))
 local OperationsUI = require(ReplicatedStorage:WaitForChild("ParallaxOperationsUI"))
@@ -1259,7 +1260,7 @@ remoteFolder:WaitForChild("SphereState").OnClientEvent:Connect(function(snapshot
     if snapshot.seamError~=nil then seamLinked=snapshot.seamError<=0.8 end
 end)
 
-player.CharacterRemoving:Connect(function() gravity.sphere:reset() end)
+player.CharacterRemoving:Connect(function() gravity.sphere:reset();ContinuousHold:clear() end)
 
 function gravity.sampleMotion(kind)
     if not InputTrace.enabled then return end
@@ -1449,7 +1450,7 @@ stateRemote.OnClientEvent:Connect(function(data)
         furthestLevel, allCompleted, saveAvailable = progress.furthest, progress.allCompleted, progress.saveAvailable
     end
     currentStage, currentView, focus = data.stage, data.view, data.focus
-    if changed then gravity.sphere:reset();ContinuousVisibility:clear() end
+    if changed then gravity.sphere:reset();ContinuousVisibility:clear();ContinuousHold:clear() end
     gravity.sphere=(currentStage<=12 or data.continuous) and gravity.continuousSphere or gravity.legacySphere
     gravity.continuous=data.continuous
     if data.continuous then gravity.continuousSphere:sync(data.continuous) end
@@ -1618,7 +1619,7 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
     local root = character and character:FindFirstChild("HumanoidRootPart")
     local position = root and root.Position
     if currentStage<=12 or gravity.continuous then
-        if not root or not gravity.continuous then ContinuousVisibility:clear();return end
+        if not root or not gravity.continuous then ContinuousVisibility:clear();ContinuousHold:clear();return end
         local snapshot=gravity.continuous
         local frame
         if watchingId then
@@ -1636,8 +1637,12 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
             if hit then pose=CFrame.new(position+arm.Unit*math.max(1,hit.Distance-0.3))*pose.Rotation end
         end
         cameraRig.camera,cameraRig.root,cameraRig.aim=camera,root,aim
+        local held=not watchingId and subject==player and gravity.continuousSphere.start~=nil
+        local proposedDown=snapshot.physical and -frame.UpVector or -Vector3.yAxis
+        pose=ContinuousHold:cameraPose(character,pose,held,proposedDown,dt)
         camera.CFrame,camera.Focus=pose,CFrame.new(aim)
         camera.FieldOfView=level.fov
+        ContinuousHold:update(character,camera,held,proposedDown,dt)
         if not snapshot.physical and not role and not watchingId and not getControls() and not suppressMovement then
             local function down(key,code) return touchKeys[key] or UserInputService:IsKeyDown(code) end
             local move=Vector2.new((down("D",Enum.KeyCode.D) and 1 or 0)-(down("A",Enum.KeyCode.A) and 1 or 0),
@@ -1675,6 +1680,7 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
         return
     end
     ContinuousVisibility:clear()
+    ContinuousHold:clear()
     local config = profile.camera or {}
     local lockOrigin = config.lockOrigin and not seamCrossed
     if cameraRig.camera ~= camera or cameraRig.root ~= root or cameraRig.profile ~= profile

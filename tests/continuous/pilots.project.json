@@ -7,6 +7,8 @@
       "$ignoreUnknownInstances": true,
       "Continuous": {"$className": "Folder", "$ignoreUnknownInstances": true,
         "Orientation": {"$path": "../../src/continuous/Orientation.luau"},
+        "HoldPresentation": {"$path": "../../src/continuous/HoldPresentation.luau"},
+        "GravityPolicy": {"$path": "../../src/continuous/GravityPolicy.luau"},
         "Camera": {"$path": "../../src/continuous/Camera.luau"},
         "Optics": {"$path": "../../src/continuous/Optics.luau"},
         "OpticalCatalogue": {"$path": "../../src/continuous/OpticalCatalogue.luau"},

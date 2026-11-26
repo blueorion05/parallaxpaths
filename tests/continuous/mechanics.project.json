@@ -8,6 +8,8 @@
                                            "Continuous":  {
                                                               "$className":  "Folder",
                                                               "$ignoreUnknownInstances":  true,
+                                                              "HoldPresentation": { "$path": "../../src/continuous/HoldPresentation.luau" },
+                                                              "GravityPolicy": { "$path": "../../src/continuous/GravityPolicy.luau" },
                                                               "Orientation":  {
                                                                                   "$path":  "../../src/continuous/Orientation.luau"
                                                                               },

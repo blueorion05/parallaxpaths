@@ -24,7 +24,8 @@ floor:SetAttribute("ContinuousRoute",1)
 local focus=Instance.new("Part");focus.Name,focus.Anchored,focus.CanCollide,focus.Position="CameraFocus",true,false,center;focus.Parent=room
 rig.Name,rig.Parent="RuntimePhysicsProbe",room
 local root=rig.HumanoidRootPart;root.CFrame=CFrame.new(center+Vector3.yAxis*5)
-local level={id=17,continuousGravity=true,radius=32,height=15,fov=55}
+local level={id=17,radius=32,height=15,fov=55}
+assert(Runtime.physicalLevel(level) and Runtime.physicalLevel({id=18}),"Future content did not default to universal gravity")
 local stage={room=room,level=level,bridgeParts={[floor]=true},supportQueries={},continuousRoutes={}}
 local data={stage=17}
 Runtime.reset(data,root,level)
@@ -63,7 +64,7 @@ local ok,err=xpcall(function()
     assert(not data.crossedBridges,"Hold counted as traversal")
     local proposal=CFrame.fromAxisAngle(Vector3.zAxis,0.22)
     assert(packet("Update",proposal))
-    assert(packet("Cancel"))
+    assert(packet("Cancel",CFrame.identity),"Stale preview acknowledgement blocked cancel")
     assert(O.angle(s.physics.target,CFrame.identity)<1e-4,"Cancel committed gravity")
     table.insert(passed,"cancel retains released gravity")
     task.wait(0.3)

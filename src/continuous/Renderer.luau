@@ -1,4 +1,5 @@
 local Skins = require(script.Parent.Skins)
+local Input = game:GetService("UserInputService")
 local Renderer = {}
 Renderer.__index = Renderer
 
@@ -23,25 +24,26 @@ function Renderer.new(parent, id)
         return p
     end
     model.PrimaryPart = part(Vector3.one*2, CFrame.identity, skin.color, true)
-    local function ring(sample)
-        local a = sample(0)
-        for i=1,48 do
-            local b = sample(i*math.pi/24)
-            part(Vector3.new(0.012,0.012,(b-a).Magnitude+0.003), CFrame.lookAt((a+b)/2,b),skin.guides)
-            a=b
-        end
-    end
-    for _, latitude in {-0.6,0,0.6} do
-        ring(function(t) return Vector3.new(math.cos(t)*math.cos(latitude),math.sin(latitude),math.sin(t)*math.cos(latitude))*1.006 end)
-    end
-    for i=0,2 do
-        local turn = CFrame.fromAxisAngle(Vector3.yAxis,i*math.pi/3)
-        ring(function(t) return turn*Vector3.new(math.cos(t),math.sin(t),0)*1.006 end)
-    end
-    part(Vector3.one*0.09,CFrame.new(0,0,1.01),Color3.new(0.85,0.95,1),true)
-    return setmetatable({model=model,viewport=viewport},Renderer)
+    -- One shaded blue body. A small pearl keeps drag direction perceptible
+    -- without suggesting geographical axes on a freely rotating sphere.
+    part(Vector3.one*0.065,CFrame.new(0,0,1.01),Color3.new(0.85,0.95,1),true)
+    local rim=Instance.new("Frame")
+    rim.Name,rim.AnchorPoint,rim.Position="RollRim",Vector2.one/2,UDim2.fromScale(0.5,0.5)
+    rim.Size,rim.BackgroundTransparency,rim.Parent=UDim2.fromScale(0.7,0.7),1,parent
+    local corner=Instance.new("UICorner");corner.CornerRadius,corner.Parent=UDim.new(0.5,0),rim
+    local stroke=Instance.new("UIStroke")
+    stroke.Color,stroke.Thickness,stroke.Transparency,stroke.Parent=skin.guides,1,0.86,rim
+    return setmetatable({model=model,viewport=viewport,rim=rim,stroke=stroke,parent=parent},Renderer)
 end
 
-function Renderer:paint(frame) self.model:PivotTo(frame) end
-function Renderer:destroy() self.viewport:Destroy() end
+function Renderer:paint(frame,dragging,freeGrab)
+    self.model:PivotTo(frame)
+    local pointer=Input:GetMouseLocation()-game:GetService("GuiService"):GetGuiInset()
+    local p=(pointer-self.parent.AbsolutePosition-self.parent.AbsoluteSize/2)/(self.parent.AbsoluteSize.X/2)
+    local hover=p.Magnitude<=0.84 and p.Magnitude>=0.7
+    local mode=if dragging then (freeGrab and "Rim" or "Center") elseif hover then "Rim" else "Idle"
+    self.stroke.Transparency=if mode=="Rim" then 0.32 elseif mode=="Center" then 0.72 else 0.86
+    self.parent:SetAttribute("SphereGripMode",mode)
+end
+function Renderer:destroy() self.viewport:Destroy();self.rim:Destroy() end
 return Renderer

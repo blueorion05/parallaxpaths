@@ -112,6 +112,8 @@
         "Optics": { "$path": "src/continuous/Optics.luau" },
         "OpticalCatalogue": { "$path": "src/continuous/OpticalCatalogue.luau" },
         "Renderer": { "$path": "src/continuous/Renderer.luau" },
+        "HoldPresentation": { "$path": "src/continuous/HoldPresentation.luau" },
+        "GravityPolicy": { "$path": "src/continuous/GravityPolicy.luau" },
         "Skins": { "$path": "src/continuous/Skins.luau" },
         "Navigator": { "$path": "src/continuous/Navigator.luau" },
         "Visibility": { "$path": "src/continuous/Visibility.luau" }

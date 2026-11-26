@@ -1,5 +1,83 @@
 # Continuous sphere development report — 26 November 2026
 
+## PP-MECH-003 — sphere presentation and hold/release
+
+Continued from `b4ecad2` in the same local `ParallaxContinuousRuntime.rbxl`
+(place/universe zero). The Rojo plugin was disconnected; only targeted source
+writes to that local Studio instance were used. Existing backups were retained;
+`Parallax-before-mechanics.rbxl` still hashes to
+`150EF75D1C1126CE8D649401A247759C2F7C44E3E5D8C43787399019331A6276`.
+
+Implemented:
+
+- Removed the latitude/longitude grid. The blue body retains lighting/shading
+  and a small pearl for visible motion. A faint screen-space ring marks the
+  existing center/rim boundary and brightens for rim hover or deliberate roll.
+  No instructions, orientation presets or control restrictions were added.
+  PP-MECH-002 gain, filtering, smoothing and gesture mapping remain unchanged.
+- Added shared `HoldPresentation`, used by the Playground and main client. A
+  local visual copy freezes the current avatar pose while the real character
+  remains under the existing server suspension. The copy has no scripts, forces,
+  collision, touch or queries and never replicates to the server. Original local
+  visibility/effects are restored on release, cancellation, context change/death.
+- A 0.10-second acquisition blend centers the held avatar and makes it upright
+  on screen. Only temporary camera aim changes: authored orbit origins and the
+  selected sphere frame are retained. The environment turns around the stationary
+  visual; no level geometry is rotated. A subtle local arrow shows proposed down
+  (world-down in the preserved normal chapters).
+- Release blends presentation and live animation offsets back to the real body
+  over 0.28 seconds. Existing physical gravity/AlignOrientation recovery remains
+  unchanged; no new velocity assignments, impulses, physical anchoring or motor
+  controller were introduced. Optical rooms return smoothly to authored framing.
+- Cancel/timeout returns to the last released frame using the existing smooth
+  response. A stale preview acknowledgement cannot block Cancel or choose a new
+  orientation; server epoch/sequence/matrix/rate validation remains in force.
+- `GravityPolicy` now makes continuous physical gravity the default for **all
+  future IDs above the preserved 1–16 catalogue**, without a per-stage opt-in.
+  It is a compatibility boundary, not a gravity-stage category. No future level
+  was registered. All existing chapter gates, geometry and progression remain
+  unchanged. Universal catalogue activation is architectural only; the existing
+  physical implementation remains active in the Playground fixture.
+
+Studio checks actually performed:
+
+- Real mouse up/down/left/right, diagonal, repeated grabs and deliberate rim
+  circles passed. Ordinary 10-pixel Playground drags remained about 3.18 degrees;
+  heading-only drags retained their down vector (dot product 1).
+- Held presentation stayed stationary and upright through the recorded drags:
+  zero world-position drift in the visual and screen-up dot product approximately
+  1 after acquisition. Final main-game large-drag sampling measured under 0.15
+  pixels from screen center across 150 settled hold frames. The isolated framing
+  check measured zero change to camera origin. The server had no cosmetic copy;
+  the real root stayed unanchored and retained gravity during manipulation.
+- Grounded release returned visibility and removed the visual. An airborne
+  fixture placement followed by a real grab/release consumed budget (0.28 seconds
+  remaining observed), then landed safely. Menu cancellation retained released
+  gravity and returned the camera; main-game cancellation restored the previous
+  frame exactly. Death during holds cleaned constraints and presentation; both
+  Playground and main-game respawns were healthy and visible.
+- The 18 physical and 12 runtime authority/lifecycle checks passed, including
+  airborne exhaustion, watchdog, supported movement/jumping/landing, stale-Cancel
+  handling, private crossing evidence, single assembly and unchanged chapter gates.
+  Existing orientation/protocol assertions passed after the camera refactor.
+- Level 1 was cleared by actual horizontal mouse alignment and W traversal after
+  the final framing change: private route enabled, goal reached, Level 2 entered.
+  It retained world gravity, stock Humanoid movement and no gravity collider.
+- Default/mechanics Rojo builds and focused diffs passed; prototype/pilot
+  dependency builds also passed. All Play fixtures were removed by Stop.
+
+Visual compromises: the held animation is intentionally frozen, with brief entry
+and return blends; apparent avatar size can vary along existing optical orbits.
+Already emitted cosmetic particles can linger briefly, but effects are not
+duplicated by the visual copy. No unresolved failure remained in tested cases.
+Other avatar shapes, physical touch/gamepad devices and universal activation in
+future authored content were not tested. Final feel/rim discoverability approval
+remains the user's own Studio playtest.
+
+The canonical file is saved locally in normal main-runtime mode, with prototype
+scripts disabled. Cloud version 135, production player data and all 16 templates
+were untouched; no cloud save, publish, new development place or migration occurred.
+
 ## PP-MECH-002 — sphere controls and runtime gravity integration
 
 Continued from `2f0f2d7` in the same local `ParallaxContinuousRuntime.rbxl`.

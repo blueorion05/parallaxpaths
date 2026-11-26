@@ -25,18 +25,24 @@ function Navigator:sync(snapshot)
     local changed=not self.session or self.session.epoch~=snapshot.epoch
     self.session=snapshot
     if changed then
+        self.returnTarget=nil
         self.start,self.pointer,self.stick=nil,nil,nil
         self.suspend(false)
         self.sequence=snapshot.sequence
         self.frame,self.target=snapshot.frame,snapshot.frame
     elseif snapshot.rejected or (self.start and snapshot.sequence>=(self.beginSequence or 0) and not snapshot.holding) then
+        if snapshot.rejected then self.ending=nil end
         self.start,self.pointer,self.stick=nil,nil,nil
         self.suspend(false)
-        self.frame,self.target=snapshot.frame,snapshot.frame
+        self.returnTarget,self.target=snapshot.frame,snapshot.frame
     elseif not self.start and not self.ending then
-        self.frame,self.target=snapshot.frame,snapshot.frame
+        if self.returnTarget then self.returnTarget,self.target=snapshot.frame,snapshot.frame
+        else self.frame,self.target=snapshot.frame,snapshot.frame end
     end
-    if self.ending and snapshot.sequence>=self.ending then self.ending=nil end
+    if self.ending and snapshot.sequence>=self.ending then
+        if O.angle(self.frame,snapshot.frame)>0.001 then self.returnTarget,self.target=snapshot.frame,snapshot.frame end
+        self.ending=nil
+    end
 end
 
 function Navigator:packet(action,frame)
@@ -48,7 +54,7 @@ end
 
 function Navigator:begin(point)
     local state=self.getState()
-    if self.start or not state.enabled or not self.session or self.ending then return false end
+    if self.start or not state.enabled or not self.session or self.ending or self.returnTarget then return false end
     self.start,self.previous=state,point
     self.freeGrab=point.Magnitude>=O.freeGrabRadius
     if workspace:GetAttribute("ParallaxTraceInput") then self.grip:SetAttribute("ArcBegin",point) end
@@ -84,6 +90,7 @@ end
 function Navigator:reset()
     self:cancel()
     self.ending=nil
+    self.returnTarget=nil
 end
 
 function Navigator:tick(dt)
@@ -96,8 +103,11 @@ function Navigator:tick(dt)
         self.frame=O.smooth(self.frame,self.target,dt)
         local now=os.clock()
         if now-(self.sentAt or -100)>=0.05 then self.sentAt=now;self:packet("Update") end
+    elseif self.returnTarget then
+        self.frame=O.smooth(self.frame,self.returnTarget,dt)
+        if O.angle(self.frame,self.returnTarget)<0.001 then self.frame=self.returnTarget;self.returnTarget=nil end
     end
-    self.renderer:paint(O.sphere(self.frame,Camera.base(state.profile)))
+    self.renderer:paint(O.sphere(self.frame,Camera.base(state.profile)),self.start~=nil,self.freeGrab)
     return self.frame
 end
 return Navigator

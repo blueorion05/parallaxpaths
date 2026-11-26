@@ -76,8 +76,15 @@ authority/lifecycle path; `ContinuousPhysicalTests` retains the 18 contact and
 budget checks. There is no new catalogue entry or progression in the fixture.
 
 Main-runtime physics wiring is implemented but gated for all existing levels.
-Levels 1–12 remain world-down and 13–16 remain legacy. Future server-authored
-physical content requires an explicit opt-in and a focused activation test;
-no catalogue migration is authorized. Physical devices and focus-loss input
-remain pending. Use center grabs for orbit and outer-rim grabs for deliberate
-free roll; the existing Camera speed setting adjusts main-game sensitivity.
+Levels 1–12 remain world-down and 13–16 remain legacy. PP-MECH-003 makes physical
+gravity the shared default for future content beyond that protected catalogue;
+there is no per-stage opt-in. No new level or catalogue migration is authorized.
+Physical devices and focus-loss input remain pending. Use center grabs for orbit
+and outer-rim grabs for deliberate free roll; the existing Camera speed setting
+adjusts main-game sensitivity.
+
+The shared `HoldPresentation` centers and freezes a local, non-colliding avatar
+visual during manipulation, indicates proposed down, and blends back on release.
+It never controls the real body or rotates geometry. The grid-free blue sphere
+uses a faint rim cue without adding instructions. See the PP-MECH-003 report in
+`CONTINUOUS_SPHERE.md` for actual mouse tests, limits and visual compromises.

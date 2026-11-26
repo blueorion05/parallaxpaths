@@ -3,6 +3,8 @@
   "tree": {
     "$className": "DataModel",
     "ReplicatedStorage": {"Continuous": {"$className": "Folder",
+      "HoldPresentation": {"$path": "../../src/continuous/HoldPresentation.luau"},
+      "GravityPolicy": {"$path": "../../src/continuous/GravityPolicy.luau"},
       "Orientation": {"$path": "../../src/continuous/Orientation.luau"},
       "Camera": {"$path": "../../src/continuous/Camera.luau"},
       "Optics": {"$path": "../../src/continuous/Optics.luau"},

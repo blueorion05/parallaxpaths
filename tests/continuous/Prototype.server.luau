@@ -100,7 +100,7 @@ local function added(player)
             -- The same Runtime API used by ServerMain, with no catalogue entry
             -- or progression. The Playground supplies only chamber/input fixtures.
             s.stage=17
-            Runtime.reset(s,root,{id=17,continuousGravity=true})
+            Runtime.reset(s,root,{id=17})
             s.physics,s.protocol=s.continuous.physics,s.continuous.protocol
         else
             s.physics=Physics.new(character)
@@ -139,7 +139,7 @@ remote.OnServerEvent:Connect(function(player,m)
     if not s or type(m)~="table" then return end
     local now=os.clock()
     -- Invalid state transitions must not mutate protocol orientation.
-    if m.action~="Begin" and m.action~="Update" and m.action~="End" and m.action~="Move" then return end
+    if m.action~="Begin" and m.action~="Update" and m.action~="End" and m.action~="Cancel" and m.action~="Move" then return end
     if s.continuous and m.action~="Move" then
         if m.action=="Begin" then s.move,s.jump=Vector2.zero,false end
         local accepted=Runtime.message(s,s.physics.base.root,m,now)
@@ -156,10 +156,12 @@ remote.OnServerEvent:Connect(function(player,m)
     elseif not s.physics.holding then status(player,s,"not holding"); return end
     if not s.protocol:accept(m,now) then status(player,s,"rejected"); return end
     if m.action=="Begin" then
+        s.beginFrame=s.protocol.frame
         s.move,s.jump=Vector2.zero,false
         s.physics:begin(now)
     elseif m.action=="Update" then s.physics.lastPacket=now
     elseif m.action=="End" then s.physics:finish(if pilotLevel and not pilotLevel.gravity then CFrame.identity else s.protocol.frame,now)
+    elseif m.action=="Cancel" then s.physics:finish(nil,now);s.protocol.frame=s.beginFrame or s.protocol.frame
     elseif not s.physics.holding and typeof(m.move)=="Vector2" then
         if m.move.X==m.move.X and m.move.Y==m.move.Y and m.move.Magnitude<=1.001 then
             s.move,s.moveAt,s.jump=m.move,now,m.jump==true
