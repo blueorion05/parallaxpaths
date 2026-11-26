@@ -53,22 +53,43 @@ function Optics.occlusion(probes,boxes,camera,fov,gates)
     -- Visibility alone admits broad side/back views in the old four-view
     -- architecture. Fail closed until an authored aperture is supplied.
     if not gates or #gates==0 then return math.huge end
+    local score,legal=0,true
+    local previousDepth
     for _,probe in probes do
         local uv,depth=project(camera,probe.Position,fov)
         if not uv or depth<=0.1 then return math.huge end
-        for _,gate in gates do
+        -- Authored probes are ordered along the passage, never by camera index.
+        if gates.depthOrder then
+            local gate=gates[1]
+            local axial=-(gate.sign or 1)*gate.part.CFrame:PointToObjectSpace(probe.Position)[gate.normal]
+            if previousDepth and axial<previousDepth+0.1 then return math.huge end
+            previousDepth=axial
+        end
+        for _,gate in ipairs(gates) do
             local from=gate.part.CFrame:PointToObjectSpace(camera.Position)
             local to=gate.part.CFrame:PointToObjectSpace(probe.Position)
+            local offset=gate.offset or 0
+            local axis=Vector3[gate.normal:lower().."Axis"]
+            from-=axis*offset
+            to-=axis*offset
             local sign=gate.sign or 1
             if sign*from[gate.normal]<=0.1 or sign*to[gate.normal]>=-0.1 then return math.huge end
             local t=-from[gate.normal]/(to[gate.normal]-from[gate.normal])
             local crossing=from:Lerp(to,t)
-            if math.abs(crossing[gate.horizontal])>gate.halfWidth
-                or crossing[gate.vertical]<gate.bottom or crossing[gate.vertical]>gate.top then return math.huge end
+            local horizontal,vertical=math.abs(crossing[gate.horizontal]),crossing[gate.vertical]
+            local inset=gate.inset or 0.08
+            score=math.max(score,horizontal/math.max(0.01,gate.halfWidth-inset))
+            if gate.bottom>-math.huge and gate.top<math.huge then
+                local middle=(gate.bottom+gate.top)/2
+                score=math.max(score,math.abs(vertical-middle)/math.max(0.01,(gate.top-gate.bottom)/2-inset))
+            end
+            if horizontal>gate.halfWidth or vertical<gate.bottom or vertical>gate.top then legal=false end
         end
         for _,box in boxes do if hitsBox(box,camera.Position,probe.Position) then return math.huge end end
     end
-    return 0
+    -- Preview may approach the aperture from outside; hysteresis never enlarges
+    -- the physical opening or permits a ray through solid architecture.
+    return if legal then score else math.max(1.36,score)
 end
 
 function Optics.evaluate(puzzle,camera,fov,active)

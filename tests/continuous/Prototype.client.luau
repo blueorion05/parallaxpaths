@@ -9,9 +9,11 @@ local O=require(modules.Orientation)
 local Renderer=require(modules.Renderer)
 local Skins=require(modules.Skins)
 local pilotId=workspace:GetAttribute("ContinuousPilotLevel")
-local pilotLevel,Camera
+local pilotLevel,Camera,Optics,Catalogue
 if pilotId then
     Camera=require(modules.Camera)
+    Optics=require(modules.Optics)
+    Catalogue=require(modules.OpticalCatalogue)
     for _,level in require(game.ReplicatedStorage.ParallaxLevelRegistry) do if level.id==pilotId then pilotLevel=level end end
 end
 local remote=modules:WaitForChild("SphereProtocol")
@@ -140,6 +142,7 @@ remote.OnClientEvent:Connect(function(m)
     state.authorized,state.air=m.frame,m.air
     state.equippedSphereId=m.sphereId
     state.alignment,state.bridge,state.completed=m.alignment,m.bridge,m.completed
+    state.alignments,state.routeAuthorized=m.alignments,m.authorized
     if awaiting and m.sequence<beginSequence then return end
     if awaiting then
         awaiting=false
@@ -225,9 +228,20 @@ Run:BindToRenderStep("ContinuousSphereCamera",Enum.RenderPriority.Camera.Value+1
     screen:SetAttribute("BridgeAuthorized",state.bridge==true)
     screen:SetAttribute("PilotCompleted",state.completed==true)
     if pilotRoom then
+        if state.previewRoom~=pilotRoom and pilotId~=13 then
+            state.previewRoom=pilotRoom
+            state.previewRoutes=Catalogue.compile(pilotRoom,pilotLevel)
+        end
+        local feedback={}
+        for index,puzzle in state.previewRoutes or {} do
+            local score=Optics.evaluate(puzzle,pose,pilotLevel.fov,false)
+            feedback[index]=math.clamp(1-score/4,0,1)
+        end
         for _,part in pilotRoom:GetDescendants() do
             if part:IsA("BasePart") and part:GetAttribute("ContinuousBridge") then
-                part.LocalTransparencyModifier=if state.bridge then 0 else 1-0.55*(state.alignment or 0)
+                local index=part:GetAttribute("ContinuousRoute") or 1
+                local target=if state.routeAuthorized and state.routeAuthorized[index] then 0 else 1-0.55*(feedback[index] or 0)
+                part.LocalTransparencyModifier+=(target-part.LocalTransparencyModifier)*(1-math.exp(-dt*18))
             end
         end
     end

@@ -26,8 +26,8 @@ local lintel=part(Vector3.new(0,2,-5),Vector3.new(8,1,1))
 local probes={nearA,nearB}
 assert(Optics.occlusion(probes,{lintel},CFrame.identity,50)==math.huge,"ungated visibility authorized traversal")
 local gates={{part=lintel,normal="Z",sign=1,horizontal="X",vertical="Y",halfWidth=4,bottom=-4.5,top=-0.5}}
-assert(Optics.occlusion(probes,{lintel},CFrame.identity,50,gates)==0,"clear aperture rejected")
-assert(Optics.occlusion(probes,{lintel},CFrame.new(30,0,0),50,gates)==math.huge,"side bypass accepted")
+assert(Optics.occlusion(probes,{lintel},CFrame.identity,50,gates)<=1,"clear aperture rejected")
+assert(Optics.occlusion(probes,{lintel},CFrame.new(30,0,0),50,gates)>1.35,"side bypass accepted")
 assert(Optics.occlusion(probes,{lintel},CFrame.new(0,0,-30)*CFrame.fromAxisAngle(Vector3.yAxis,math.pi),50,gates)==math.huge,"back-face bypass accepted")
 local blocker=part(Vector3.new(0,0,-5),Vector3.new(8,2,1))
 assert(Optics.occlusion(probes,{lintel,blocker},CFrame.identity,50,gates)==math.huge,"solid occluder ignored")

@@ -7,33 +7,35 @@ local Skins = require(game.ReplicatedStorage.Continuous.Skins)
 local Physics = require(script.Parent.Continuous.Physics)
 local Session = require(script.Parent.Continuous.Session)
 local pilotId=workspace:GetAttribute("ContinuousPilotLevel")
-local pilotLevel,pilotPuzzle,pilotRoom,pilotBridgeParts
+local pilotLevel,pilotRoutes,pilotRoom,pilotBridgeParts
 local Camera,Optics
 if pilotId then
-    assert(pilotId==1 or pilotId==13,"Only the two isolated pilots are authorized here")
+    assert(table.find({1,2,7,10,13},pilotId),"Unsupported isolated pilot")
     Camera=require(game.ReplicatedStorage.Continuous.Camera)
     Optics=require(game.ReplicatedStorage.Continuous.Optics)
     for _,level in require(game.ReplicatedStorage.ParallaxLevelRegistry) do if level.id==pilotId then pilotLevel=level end end
     pilotRoom=game.ServerStorage.ParallaxStages[pilotLevel.template]:Clone()
     pilotRoom.Name,pilotRoom.Parent="ContinuousPilotRoom",workspace
-    if pilotId==1 then
-        local config=pilotLevel.opticalBridges[1]
-        pilotPuzzle={pairs={},tolerance=config.tolerance}
-        for _,pair in config.pairs do table.insert(pilotPuzzle.pairs,{pilotRoom:FindFirstChild(pair[1],true),pilotRoom:FindFirstChild(pair[2],true)}) end
+    if pilotId~=13 then
+        pilotRoutes=require(game.ReplicatedStorage.Continuous.OpticalCatalogue).compile(pilotRoom,pilotLevel)
         pilotBridgeParts={}
         local service=game:GetService("PhysicsService")
-        for _,name in {"ContinuousSolid","ContinuousOpen","ContinuousClosed"} do
-            if not service:IsCollisionGroupRegistered(name) then service:RegisterCollisionGroup(name) end
+        local function register(name) if not service:IsCollisionGroupRegistered(name) then service:RegisterCollisionGroup(name) end end
+        for mask=0,3 do register("ContinuousMask"..mask) end
+        for index,puzzle in pilotRoutes do
+            local group="ContinuousDeck"..index
+            register(group)
+            service:CollisionGroupSetCollidable(group,"Default",false)
+            for mask=0,3 do service:CollisionGroupSetCollidable("ContinuousMask"..mask,group,bit32.band(mask,2^(index-1))~=0) end
+            for _,p in puzzle.route:GetChildren() do
+                p:SetAttribute("ContinuousBridge",true)
+                p:SetAttribute("ContinuousRoute",index)
+                if p.CanCollide then p.CollisionGroup=group; pilotBridgeParts[p]=true end
+            end
         end
-        for _,a in {"ContinuousOpen","ContinuousClosed"} do
-            for _,b in {"ContinuousOpen","ContinuousClosed"} do service:CollisionGroupSetCollidable(a,b,false) end
-            service:CollisionGroupSetCollidable(a,"Default",true)
-            service:CollisionGroupSetCollidable(a,"ContinuousSolid",a=="ContinuousOpen")
-        end
-        service:CollisionGroupSetCollidable("ContinuousSolid","Default",false)
-        for _,p in pilotRoom[config.route]:GetChildren() do
-            p:SetAttribute("ContinuousBridge",true)
-            if p.CanCollide then p.CollisionGroup="ContinuousSolid"; pilotBridgeParts[p]=true end
+        for a=0,3 do
+            service:CollisionGroupSetCollidable("ContinuousMask"..a,"Default",true)
+            for b=0,3 do service:CollisionGroupSetCollidable("ContinuousMask"..a,"ContinuousMask"..b,false) end
         end
     end
 end
@@ -67,11 +69,11 @@ local function status(player,s,reason)
     s.lastStatus=now
     remote:FireClient(player,{epoch=s.protocol.epoch,sequence=s.protocol.sequence,frame=s.protocol.frame,
         holding=s.physics.holding==true,reason=reason,air=s.physics.airRemaining,
-        alignment=s.alignment,bridge=s.bridge==true,completed=s.completed==true,sphereId=s.equippedSphereId})
+        alignment=s.alignment,alignments=s.alignments,authorized=s.authorized,bridge=s.bridge==true,completed=s.completed==true,sphereId=s.equippedSphereId})
 end
 local function cleanup(player)
     local s=states[player]
-    if s then states[player]=nil; s.physics:destroy() end
+    if s then states[player]=nil; if s.added then s.added:Disconnect() end; s.physics:destroy() end
 end
 local function added(player)
     player.CharacterAdded:Connect(function(character)
@@ -87,8 +89,11 @@ local function added(player)
         local s={physics=Physics.new(character),protocol=Session.new(Http:GenerateGUID(false),os.clock()),
             move=Vector2.zero,moveAt=0,sendAt=0,crossed={},
             equippedSphereId=Skins.equip(player.UserId,Skins.defaultId)}
-        if pilotPuzzle then
-            for _,part in character:GetDescendants() do if part:IsA("BasePart") then part.CollisionGroup="ContinuousClosed" end end
+        if pilotRoutes then
+            s.alignments,s.authorized,s.mask={},{},0
+            local function assign(part) if part:IsA("BasePart") then part.CollisionGroup="ContinuousMask"..s.mask end end
+            for _,part in character:GetDescendants() do assign(part) end
+            s.added=character.DescendantAdded:Connect(assign)
         end
         states[player]=s
         character:FindFirstChildOfClass("Humanoid").Died:Once(function() cleanup(player) end)
@@ -106,7 +111,12 @@ remote.OnServerEvent:Connect(function(player,m)
     -- Invalid state transitions must not mutate protocol orientation.
     if m.action~="Begin" and m.action~="Update" and m.action~="End" and m.action~="Move" then return end
     if m.action=="Move" or m.action=="Begin" then
-        if not O.valid(m.frame) or O.angle(m.frame,s.protocol.frame)>1e-4 then return end
+        if not O.valid(m.frame) or (m.frame.RightVector-s.protocol.frame.RightVector).Magnitude>1e-4
+            or (m.frame.UpVector-s.protocol.frame.UpVector).Magnitude>1e-4 then return end
+        -- Axis-angle extraction can report a tiny angle even for identical
+        -- float matrices. Match bases, then retain the exact authorized frame;
+        -- movement packets cannot accumulate orientation changes outside a hold.
+        m.frame=s.protocol.frame
     elseif not s.physics.holding then status(player,s,"not holding"); return end
     if not s.protocol:accept(m,now) then status(player,s,"rejected"); return end
     if m.action=="Begin" then
@@ -134,17 +144,23 @@ Run.PreSimulation:Connect(function(dt)
         end
         local support=s.physics:step(dt,move,s.jump,now)
         s.jump=false
-        if pilotPuzzle then
+        if pilotRoutes then
             local pose=Camera.pose(pilotLevel,pilotRoom.CameraFocus.Position,root.Position,s.protocol.frame)
-            local score,active=Optics.evaluate(pilotPuzzle,pose,pilotLevel.fov,s.bridge)
-            s.alignment=math.clamp(1-score/4,0,1)
-            if active~=s.bridge then
-                s.bridge=active
+            local mask=0
+            for index,puzzle in pilotRoutes do
+                local score,active=Optics.evaluate(puzzle,pose,pilotLevel.fov,s.authorized[index])
+                s.alignments[index]=math.clamp(1-score/4,0,1)
+                s.authorized[index]=active
+                if active then mask+=2^(index-1) end
+                if active and support and puzzle.parts[support] and not s.physics.holding then s.crossed[support]=true end
+            end
+            s.bridge=mask~=0
+            if mask~=s.mask then
+                s.mask=mask
                 for _,part in root.Parent:GetDescendants() do
-                    if part:IsA("BasePart") then part.CollisionGroup=if active then "ContinuousOpen" else "ContinuousClosed" end
+                    if part:IsA("BasePart") then part.CollisionGroup="ContinuousMask"..mask end
                 end
             end
-            if s.bridge and support and pilotBridgeParts[support] and not s.physics.holding then s.crossed[support]=true end
             local crossed=true
             for part in pilotBridgeParts do if not s.crossed[part] then crossed=false end end
             if crossed and not s.physics.holding and (root.Position-pilotRoom.GoalPad.Position).Magnitude<7 then s.completed=true end

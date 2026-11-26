@@ -6,12 +6,51 @@ The overhaul is **not complete**. An isolated end-to-end prototype and two
 existing-geometry pilots are implemented and tested. The default game has not
 been migrated. Nothing was published or saved to Roblox.
 
-Catalogue rollout is stopped at a correctness gate: the old occlusion rules
-admit unintended side/back sightlines under continuous rotation. The new
-evaluator therefore refuses occlusion traversal without explicit architectural
-aperture and front-to-back depth constraints. Levels 2, 7 and 10 need those
-constraints authored and verified before migration. This is not evidence that
-their geometry must be rebuilt.
+The optical blockers in Levels 2, 7 and 10 are now resolved in the isolated
+pilots. The full catalogue still needs integration and end-to-end verification.
+
+## Optical milestone after 0be3155
+
+- Added geometry-derived gates in `src/continuous/OpticalCatalogue.luau`:
+  Level 2 uses the gallery throat and recessed opening; Level 7 uses both arch
+  layers and their solid silhouettes; Level 10 uses the retained crest lamps,
+  near arch silhouette and hanging lintels, with explicit near-to-far ordering.
+  No level geometry, camera presets or fixed view indices were introduced.
+- Aperture scores drive immediate local previews and smoothed bridge fading.
+  The server reconstructs the camera, evaluates geometry and selects private
+  collision masks. Hysteresis cannot enlarge the actual aperture or pass solid
+  masonry. Separate evidence remains required for every collidable route deck.
+- Fixed the pilot input check for identical float matrices without allowing
+  movement packets to accumulate orientation changes outside a hold. Kept
+  camera orientation distinct from per-route authorization in the client.
+- Passed 4,860 yaw/pitch/roll samples, additional fine boundary searches, and
+  independent aperture/depth assertions. All three rooms have valid alignments,
+  graded previews and safe hysteresis bands. Side/rear views, reversed lamp
+  ordering and inserted solid occluders were rejected. Avatar movement cannot
+  translate the optical camera origin around a clue.
+- Passed mouse-drag and keyboard traversals of Levels 2, 7 and 10 in Studio.
+  Level 2 required both bridge crossings; Level 10 required all eight route
+  decks. Rotating away in Level 7 withdrew collision (`ContinuousMask0`) while
+  local preview transparency remained 0.815. The private collision matrix and
+  avatar pass-through matrix passed; no two-client test is claimed.
+- Targeted baseline suites passed: EarlyOptics, ChapterOptics, Illusions,
+  Progression and LiveOperations. Continuous optics and the current gravity
+  route regression passed. The pilot Rojo project builds successfully.
+- Recovered the original route fixture under `ParallaxStages_PrePhase5` in the
+  verified backups. The old test assumed the name `ParallaxBeforePhase4C`.
+  The regression accepts the verified archive path and still requires all three
+  originals and their pre-Phase-4C markers. It retains course, goal-normal,
+  trim and original-part comparisons. Supplemental installer geometry from Git
+  blob `b2aba80066cb3e8e63224bab545bc13e6f3d27a6` at `0a7ffdf` strengthens
+  orientation, physical flags, metadata and mutation checks. No archive was fabricated.
+- Preserved the prior pilot file as
+  `ParallaxContinuousPilots-before-optics-20261126.rbxl` before saving this milestone.
+
+**All 16 levels are not ready for migration.** The remaining gates are continuous
+Seam/Tower/reflection and other route integration, all-level completions,
+progression integration, Drive/Watch, multiplayer and device verification.
+The default project and legacy controls are unchanged. This milestone does not
+authorize or perform catalogue migration or publishing.
 
 ## Preserved state
 
@@ -102,11 +141,13 @@ The legacy Edit suites passed: `GravityOrientation`, `InputTrace`, `EarlyOptics`
 filesystem imports were adapted to the installed Studio ModuleScripts for this
 run. Production and prototype Rojo builds passed.
 
-`GravityRoutes.studio.luau` **failed** because the canonical backup lacks
+At checkpoint `0be3155`, `GravityRoutes.studio.luau` failed because the canonical backup lacks
 `ServerStorage.ParallaxBeforePhase4C`. The installed Stage 14–16 templates have
 Phase 4C markers and course parts. An independent check passed all eleven
 current course/goal support-normal queries. It does not replace the missing
-archive checks or verify unchanged historical FoldBridge/terrace geometry.
+archive checks. The archive was subsequently located under
+`ParallaxStages_PrePhase5`; the current test verifies the retained parts against
+both those originals and their immutable installer geometry.
 
 ## Compatibility gate
 
@@ -121,8 +162,9 @@ template clones over a half-degree continuous orbit. It found:
 
 These are unions of angular ranges, not single contiguous windows. The four-view
 tests still pass, so those tests alone would miss the continuous-camera bypass.
-The new occlusion evaluator fails closed until each aperture/depth constraint is
-specified. The full catalogue must not be switched to it in its current state.
+Those counts describe the old evaluator at `0be3155`. The current pilot
+catalogue supplies the aperture/depth constraints for these three rooms;
+unsupported occlusion configurations continue to fail closed.
 
 ## Performance limits
 
@@ -143,11 +185,14 @@ device latency have not been measured.
    `ContinuousOpticsTests` and `ContinuousPhysicalTests` on the server.
 3. For pilots, make an external copy of the canonical place. Sync
    `tests/continuous/pilots.project.json` to that copy, then execute
-   `PreparePilots.studio.luau` in Edit mode with `PILOT_LEVEL` 1 or 13. It retains
+   `PreparePilots.studio.luau` in Edit mode with `PILOT_LEVEL` 1, 2, 7, 10 or 13. It retains
    and disables the original main scripts. Do not connect the default project
    to the fixture or run both main controllers together.
 4. Require `ContinuousCompatibility` in Edit mode to reproduce the catalogue
-   audit. Its temporary clones are removed after inspection.
+   audit of the old rules. Its temporary clones are removed after inspection.
+   In the pilot Play server, run `ContinuousLevelOpticsTests` for the new
+   aperture/adversarial checks and `CurrentGravityRoutesTests` for the recovered
+   archive regression.
 5. Inspect changes with `git diff` and the prototype commit. The default Rojo
    project deliberately does not mount the experimental runtime.
 
@@ -156,8 +201,8 @@ device latency have not been measured.
 - Criteria 1–8 have isolated prototype/pilot evidence, not acceptance across all
   levels and devices. Cancel, death and timeout paths are implemented, but the
   complete transition/handoff matrix has not been exercised.
-- Criteria 9–11 are demonstrated only by Stage 1's alignment pilot. Occlusion
-  rooms are blocked at the aperture/depth authoring gate. Seam, Tower dial,
+- Criteria 9–11 have alignment and occlusion pilot evidence in Levels 1, 2, 7
+  and 10. Seam, Tower dial,
   reflection, legacy RequiredView routes and Stage 14–16 ordered courses still
   need continuous-runtime integration and real completions.
 - Criteria 12–13 exist in the fixture. Occlusion restoration across Watch/Drive
@@ -167,8 +212,8 @@ device latency have not been measured.
   unchanged; the isolated pilots do not expose it.
 - Criterion 15 has passing baseline progression/operations tests and unchanged
   persistence source, but no integrated continuous-runtime regression.
-- Criterion 16 is **unmet**: the original route archive check fails, full-game
-  completions and multiplayer remain untested, and the new runtime is not live.
+- Criterion 16 is **unmet**: full-game completions and multiplayer remain
+  untested, and the new runtime is not live. The supported route regression now passes.
 - The old player-facing controls remain in the default game. They were not
   retired before the catalogue gate passed. The new fixture contains no preset
   camera or cardinal-gravity gesture conversion.
@@ -176,8 +221,7 @@ device latency have not been measured.
   chat/menu/Backpack combinations, and low-quality rendering still require
   verification. Touch/gamepad adapters have implementation but no device pass.
 
-Next work is to author and verify the three occlusion apertures, obtain the
-missing historical Phase 4C archive, then integrate all-level authority,
+Next work is to integrate all-level authority,
 collision masks, progression and consent-based assistance before retiring the
 legacy controls. Retain the existing default runtime until those correctness
 checks pass. Publishing remains prohibited.

@@ -9,6 +9,7 @@
         "Orientation": {"$path": "../../src/continuous/Orientation.luau"},
         "Camera": {"$path": "../../src/continuous/Camera.luau"},
         "Optics": {"$path": "../../src/continuous/Optics.luau"},
+        "OpticalCatalogue": {"$path": "../../src/continuous/OpticalCatalogue.luau"},
         "Skins": {"$path": "../../src/continuous/Skins.luau"},
         "Renderer": {"$path": "../../src/continuous/Renderer.luau"}
       }
@@ -30,6 +31,8 @@
     "ServerStorage": {"$ignoreUnknownInstances": true,
       "ContinuousTests": {"$path": "Continuous.studio.luau"},
       "ContinuousOpticsTests": {"$path": "Optics.studio.luau"},
+      "ContinuousLevelOpticsTests": {"$path": "LevelOptics.studio.luau"},
+      "CurrentGravityRoutesTests": {"$path": "../GravityRoutes.studio.luau"},
       "ContinuousPhysicalTests": {"$path": "Physical.studio.luau"},
       "ContinuousCompatibility": {"$path": "Compatibility.studio.luau"}
     }
