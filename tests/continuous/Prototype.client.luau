@@ -105,6 +105,7 @@ Input.InputChanged:Connect(function(input)
     if not pointer or not dragging then return end
     if input==pointer or (pointer.UserInputType==Enum.UserInputType.MouseButton1 and input.UserInputType==Enum.UserInputType.MouseMovement) then
         local p=point(input)
+        if (p-previous).Magnitude<O.inputFilter then return end
         state.desired=if pilotLevel then Camera.drag(state.desired,pilotLevel,previous,p) else O.drag(state.desired,previous,p)
         previous,inputAt=p,os.clock()
     end
@@ -185,8 +186,7 @@ Run:BindToRenderStep("ContinuousSphereCamera",Enum.RenderPriority.Camera.Value+1
         inputAt=os.clock()
     end
     if dragging then
-        local angle=O.angle(state.frame,state.desired)
-        state.frame=state.frame:Lerp(state.desired,math.min(1,10*dt/math.max(angle,1e-8))):Orthonormalize()
+        state.frame=O.smooth(state.frame,state.desired,dt)
     end
     local pivot=root.Position
     local pilotRoom=pilotId and workspace:FindFirstChild("ContinuousPilotRoom")
@@ -199,7 +199,7 @@ Run:BindToRenderStep("ContinuousSphereCamera",Enum.RenderPriority.Camera.Value+1
         pose=CFrame.new(pivot+arm.Unit*math.max(1,hit.Distance-0.3))*pose.Rotation
     end
     camera.CameraType,camera.CFrame,camera.Focus,camera.FieldOfView=Enum.CameraType.Scriptable,pose,CFrame.new(pivot),if pilotLevel then pilotLevel.fov else 55
-    renderer:paint(O.base.Rotation:Inverse()*state.frame*O.base.Rotation)
+    renderer:paint(O.sphere(state.frame))
     -- Fade only blockers between the final camera and avatar. Never affect collision.
     local active={}
     for _,part in camera:GetPartsObscuringTarget({pivot,pivot+root.CFrame.UpVector*1.5},{character}) do

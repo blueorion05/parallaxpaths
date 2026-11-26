@@ -2,6 +2,10 @@
 -- and the camera arm together. No Euler accumulation or cardinal projection.
 local O = {}
 O.base = CFrame.lookAt(Vector3.new(20, 15, 25), Vector3.zero)
+-- Radians per sphere-radius of pointer travel. Set inputFilter to zero to
+-- disable the subpixel accumulator in the pointer adapters.
+O.dragSensitivity = 0.35
+O.inputFilter = 0.004
 
 local function project(p)
     local r = p.Magnitude
@@ -18,7 +22,28 @@ end
 
 function O.drag(frame, a, b)
     local camera = frame * O.base.Rotation
-    return (camera * O.arc(a, b):Inverse() * camera:Inverse() * frame):Orthonormalize()
+    return (camera * O.controlArc(a, b):Inverse() * camera:Inverse() * frame):Orthonormalize()
+end
+
+function O.controlArc(a, b)
+    -- A grab moves the front of the ball with the pointer: Y down in the UI,
+    -- Y up in the viewport. Ordinary deltas have no screen-Z twist. Unlike
+    -- surface projection, this gain/axis does not depend on where the grab began.
+    -- Composing pitch/yaw still spans SO(3), including deliberate circular roll.
+    local delta = b-a
+    if delta.Magnitude < 1e-8 then return CFrame.identity end
+    return CFrame.fromAxisAngle(Vector3.new(delta.Y,delta.X,0).Unit, delta.Magnitude*O.dragSensitivity)
+end
+
+function O.sphere(frame, base)
+    -- Camera orbit is the inverse of a grabbed world's visible rotation.
+    base = (base or O.base).Rotation
+    return base:Inverse()*frame:Inverse()*base
+end
+
+function O.smooth(frame, target, dt)
+    local angle=O.angle(frame,target)
+    return frame:Lerp(target,math.min(1-math.exp(-45*dt),4*dt/math.max(angle,1e-8))):Orthonormalize()
 end
 
 function O.pose(frame, pivot)

@@ -26,7 +26,7 @@ function Camera.pose(level,focus,position,frame,followAfterTransfer)
 end
 function Camera.drag(frame,level,a,b)
     local base=Camera.base(level).Rotation
-    return (frame*base*O.arc(a,b):Inverse()*base:Inverse()):Orthonormalize()
+    return (frame*base*O.controlArc(a,b):Inverse()*base:Inverse()):Orthonormalize()
 end
 function Camera.direction(frame,level,input,up)
     local pose=frame*Camera.base(level).Rotation

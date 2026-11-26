@@ -2,6 +2,15 @@ local O=require(game.ReplicatedStorage.Continuous.Orientation)
 local Session=require(game.ServerScriptService.Continuous.Session)
 local function close(a,b) assert(O.angle(a,b)<1e-4,"orientation mismatch") end
 local identity=CFrame.identity
+for _,delta in {Vector2.new(0,-0.2),Vector2.new(0,0.2),Vector2.new(-0.2,0),Vector2.new(0.2,0)} do
+    local frame=O.drag(identity,Vector2.zero,delta)
+    local visible=O.sphere(frame)*Vector3.zAxis
+    assert(Vector2.new(visible.X,-visible.Y):Dot(delta)>0,"visible ball opposes drag")
+    local axis=(O.base.Rotation:Inverse()*frame*O.base.Rotation):ToAxisAngle()
+    assert(math.abs(axis.Z)<1e-5,"ordinary drag introduced screen roll")
+    close(O.drag(identity,Vector2.new(0.5,0.4),Vector2.new(0.5,0.4)+delta),frame)
+    assert(math.abs(O.angle(identity,frame)-delta.Magnitude*O.dragSensitivity)<1e-4)
+end
 for _,point in {Vector2.new(0.4,0),Vector2.new(0,0.4),Vector2.new(0.3,0.4)} do
     local frame=O.drag(identity,Vector2.zero,point)
     assert(O.angle(identity,frame)>0.1,"drag did not rotate")

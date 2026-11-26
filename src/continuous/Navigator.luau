@@ -60,6 +60,7 @@ end
 
 function Navigator:drag(point)
     if not self.start then return end
+    if (point-self.previous).Magnitude<O.inputFilter then return end
     if workspace:GetAttribute("ParallaxTraceInput") then
         self.grip:SetAttribute("ArcPrevious",self.previous)
         self.grip:SetAttribute("ArcPoint",point)
@@ -91,12 +92,11 @@ function Navigator:tick(dt)
         self.target=Camera.drag(self.target,state.profile,Vector2.zero,self.stick*(2.8*math.min(dt,0.05)))
     end
     if self.start then
-        local angle=O.angle(self.frame,self.target)
-        self.frame=self.frame:Lerp(self.target,math.min(1,10*dt/math.max(angle,1e-8))):Orthonormalize()
+        self.frame=O.smooth(self.frame,self.target,dt)
         local now=os.clock()
         if now-(self.sentAt or -100)>=0.05 then self.sentAt=now;self:packet("Update") end
     end
-    self.renderer:paint(Camera.base(state.profile).Rotation:Inverse()*self.frame*Camera.base(state.profile).Rotation)
+    self.renderer:paint(O.sphere(self.frame,Camera.base(state.profile)))
     return self.frame
 end
 return Navigator
