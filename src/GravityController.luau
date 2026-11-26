@@ -123,12 +123,23 @@ function GravityController:shift(up, heading)
     return true
 end
 
+function GravityController:probeSupport()
+    if self.continuousSupport then
+        -- A center ray misses both faces when the spherical collider rests in
+        -- a corner under diagonal gravity. Sweep a slightly smaller body and
+        -- retain the hit's actual face normal for the same support-angle test.
+        return workspace:Spherecast(self.root.Position, self.height * 0.9,
+            -self.up * (self.height * 0.1 + 0.45), self.query)
+    end
+    return workspace:Raycast(self.root.Position, -self.up * (self.height + 0.45), self.query)
+end
+
 function GravityController:step(direction, jump, speed)
     local root, up = self.root, self.up
     local mass = root.AssemblyMass
     local velocity = root.AssemblyLinearVelocity
     self.query.CollisionGroup = root.CollisionGroup
-    local hit = workspace:Raycast(root.Position, -up * (self.height + 0.45), self.query)
+    local hit = self:probeSupport()
     local now = os.clock()
     local contact = hit and hit.Normal:Dot(up) > 0.65
         and now >= self.jumpUntil and math.abs(velocity:Dot(up)) < 5

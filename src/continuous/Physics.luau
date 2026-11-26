@@ -9,6 +9,7 @@ function Physics.new(character)
     local humanoid = character:WaitForChild("Humanoid")
     local self = setmetatable({base = Base.new(character, humanoid, root), frame = CFrame.identity,
         target = CFrame.identity, airRemaining = AIR_BUDGET, lastEnd = -100}, Physics)
+    self.base.continuousSupport=true
     root:SetNetworkOwner(nil)
     local hold = Instance.new("AlignPosition")
     hold.Name = "SphereSuspension"
@@ -63,7 +64,7 @@ function Physics:step(dt, direction, jump, now)
     base.up, base.facing = frame.UpVector, frame.LookVector
     local support, launched = base:step(direction, jump, 16)
     if support then
-        local hit=workspace:Raycast(base.root.Position,-base.up*(base.height+0.45),base.query)
+        local hit=base:probeSupport()
         if hit and hit.Instance==support then
             local normal=hit.Normal
             local forward=base.facing-normal*base.facing:Dot(normal)

@@ -13,6 +13,7 @@ local function platform(name,cf,size)
     return p
 end
 local floor=platform("Floor",CFrame.new(center-Vector3.yAxis),Vector3.new(80,2,80))
+local cornerWall=platform("CornerWall",CFrame.new(center+Vector3.new(39,19,0)),Vector3.new(2,40,80))
 local slopeFrame=CFrame.fromAxisAngle(Vector3.zAxis,math.rad(35))
 local slope=platform("Slope",CFrame.new(center+Vector3.new(120,0,0))*slopeFrame,Vector3.new(40,2,40))
 local player=game.Players:GetPlayers()[1]
@@ -63,6 +64,15 @@ local ok,err=xpcall(function()
     direction=Vector3.zero
     waitFor("heading-only release",function() return O.angle(physics.frame,physics.target)<0.01 end)
     assert(physics.base.up:Dot(Vector3.yAxis)>0.999)
+    local cornerFrame=CFrame.fromAxisAngle(Vector3.zAxis,math.pi/4)
+    root.CFrame=CFrame.new(center+Vector3.new(38-physics.base.height,physics.base.height,0))
+    root.AssemblyLinearVelocity=Vector3.zero
+    physics.frame,physics.target=cornerFrame,cornerFrame
+    waitFor("diagonal corner support",function()
+        return (physics.support==floor or physics.support==cornerWall) and physics.groundedSince
+            and os.clock()-physics.groundedSince>0.4
+    end)
+    assert(physics.airRemaining==1.25,"corner support did not restore hold budget")
     -- Fixture placement only. The controller itself never anchors or teleports.
     local up=slopeFrame.UpVector
     root.CFrame=CFrame.new(slope.Position+up*(physics.base.height+1.05))

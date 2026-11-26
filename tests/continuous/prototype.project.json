@@ -4,6 +4,8 @@
     "$className": "DataModel",
     "ReplicatedStorage": {"Continuous": {"$className": "Folder",
       "Orientation": {"$path": "../../src/continuous/Orientation.luau"},
+      "Camera": {"$path": "../../src/continuous/Camera.luau"},
+      "Optics": {"$path": "../../src/continuous/Optics.luau"},
       "Skins": {"$path": "../../src/continuous/Skins.luau"},
       "Renderer": {"$path": "../../src/continuous/Renderer.luau"}
     }},
@@ -19,6 +21,7 @@
     "StarterPlayer": {"StarterPlayerScripts": {"ContinuousPrototype": {"$path": "Prototype.client.luau"}}},
     "ServerStorage": {
       "ContinuousTests": {"$path": "Continuous.studio.luau"},
+      "ContinuousOpticsTests": {"$path": "Optics.studio.luau"},
       "ContinuousPhysicalTests": {"$path": "Physical.studio.luau"}
     }
   }

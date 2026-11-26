@@ -8,8 +8,15 @@ local modules=game.ReplicatedStorage:WaitForChild("Continuous")
 local O=require(modules.Orientation)
 local Renderer=require(modules.Renderer)
 local Skins=require(modules.Skins)
+local pilotId=workspace:GetAttribute("ContinuousPilotLevel")
+local pilotLevel,Camera
+if pilotId then
+    Camera=require(modules.Camera)
+    for _,level in require(game.ReplicatedStorage.ParallaxLevelRegistry) do if level.id==pilotId then pilotLevel=level end end
+end
 local remote=modules:WaitForChild("SphereProtocol")
-local controls=require(player.PlayerScripts:WaitForChild("PlayerModule")):GetControls()
+local playerModule=player.PlayerScripts:FindFirstChild("PlayerModule")
+local controls=playerModule and require(playerModule):GetControls()
 local screen=Instance.new("ScreenGui")
 screen.Name,screen.ResetOnSpawn,screen.ScreenInsets="ContinuousPrototype",false,Enum.ScreenInsets.CoreUISafeInsets
 screen.Parent=player:WaitForChild("PlayerGui")
@@ -18,6 +25,16 @@ grip.Name,grip.Image,grip.BackgroundTransparency="BlueSphere","",1
 grip.Size,grip.AnchorPoint,grip.Position=UDim2.fromOffset(126,126),Vector2.new(1,0.5),UDim2.new(1,-20,0.44,0)
 grip.Parent=screen
 local renderer=Renderer.new(grip,Skins.defaultId)
+local preview=Instance.new("Part")
+preview.Name,preview.Anchored,preview.CanCollide,preview.CanQuery,preview.CanTouch="ProposedGravity",true,false,false,false
+preview.Size,preview.Color,preview.Material=Vector3.new(0.09,0.09,4),Color3.fromRGB(118,226,211),Enum.Material.Neon
+preview.Transparency,preview.CastShadow=1,false
+preview.Parent=workspace
+local tip=Instance.new("Part")
+tip.Name,tip.Shape,tip.Size="ProposedGravityTip",Enum.PartType.Ball,Vector3.one*0.25
+tip.Anchored,tip.CanCollide,tip.CanQuery,tip.CanTouch=true,false,false,false
+tip.Color,tip.Material,tip.Transparency,tip.CastShadow=preview.Color,preview.Material,1,false
+tip.Parent=workspace
 local label=Instance.new("TextLabel")
 label.Size,label.Position=UDim2.new(1,-32,0,65),UDim2.fromOffset(16,10)
 label.BackgroundTransparency,label.TextColor3,label.TextWrapped=0.25,Color3.new(1,1,1),true
@@ -28,6 +45,32 @@ local inputAt,latencies=0,{}
 local pointer,previous,padStick,dragging,awaiting,queuedEnd
 local sentAt=0
 local beginSequence=0
+local moveStick=Vector2.zero
+Input.InputChanged:Connect(function(input)
+    if input.KeyCode==Enum.KeyCode.Thumbstick1 then moveStick=Vector2.new(input.Position.X,input.Position.Y) end
+end)
+local touchStick=Vector2.zero
+if not controls and Input.TouchEnabled then
+    local pad=Instance.new("ImageButton")
+    pad.Name,pad.Image,pad.Size="MovementPad","",UDim2.fromOffset(110,110)
+    pad.Position,pad.AnchorPoint,pad.BackgroundTransparency=UDim2.new(0,22,1,-30),Vector2.new(0,1),0.55
+    pad.Parent=screen
+    local pointer
+    pad.InputBegan:Connect(function(input) if input.UserInputType==Enum.UserInputType.Touch then pointer=input end end)
+    Input.InputChanged:Connect(function(input)
+        if input==pointer then
+            local p=(Vector2.new(input.Position.X,input.Position.Y)-pad.AbsolutePosition-pad.AbsoluteSize/2)/45
+            touchStick=Vector2.new(p.X,-p.Y)/math.max(1,p.Magnitude)
+        end
+    end)
+    Input.InputEnded:Connect(function(input) if input==pointer then pointer=nil; touchStick=Vector2.zero end end)
+    Actions:BindAction("ContinuousJump",function(_,phase)
+        if phase==Enum.UserInputState.Begin and not dragging then state.jump=true end
+        return Enum.ContextActionResult.Sink
+    end,true,Enum.KeyCode.Space)
+    Actions:SetTitle("ContinuousJump","Jump")
+    Actions:SetPosition("ContinuousJump",UDim2.new(1,-135,1,-115))
+end
 local function send(action,frame,move,jump)
     if not state.epoch then return end
     state.sequence+=1
@@ -36,6 +79,7 @@ end
 local function finish()
     if not dragging and not awaiting then return end
     dragging,pointer,padStick=false,nil,nil
+    preview.Transparency,tip.Transparency=1,1
     -- End is transmitted after the final visual pose catches up; no preset blend.
     state.desired=state.frame
     queuedEnd=true
@@ -59,7 +103,7 @@ Input.InputChanged:Connect(function(input)
     if not pointer or not dragging then return end
     if input==pointer or (pointer.UserInputType==Enum.UserInputType.MouseButton1 and input.UserInputType==Enum.UserInputType.MouseMovement) then
         local p=point(input)
-        state.desired=O.drag(state.desired,previous,p)
+        state.desired=if pilotLevel then Camera.drag(state.desired,pilotLevel,previous,p) else O.drag(state.desired,previous,p)
         previous,inputAt=p,os.clock()
     end
 end)
@@ -74,6 +118,9 @@ local function jump()
     if not dragging and not awaiting then state.jump=true end
 end
 Input.JumpRequest:Connect(jump)
+Input.InputBegan:Connect(function(input,processed)
+    if not processed and input.KeyCode==Enum.KeyCode.Space then jump() end
+end)
 Actions:BindActionAtPriority("ContinuousSphere",function(_,phase,input)
     if input.KeyCode==Enum.KeyCode.ButtonY and phase==Enum.UserInputState.Begin then
         if dragging then finish() else begin(Vector2.zero) end
@@ -91,6 +138,8 @@ remote.OnClientEvent:Connect(function(m)
         dragging,awaiting,pointer,queuedEnd=false,false,nil,false
     end
     state.authorized,state.air=m.frame,m.air
+    state.equippedSphereId=m.sphereId
+    state.alignment,state.bridge,state.completed=m.alignment,m.bridge,m.completed
     if awaiting and m.sequence<beginSequence then return end
     if awaiting then
         awaiting=false
@@ -120,8 +169,16 @@ Run:BindToRenderStep("ContinuousSphereCamera",Enum.RenderPriority.Camera.Value+1
     -- movement from competing with the server constraints.
     local humanoid=character:FindFirstChildOfClass("Humanoid")
     if not humanoid or humanoid.Health<=0 then finish(); return end
+    preview.Transparency,tip.Transparency=if dragging then 0.25 else 1,if dragging then 0.15 else 1
+    if dragging then
+        local down=if pilotLevel and not pilotLevel.gravity then -Vector3.yAxis else -state.frame.UpVector
+        preview.CFrame=CFrame.lookAt(root.Position,root.Position+down)*CFrame.new(0,0,-2)
+        tip.Position=root.Position+down*4
+    end
     if dragging and padStick and padStick.Magnitude>0.15 then
-        state.desired=O.drag(state.desired,Vector2.zero,padStick*math.min(dt,0.05)*2.8)
+        local point=padStick*math.min(dt,0.05)*2.8
+        state.desired=if pilotLevel then Camera.drag(state.desired,pilotLevel,Vector2.zero,point)
+            else O.drag(state.desired,Vector2.zero,point)
         inputAt=os.clock()
     end
     if dragging then
@@ -129,13 +186,16 @@ Run:BindToRenderStep("ContinuousSphereCamera",Enum.RenderPriority.Camera.Value+1
         state.frame=state.frame:Lerp(state.desired,math.min(1,10*dt/math.max(angle,1e-8))):Orthonormalize()
     end
     local pivot=root.Position
-    local pose=O.pose(state.frame,pivot)
+    local pilotRoom=pilotId and workspace:FindFirstChild("ContinuousPilotRoom")
+    local pose=if pilotRoom then Camera.pose(pilotLevel,pilotRoom.CameraFocus.Position,pivot,state.frame) else O.pose(state.frame,pivot)
     query.FilterDescendantsInstances={character}
     query.CollisionGroup=root.CollisionGroup
     local arm=pose.Position-pivot
     local hit=workspace:Spherecast(pivot,0.65,arm,query)
-    if hit then pose=CFrame.new(pivot+arm.Unit*math.max(1,hit.Distance-0.3))*pose.Rotation end
-    camera.CameraType,camera.CFrame,camera.Focus,camera.FieldOfView=Enum.CameraType.Scriptable,pose,CFrame.new(pivot),55
+    if hit and not (pilotLevel and pilotLevel.camera and pilotLevel.camera.lockOrigin) then
+        pose=CFrame.new(pivot+arm.Unit*math.max(1,hit.Distance-0.3))*pose.Rotation
+    end
+    camera.CameraType,camera.CFrame,camera.Focus,camera.FieldOfView=Enum.CameraType.Scriptable,pose,CFrame.new(pivot),if pilotLevel then pilotLevel.fov else 55
     renderer:paint(O.base.Rotation:Inverse()*state.frame*O.base.Rotation)
     -- Fade only blockers between the final camera and avatar. Never affect collision.
     local active={}
@@ -162,8 +222,18 @@ Run:BindToRenderStep("ContinuousSphereCamera",Enum.RenderPriority.Camera.Value+1
         inputAt=0
     end
     screen:SetAttribute("Orientation",state.frame)
+    screen:SetAttribute("BridgeAuthorized",state.bridge==true)
+    screen:SetAttribute("PilotCompleted",state.completed==true)
+    if pilotRoom then
+        for _,part in pilotRoom:GetDescendants() do
+            if part:IsA("BasePart") and part:GetAttribute("ContinuousBridge") then
+                part.LocalTransparencyModifier=if state.bridge then 0 else 1-0.55*(state.alignment or 0)
+            end
+        end
+    end
     label.Text=if dragging then "Suspended • drag in any direction • release to fall"
         else string.format("Continuous mechanics prototype • drag the blue sphere • WASD / touch / stick • jump\nAir hold budget %.2fs • Y: gamepad sphere • reset character: recovery",state.air or 0)
+    if state.completed then label.Text="Pilot traversal confirmed by the server" end
     local now=os.clock()
     if now-sentAt<0.05 or awaiting then return end
     sentAt=now
@@ -171,8 +241,17 @@ Run:BindToRenderStep("ContinuousSphereCamera",Enum.RenderPriority.Camera.Value+1
     elseif dragging then send("Update",state.frame)
     else
         -- Read PlayerModule even with its movement application disabled.
-        local raw=controls:GetMoveVector()
-        local move=Vector2.new(raw.X,-raw.Z)
+        local move=Vector2.zero
+        if not Gui.MenuIsOpen and not Input:GetFocusedTextBox() then
+            if controls then
+                local raw=controls:GetMoveVector()
+                move=Vector2.new(raw.X,-raw.Z)
+            else
+                local function down(key) return if Input:IsKeyDown(key) then 1 else 0 end
+                move=Vector2.new(down(Enum.KeyCode.D)-down(Enum.KeyCode.A),down(Enum.KeyCode.W)-down(Enum.KeyCode.S))
+                if move.Magnitude==0 then move=if Input.TouchEnabled then touchStick else moveStick end
+            end
+        end
         send("Move",state.authorized,move/math.max(1,move.Magnitude),state.jump)
         state.jump=false
     end
@@ -181,9 +260,12 @@ script.Destroying:Connect(function()
     finish()
     if queuedEnd then send("End",state.frame) end
     restore()
-    controls:Enable()
+    if controls then controls:Enable() end
     Run:UnbindFromRenderStep("ContinuousSphereCamera")
     Actions:UnbindAction("ContinuousSphere")
+    Actions:UnbindAction("ContinuousJump")
     renderer:destroy()
+    preview:Destroy()
+    tip:Destroy()
     screen:Destroy()
 end)
