@@ -34,7 +34,9 @@ function GravityController.new(character, humanoid, root)
     self.root = root
     self.humanoid = humanoid
     self.up = UP
-    self.facing = -Vector3.zAxis
+    local heading = tangent(root.CFrame.LookVector, UP)
+    if heading.Magnitude < 1e-5 then heading = root.CFrame.RightVector:Cross(UP) end
+    self.facing = heading.Unit
     self.jumpUntil = 0
     self.airShifts = 0
     self.evaluateStateMachine = humanoid.EvaluateStateMachine

@@ -61,8 +61,18 @@ function Physics:step(dt, direction, jump, now, speed)
         return nil, false
     end
     local frame = self.frame:Lerp(self.target, 1-math.exp(-dt*18)):Orthonormalize()
+    -- The sphere owns gravity, not idle heading. Transport the previous heading
+    -- onto the new tangent plane before movement optionally replaces it.
+    local up = frame.UpVector
+    local facing = base.facing - up * base.facing:Dot(up)
+    if facing.Magnitude < 1e-5 then
+        -- A nearly parallel projection has no usable heading. Carry the previous
+        -- orientation through this gravity delta rather than choosing a world axis.
+        local carried = (frame * self.frame:Inverse()):VectorToWorldSpace(base.facing)
+        facing = carried - up * carried:Dot(up)
+    end
     self.frame = frame
-    base.up, base.facing = frame.UpVector, frame.LookVector
+    base.up, base.facing = up, facing.Unit
     local support, launched = base:step(direction, jump, speed)
     if support then
         if base.supportNormal then
