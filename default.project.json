@@ -20,7 +20,8 @@
       "$ignoreUnknownInstances": true,
       "ParallaxLevelBuilders": {
         "$className": "Folder",
-        "FirstAlignment": { "$path": "src/levels/FirstAlignment.luau" }
+        "FirstAlignment": { "$path": "src/levels/FirstAlignment.luau" },
+        "RisingPath": { "$path": "src/levels/RisingPath.luau" }
       }
     },
     "ServerScriptService": {

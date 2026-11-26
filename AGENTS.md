@@ -2,7 +2,15 @@
 # Parallax Paths — Development Instructions
 
 
-## Active development direction — PP-LV01-BUILD-001, 26 November 2026
+## Active development direction — PP-LV02-BUILD-001, 27 November 2026
+
+The user authorized Level 2 — The Rising Path in the main cloud-backed development
+place. IDs 1 and 2 are now registered; historical IDs 3–16 and save records remain
+reserved. See RISING_PATH.md for construction, installation and verified traversal.
+Reuse production mechanics, controls, physics and shared UI. Do not publish or add
+further levels without a new request. Level 1 remains intact.
+
+## Previous level milestone — PP-LV01-BUILD-001, 26 November 2026
 
 The user authorized redesigned Level 1 — First Alignment in the main cloud-backed
 development place. This supersedes the previous zero-content/no-level-design
@@ -224,9 +232,9 @@ For multi-axis rooms, require observed support on each configured course in orde
 
 ## Current Priority
 
-Develop and verify First Alignment in the main cloud-backed place. Cloud version
+Develop and verify First Alignment and The Rising Path in the main cloud-backed place. Cloud version
 136 is the verified pre-level migration recovery point. Do not publish or add
-other levels without a new user request. See FIRST_ALIGNMENT.md.
+other levels without a new user request. See FIRST_ALIGNMENT.md and RISING_PATH.md.
 
 Do not implement mandatory co-op puzzles or party-based
 progression.
