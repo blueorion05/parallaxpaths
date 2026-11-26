@@ -139,7 +139,7 @@ return {
     },
     { id = 13, name = "The Wall Becomes Ground", description = "Make the wall your floor.",
         chapter = "Folded Ruins", difficulty = "Beginner", mechanic = "Gravity", template = "Stage13",
-        available = true, optionalHint = true, hint = "Roll the center of the sphere to tilt gravity. Follow the cyan wall inlays.",
+        available = true, optionalHint = true, hint = "Drag the sphere to tilt gravity. Follow the cyan wall inlays.",
         radius = 62, height = 32, fov = 51, portraitFovBoost = 29, yaw = 90,
         gravity = { navigator = true, plane = "Z", default = "Ground", recovery = "Ground", goal = "Wall", traverse = "Wall",
             traverseSurface = "WallPath", goalSurface = "WallPath" },

@@ -1,0 +1,769 @@
+diff --git a/GRAVITY_SHIFT.md b/GRAVITY_SHIFT.md
+index 6c82852..4ab83db 100644
+--- a/GRAVITY_SHIFT.md
++++ b/GRAVITY_SHIFT.md
+@@ -1,6 +1,6 @@
+ # Gravity Shift
+ 
+-Gravity Shift runs in Levels 13–16. Turn around fixed world axes to walk on the room's walls, floor or ceiling. Hold the center of the mid-right sphere to see available roll directions. Drag along a guide to preview the destination, then release to commit. The camera follows the active avatar within the authored chamber framing, and WASD follows the orbit in the new walking plane. Reduce Motion applies the destination orientation immediately.
++Gravity Shift runs in Levels 13–16. Drag the sphere to orbit and roll the camera, then release to settle on a legal orientation. When the server accepts a gravity shift, the avatar can walk on the room's walls, floor or ceiling. WASD follows the authorized orbit in the new walking plane.
+ 
+ ## Gravity Navigator
+ 
+@@ -14,15 +14,15 @@ All eight Level 16 heading turns were acknowledged under each tested Studio prof
+ 
+ The [physical frame fixture](tests/GravityFramesPhysical.server.luau) used the production controller in a six-sided chamber, with support, movement, and braking verified in all 24 frames and one jump and landing per down direction. The isolated prototype also passed its momentum, airborne-budget and stock-respawn cases. The [orientation suite](tests/GravityOrientation.studio.luau) covers the stage graphs and camera basis independently.
+ 
+-The 24 frames pair a signed cardinal up vector with one of four perpendicular navigation headings. Forward crossed with up gives right. The shared module uses exact signed-vector permutations to rotate around fixed world axes. The signed turn follows the screen-space tangent of the engraved globe. Grabbing the bronze rim changes the independent camera viewpoint.
++The 24 frames pair a signed cardinal up vector with one of four perpendicular navigation headings. Forward crossed with up gives right. The shared module uses exact signed-vector permutations to rotate around fixed world axes.
+ 
+ `LevelRegistry` defines each chamber's authorized axes, initial frame, recovery and finish requirements. Level 13 keeps the Z cycle Ground → Wall → Ceiling → LeftWall. Levels 14–15 allow X and Z. Level 16's reversible folds link the floor to side walls, side walls to depth walls, and depth walls to the canopy. Turning in place around the current up axis stays available where that axis is enabled. All stages keep the 0.3-second cooldown and four-shift airborne budget. Sustained support restores the budget.
+ 
+ The client sends the selected axis, signed quarter-turn, last authorized frame and the current avatar's shift ticket. The server reissues the ticket on each accepted turn, recovery, respawn, level entry and Drive handoff. Camera and movement read the full frame. A heading-only turn keeps gravity and contact bookkeeping in place. Multi-axis completion checks ordered surface contacts in separate course volumes, using local-up vectors so heading changes preserve the meaning of the evidence.
+ 
+-In Levels 1-12, the entire sphere controls the view. In gravity chambers, use the bronze rim for perspective and the center for gravity. Release past the halfway angle to commit a quarter-turn. Return the pointer to the starting spot to cancel. A stationary hold followed by release takes one legal step toward the default gravity and view. Repeat as needed. On a gamepad, press Y to focus, tilt and release the right stick to turn, hold LT before tilting for a view turn, press X for one step home, and B to leave focus. During Drive the sphere follows the assisted avatar. Watch hides it.
++Drag anywhere on the sphere with a mouse or one finger. The camera and sphere rotate together as the gesture moves, and walk and jump input pause until release or cancellation. Optical stages settle on the nearest authored view. Gravity stages also consider a single legal signed quarter-turn. If a heading turn and a regular view share the same camera orientation, add a slight bank to select the heading turn. A level turn can still select the optical route. On gamepad, press Y to focus, move the right stick to rotate, release the stick to commit, and press B to leave focus. During Drive the sphere controls the assisted avatar's authorized state. Watch hides the sphere.
+ 
+-Run [the sphere suite](tests/SphereGesture.studio.luau) to verify every projected turn and return path.
++Run [the sphere suite](tests/SphereGesture.studio.luau) to check proportionality, reversal, compound roll, authored views and the Stage 16 heading overlap.
+ 
+ Run [the production orientation suite](tests/GravityOrientation.studio.luau) and [the route geometry suite](tests/GravityRoutes.studio.luau) in Edit mode. They cover the historical cycles, all 144 signed turns, heading-only math, mixed turns, 96 camera poses, reversible stage graphs and actual support normals. The Phase 4A lab remains separate.
+ 
+@@ -130,7 +130,7 @@ In the v1.0.2 Studio playtest, keyboard R and F each completed a full cycle in L
+ ## Manual release checklist
+ 
+ 1. In the backed-up place, set the numeric `ServerStorage.ParallaxTestStage` to 13 before Play. Walk slowly, run, stop, and jump. Roll through a full cycle in each direction using the sphere. Try a shift off the inlay and when airborne. Check the local jump arc and animations on both walls and the ceiling. Follow the inlays to the portal and verify the automatic advance.
+-2. Clear 14 by visiting the east wall, shelf, cross-wall and Ground landing. On 15, cross both walls, jump away from the canopy and land back on it. On 16, reveal and revoke the bridge with rim drags, then restore the view and touch the terrace before clearing through the Z, Y and X folds. Repeat from the bridge without touching the terrace and confirm the portal denies that attempt.
++2. Clear 14 by visiting the east wall, shelf, cross-wall and Ground landing. On 15, cross both walls, jump away from the canopy and land back on it. On 16, reveal and revoke the bridge with level turns, then restore the view and touch the terrace before clearing through the Z, Y and X folds. Repeat from the bridge without touching the terrace and confirm the portal denies that attempt.
+ 3. Fall off an edge in both normal and shifted gravity. Verify return to the entry and a single gravity controller. Replay a level from 1–12 and check stock movement, absence of gravity controls, and sphere viewpoint turns.
+ 4. Use two clients. Confirm that one player can tilt while the other keeps their own orientation. Test a rejected Drive request, accepted Drive shifting and movement, either participant stopping, independent progress, and player pass-through.
+ 5. Check the native stick and jump alongside the sphere in both landscape orientations on physical phones and tablets. On a physical gamepad, check thumbstick movement, jumps, sphere focus, right-stick turns, LT view turns, and Back. Open chat, Backpack, and the Roblox menu during Gravity Shift. Turn on Reduce Motion and repeat wall and ceiling shifts.
+diff --git a/LEVELS.md b/LEVELS.md
+index 5ea1bb6..df0b880 100644
+--- a/LEVELS.md
++++ b/LEVELS.md
+@@ -1,6 +1,10 @@
+ # Parallax Paths levels
+ 
+-## Phase 6 sphere verification
++## Arcball sphere controls
++
++Drag the sphere to rotate the camera live. Release to settle on an authored view or an authorized gravity shift. Level 16 uses a level turn for the bridge view. Add a slight bank when a gravity heading turn overlaps a regular view. Y focuses the sphere on gamepad, the right stick rotates it, and B exits focus.
++
++## Original Phase 6 sphere verification
+ 
+ The main development place reopened at version 123 with all 24 Rojo-managed scripts matching the repository and all 16 stage templates present. The pre-Phase-6 backup is `ParallaxPaths-main-v117-before-sphere.rbxl` in Documents. Git tag `phase6-before-sphere` preserves source checkpoint `76900c0`.
+ 
+@@ -27,8 +31,8 @@ A local effect fixture confirmed one goal attachment per repeated celebration ca
+ ### Physical device checklist
+ 
+ 1. On a small phone, a wide phone and a tablet, rotate to both landscape orientations. Open the player list, chat and Backpack in Levels 1, 11 and 16. Confirm the topbar and gameplay controls fit. Type without causing movement, then close each overlay and resume play.
+-2. In Level 11, use the native dial prompt. On Level 16, drag the rim to reveal and revoke the bridge. Use native movement and jump while rolling the center. Confirm the sphere and its caption clear the jump button and the avatar stays visible.
+-3. On a physical gamepad, navigate the level selector and settings, use Back, and confirm control returns. Focus the sphere with Y, tilt and release the right stick, hold LT for a view turn, and leave focus with B.
++2. In Level 11, use the native dial prompt. On Level 16, turn the sphere to reveal and revoke the bridge. Check that walking and jumping pause during the drag and resume on release. Confirm the sphere and its caption clear the jump button and the avatar stays visible.
++3. On a physical gamepad, navigate the level selector and settings, use Back, and confirm control returns. Focus the sphere with Y, tilt the right stick in several directions, release to settle, and leave focus with B.
+ 4. With two players, Watch someone who is moving and shifting. Use the on-screen Exit Watch control and check that the local camera and input resume. Accept a Drive request, move and jump, and use each participant's Stop control in separate sessions. Repeat through death and disconnect.
+ 5. In a separate published test universe, verify save and rejoin, concurrent receipt retry, and entitlement restoration with approved configuration. Set and verify an approved completion sound in that same environment.
+ 
+diff --git a/src/ClientMain.client.luau b/src/ClientMain.client.luau
+index 3b183a9..68bda6e 100644
+--- a/src/ClientMain.client.luau
++++ b/src/ClientMain.client.luau
+@@ -639,6 +639,8 @@ local function getControls()
+     return controls
+ end
+ local function setControlsEnabled(enabled)
++    gravity.controlsAllowed = enabled
++    enabled = enabled and not gravity.dragging
+     suppressMovement = not enabled
+     local c = getControls()
+     if c then
+@@ -1200,9 +1202,12 @@ end)
+ gravity.sphere = require(ReplicatedStorage:WaitForChild("ParallaxGravityNavigator")).new(rotation, label, function()
+     local visible = not watchingId and role ~= "Owner"
+     local config = levelsById[currentStage].gravity
++    local subject = role == "Driver" and partnerId and Players:GetPlayerByUserId(partnerId) or player
++    local humanoid = subject.Character and subject.Character:FindFirstChildOfClass("Humanoid")
+     return {
+         view = currentView, frame = gravity.orientation, name = gravity.orientationName, config = config,
+-        visible = visible, enabled = visible and focus ~= nil and not puzzleFinished and hud.Visible
++        visible = visible, enabled = visible and humanoid ~= nil and humanoid.Health > 0
++            and focus ~= nil and not puzzleFinished and hud.Visible
+             and (not config or gravity.orientation ~= nil) and not scrim.Enabled and not GuiService.MenuIsOpen
+             and not UserInputService:GetFocusedTextBox() and not (chatInput and chatInput.IsFocused),
+         ready = gravity.canShift and gravity.ticket ~= nil, ticket = gravity.ticket,
+@@ -1219,10 +1224,20 @@ end, function(result, state)
+             frame = state.frame, ticket = state.ticket})
+         InputTrace.mark("shift.send", result.sign)
+     else
+-        actionRemote:FireServer("Rotate", result.sign)
++        actionRemote:FireServer("Rotate", {view = result.view, from = state.view, stage = currentStage,
++            revision = cameraRig.resetRevision})
++    end
++end, function(dragging)
++    gravity.dragging = dragging
++    setControlsEnabled(gravity.controlsAllowed)
++    if dragging then
++        actionRemote:FireServer("StopMotion")
++        gravity.sentMove, gravity.desiredMove, gravity.moveProbe = nil, nil, nil
+     end
+ end)
+ 
++player.CharacterRemoving:Connect(function() gravity.sphere:reset() end)
++
+ function gravity.sampleMotion(kind)
+     if not InputTrace.enabled then return end
+     local target = role == "Driver" and partnerId and Players:GetPlayerByUserId(partnerId) or player
+@@ -1233,7 +1248,7 @@ function gravity.sampleMotion(kind)
+ end
+ 
+ function gravity.requestJump()
+-    if scrim.Enabled or GuiService.MenuIsOpen or UserInputService:GetFocusedTextBox()
++    if gravity.dragging or scrim.Enabled or GuiService.MenuIsOpen or UserInputService:GetFocusedTextBox()
+         or (chatInput and chatInput.IsFocused) or (role ~= "Driver" and puzzleFinished) then return end
+     if role ~= "Driver" and (role or not gravity.orientation or suppressMovement) then return end
+     InputTrace.mark("jump.capture")
+@@ -1413,7 +1428,7 @@ stateRemote.OnClientEvent:Connect(function(data)
+     end
+     gravity.orientation, gravity.orientationName, gravity.ticket = nextGravityFrame, data.gravity, data.gravityTicket
+     if changed or data.entered then
+-        gravity.sphere:cancel()
++        gravity.sphere:reset()
+     end
+     gravity.canShift = data.gravityCanShift == true
+     if changed or data.entered or data.cameraReset ~= cameraRig.resetRevision then
+@@ -1577,6 +1592,10 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
+     end
+     cameraRig.camera, cameraRig.root, cameraRig.profile, cameraRig.position = camera, root, profile, position
+     local snap = presentation.reduceMotion or cameraRig.aim == nil
++    if gravity.sphere.start then
++        local humanoid = root and character:FindFirstChildOfClass("Humanoid")
++        if not humanoid or humanoid.Health <= 0 then gravity.sphere:reset() end
++    end
+     local function alpha(speed)
+         return snap and 1 or 1 - math.exp(-dt * speed)
+     end
+@@ -1613,7 +1632,18 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
+     end
+     local pose = CameraProfile.followPose(profile, focus, aim, cameraRig.angle, cameraRig.roll, lockOrigin)
+     local room = roomsFolder:FindFirstChild("SharedStage" .. currentStage)
+-    camera.CFrame = lockOrigin and pose or cameraRig.avoidObstacles(pose, aim, room, root, config, dt, snap)
++    local base = lockOrigin and pose or cameraRig.avoidObstacles(pose, aim, room, root, config, dt, snap)
++    if not watchingId and role ~= "Owner" then
++        local function endpoint(candidateView, candidateFrame)
++            local frame = GravityShift.frame(candidateFrame) or CFrame.identity
++            local targetAim = CameraProfile.followTarget(profile, focus, position, frame, lockOrigin)
++            return CameraProfile.followPose(profile, focus, targetAim, CameraProfile.angle(profile, candidateView),
++                frame, lockOrigin)
++        end
++        camera.CFrame = gravity.sphere:cameraPose(base, aim, targetRoll.UpVector, endpoint, dt)
++    else
++        camera.CFrame = base
++    end
+     camera.Focus = CFrame.new(aim)
+     local aspect = camera.ViewportSize.X / math.max(1, camera.ViewportSize.Y)
+     camera.FieldOfView = CameraProfile.fov(profile, aspect)
+@@ -1671,7 +1701,7 @@ RunService.Heartbeat:Connect(function()
+     end
+     if not mode then return end
+     local x, forward = 0, 0
+-    local active = (mode == "Drive" or not puzzleFinished) and not scrim.Enabled and not GuiService.MenuIsOpen
++    local active = not gravity.dragging and (mode == "Drive" or not puzzleFinished) and not scrim.Enabled and not GuiService.MenuIsOpen
+         and not UserInputService:GetFocusedTextBox() and not (chatInput and chatInput.IsFocused)
+     if active and mode == "Drive" then
+         local function down(key, code)
+diff --git a/src/GravityNavigator.luau b/src/GravityNavigator.luau
+index fa1d815..5ec7961 100644
+--- a/src/GravityNavigator.luau
++++ b/src/GravityNavigator.luau
+@@ -32,8 +32,8 @@ local function vector(input)
+     return Vector2.new(input.Position.X, input.Position.Y)
+ end
+ 
+-function Sphere.new(parent, label, getState, send)
+-    local self = setmetatable({getState = getState, send = send, links = {}}, Sphere)
++function Sphere.new(parent, label, getState, send, suspend)
++    local self = setmetatable({getState = getState, send = send, suspend = suspend, links = {}}, Sphere)
+     local grip = Instance.new("ImageButton")
+     grip.Name, grip.Image, grip.Size = "WorldSphere", "", UDim2.fromScale(1, 1)
+     grip.BackgroundColor3, grip.AutoButtonColor, grip.Parent = bronze, false, parent
+@@ -64,14 +64,6 @@ function Sphere.new(parent, label, getState, send)
+     self.marker = label(grip, "Down", "▼", UDim2.fromOffset(16,16), UDim2.new(), 15, Color3.fromRGB(129,245,213), true)
+     self.marker.AnchorPoint, self.marker.TextXAlignment = Vector2.one/2, Enum.TextXAlignment.Center
+     self.marker.ZIndex, self.marker.TextStrokeTransparency = 3, 0.2
+-    self.guides = {}
+-    for i = 1, 6 do
+-        local arrow = label(grip, "RollGuide", "›", UDim2.fromOffset(14, 16), UDim2.new(), 16,
+-            Color3.fromRGB(190, 255, 224), true)
+-        arrow.AnchorPoint, arrow.TextXAlignment = Vector2.one/2, Enum.TextXAlignment.Center
+-        arrow.TextStrokeTransparency, arrow.Visible, arrow.ZIndex = 0.2, false, 4
+-        self.guides[i] = arrow
+-    end
+     self.caption = label(grip, "GripHint", "", UDim2.fromOffset(148,32), UDim2.new(1,0,1,0), 11, Color3.new(1,0.94,0.84), true)
+     self.caption.AnchorPoint, self.caption.TextXAlignment = Vector2.new(1,0), Enum.TextXAlignment.Right
+     self.caption.TextWrapped, self.caption.TextStrokeTransparency = true, 0.25
+@@ -82,22 +74,23 @@ function Sphere.new(parent, label, getState, send)
+         local radius = grip.AbsoluteSize.X / 2
+         local offset = vector(input) - grip.AbsolutePosition - Vector2.one * radius
+         if self.pointer or offset.Magnitude > radius then return end
+-        if self:begin(offset.Magnitude > radius * 0.76) then
+-            self.pointer, self.origin = input, vector(input)
+-            local token = self.start
+-            task.delay(0.7, function()
+-                if self.start == token and not self.moved and self.getState().enabled then self:home() end
+-            end)
++        if self:begin(offset / radius) then
++            self.pointer, self.center, self.radius = input, grip.AbsolutePosition + Vector2.one * radius, radius
+         end
+     end)
+     connect(Input.InputChanged, function(input)
+         if self.pointer and (input == self.pointer or (self.pointer.UserInputType == Enum.UserInputType.MouseButton1
+             and input.UserInputType == Enum.UserInputType.MouseMovement)) then
+-            self:drag((vector(input) - self.origin) / (grip.AbsoluteSize.X / 2))
++            self:drag((vector(input) - self.center) / self.radius)
+         end
+     end)
+     connect(Input.InputEnded, function(input)
+-        if input == self.pointer then self:finish(input.UserInputState ~= Enum.UserInputState.Cancel) end
++        if input ~= self.pointer then return end
++        local commit = input.UserInputState ~= Enum.UserInputState.Cancel
++        if commit and input.UserInputType == Enum.UserInputType.Touch then
++            self:drag((vector(input) - self.center) / self.radius)
++        end
++        self:finish(commit)
+     end)
+     connect(Input.WindowFocusReleased, function() self:cancel() end)
+     connect(Input.TextBoxFocused, function() self:cancel() end)
+@@ -113,138 +106,118 @@ function Sphere.new(parent, label, getState, send)
+     return self
+ end
+ 
+-function Sphere:paint(pose)
+-    if self.pose == pose then return end
+-    self.pose = pose
+-    self.camera.CFrame = pose:Inverse() * Gesture.camera
+-    self.viewport.LightDirection = pose:VectorToObjectSpace(
+-        (-Gesture.camera.Position.Unit - Gesture.camera.UpVector + Gesture.camera.RightVector * 0.6).Unit)
+-    local p = Gesture.camera:PointToObjectSpace(pose * -Vector3.yAxis)
+-    local scale = 0.5 / (math.tan(math.rad(12)) * -p.Z)
+-    self.marker.Position = UDim2.fromScale(0.5 + p.X*scale, 0.5 - p.Y*scale)
+-    self.marker.TextTransparency = p.Z < -Gesture.camera.Position.Magnitude and 0.45 or 0
++function Sphere:paint(pose, up)
++    self.camera.CFrame = pose.Rotation * CFrame.new(0, 0, 5.6)
++    local point = self.camera.CFrame:PointToObjectSpace(-up)
++    local scale = 0.5 / (math.tan(math.rad(12)) * -point.Z)
++    self.marker.Position = UDim2.fromScale(0.5 + point.X * scale, 0.5 - point.Y * scale)
++    self.marker.TextTransparency = point.Z < -5.6 and 0.45 or 0
+ end
+ 
+ function Sphere:refresh()
+-    local s = self.getState()
+-    if self.start and (not s.enabled or self.start.context ~= s.context) then self:cancel() end
+-    if self.pad and not s.enabled then self:cancel() end
+-    self.grip.Visible = s.visible
+-    if self.start then return end
+-    if self.pending and self.pending.context ~= s.context then self.pending = nil end
+-    if self.pending and os.clock() >= self.pending.untilTime then
+-        self.pending = nil
+-        self:notice("Turn unavailable")
+-    end
+-    if self.pending then self.caption.Text = "Turning…" return end
+-    self:paint(Gesture.pose(s))
+-    if self.message and os.clock() < self.messageUntil then self.caption.Text = self.message return end
+-    self.caption.Text = if self.pad then "Stick to spin · LT for view\nX toward home · B done"
+-        elseif Input.PreferredInput == Enum.PreferredInput.Gamepad then "Y · focus sphere"
+-        elseif s.config then "Roll center · rim for view\nHold for home"
+-        else "View " .. (s.view + 1) .. "/4 · spin\nHold for home"
+-end
+-
+-function Sphere:showGuides(state)
+-    for i, arrow in self.guides do
+-        arrow.Visible = false
+-        if not state then continue end
+-        local axis = ({"X", "Y", "Z"})[math.ceil(i / 2)]
+-        local dir = Gesture.tangent(state.view, axis) * (i % 2 == 0 and 1 or -1)
+-        local _, result = Gesture.drag(state, false, dir)
+-        if not result.reason then
+-            arrow.Rotation = math.deg(math.atan2(dir.Y, dir.X))
+-            arrow.Position = UDim2.fromScale(0.5 + dir.X*0.35, 0.5 + dir.Y*0.35)
+-            arrow.Visible = true
+-        end
+-    end
++    local state = self.getState()
++    if self.start and (not state.enabled or self.start.context ~= state.context) then self:cancel() end
++    if self.pad and not state.enabled then self:cancel() end
++    self.grip.Visible = state.visible
++    self.caption.Text = if self.start then "Rotating"
++        elseif self.pending then "Settling"
++        elseif self.pad then "Right stick to spin / B to exit"
++        elseif Input.PreferredInput == Enum.PreferredInput.Gamepad then "Y to focus sphere"
++        else "Drag to rotate"
+ end
+ 
+-function Sphere:notice(message)
+-    self.message, self.messageUntil = message, os.clock() + 1.2
+-    self.caption.Text = message
+-end
+-
+-function Sphere:begin(rim)
+-    local s = self.getState()
+-    if not s.enabled or self.pending then return false end
+-    self.start, self.viewGrip, self.moved = s, rim or not s.config, false
+-    self:showGuides(not self.viewGrip and s or nil)
+-    self.caption.Text = self.viewGrip and "Turn view" or "Roll gravity"
++function Sphere:begin(point)
++    local state = self.getState()
++    if self.start or not state.enabled or self.pending or not self.displayed then return false end
++    self.start, self.previous, self.turn = state, point, CFrame.identity
++    self.dragBase, self.dragPivot = self.displayed, self.pivot
++    self.blend = nil
++    self.suspend(true)
++    self:refresh()
+     return true
+ end
+ 
+-function Sphere:drag(delta)
++function Sphere:drag(point)
+     if not self.start then return end
+-    if delta.Magnitude > 0.12 then self.moved = true end
+-    local pose, result = Gesture.drag(self.start, self.viewGrip, delta)
+-    self.result = result
+-    self:paint(pose)
+-    self.caption.Text = result and Gesture.caption(result) or (self.viewGrip and "Turn view" or "Roll gravity")
++    self.turn = (Gesture.step(self.previous, point) * self.turn):Orthonormalize()
++    self.previous = point
+ end
+ 
+-function Sphere:home()
+-    local s = self.start
+-    self.result = Gesture.home(s)
+-    local r = self.result
+-    if r and not r.reason then
+-        self:paint(Gesture.pose({view = r.view or s.view, frame = r.destination or s.frame}))
+-        self.caption.Text = "Toward home · " .. Gesture.caption(r)
+-    else
+-        self.caption.Text = r and r.reason or "At home"
++function Sphere:finish(commit)
++    local start = self.start
++    if not start then return end
++    local current = self.getState()
++    local preview = Gesture.orbit(self.dragBase, self.dragPivot, self.turn)
++    self.start, self.pointer, self.stick = nil, nil, nil
++    self.suspend(false)
++    self.blend = {from = preview, elapsed = 0}
++    if commit and current.enabled and current.context == start.context then
++        local result = Gesture.resolve(current, preview, self.endpoint)
++        if result then
++            self.pending = {context = current.context, untilTime = os.clock() + 0.55}
++            self.send(result, current)
++        end
+     end
++    self:refresh()
+ end
+ 
+-function Sphere:finish(commit)
+-    local s, r, current = self.start, self.result, self.getState()
+-    self.start, self.result, self.pointer = nil, nil, nil
+-    self:showGuides(nil)
+-    if commit and s and r and current.enabled and current.context == s.context then
+-        if r.reason or (r.axis and not current.ready) then
+-            self:notice(r.reason or "Wait for support")
++function Sphere:cameraPose(base, pivot, up, endpoint, dt)
++    self.pivot, self.endpoint = pivot, endpoint
++    if self.stick and self.start then
++        local delta = self.stick * (2.8 * math.min(dt, 0.05))
++        self.turn = (Gesture.step(Vector2.zero, delta) * self.turn):Orthonormalize()
++    end
++    local pose = base
++    if self.start then
++        pose = Gesture.orbit(self.dragBase, self.dragPivot, self.turn)
++    elseif self.blend then
++        local pending = self.pending
++        if pending and pending.context == self.getState().context and os.clock() < pending.untilTime then
++            pose = self.blend.from
+         else
+-            self:paint(Gesture.pose({view = r.view or s.view, frame = r.destination or s.frame}))
+-            self.pending = {context=s.context, untilTime=os.clock()+1.2}
+-            self.send(r, current)
++            self.pending = nil
++            self.blend.elapsed += dt
++            local t = math.min(self.blend.elapsed / 0.24, 1)
++            pose = self.blend.from:Lerp(base, t * t * (3 - 2 * t))
++            if t == 1 then self.blend = nil end
+         end
+     end
+-    self:refresh()
++    self.displayed = pose
++    if self.grip.Visible then self:paint(pose, up) end
++    return pose
+ end
+ 
+ function Sphere:cancel()
+-    self.start, self.pointer, self.result, self.pending = nil, nil, nil, nil
+-    self:showGuides(nil)
++    self.pending = nil
+     if self.pad then
+-        self.pad, self.rim = false, false
++        self.pad = false
+         Actions:UnbindAction("ParallaxSphereFocus")
+         if Gui.SelectedObject == self.grip then Gui.SelectedObject = nil end
+     end
++    self:finish(false)
+ end
+ 
+-function Sphere:focus()
+-    if self.pad or not self.getState().enabled then return end
++function Sphere:reset()
+     self:cancel()
++    self.blend, self.displayed = nil, nil
++end
++
++function Sphere:focus()
++    if self.pad or self.start or not self.getState().enabled then return end
+     self.pad = true
+     Gui.SelectedObject = self.grip
+     Actions:BindActionAtPriority("ParallaxSphereFocus", function(_, phase, input)
+-        local key = input.KeyCode
+-        if key == Enum.KeyCode.Thumbstick2 then
+-            local delta = Vector2.new(input.Position.X, -input.Position.Y)
++        if input.KeyCode == Enum.KeyCode.Thumbstick2 then
++            local stick = Vector2.new(input.Position.X, -input.Position.Y)
+             if phase == Enum.UserInputState.Cancel then self:finish(false)
+-            elseif phase == Enum.UserInputState.End or delta.Magnitude < 0.18 then
+-                if self.start then self:finish(true) end
+-            elseif delta.Magnitude >= 0.4 or not self.result then
+-                if self.start or self:begin(self.rim) then self:drag(delta) end
+-            end
+-        elseif key == Enum.KeyCode.ButtonL2 then
+-            self.rim = phase ~= Enum.UserInputState.End and phase ~= Enum.UserInputState.Cancel
++            elseif phase == Enum.UserInputState.End or stick.Magnitude < 0.18 then
++                if self.stick then self:finish(true) end
++            elseif not self.pointer and (self.start or self:begin(Vector2.zero)) then self.stick = stick end
+         elseif phase == Enum.UserInputState.Begin then
+-            if key == Enum.KeyCode.ButtonB or key == Enum.KeyCode.ButtonY then self:cancel()
+-            elseif key == Enum.KeyCode.ButtonX and not self.start and self:begin(false) then self:home() self:finish(true) end
++            if input.KeyCode == Enum.KeyCode.ButtonB or input.KeyCode == Enum.KeyCode.ButtonY then self:cancel() end
+         end
+         return Enum.ContextActionResult.Sink
+-    end, false, 5000, Enum.KeyCode.Thumbstick2, Enum.KeyCode.ButtonL2, Enum.KeyCode.ButtonB,
+-        Enum.KeyCode.ButtonA, Enum.KeyCode.ButtonX, Enum.KeyCode.ButtonY)
++    end, false, 5000, Enum.KeyCode.Thumbstick2, Enum.KeyCode.ButtonB, Enum.KeyCode.ButtonA, Enum.KeyCode.ButtonY)
+     self:refresh()
+ end
+ 
+diff --git a/src/LevelRegistry.luau b/src/LevelRegistry.luau
+index 09d5e82..c9596e2 100644
+--- a/src/LevelRegistry.luau
++++ b/src/LevelRegistry.luau
+@@ -139,7 +139,7 @@ return {
+     },
+     { id = 13, name = "The Wall Becomes Ground", description = "Make the wall your floor.",
+         chapter = "Folded Ruins", difficulty = "Beginner", mechanic = "Gravity", template = "Stage13",
+-        available = true, optionalHint = true, hint = "Roll the center of the sphere to tilt gravity. Follow the cyan wall inlays.",
++        available = true, optionalHint = true, hint = "Drag the sphere to tilt gravity. Follow the cyan wall inlays.",
+         radius = 62, height = 32, fov = 51, portraitFovBoost = 29, yaw = 90,
+         gravity = { navigator = true, plane = "Z", default = "Ground", recovery = "Ground", goal = "Wall", traverse = "Wall",
+             traverseSurface = "WallPath", goalSurface = "WallPath" },
+diff --git a/src/ServerMain.server.luau b/src/ServerMain.server.luau
+index 4b389c4..744d9f2 100644
+--- a/src/ServerMain.server.luau
++++ b/src/ServerMain.server.luau
+@@ -1160,6 +1160,17 @@ actionRemote.OnServerEvent:Connect(function(player, action, direction, ...)
+         input.x, input.z, input.lastInput = x, z, now
+         return
+     end
++    if action == "StopMotion" then
++        if direction ~= nil or controlledBy[player] then return end
++        local owner = controlling[player] or player
++        local data = playerStates[owner]
++        local session = sessions[owner]
++        if not data or (owner ~= player and (not session or session.driver ~= player)) then return end
++        local input = session or data.gravityInput
++        if input then input.x, input.z = 0, 0 end
++        data.jumpUntil = nil
++        return
++    end
+     if action == "MoveJump" then
+         if direction ~= nil or controlledBy[player] then return end
+         local owner = controlling[player] or player
+@@ -1291,10 +1302,19 @@ actionRemote.OnServerEvent:Connect(function(player, action, direction, ...)
+         end)
+         return
+     end
+-    if action ~= "Rotate" or (direction ~= -1 and direction ~= 1) or controlledBy[player] then return end
++    if action ~= "Rotate" or controlledBy[player] then return end
+     local chosen = controlling[player] or player
+     local data = playerStates[chosen]
+     if not data then return end
++    local nextView
++    if direction == -1 or direction == 1 then
++        nextView = (data.view + direction) % 4
++    elseif type(direction) == "table" and direction.from == data.view and direction.stage == data.stage
++        and direction.revision == data.cameraReset
++        and (direction.view == 0 or direction.view == 1 or direction.view == 2 or direction.view == 3) then
++        nextView = direction.view
++    end
++    if nextView == nil or nextView == data.view then return end
+     local now = os.clock()
+     if now - (data.lastRotate or 0) < 0.18 then return end
+     local alive, _, root = isAlive(chosen)
+@@ -1303,7 +1323,6 @@ actionRemote.OnServerEvent:Connect(function(player, action, direction, ...)
+     if not alive or not focus or (root.Position - focus.Position).Magnitude > 160 then return end
+     if not verifyMovement(chosen, data, stage, root) then return end
+     data.lastRotate = now
+-    local nextView = (data.view + direction) % 4
+     setPlayerView(chosen, nextView, true)
+     if chosen ~= player then
+         -- Player is the authorized driver. No other player is notified.
+diff --git a/src/SphereGesture.luau b/src/SphereGesture.luau
+index 4e1cab8..3e3a47a 100644
+--- a/src/SphereGesture.luau
++++ b/src/SphereGesture.luau
+@@ -2,81 +2,70 @@ local Frames = require(script.Parent.ParallaxGravityOrientation)
+ local Shift = require(script.Parent.ParallaxGravityShift)
+ 
+ local Gesture = {}
+--- Looking along a body diagonal separates the three projected roll directions by 60 degrees.
+-Gesture.camera = CFrame.lookAt(Vector3.one.Unit * 5.6, Vector3.zero)
+-local function yaw(view)
+-    return CFrame.Angles(0, view * math.pi / 2, 0)
+-end
+ 
+-function Gesture.pose(state)
+-    return yaw(state.view) * (Shift.frame(state.frame) or CFrame.identity)
++-- Project onto a sphere with a hyperbolic continuation outside its center.
++-- Consecutive shortest rotations compose on SO(3), including roll around loops.
++local function project(point)
++    local radius = point.Magnitude
++    local z = if radius < math.sqrt(0.5) then math.sqrt(1 - radius * radius) else 0.5 / radius
++    return Vector3.new(point.X, -point.Y, z).Unit
+ end
+ 
+-function Gesture.tangent(view, axis)
+-    local normal = yaw(view):VectorToWorldSpace(Frames.axes[axis])
+-    local travel = normal:Cross(Gesture.camera.Position.Unit)
+-    return Vector2.new(travel:Dot(Gesture.camera.RightVector), -travel:Dot(Gesture.camera.UpVector)).Unit
++function Gesture.step(previous, current)
++    local a, b = project(previous), project(current)
++    local axis = a:Cross(b)
++    local length = axis.Magnitude
++    if length < 1e-8 then return CFrame.identity end
++    return CFrame.fromAxisAngle(axis / length, math.atan2(length, a:Dot(b)))
+ end
+ 
+-local function turn(state, axis, sign)
+-    if not axis then
+-        return {kind = "Rotate", sign = sign, view = (state.view + sign) % 4}
+-    end
+-    local destination = Shift.nextFrame(state.config, state.name, state.frame, axis, sign)
+-    return {kind = "GravityShift", axis = axis, sign = sign, destination = destination, from = state.frame,
+-        reason = if not destination then "Locked turn" elseif not state.ready then "Wait for support" else nil}
++function Gesture.orbit(base, pivot, rotation)
++    local basis = base.Rotation
++    local orbit = basis * rotation:Inverse() * basis:Inverse()
++    return CFrame.new(pivot) * orbit * (base - pivot)
+ end
+ 
+-function Gesture.drag(state, viewGrip, delta)
+-    local pose = Gesture.pose(state)
+-    if delta.Magnitude < 0.12 then return pose, nil end
+-    local axis, distance
+-    if viewGrip then
+-        distance = if math.abs(delta.X) >= math.abs(delta.Y) then delta.X else -delta.Y
+-    else
+-        distance = 0
+-        for _, candidate in Frames.axisNames do
+-            local along = delta:Dot(Gesture.tangent(state.view, candidate))
+-            if math.abs(along) > math.abs(distance) then axis, distance = candidate, along end
++function Gesture.resolve(state, pose, endpoint)
++    local function distance(a, b)
++        local _, angle = (a.Rotation:Inverse() * b.Rotation):ToAxisAngle()
++        return math.abs(angle)
++    end
++    local views = {}
++    for view = 0, 3 do
++        views[view] = endpoint(view, state.frame)
++    end
++    local best, result = distance(pose, views[state.view]), nil
++    for view = 0, 3 do
++        if view == state.view then continue end
++        local score = distance(pose, views[view])
++        if score < best then
++            best, result = score, {view = view}
+         end
+     end
+-    local angle = math.clamp(distance * 2.2, -math.pi / 2, math.pi / 2)
+-    local normal = axis and yaw(state.view):VectorToWorldSpace(Frames.axes[axis]) or Vector3.yAxis
+-    return CFrame.fromAxisAngle(normal, angle) * pose,
+-        if math.abs(angle) >= math.pi / 4 then turn(state, axis, math.sign(distance)) else nil
+-end
+-
+--- Each hold advances one legal edge on the shortest path home. Re-evaluate after server acknowledgement.
+-function Gesture.home(state)
+-    if state.config and state.frame ~= Frames.home then
+-        local queue, seen = {{id = state.frame, name = state.name}}, {[state.frame] = true}
+-        local index = 1
+-        while index <= #queue do
+-            local step = queue[index]
+-            index += 1
+-            for _, axis in Frames.axisNames do
+-                for _, sign in {-1, 1} do
+-                    local id, name = Shift.nextFrame(state.config, step.name, step.id, axis, sign)
+-                    if id and not seen[id] then
+-                        local first = step.first or turn(state, axis, sign)
+-                        if id == Frames.home then return first end
+-                        seen[id] = true
+-                        table.insert(queue, {id = id, name = name, first = first})
++    if state.config and state.ready then
++        for _, axis in Frames.axisNames do
++            for _, sign in {-1, 1} do
++                local frame = Shift.nextFrame(state.config, state.name, state.frame, axis, sign)
++                if frame then
++                    local candidate = endpoint(state.view, frame)
++                    -- A heading turn around the current up axis can render
++                    -- exactly like a view change. A slight bank makes both
++                    -- outcomes reachable, including Stage 16's optical bridge.
++                    for view = 0, 3 do
++                        if distance(candidate, views[view]) < math.rad(2) then
++                            candidate *= CFrame.Angles(0, 0, sign * math.rad(22))
++                            break
++                        end
++                    end
++                    local score = distance(pose, candidate)
++                    if score < best - 1e-5 then
++                        best, result = score, {axis = axis, sign = sign}
+                     end
+                 end
+             end
+         end
+     end
+-    if state.view ~= 0 then return turn(state, nil, state.view == 3 and 1 or -1) end
+-end
+-
+-function Gesture.caption(result)
+-    if result.reason then return result.reason end
+-    if result.view then return "View " .. (result.view + 1) end
+-    local frame = Frames.frames[result.destination]
+-    local heading = frame.down == Frames.frames[result.from].down
+-    local face = Frames.describe(heading and frame.forward or frame.down):match("^[^(]+"):gsub("%s+$", "")
+-    return (heading and "Face · " or "Down · ") .. face
++    return result
+ end
+ 
+ return Gesture
+diff --git a/tests/SphereGesture.studio.luau b/tests/SphereGesture.studio.luau
+index cde125a..2000bcf 100644
+--- a/tests/SphereGesture.studio.luau
++++ b/tests/SphereGesture.studio.luau
+@@ -1,58 +1,62 @@
+--- Run in Edit with the production Rojo modules. Exercise the same snaps used by all three inputs.
++-- Run in Studio Edit mode with the production Rojo modules.
+ local shared = game.ReplicatedStorage
+ local Gesture = require(shared.ParallaxSphereGesture)
+ local Frames = require(shared.ParallaxGravityOrientation)
+ local Shift = require(shared.ParallaxGravityShift)
++local Camera = require(shared.ParallaxCameraProfile)
+ local levels = require(shared.ParallaxLevelRegistry)
+ 
+-local count = 0
+-for view = 0, 3 do
+-    local optical = { view = view }
+-    assert(not select(2, Gesture.drag(optical, true, Vector2.new(0.08, 0))))
+-    for _, sign in {-1, 1} do
+-        for _, delta in {Vector2.xAxis, -Vector2.yAxis, Vector2.new(0.8, -0.65)} do
+-            local _, r = Gesture.drag(optical, true, delta * sign)
+-            assert(r.view == (view + sign) % 4 and not r.axis)
+-        end
++local function angle(rotation)
++    local _, radians = rotation:ToAxisAngle()
++    return math.deg(math.abs(radians))
++end
++
++local zero = Vector2.zero
++for _, direction in {Vector2.xAxis, Vector2.yAxis, Vector2.one.Unit} do
++    local small = Gesture.step(zero, direction * 0.05)
++    local large = Gesture.step(zero, direction * 0.1)
++    assert(angle(small) > 2 and math.abs(angle(large) / angle(small) - 2) < 0.02)
++    assert(angle(Gesture.step(direction * 0.05, zero) * small) < 0.1)
++end
++local loop, previous = CFrame.identity, Vector2.new(0.5, 0)
++for i = 1, 120 do
++    local theta = i * math.pi / 60
++    local point = Vector2.new(math.cos(theta), math.sin(theta)) * 0.5
++    loop = Gesture.step(previous, point) * loop
++    previous = point
++end
++assert(angle(loop) > 30 and math.abs(loop.RightVector.Y) > 0.4, "A closed loop must produce compound roll")
++local base = CFrame.lookAt(Vector3.new(7, 5, 3), Vector3.one)
++local orbit = Gesture.orbit(base, Vector3.one, loop)
++assert(math.abs((orbit.Position - Vector3.one).Magnitude - (base.Position - Vector3.one).Magnitude) < 0.001)
++assert(orbit.LookVector:Dot((Vector3.one - orbit.Position).Unit) > 0.999)
++
++for id = 1, 16 do
++    local level = levels[id]
++    local function endpoint(view, frame)
++        local orientation = Shift.frame(frame) or CFrame.identity
++        return Camera.followPose(level, Vector3.zero, Vector3.zero, Camera.angle(level, view),
++            orientation, level.camera and level.camera.lockOrigin)
+     end
+-    for level = 13, 16 do
+-        local config = levels[level].gravity
+-        local queue = {{frame = Frames.home, name = "Ground"}}
+-        local seen = {[Frames.home] = true}
+-        local index = 1
+-        while index <= #queue do
+-            local state = queue[index]
+-            index += 1
+-            state.view, state.config, state.ready = view, config, true
+-            for _, axis in Frames.axisNames do
+-                local tangent = Gesture.tangent(view, axis)
+-                for _, sign in {-1, 1} do
+-                    local _, r = Gesture.drag(state, false, tangent * sign)
+-                    local id, name = Shift.nextFrame(config, state.name, state.frame, axis, sign)
+-                    assert(r.destination == id and r.axis == axis and r.sign == sign)
+-                    assert((r.reason ~= nil) == (id == nil))
+-                    assert(Gesture.caption(r) ~= "")
+-                    if id and not seen[id] then
+-                        seen[id] = true
+-                        table.insert(queue, {frame = id, name = name})
+-                    end
+-                    count += 1
+-                end
+-            end
+-            local home = table.clone(state)
+-            for _ = 1, 24 do
+-                local r = Gesture.home(home)
+-                if not r then break end
+-                assert(not r.reason)
+-                if r.axis then
+-                    home.frame, home.name = Shift.nextFrame(config, home.name, home.frame, r.axis, r.sign)
+-                else
+-                    home.view = r.view
+-                end
+-            end
+-            assert(home.view == 0 and home.frame == Frames.home)
+-        end
+-        assert(#queue == (level == 13 and 4 or 24))
++    local state = {view = 0, frame = Frames.home, name = "Ground", config = level.gravity, ready = true}
++    assert(Gesture.resolve(state, endpoint(0, state.frame), endpoint) == nil)
++    for view = 1, 3 do
++        assert(Gesture.resolve(state, endpoint(view, state.frame), endpoint).view == view)
+     end
+ end
+-return string.format("%d signed snap outcomes, four optical views and every reachable return home passed", count)
++
++local level = levels[16]
++local function endpoint(view, frame)
++    return Camera.followPose(level, Vector3.zero, Vector3.zero, Camera.angle(level, view), Shift.frame(frame), false)
++end
++local state = {view = 0, frame = Frames.home, name = "Ground", config = level.gravity, ready = true}
++for _, sign in {-1, 1} do
++    local frame = assert(Shift.nextFrame(state.config, state.name, state.frame, "Y", sign))
++    local bankedHeading = endpoint(0, frame) * CFrame.Angles(0, 0, sign * math.rad(22))
++    local result = Gesture.resolve(state, bankedHeading, endpoint)
++    assert(result.axis == "Y" and result.sign == sign)
++    state.ready = false
++    assert(not Gesture.resolve(state, bankedHeading, endpoint).axis)
++    state.ready = true
++end
++return "Arcball proportionality, reversal, loop roll, orbit pivot, all views and Stage 16 heading overlap passed"

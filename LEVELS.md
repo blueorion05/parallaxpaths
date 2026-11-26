@@ -10,7 +10,11 @@ cloud-backed experience. This direction supersedes historical rollout and
 new-place instructions below. Next priority: arbitrary-angle suspension and recovery.
 
 
-## Phase 6 sphere verification
+## Arcball sphere controls
+
+Drag the sphere to rotate the camera live. Release to settle on an authored view or an authorized gravity shift. Level 16 uses a level turn for the bridge view. Add a slight bank when a gravity heading turn overlaps a regular view. Y focuses the sphere on gamepad, the right stick rotates it, and B exits focus.
+
+## Original Phase 6 sphere verification
 
 The main development place reopened at version 123 with all 24 Rojo-managed scripts matching the repository and all 16 stage templates present. The pre-Phase-6 backup is `ParallaxPaths-main-v117-before-sphere.rbxl` in Documents. Git tag `phase6-before-sphere` preserves source checkpoint `76900c0`.
 
@@ -37,8 +41,8 @@ A local effect fixture confirmed one goal attachment per repeated celebration ca
 ### Physical device checklist
 
 1. On a small phone, a wide phone and a tablet, rotate to both landscape orientations. Open the player list, chat and Backpack in Levels 1, 11 and 16. Confirm the topbar and gameplay controls fit. Type without causing movement, then close each overlay and resume play.
-2. In Level 11, use the native dial prompt. On Level 16, drag the rim to reveal and revoke the bridge. Use native movement and jump while rolling the center. Confirm the sphere and its caption clear the jump button and the avatar stays visible.
-3. On a physical gamepad, navigate the level selector and settings, use Back, and confirm control returns. Focus the sphere with Y, tilt and release the right stick, hold LT for a view turn, and leave focus with B.
+2. In Level 11, use the native dial prompt. On Level 16, turn the sphere to reveal and revoke the bridge. Check that walking and jumping pause during the drag and resume on release. Confirm the sphere and its caption clear the jump button and the avatar stays visible.
+3. On a physical gamepad, navigate the level selector and settings, use Back, and confirm control returns. Focus the sphere with Y, tilt the right stick in several directions, release to settle, and leave focus with B.
 4. With two players, Watch someone who is moving and shifting. Use the on-screen Exit Watch control and check that the local camera and input resume. Accept a Drive request, move and jump, and use each participant's Stop control in separate sessions. Repeat through death and disconnect.
 5. In a separate published test universe, verify save and rejoin, concurrent receipt retry, and entitlement restoration with approved configuration. Set and verify an approved completion sound in that same environment.
 

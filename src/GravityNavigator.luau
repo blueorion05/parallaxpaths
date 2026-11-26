@@ -32,8 +32,8 @@ local function vector(input)
     return Vector2.new(input.Position.X, input.Position.Y)
 end
 
-function Sphere.new(parent, label, getState, send)
-    local self = setmetatable({getState = getState, send = send, links = {}}, Sphere)
+function Sphere.new(parent, label, getState, send, suspend)
+    local self = setmetatable({getState = getState, send = send, suspend = suspend, links = {}}, Sphere)
     local grip = Instance.new("ImageButton")
     grip.Name, grip.Image, grip.Size = "WorldSphere", "", UDim2.fromScale(1, 1)
     grip.BackgroundColor3, grip.AutoButtonColor, grip.Parent = bronze, false, parent
@@ -64,14 +64,6 @@ function Sphere.new(parent, label, getState, send)
     self.marker = label(grip, "Down", "▼", UDim2.fromOffset(16,16), UDim2.new(), 15, Color3.fromRGB(129,245,213), true)
     self.marker.AnchorPoint, self.marker.TextXAlignment = Vector2.one/2, Enum.TextXAlignment.Center
     self.marker.ZIndex, self.marker.TextStrokeTransparency = 3, 0.2
-    self.guides = {}
-    for i = 1, 6 do
-        local arrow = label(grip, "RollGuide", "›", UDim2.fromOffset(14, 16), UDim2.new(), 16,
-            Color3.fromRGB(190, 255, 224), true)
-        arrow.AnchorPoint, arrow.TextXAlignment = Vector2.one/2, Enum.TextXAlignment.Center
-        arrow.TextStrokeTransparency, arrow.Visible, arrow.ZIndex = 0.2, false, 4
-        self.guides[i] = arrow
-    end
     self.caption = label(grip, "GripHint", "", UDim2.fromOffset(148,32), UDim2.new(1,0,1,0), 11, Color3.new(1,0.94,0.84), true)
     self.caption.AnchorPoint, self.caption.TextXAlignment = Vector2.new(1,0), Enum.TextXAlignment.Right
     self.caption.TextWrapped, self.caption.TextStrokeTransparency = true, 0.25
@@ -82,22 +74,23 @@ function Sphere.new(parent, label, getState, send)
         local radius = grip.AbsoluteSize.X / 2
         local offset = vector(input) - grip.AbsolutePosition - Vector2.one * radius
         if self.pointer or offset.Magnitude > radius then return end
-        if self:begin(offset.Magnitude > radius * 0.76) then
-            self.pointer, self.origin = input, vector(input)
-            local token = self.start
-            task.delay(0.7, function()
-                if self.start == token and not self.moved and self.getState().enabled then self:home() end
-            end)
+        if self:begin(offset / radius) then
+            self.pointer, self.center, self.radius = input, grip.AbsolutePosition + Vector2.one * radius, radius
         end
     end)
     connect(Input.InputChanged, function(input)
         if self.pointer and (input == self.pointer or (self.pointer.UserInputType == Enum.UserInputType.MouseButton1
             and input.UserInputType == Enum.UserInputType.MouseMovement)) then
-            self:drag((vector(input) - self.origin) / (grip.AbsoluteSize.X / 2))
+            self:drag((vector(input) - self.center) / self.radius)
         end
     end)
     connect(Input.InputEnded, function(input)
-        if input == self.pointer then self:finish(input.UserInputState ~= Enum.UserInputState.Cancel) end
+        if input ~= self.pointer then return end
+        local commit = input.UserInputState ~= Enum.UserInputState.Cancel
+        if commit and input.UserInputType == Enum.UserInputType.Touch then
+            self:drag((vector(input) - self.center) / self.radius)
+        end
+        self:finish(commit)
     end)
     connect(Input.WindowFocusReleased, function() self:cancel() end)
     connect(Input.TextBoxFocused, function() self:cancel() end)
@@ -113,138 +106,118 @@ function Sphere.new(parent, label, getState, send)
     return self
 end
 
-function Sphere:paint(pose)
-    if self.pose == pose then return end
-    self.pose = pose
-    self.camera.CFrame = pose:Inverse() * Gesture.camera
-    self.viewport.LightDirection = pose:VectorToObjectSpace(
-        (-Gesture.camera.Position.Unit - Gesture.camera.UpVector + Gesture.camera.RightVector * 0.6).Unit)
-    local p = Gesture.camera:PointToObjectSpace(pose * -Vector3.yAxis)
-    local scale = 0.5 / (math.tan(math.rad(12)) * -p.Z)
-    self.marker.Position = UDim2.fromScale(0.5 + p.X*scale, 0.5 - p.Y*scale)
-    self.marker.TextTransparency = p.Z < -Gesture.camera.Position.Magnitude and 0.45 or 0
+function Sphere:paint(pose, up)
+    self.camera.CFrame = pose.Rotation * CFrame.new(0, 0, 5.6)
+    local point = self.camera.CFrame:PointToObjectSpace(-up)
+    local scale = 0.5 / (math.tan(math.rad(12)) * -point.Z)
+    self.marker.Position = UDim2.fromScale(0.5 + point.X * scale, 0.5 - point.Y * scale)
+    self.marker.TextTransparency = point.Z < -5.6 and 0.45 or 0
 end
 
 function Sphere:refresh()
-    local s = self.getState()
-    if self.start and (not s.enabled or self.start.context ~= s.context) then self:cancel() end
-    if self.pad and not s.enabled then self:cancel() end
-    self.grip.Visible = s.visible
-    if self.start then return end
-    if self.pending and self.pending.context ~= s.context then self.pending = nil end
-    if self.pending and os.clock() >= self.pending.untilTime then
-        self.pending = nil
-        self:notice("Turn unavailable")
-    end
-    if self.pending then self.caption.Text = "Turning…" return end
-    self:paint(Gesture.pose(s))
-    if self.message and os.clock() < self.messageUntil then self.caption.Text = self.message return end
-    self.caption.Text = if self.pad then "Stick to spin · LT for view\nX toward home · B done"
-        elseif Input.PreferredInput == Enum.PreferredInput.Gamepad then "Y · focus sphere"
-        elseif s.config then "Roll center · rim for view\nHold for home"
-        else "View " .. (s.view + 1) .. "/4 · spin\nHold for home"
+    local state = self.getState()
+    if self.start and (not state.enabled or self.start.context ~= state.context) then self:cancel() end
+    if self.pad and not state.enabled then self:cancel() end
+    self.grip.Visible = state.visible
+    self.caption.Text = if self.start then "Rotating"
+        elseif self.pending then "Settling"
+        elseif self.pad then "Right stick to spin / B to exit"
+        elseif Input.PreferredInput == Enum.PreferredInput.Gamepad then "Y to focus sphere"
+        else "Drag to rotate"
 end
 
-function Sphere:showGuides(state)
-    for i, arrow in self.guides do
-        arrow.Visible = false
-        if not state then continue end
-        local axis = ({"X", "Y", "Z"})[math.ceil(i / 2)]
-        local dir = Gesture.tangent(state.view, axis) * (i % 2 == 0 and 1 or -1)
-        local _, result = Gesture.drag(state, false, dir)
-        if not result.reason then
-            arrow.Rotation = math.deg(math.atan2(dir.Y, dir.X))
-            arrow.Position = UDim2.fromScale(0.5 + dir.X*0.35, 0.5 + dir.Y*0.35)
-            arrow.Visible = true
-        end
-    end
-end
-
-function Sphere:notice(message)
-    self.message, self.messageUntil = message, os.clock() + 1.2
-    self.caption.Text = message
-end
-
-function Sphere:begin(rim)
-    local s = self.getState()
-    if not s.enabled or self.pending then return false end
-    self.start, self.viewGrip, self.moved = s, rim or not s.config, false
-    self:showGuides(not self.viewGrip and s or nil)
-    self.caption.Text = self.viewGrip and "Turn view" or "Roll gravity"
+function Sphere:begin(point)
+    local state = self.getState()
+    if self.start or not state.enabled or self.pending or not self.displayed then return false end
+    self.start, self.previous, self.turn = state, point, CFrame.identity
+    self.dragBase, self.dragPivot = self.displayed, self.pivot
+    self.blend = nil
+    self.suspend(true)
+    self:refresh()
     return true
 end
 
-function Sphere:drag(delta)
+function Sphere:drag(point)
     if not self.start then return end
-    if delta.Magnitude > 0.12 then self.moved = true end
-    local pose, result = Gesture.drag(self.start, self.viewGrip, delta)
-    self.result = result
-    self:paint(pose)
-    self.caption.Text = result and Gesture.caption(result) or (self.viewGrip and "Turn view" or "Roll gravity")
-end
-
-function Sphere:home()
-    local s = self.start
-    self.result = Gesture.home(s)
-    local r = self.result
-    if r and not r.reason then
-        self:paint(Gesture.pose({view = r.view or s.view, frame = r.destination or s.frame}))
-        self.caption.Text = "Toward home · " .. Gesture.caption(r)
-    else
-        self.caption.Text = r and r.reason or "At home"
-    end
+    self.turn = (Gesture.step(self.previous, point) * self.turn):Orthonormalize()
+    self.previous = point
 end
 
 function Sphere:finish(commit)
-    local s, r, current = self.start, self.result, self.getState()
-    self.start, self.result, self.pointer = nil, nil, nil
-    self:showGuides(nil)
-    if commit and s and r and current.enabled and current.context == s.context then
-        if r.reason or (r.axis and not current.ready) then
-            self:notice(r.reason or "Wait for support")
-        else
-            self:paint(Gesture.pose({view = r.view or s.view, frame = r.destination or s.frame}))
-            self.pending = {context=s.context, untilTime=os.clock()+1.2}
-            self.send(r, current)
+    local start = self.start
+    if not start then return end
+    local current = self.getState()
+    local preview = Gesture.orbit(self.dragBase, self.dragPivot, self.turn)
+    self.start, self.pointer, self.stick = nil, nil, nil
+    self.suspend(false)
+    self.blend = {from = preview, elapsed = 0}
+    if commit and current.enabled and current.context == start.context then
+        local result = Gesture.resolve(current, preview, self.endpoint)
+        if result then
+            self.pending = {context = current.context, untilTime = os.clock() + 0.55}
+            self.send(result, current)
         end
     end
     self:refresh()
 end
 
+function Sphere:cameraPose(base, pivot, up, endpoint, dt)
+    self.pivot, self.endpoint = pivot, endpoint
+    if self.stick and self.start then
+        local delta = self.stick * (2.8 * math.min(dt, 0.05))
+        self.turn = (Gesture.step(Vector2.zero, delta) * self.turn):Orthonormalize()
+    end
+    local pose = base
+    if self.start then
+        pose = Gesture.orbit(self.dragBase, self.dragPivot, self.turn)
+    elseif self.blend then
+        local pending = self.pending
+        if pending and pending.context == self.getState().context and os.clock() < pending.untilTime then
+            pose = self.blend.from
+        else
+            self.pending = nil
+            self.blend.elapsed += dt
+            local t = math.min(self.blend.elapsed / 0.24, 1)
+            pose = self.blend.from:Lerp(base, t * t * (3 - 2 * t))
+            if t == 1 then self.blend = nil end
+        end
+    end
+    self.displayed = pose
+    if self.grip.Visible then self:paint(pose, up) end
+    return pose
+end
+
 function Sphere:cancel()
-    self.start, self.pointer, self.result, self.pending = nil, nil, nil, nil
-    self:showGuides(nil)
+    self.pending = nil
     if self.pad then
-        self.pad, self.rim = false, false
+        self.pad = false
         Actions:UnbindAction("ParallaxSphereFocus")
         if Gui.SelectedObject == self.grip then Gui.SelectedObject = nil end
     end
+    self:finish(false)
+end
+
+function Sphere:reset()
+    self:cancel()
+    self.blend, self.displayed = nil, nil
 end
 
 function Sphere:focus()
-    if self.pad or not self.getState().enabled then return end
-    self:cancel()
+    if self.pad or self.start or not self.getState().enabled then return end
     self.pad = true
     Gui.SelectedObject = self.grip
     Actions:BindActionAtPriority("ParallaxSphereFocus", function(_, phase, input)
-        local key = input.KeyCode
-        if key == Enum.KeyCode.Thumbstick2 then
-            local delta = Vector2.new(input.Position.X, -input.Position.Y)
+        if input.KeyCode == Enum.KeyCode.Thumbstick2 then
+            local stick = Vector2.new(input.Position.X, -input.Position.Y)
             if phase == Enum.UserInputState.Cancel then self:finish(false)
-            elseif phase == Enum.UserInputState.End or delta.Magnitude < 0.18 then
-                if self.start then self:finish(true) end
-            elseif delta.Magnitude >= 0.4 or not self.result then
-                if self.start or self:begin(self.rim) then self:drag(delta) end
-            end
-        elseif key == Enum.KeyCode.ButtonL2 then
-            self.rim = phase ~= Enum.UserInputState.End and phase ~= Enum.UserInputState.Cancel
+            elseif phase == Enum.UserInputState.End or stick.Magnitude < 0.18 then
+                if self.stick then self:finish(true) end
+            elseif not self.pointer and (self.start or self:begin(Vector2.zero)) then self.stick = stick end
         elseif phase == Enum.UserInputState.Begin then
-            if key == Enum.KeyCode.ButtonB or key == Enum.KeyCode.ButtonY then self:cancel()
-            elseif key == Enum.KeyCode.ButtonX and not self.start and self:begin(false) then self:home() self:finish(true) end
+            if input.KeyCode == Enum.KeyCode.ButtonB or input.KeyCode == Enum.KeyCode.ButtonY then self:cancel() end
         end
         return Enum.ContextActionResult.Sink
-    end, false, 5000, Enum.KeyCode.Thumbstick2, Enum.KeyCode.ButtonL2, Enum.KeyCode.ButtonB,
-        Enum.KeyCode.ButtonA, Enum.KeyCode.ButtonX, Enum.KeyCode.ButtonY)
+    end, false, 5000, Enum.KeyCode.Thumbstick2, Enum.KeyCode.ButtonB, Enum.KeyCode.ButtonA, Enum.KeyCode.ButtonY)
     self:refresh()
 end
 

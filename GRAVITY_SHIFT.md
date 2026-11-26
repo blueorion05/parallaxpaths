@@ -10,7 +10,7 @@ cloud-backed experience. This direction supersedes historical rollout and
 new-place instructions below. Next priority: arbitrary-angle suspension and recovery.
 
 
-Gravity Shift runs in Levels 13–16. Turn around fixed world axes to walk on the room's walls, floor or ceiling. Hold the center of the mid-right sphere to see available roll directions. Drag along a guide to preview the destination, then release to commit. The camera follows the active avatar within the authored chamber framing, and WASD follows the orbit in the new walking plane. Reduce Motion applies the destination orientation immediately.
+Gravity Shift runs in Levels 13–16. Drag the sphere to orbit and roll the camera, then release to settle on a legal orientation. When the server accepts a gravity shift, the avatar can walk on the room's walls, floor or ceiling. WASD follows the authorized orbit in the new walking plane.
 
 ## Gravity Navigator
 
@@ -24,15 +24,15 @@ All eight Level 16 heading turns were acknowledged under each tested Studio prof
 
 The [physical frame fixture](tests/GravityFramesPhysical.server.luau) used the production controller in a six-sided chamber, with support, movement, and braking verified in all 24 frames and one jump and landing per down direction. The isolated prototype also passed its momentum, airborne-budget and stock-respawn cases. The [orientation suite](tests/GravityOrientation.studio.luau) covers the stage graphs and camera basis independently.
 
-The 24 frames pair a signed cardinal up vector with one of four perpendicular navigation headings. Forward crossed with up gives right. The shared module uses exact signed-vector permutations to rotate around fixed world axes. The signed turn follows the screen-space tangent of the engraved globe. Grabbing the bronze rim changes the independent camera viewpoint.
+The 24 frames pair a signed cardinal up vector with one of four perpendicular navigation headings. Forward crossed with up gives right. The shared module uses exact signed-vector permutations to rotate around fixed world axes.
 
 `LevelRegistry` defines each chamber's authorized axes, initial frame, recovery and finish requirements. Level 13 keeps the Z cycle Ground → Wall → Ceiling → LeftWall. Levels 14–15 allow X and Z. Level 16's reversible folds link the floor to side walls, side walls to depth walls, and depth walls to the canopy. Turning in place around the current up axis stays available where that axis is enabled. All stages keep the 0.3-second cooldown and four-shift airborne budget. Sustained support restores the budget.
 
 The client sends the selected axis, signed quarter-turn, last authorized frame and the current avatar's shift ticket. The server reissues the ticket on each accepted turn, recovery, respawn, level entry and Drive handoff. Camera and movement read the full frame. A heading-only turn keeps gravity and contact bookkeeping in place. Multi-axis completion checks ordered surface contacts in separate course volumes, using local-up vectors so heading changes preserve the meaning of the evidence.
 
-In Levels 1-12, the entire sphere controls the view. In gravity chambers, use the bronze rim for perspective and the center for gravity. Release past the halfway angle to commit a quarter-turn. Return the pointer to the starting spot to cancel. A stationary hold followed by release takes one legal step toward the default gravity and view. Repeat as needed. On a gamepad, press Y to focus, tilt and release the right stick to turn, hold LT before tilting for a view turn, press X for one step home, and B to leave focus. During Drive the sphere follows the assisted avatar. Watch hides it.
+Drag anywhere on the sphere with a mouse or one finger. The camera and sphere rotate together as the gesture moves, and walk and jump input pause until release or cancellation. Optical stages settle on the nearest authored view. Gravity stages also consider a single legal signed quarter-turn. If a heading turn and a regular view share the same camera orientation, add a slight bank to select the heading turn. A level turn can still select the optical route. On gamepad, press Y to focus, move the right stick to rotate, release the stick to commit, and press B to leave focus. During Drive the sphere controls the assisted avatar's authorized state. Watch hides the sphere.
 
-Run [the sphere suite](tests/SphereGesture.studio.luau) to verify every projected turn and return path.
+Run [the sphere suite](tests/SphereGesture.studio.luau) to check proportionality, reversal, compound roll, authored views and the Stage 16 heading overlap.
 
 Run [the production orientation suite](tests/GravityOrientation.studio.luau) and [the route geometry suite](tests/GravityRoutes.studio.luau) in Edit mode. They cover the historical cycles, all 144 signed turns, heading-only math, mixed turns, 96 camera poses, reversible stage graphs and actual support normals. The Phase 4A lab remains separate.
 
@@ -140,7 +140,7 @@ In the v1.0.2 Studio playtest, keyboard R and F each completed a full cycle in L
 ## Manual release checklist
 
 1. In the backed-up place, set the numeric `ServerStorage.ParallaxTestStage` to 13 before Play. Walk slowly, run, stop, and jump. Roll through a full cycle in each direction using the sphere. Try a shift off the inlay and when airborne. Check the local jump arc and animations on both walls and the ceiling. Follow the inlays to the portal and verify the automatic advance.
-2. Clear 14 by visiting the east wall, shelf, cross-wall and Ground landing. On 15, cross both walls, jump away from the canopy and land back on it. On 16, reveal and revoke the bridge with rim drags, then restore the view and touch the terrace before clearing through the Z, Y and X folds. Repeat from the bridge without touching the terrace and confirm the portal denies that attempt.
+2. Clear 14 by visiting the east wall, shelf, cross-wall and Ground landing. On 15, cross both walls, jump away from the canopy and land back on it. On 16, reveal and revoke the bridge with level turns, then restore the view and touch the terrace before clearing through the Z, Y and X folds. Repeat from the bridge without touching the terrace and confirm the portal denies that attempt.
 3. Fall off an edge in both normal and shifted gravity. Verify return to the entry and a single gravity controller. Replay a level from 1–12 and check stock movement, absence of gravity controls, and sphere viewpoint turns.
 4. Use two clients. Confirm that one player can tilt while the other keeps their own orientation. Test a rejected Drive request, accepted Drive shifting and movement, either participant stopping, independent progress, and player pass-through.
 5. Check the native stick and jump alongside the sphere in both landscape orientations on physical phones and tablets. On a physical gamepad, check thumbstick movement, jumps, sphere focus, right-stick turns, LT view turns, and Back. Open chat, Backpack, and the Roblox menu during Gravity Shift. Turn on Reduce Motion and repeat wall and ceiling shifts.

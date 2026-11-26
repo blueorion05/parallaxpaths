@@ -2,81 +2,70 @@ local Frames = require(script.Parent.ParallaxGravityOrientation)
 local Shift = require(script.Parent.ParallaxGravityShift)
 
 local Gesture = {}
--- Looking along a body diagonal separates the three projected roll directions by 60 degrees.
-Gesture.camera = CFrame.lookAt(Vector3.one.Unit * 5.6, Vector3.zero)
-local function yaw(view)
-    return CFrame.Angles(0, view * math.pi / 2, 0)
+
+-- Project onto a sphere with a hyperbolic continuation outside its center.
+-- Consecutive shortest rotations compose on SO(3), including roll around loops.
+local function project(point)
+    local radius = point.Magnitude
+    local z = if radius < math.sqrt(0.5) then math.sqrt(1 - radius * radius) else 0.5 / radius
+    return Vector3.new(point.X, -point.Y, z).Unit
 end
 
-function Gesture.pose(state)
-    return yaw(state.view) * (Shift.frame(state.frame) or CFrame.identity)
+function Gesture.step(previous, current)
+    local a, b = project(previous), project(current)
+    local axis = a:Cross(b)
+    local length = axis.Magnitude
+    if length < 1e-8 then return CFrame.identity end
+    return CFrame.fromAxisAngle(axis / length, math.atan2(length, a:Dot(b)))
 end
 
-function Gesture.tangent(view, axis)
-    local normal = yaw(view):VectorToWorldSpace(Frames.axes[axis])
-    local travel = normal:Cross(Gesture.camera.Position.Unit)
-    return Vector2.new(travel:Dot(Gesture.camera.RightVector), -travel:Dot(Gesture.camera.UpVector)).Unit
+function Gesture.orbit(base, pivot, rotation)
+    local basis = base.Rotation
+    local orbit = basis * rotation:Inverse() * basis:Inverse()
+    return CFrame.new(pivot) * orbit * (base - pivot)
 end
 
-local function turn(state, axis, sign)
-    if not axis then
-        return {kind = "Rotate", sign = sign, view = (state.view + sign) % 4}
+function Gesture.resolve(state, pose, endpoint)
+    local function distance(a, b)
+        local _, angle = (a.Rotation:Inverse() * b.Rotation):ToAxisAngle()
+        return math.abs(angle)
     end
-    local destination = Shift.nextFrame(state.config, state.name, state.frame, axis, sign)
-    return {kind = "GravityShift", axis = axis, sign = sign, destination = destination, from = state.frame,
-        reason = if not destination then "Locked turn" elseif not state.ready then "Wait for support" else nil}
-end
-
-function Gesture.drag(state, viewGrip, delta)
-    local pose = Gesture.pose(state)
-    if delta.Magnitude < 0.12 then return pose, nil end
-    local axis, distance
-    if viewGrip then
-        distance = if math.abs(delta.X) >= math.abs(delta.Y) then delta.X else -delta.Y
-    else
-        distance = 0
-        for _, candidate in Frames.axisNames do
-            local along = delta:Dot(Gesture.tangent(state.view, candidate))
-            if math.abs(along) > math.abs(distance) then axis, distance = candidate, along end
+    local views = {}
+    for view = 0, 3 do
+        views[view] = endpoint(view, state.frame)
+    end
+    local best, result = distance(pose, views[state.view]), nil
+    for view = 0, 3 do
+        if view == state.view then continue end
+        local score = distance(pose, views[view])
+        if score < best then
+            best, result = score, {view = view}
         end
     end
-    local angle = math.clamp(distance * 2.2, -math.pi / 2, math.pi / 2)
-    local normal = axis and yaw(state.view):VectorToWorldSpace(Frames.axes[axis]) or Vector3.yAxis
-    return CFrame.fromAxisAngle(normal, angle) * pose,
-        if math.abs(angle) >= math.pi / 4 then turn(state, axis, math.sign(distance)) else nil
-end
-
--- Each hold advances one legal edge on the shortest path home. Re-evaluate after server acknowledgement.
-function Gesture.home(state)
-    if state.config and state.frame ~= Frames.home then
-        local queue, seen = {{id = state.frame, name = state.name}}, {[state.frame] = true}
-        local index = 1
-        while index <= #queue do
-            local step = queue[index]
-            index += 1
-            for _, axis in Frames.axisNames do
-                for _, sign in {-1, 1} do
-                    local id, name = Shift.nextFrame(state.config, step.name, step.id, axis, sign)
-                    if id and not seen[id] then
-                        local first = step.first or turn(state, axis, sign)
-                        if id == Frames.home then return first end
-                        seen[id] = true
-                        table.insert(queue, {id = id, name = name, first = first})
+    if state.config and state.ready then
+        for _, axis in Frames.axisNames do
+            for _, sign in {-1, 1} do
+                local frame = Shift.nextFrame(state.config, state.name, state.frame, axis, sign)
+                if frame then
+                    local candidate = endpoint(state.view, frame)
+                    -- A heading turn around the current up axis can render
+                    -- exactly like a view change. A slight bank makes both
+                    -- outcomes reachable, including Stage 16's optical bridge.
+                    for view = 0, 3 do
+                        if distance(candidate, views[view]) < math.rad(2) then
+                            candidate *= CFrame.Angles(0, 0, sign * math.rad(22))
+                            break
+                        end
+                    end
+                    local score = distance(pose, candidate)
+                    if score < best - 1e-5 then
+                        best, result = score, {axis = axis, sign = sign}
                     end
                 end
             end
         end
     end
-    if state.view ~= 0 then return turn(state, nil, state.view == 3 and 1 or -1) end
-end
-
-function Gesture.caption(result)
-    if result.reason then return result.reason end
-    if result.view then return "View " .. (result.view + 1) end
-    local frame = Frames.frames[result.destination]
-    local heading = frame.down == Frames.frames[result.from].down
-    local face = Frames.describe(heading and frame.forward or frame.down):match("^[^(]+"):gsub("%s+$", "")
-    return (heading and "Face · " or "Down · ") .. face
+    return result
 end
 
 return Gesture
