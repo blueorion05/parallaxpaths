@@ -68,7 +68,10 @@ Targeted checklist, performed on 26 November 2026:
 - Stop Play removed transient fixtures. No level clear, cloud save or publish
   was attempted. Physical devices and two-client behavior were not tested here.
 
-Next priority: arbitrary-angle suspension and recovery. Exercise release, cancel,
-menu/focus loss, death/respawn, repeated grabs and support restoration using this
-chamber and existing physical suite; refine only failures found. Then expand
-synthetic alignment/bridge and assistance fixtures as core engine work.
+The arbitrary-angle refinement is recorded at the top of `CONTINUOUS_SPHERE.md`.
+It fixes demonstrated multi-face corner support, moving contact under tilted
+gravity, and Playground death recovery. The expanded physical suite, actual
+desktop sphere gameplay, menu release, midair budget use and death/boundary
+respawn passed. Main-runtime arbitrary-gravity activation still needs explicit
+adapter/lifecycle wiring and a focused runtime regression; no catalogue migration
+is authorized. Physical devices and focus-loss input remain pending.

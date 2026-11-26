@@ -64,9 +64,8 @@ function Physics:step(dt, direction, jump, now)
     base.up, base.facing = frame.UpVector, frame.LookVector
     local support, launched = base:step(direction, jump, 16)
     if support then
-        local hit=base:probeSupport()
-        if hit and hit.Instance==support then
-            local normal=hit.Normal
+        if base.supportNormal then
+            local normal=base.supportNormal
             local forward=base.facing-normal*base.facing:Dot(normal)
             if forward.Magnitude<0.01 then forward=base.up:Cross(normal) end
             if forward.Magnitude>=0.01 then

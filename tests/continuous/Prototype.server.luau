@@ -73,7 +73,13 @@ local function status(player,s,reason)
 end
 local function cleanup(player)
     local s=states[player]
-    if s then states[player]=nil; if s.added then s.added:Disconnect() end; s.physics:destroy() end
+    if s then
+        states[player]=nil
+        if s.added then s.added:Disconnect() end
+        if s.died then s.died:Disconnect() end
+        if s.healthChanged then s.healthChanged:Disconnect() end
+        s.physics:destroy()
+    end
 end
 local function added(player)
     player.CharacterAdded:Connect(function(character)
@@ -96,7 +102,20 @@ local function added(player)
             s.added=character.DescendantAdded:Connect(assign)
         end
         states[player]=s
-        character:FindFirstChildOfClass("Humanoid").Died:Once(function() cleanup(player) end)
+        -- Match the main runtime's gravity lifecycle: EvaluateStateMachine=false
+        -- suppresses automatic Dead, so Died alone cannot recover this avatar.
+        local recovering=false
+        local function onDeath()
+            if recovering or player.Character~=character then return end
+            recovering=true
+            cleanup(player)
+            task.delay(1.8,function()
+                if player.Parent==Players and player.Character==character then player:LoadCharacterAsync() end
+            end)
+        end
+        local humanoid=character:FindFirstChildOfClass("Humanoid")
+        s.died=humanoid.Died:Connect(onDeath)
+        s.healthChanged=humanoid.HealthChanged:Connect(function(health) if health<=0 then onDeath() end end)
         status(player,s,"ready")
     end)
     player.CharacterRemoving:Connect(function() cleanup(player) end)

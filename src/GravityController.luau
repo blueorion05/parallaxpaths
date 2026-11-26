@@ -128,8 +128,34 @@ function GravityController:probeSupport()
         -- A center ray misses both faces when the spherical collider rests in
         -- a corner under diagonal gravity. Sweep a slightly smaller body and
         -- retain the hit's actual face normal for the same support-angle test.
-        return workspace:Spherecast(self.root.Position, self.height * 0.9,
+        local hit = workspace:Spherecast(self.root.Position, self.height * 0.9,
             -self.up * (self.height * 0.1 + 0.45), self.query)
+        if hit and hit.Normal:Dot(self.up) > 0.65 then return hit, hit.Normal end
+        -- In a three-face corner gravity may lie inside the contact cone while
+        -- every individual face is too steep. Collect only nearby contacts;
+        -- distant walls must never create support or replenish an air hold.
+        local normals, combined, support = {}, Vector3.zero, nil
+        for _, axis in {Vector3.xAxis, Vector3.yAxis, Vector3.zAxis} do
+            for _, sign in {-1, 1} do
+                local direction = axis * sign
+                local candidate = workspace:Spherecast(self.root.Position, self.height * 0.9,
+                    direction * (self.height * 0.1 + 0.18), self.query)
+                if candidate and candidate.Normal:Dot(self.up) > 0.05
+                    and candidate.Distance * -direction:Dot(candidate.Normal) <= self.height * 0.1 + 0.12 then
+                    local duplicate = false
+                    for _, normal in normals do if normal:Dot(candidate.Normal) > 0.98 then duplicate = true end end
+                    if not duplicate then
+                        table.insert(normals, candidate.Normal)
+                        combined += candidate.Normal * candidate.Normal:Dot(self.up)
+                        support = support or candidate
+                    end
+                end
+            end
+        end
+        if #normals >= 2 and combined.Magnitude > 0.01 and combined.Unit:Dot(self.up) > 0.95 then
+            return support, combined.Unit
+        end
+        return hit, hit and hit.Normal
     end
     return workspace:Raycast(self.root.Position, -self.up * (self.height + 0.45), self.query)
 end
@@ -139,10 +165,13 @@ function GravityController:step(direction, jump, speed)
     local mass = root.AssemblyMass
     local velocity = root.AssemblyLinearVelocity
     self.query.CollisionGroup = root.CollisionGroup
-    local hit = self:probeSupport()
+    local hit, supportNormal = self:probeSupport()
+    self.supportNormal = supportNormal or (hit and hit.Normal)
     local now = os.clock()
-    local contact = hit and hit.Normal:Dot(up) > 0.65
-        and now >= self.jumpUntil and math.abs(velocity:Dot(up)) < 5
+    local contactVelocity = if self.continuousSupport and self.supportNormal
+        then velocity:Dot(self.supportNormal) else velocity:Dot(up)
+    local contact = hit and self.supportNormal:Dot(up) > 0.65
+        and now >= self.jumpUntil and math.abs(contactVelocity) < 5
     if contact then
         self.supportSince = self.supportSince or now
         if now - self.supportSince >= 0.1 then self.airShifts = 0 end

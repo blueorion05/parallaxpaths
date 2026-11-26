@@ -1,5 +1,62 @@
 # Continuous sphere development report — 26 November 2026
 
+## Arbitrary-angle mechanics refinement — 26 November 2026
+
+Tested only in local `ParallaxContinuousRuntime.rbxl` (place/universe zero),
+using the existing Mechanics Playground and production gravity assembly.
+The cloud-backed place was left untouched. All 16 templates and unrelated
+working-tree edits were preserved. The existing `Parallax-before-mechanics.rbxl`
+backup still hashes to `150EF75D1C1126CE8D649401A247759C2F7C44E3E5D8C43787399019331A6276`.
+
+Demonstrated failures and fixes:
+
+- Three-face diagonal corners settled physically but failed the single-normal
+  support test, blocking jumping and airborne-budget recovery. The continuous
+  support path now combines nearby contact normals when no individual face is
+  walkable. Remote surfaces cannot contribute. Legacy ray queries are unchanged.
+- Moving along a surface under tilted gravity tripped the gravity-axis velocity
+  cutoff and rejected moving jumps. Continuous contact now measures separation
+  along the support normal. Physics reuses that same normal for the planar motor.
+- Death during suspension did not respawn: disabled Humanoid state evaluation
+  suppresses automatic Dead. The Playground now reuses the main runtime's guarded
+  HealthChanged recovery, disconnects lifecycle listeners and destroys the old
+  constraints before respawning.
+- `default.project.json` now includes the existing Physics adapter as a reusable
+  module. No runtime gate or level controller was activated or changed.
+
+Verification actually performed:
+
+- Both new support regressions failed before their respective fixes, then passed.
+  Updated physical suite: 18 named checks, including slope walk/brake/jump/land,
+  tilted-surface moving jumps, two/three-face corners, support-budget restoration,
+  unsupported fall, watchdog and exhausted cumulative airborne holds.
+- Real mouse sphere drags and W/Space gameplay through noncardinal floor/wall/
+  corner/ceiling transitions and repeated rotations passed. Moving jumps reached
+  about 45.25 studs/s along local up; grounded hold drift was at most 0.261 studs
+  in the recorded repeated-rotation sequence. Avatar stayed unanchored and alive.
+- Existing Playground slope: player fixture placement, then actual W/Space
+  movement, jump and landing passed. Midair fixture placement followed by a real
+  sphere grab/release consumed airborne budget (0.57 seconds remaining observed),
+  damped incoming momentum and landed safely. Placement is test setup, not a
+  controller teleport or a level completion.
+- W/Space during a grounded hold produced zero observed velocity; Roblox menu
+  opening released suspension. Death during a hold removed the old body and
+  attachment; respawn restored health 100, world-up, no hold and an unanchored
+  root. Crossing the Playground recovery boundary also replaced the character.
+- Existing protocol/SO(3) assertions passed. The production controller's original
+  24-frame physical regression passed on a separate transient rig, including six
+  down directions, movement, braking, jumps and landings.
+- Default and mechanics-overlay Rojo builds and focused diff checks passed.
+  Source synchronization used targeted Studio MCP writes at the overlay paths;
+  the Rojo plugin was disconnected. Test rigs/chambers disappeared on Stop.
+
+No unresolved failure remained in the tested scenarios. Desktop Playground
+mechanics are verified; **main-runtime activation remains gated**: the integrated
+Runtime still uses its existing world-gravity suspension path and needs deliberate
+Physics/lifecycle wiring plus focused runtime regression before enabling arbitrary
+gravity. No level migration is implied. Physical touch/gamepad devices, focus-loss
+input and main-runtime arbitrary-gravity lifecycle behavior were not tested here.
+
 ## Authorized cloud development save — 26 November 2026
 
 The user's explicit request authorized this one integration into place

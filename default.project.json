@@ -53,6 +53,7 @@
         "$className": "Folder",
         "$ignoreUnknownInstances": true,
         "Runtime": { "$path": "src/continuous/Runtime.luau" },
+        "Physics": { "$path": "src/continuous/Physics.luau" },
         "Session": { "$path": "src/continuous/Session.luau" }
       }
     },

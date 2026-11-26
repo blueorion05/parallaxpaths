@@ -14,6 +14,7 @@ local function platform(name,cf,size)
 end
 local floor=platform("Floor",CFrame.new(center-Vector3.yAxis),Vector3.new(80,2,80))
 local cornerWall=platform("CornerWall",CFrame.new(center+Vector3.new(39,19,0)),Vector3.new(2,40,80))
+local cornerBack=platform("CornerBack",CFrame.new(center+Vector3.new(0,19,-39)),Vector3.new(80,40,2))
 local slopeFrame=CFrame.fromAxisAngle(Vector3.zAxis,math.rad(35))
 local slope=platform("Slope",CFrame.new(center+Vector3.new(120,0,0))*slopeFrame,Vector3.new(40,2,40))
 local player=game.Players:GetPlayers()[1]
@@ -64,6 +65,20 @@ local ok,err=xpcall(function()
     direction=Vector3.zero
     waitFor("heading-only release",function() return O.angle(physics.frame,physics.target)<0.01 end)
     assert(physics.base.up:Dot(Vector3.yAxis)>0.999)
+    local tilted=CFrame.fromAxisAngle(Vector3.zAxis,math.rad(35))
+    physics.frame,physics.target=tilted,tilted
+    waitFor("tilted gravity floor support",function() return physics.support==floor end)
+    direction=tilted.RightVector
+    waitFor("tilted gravity surface speed",function() return root.AssemblyLinearVelocity.X>10 end)
+    for _=1,12 do
+        task.wait(0.02)
+        assert(physics.support==floor,"surface travel mistaken for airborne motion")
+    end
+    local beforeJump=root.Position
+    jump=true
+    waitFor("moving tilted gravity jump",function() return not physics.support and (root.Position-beforeJump):Dot(tilted.UpVector)>2 end)
+    direction=Vector3.zero
+    waitFor("moving tilted gravity landing",function() return physics.support==floor end)
     local cornerFrame=CFrame.fromAxisAngle(Vector3.zAxis,math.pi/4)
     root.CFrame=CFrame.new(center+Vector3.new(38-physics.base.height,physics.base.height,0))
     root.AssemblyLinearVelocity=Vector3.zero
@@ -73,6 +88,19 @@ local ok,err=xpcall(function()
             and os.clock()-physics.groundedSince>0.4
     end)
     assert(physics.airRemaining==1.25,"corner support did not restore hold budget")
+    -- Three supporting faces can contain gravity although no single normal
+    -- passes the walkable-angle threshold (the actual Playground failure).
+    local cornerUp=Vector3.new(-1,1,1).Unit
+    local triFrame=CFrame.lookAlong(Vector3.zero,Vector3.new(0,1,-1).Unit,cornerUp)
+    root.CFrame=CFrame.new(center+Vector3.new(38-physics.base.height,physics.base.height,-38+physics.base.height))*triFrame
+    root.AssemblyLinearVelocity=Vector3.zero
+    physics.frame,physics.target=triFrame,triFrame
+    physics.airRemaining=0
+    waitFor("three-face corner budget recovery",function() return physics.support and physics.airRemaining==1.25 end)
+    local cornerPosition=root.Position
+    jump=true
+    waitFor("three-face corner jump",function() return not physics.support and (root.Position-cornerPosition):Dot(cornerUp)>2 end)
+    waitFor("three-face corner landing",function() return physics.support~=nil end)
     -- Fixture placement only. The controller itself never anchors or teleports.
     local up=slopeFrame.UpVector
     root.CFrame=CFrame.new(slope.Position+up*(physics.base.height+1.05))
