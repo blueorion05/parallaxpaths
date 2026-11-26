@@ -74,10 +74,10 @@ mandatory cooperative gameplay.
 
 - Levels 1 through 16, with shape alignment, occlusion, a private tower dial, and a painted reflection clue in Levels 9–12
 - Level Selector with Continue and completed-level replay
-- Perspective camera switching using Q/E
+- Perspective camera switching by spinning the HUD sphere
 - A following camera with authored sightlines for optical puzzles and gravity-aware Watch and Drive
 - A native `Level` stat for the active chamber
-- Full-circle Gravity Shift in Levels 13–16 using R/F or the contextual touch buttons
+- Full-circle Gravity Shift in Levels 13–16 by rolling the sphere's center
 - Contextual Tower interaction using G, Button X, or the native on-screen prompt
 - Perspective-dependent bridges
 - Stage 4 optical alignment puzzle
@@ -112,7 +112,7 @@ Main source files:
 - src/GravityAnimation.client.luau plays the avatar's existing clips while gravity physics is active and restores Animate on exit
 - src/GravityShift.luau defines discrete orientation frames shared by input and camera logic
 - src/GravityOrientation.luau enumerates the 24 signed-axis frames and world-axis quarter-turns
-- src/GravityNavigator.luau projects the current frame and authorized destinations inside the existing gravity HUD
+- src/GravityNavigator.luau renders the interactive sphere and its input feedback; src/SphereGesture.luau resolves drags and legal steps home
 - src/InputTrace.luau records bounded client and server timing samples in opt-in Studio sessions
 - src/RewardRules.luau, src/PuzzleHints.luau, src/ReceiptJournal.luau and src/LiveOperations.luau drive reward transactions
 - src/ProductRegistry.luau contains server-only purchase IDs and the owner allowlist
@@ -176,7 +176,7 @@ For multi-axis rooms, require observed support on each configured course in orde
 - Rojo sets `StarterGui.ScreenOrientation` to `LandscapeSensor`. Verify both landscape directions on physical phones and tablets.
 
 - Use a dedicated `TopbarSafeInsets` ScreenGui for Daily, Shop, Sync, Level, Settings, Hint and Skip. Size the row from its safe area's `AbsoluteSize` and use `GuiService.TopbarInset` to center the level group. Put the Gleams counter below the native bar and reserve clearance for the player list when the safe area can fit both.
-- Keep the vertical Q/POV/E cluster at mid-right and contextual hint text and centered dialogs in `CoreUISafeInsets`. Reserve space above mobile jump and use compact shortcut icons or scrollable overflow when needed.
+- Keep the interactive sphere at mid-right and contextual hint text and centered dialogs in `CoreUISafeInsets`. Reserve space above mobile jump and use compact shortcut icons or scrollable overflow when needed.
 - Keep the full-screen visual scrim in a separate, lower-order `ScreenInsets.None` ScreenGui with passive content. Keep one custom dialog open at a time and hide the gameplay HUD while it is open.
 - Leave native CoreGui and chat settings alone. Use anchored groups and scrollable dialog content. Support gamepad selection and Back.
 - Verify resize, chat focus, Backpack, Roblox menu, touch controls, and Control Sync in Studio after changing HUD layout.

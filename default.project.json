@@ -82,6 +82,9 @@
       "ParallaxGravityOrientation": {
         "$path": "src/GravityOrientation.luau"
       },
+      "ParallaxSphereGesture": {
+        "$path": "src/SphereGesture.luau"
+      },
       "ParallaxGravityNavigator": {
         "$path": "src/GravityNavigator.luau"
       },

@@ -1,5 +1,17 @@
 # Parallax Paths levels
 
+## Phase 6 sphere verification
+
+The main development place reopened at version 123 with all 24 Rojo-managed scripts matching the repository and all 16 stage templates present. The pre-Phase-6 backup is `ParallaxPaths-main-v117-before-sphere.rbxl` in Documents. Git tag `phase6-before-sphere` preserves source checkpoint `76900c0`.
+
+The sphere replaces the perspective, gravity and axis buttons. Optical chambers use its entire surface for viewpoint turns. Gravity chambers use the bronze rim for viewpoints and the center for physical turns. A stationary hold and release takes one legal step home. Gamepad Y focuses the sphere, the right stick previews a turn, releasing commits, LT selects the viewpoint grip, X steps home, and B leaves focus.
+
+Studio verification covered mouse preview and release, jitter rejection, gesture reversal, hold-home, canceled previews, a sphere-driven shift in each of Levels 13–16, a blocked Level 16 fold, and expired-ticket rejection. Emulated touch delivered a Touch event on the 772 × 360 landscape profile. The sphere caption cleared the native jump button after its position adjustment. The controller emulator exercised Y focus, right-stick turning and B exit. A two-client test exercised accepted Drive, a helper's sphere turn affecting the owner, the helper's independent frame, Stop, Watch and Exit Watch.
+
+EarlyOptics, ChapterOptics, Illusions, GravityOrientation, GravityRoutes, InputTrace, LiveOperations and the progression suite passed with the integrated source in the isolated fixture. GravityRoutes used the existing Phase 4C rollback models. The sphere suite passed 1,824 signed snap outcomes and paths home from every reachable frame at each viewpoint. Main-place checks confirmed Level 1 entry, a healthy avatar, removed legacy controls, inactive Q/E/R/F shortcuts, and a mouse preview followed by the server-confirmed viewpoint change. A separate clean local boot started at Level 1 without fixture attributes.
+
+A 100-frame desktop drag sample measured 16.54 ms median and 18.73 ms at the 95th percentile with 158 sphere descendants before and after. This is a short Studio sample. Full route clears using the new controls, physical phone/tablet and gamepad checks, the complete chat/Backpack/menu matrix, and long-session performance checks remain open. The sphere reference image was absent from the attachment, so the visual follows the written curved-guide description.
+
 ## Phase 5 release checks
 
 A fresh unpublished Studio profile cleared Levels 1–16 sequentially through normal movement and puzzle requests. The run exercised both early bridges, the Level 4 seam transfer, the ordered Sky Gardens routes, the Tower dial, the Reflection Garden, and the four gravity routes. Levels 1–15 advanced automatically. Level 16 reported release completion. This was a scripted input playthrough without stage overrides or goal placement. Replaying Level 1 kept all 16 completions and the highest unlock and advanced to Level 2. The first replay earned the separate daily challenge. The next replay kept the balance at 165 Gleams. Re-entering Level 16 retained the same records.
@@ -15,8 +27,8 @@ A local effect fixture confirmed one goal attachment per repeated celebration ca
 ### Physical device checklist
 
 1. On a small phone, a wide phone and a tablet, rotate to both landscape orientations. Open the player list, chat and Backpack in Levels 1, 11 and 16. Confirm the topbar and gameplay controls fit. Type without causing movement, then close each overlay and resume play.
-2. In Level 11, use the native dial prompt. On Level 16, turn Q/E to reveal and revoke the bridge. Use native movement and jump with the Navigator expanded and collapsed. Confirm the picker clears the jump button and the avatar stays visible.
-3. On a physical gamepad, navigate the level selector and settings, use Back, and confirm control returns. Open the Navigator with Y, focus an axis with D-pad Left/Right, confirm with A, then use D-pad Up/Down for turns.
+2. In Level 11, use the native dial prompt. On Level 16, drag the rim to reveal and revoke the bridge. Use native movement and jump while rolling the center. Confirm the sphere and its caption clear the jump button and the avatar stays visible.
+3. On a physical gamepad, navigate the level selector and settings, use Back, and confirm control returns. Focus the sphere with Y, tilt and release the right stick, hold LT for a view turn, and leave focus with B.
 4. With two players, Watch someone who is moving and shifting. Use the on-screen Exit Watch control and check that the local camera and input resume. Accept a Drive request, move and jump, and use each participant's Stop control in separate sessions. Repeat through death and disconnect.
 5. In a separate published test universe, verify save and rejoin, concurrent receipt retry, and entitlement restoration with approved configuration. Set and verify an approved completion sound in that same environment.
 
@@ -61,7 +73,7 @@ Repeat the optical, progression, operations and gravity suites before release. C
 
 ## v1.1 Phase 2A · The Impossible Beginning
 
-1. **Hidden Path.** The player spawns facing two separated limestone platforms. Brass end marks, pale border lines, and terracotta parapet fragments identify the ends of one walkway. From a deliberately authored lens, both pairs of borders meet. A wide sloped stone span completes the connection and lets the player walk to the portal. The brief HUD prompt teaches Q/E or the mobile arrow buttons. Three free hints progressively point out the clue, explain the join, and prompt the player to turn.
+1. **Hidden Path.** The player spawns facing two separated limestone platforms. Brass end marks, pale border lines, and terracotta parapet fragments identify the ends of one walkway. From a deliberately authored lens, both pairs of borders meet. A wide sloped stone span completes the connection and lets the player walk to the portal. The brief HUD prompt introduces the draggable sphere. Three free hints progressively point out the clue, explain the join, and prompt the player to turn.
 2. **Two Views.** A broken aqueduct repeats the paired-lip clue once. The center court gives the player safe ground to change view. The second connection opens when both bronze sockets are visible through the gallery recess. Its side wings, roof and rear lintel occlude the sockets from the other viewpoints. The player walks under the gallery lintel to the portal. Both stone decks are required for a genuine clear.
 
 The camera pans toward the active avatar from the authored lens in each turned view. The lens stays fixed while walking in that view, which preserves the alignment and occlusion rays without requiring an activation pad or a stationary character. Both levels remain reversible. Deliberately leaving a valid view removes support immediately, and the standard fall recovery applies.
@@ -94,7 +106,7 @@ Start Play without fixture attributes for a fresh local profile. Clear Levels 1�
 
 ## v1.0.2 following camera and active Level
 
-One client render binding follows the active avatar horizontally and vertically, eases Q/E orbit changes, and rolls with gravity. It resets when the camera subject changes, after respawn, or after a server-confirmed teleport. In ordinary chambers the camera checks the avatar's sightline against solid room geometry. It eases upward over small obstructions and pulls in when needed. Reduce Motion applies the current target pose immediately.
+One client render binding follows the active avatar horizontally and vertically, eases viewpoint changes, and rolls with gravity. It resets when the camera subject changes, after respawn, or after a server-confirmed teleport. In ordinary chambers the camera checks the avatar's sightline against solid room geometry. It eases upward over small obstructions and pulls in when needed. Reduce Motion applies the current target pose immediately.
 
 Levels 9–12 follow by panning toward the avatar from the authored camera position. Level 4 uses that same constraint until the seam transfer, then resumes a translating follow. Panning preserves the rays that line up the landmarks or pass through the arch. The server checks its authored camera endpoints for the authorized viewpoint, and the existing crossing and goal checks remain in effect.
 
@@ -125,7 +137,7 @@ Studio checks covered the original seam transfer, reversible routes in Levels 9�
 
 ## Folded Ruins
 
-Use the [Phase 4C installer](INSTALL_LEVELS_PHASE4C.luau) on a backed-up local Phase 4B place after synchronizing Rojo. In Edit mode set `INSTALL_LEVEL` to 14, 15 and 16 and run it once per stage. It keeps the Phase 4B originals and copies the existing private bridge and middle terrace into the new Stage 16. Q/E changes viewpoint. R and F turn around the selected world axis. Open the mid-right Navigator for the two turn previews, or use the adjacent axis button to cycle available turns on multi-axis stages.
+Use the [Phase 4C installer](INSTALL_LEVELS_PHASE4C.luau) on a backed-up local Phase 4B place after synchronizing Rojo. In Edit mode set `INSTALL_LEVEL` to 14, 15 and 16 and run it once per stage. It keeps the Phase 4B originals and copies the existing private bridge and middle terrace into the new Stage 16. The current sphere gestures are documented in [Gravity Shift](GRAVITY_SHIFT.md).
 
 | Level | Axes | Route |
 | --- | --- | --- |

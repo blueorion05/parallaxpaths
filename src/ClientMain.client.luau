@@ -221,12 +221,6 @@ railLayout.HorizontalAlignment, railLayout.Parent = Enum.HorizontalAlignment.Rig
 
 local rotation = frame(hud, "Rotation", UDim2.fromOffset(44, 120), UDim2.new(1, -14, 0.5, 0), P.navy, 1)
 rotation.AnchorPoint = Vector2.new(1, 0.5)
-local viewCard = frame(rotation, "ViewBadge", UDim2.new(1, 0, 0, 28), UDim2.fromScale(0, 0.5), P.navy, 0.1)
-viewCard.AnchorPoint = Vector2.new(0, 0.5)
-rounded(viewCard, 10, P.mint)
-local viewLabel = label(viewCard, "ViewValue", "1/4", UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), 13, P.mint, true)
-viewLabel.TextXAlignment = Enum.TextXAlignment.Center
-
 local hintCard = frame(hintArea, "HintCard", UDim2.new(1, 0, 0, 0), UDim2.fromOffset(0, 0), P.navy, 0.09)
 hintCard.LayoutOrder, hintCard.AutomaticSize, hintCard.Visible = 6, Enum.AutomaticSize.Y, false
 rounded(hintCard, 10, P.mint)
@@ -243,30 +237,7 @@ seamPill.LayoutOrder, seamPill.Visible = 4, false
 local seamLabel = label(seamPill, "Info", "TURN TO ALIGN", UDim2.new(1, -14, 1, 0), UDim2.fromOffset(7, 0), 12, P.peach, true)
 seamLabel.TextXAlignment = Enum.TextXAlignment.Center
 
-local left = button(rotation, "RotateLeft", "Q", UDim2.new(1, 0, 0, 44), UDim2.fromOffset(0, 0))
-local right = button(rotation, "RotateRight", "E", UDim2.new(1, 0, 0, 44), UDim2.new(0, 0, 1, -44))
-for index, control in { left, right } do
-    local icon = Interface.icon(control, index == 1 and "Left" or "Right", P.mint, 23, UDim2.fromScale(0.5, 0.5))
-    icon.AnchorPoint, icon.Visible = Vector2.new(0.5, 0.5), false
-end
 local gravity = { driveStick = Vector2.zero }
-gravity.panel = frame(rotation, "GravityControls", UDim2.fromOffset(76, 112),
-    UDim2.new(0, -8, 0.5, -56), P.navy, 1)
-gravity.panel.AnchorPoint = Vector2.new(1, 0)
-gravity.panel.Visible = false
-gravity.forward = button(gravity.panel, "TiltForward", "", UDim2.new(1, 0, 0, 44), UDim2.fromOffset(0, 0))
-gravity.backward = button(gravity.panel, "TiltBack", "", UDim2.new(1, 0, 0, 44), UDim2.fromOffset(0, 68))
-for _, control in { gravity.forward, gravity.backward } do
-    local icon = Interface.icon(control, control.Name, P.mint, 17, UDim2.new(0, 6, 0.5, 0))
-    icon.AnchorPoint = Vector2.new(0, 0.5)
-    local caption = label(control, "KeyAndAngle", "", UDim2.new(1, -27, 1, 0),
-        UDim2.fromOffset(23, 0), 12, P.white, true)
-    caption.TextXAlignment = Enum.TextXAlignment.Center
-end
-gravity.label = label(gravity.panel, "DownAxis", "", UDim2.new(1, 0, 0, 24), UDim2.fromOffset(0, 44), 12, P.mint, true)
-gravity.label.TextXAlignment = Enum.TextXAlignment.Center
-gravity.navigator = require(ReplicatedStorage:WaitForChild("ParallaxGravityNavigator"))
-    .new(gravity.panel, frame, button, label, rounded)
 
 local controlBanner = frame(rail, "SyncBanner", UDim2.new(1, 0, 0, 48), UDim2.fromOffset(0, 0), P.navy, 0.06)
 controlBanner.LayoutOrder = 2
@@ -675,93 +646,8 @@ local function setControlsEnabled(enabled)
     end
 end
 
-function gravity.pickerOpen(open, gamepad)
-    local navigator = gravity.navigator
-    if open and (not navigator.toggle.Visible or not gravity.panel.Visible or scrim.Enabled
-        or GuiService.MenuIsOpen or UserInputService:GetFocusedTextBox() or (chatInput and chatInput.IsFocused)) then return end
-    navigator.panel.Visible = open
-    navigator.quick.Visible = not open and navigator.toggle.Visible and gravity.quickAxis ~= nil
-    if open then
-        gravity.refresh()
-        if gamepad or UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then
-            GuiService.SelectedObject = navigator.axes[gravity.axis]
-        end
-    elseif GuiService.SelectedObject and GuiService.SelectedObject:IsDescendantOf(navigator.panel) then
-        GuiService.SelectedObject = navigator.toggle.Visible and hud.Visible and navigator.toggle or nil
-    end
-end
-
-function gravity.selectAxis(axis)
-    local config = levelsById[currentStage].gravity
-    if config and config.navigator and gravity.panel.Visible and not scrim.Enabled and not GuiService.MenuIsOpen
-        and not UserInputService:GetFocusedTextBox() and not (chatInput and chatInput.IsFocused)
-        and GravityShift.axisAllowed(config, axis) then
-        if role == "Driver" then gravity.driveAxis = axis else gravity.ownAxis = axis end
-        gravity.refresh()
-    end
-end
-
-gravity.navigator.toggle.Activated:Connect(function()
-    gravity.pickerOpen(not gravity.navigator.panel.Visible)
-end)
-gravity.navigator.quick.Activated:Connect(function() gravity.selectAxis(gravity.quickAxis) end)
-for axis, control in gravity.navigator.axes do
-    control.Activated:Connect(function(input)
-        if input.KeyCode ~= Enum.KeyCode.ButtonA then gravity.selectAxis(axis) end
-    end)
-end
-
 function gravity.refresh()
-    local config = levelsById[currentStage].gravity
-    local orientation = gravity.orientationName
-    local degrees = config and GravityShift.degrees(config, orientation)
-    gravity.panel.Visible = gravity.orientation ~= nil and watchingId == nil
-    local navigator = gravity.navigator
-    local showNavigator = gravity.panel.Visible and config.navigator == true
-    navigator.toggle.Visible = showNavigator
-    if not showNavigator or scrim.Enabled or GuiService.MenuIsOpen then gravity.pickerOpen(false) end
-    if not gravity.panel.Visible or not config then return end
-    local panelHeight = showNavigator and 140 or 112
-    gravity.panel.Size = UDim2.fromOffset(76, panelHeight)
-    gravity.panel.Position = UDim2.new(0, -8, 0.5, -panelHeight / 2)
-    gravity.backward.Position = UDim2.fromOffset(0, panelHeight - 44)
-    gravity.label.Visible = not showNavigator
-    local canShift = gravity.canShift and role ~= "Owner" and not puzzleFinished
-    if showNavigator then
-        gravity.axis = if role == "Driver" then gravity.driveAxis else gravity.ownAxis
-        if not GravityShift.axisAllowed(config, gravity.axis) then gravity.axis = config.plane end
-        gravity.quickAxis = navigator:nextAxis(config, orientation, gravity.orientation, gravity.axis)
-        navigator.quick.Visible = gravity.quickAxis ~= nil and not navigator.panel.Visible
-        if gravity.quickAxis then navigator.quick.Text = "Axis\n" .. gravity.quickAxis end
-        canShift = canShift and gravity.ticket ~= nil
-        local reason
-        if role == "Owner" or puzzleFinished or not gravity.ticket then
-            reason = "Unavailable"
-        elseif not gravity.canShift then
-            reason = "Land first"
-        end
-        navigator:update(config, orientation, gravity.orientation, gravity.axis, reason)
-    end
-    local surface = degrees == 0 and "FLOOR" or degrees == 180 and "ROOF" or "WALL"
-    if not showNavigator then
-        gravity.label.Text = string.format("%s %d°", gravity.canShift and surface or "LAND", degrees)
-    end
-    for key, control in { [1] = gravity.forward, [-1] = gravity.backward } do
-        local nextFrame, destination = GravityShift.nextFrame(config, orientation, gravity.orientation,
-            showNavigator and gravity.axis or config.plane, key)
-        local ready = nextFrame ~= nil and canShift
-        control.Visible = nextFrame ~= nil or showNavigator
-        control.Interactable, control.Selectable = ready, ready
-        control.BackgroundTransparency = ready and 0 or 0.45
-        if config.axes then
-            local keyName = key == 1 and "R" or "F"
-            local outcome = nextFrame and GravityShift.turnLabel(gravity.orientation, nextFrame):gsub(" ", "\n", 1)
-            control.KeyAndAngle.Text = outcome and (keyName .. " " .. outcome) or (keyName .. "\nLocked")
-        elseif destination then
-            local target = GravityShift.degrees(config, destination)
-            control.KeyAndAngle.Text = string.format("%s %d°", key == 1 and "R" or "F", target)
-        end
-    end
+    if gravity.sphere then gravity.sphere:refresh() end
 end
 
 local function updateHint()
@@ -772,9 +658,6 @@ local function updateHint()
     hintButton.BackgroundTransparency = enabled and 0 or 0.55
     hintCard.Visible = enabled and showedHint
     local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
-    local showArrows = touch and level.opticalBridges ~= nil
-    left.Text, right.Text = showArrows and "" or "Q", showArrows and "" or "E"
-    left.Icon.Visible, right.Icon.Visible = showArrows, showArrows
     local tutorial = touch and level.touchTutorial or level.tutorial
     local freeHint = level.hintSteps and level.hintSteps[hintTier] or tutorial or level.hint
     hint.Text = paidHintText or (seamCrossed and "Across the seam! Reach the golden goal." or freeHint)
@@ -1314,40 +1197,32 @@ decline.Activated:Connect(function()
     updateControls()
 end)
 
-local function rotate(direction)
-    if scrim.Enabled or GuiService.MenuIsOpen or UserInputService:GetFocusedTextBox() then return end
-    if watchingId then
-        announce("Use Exit Watch before rotating.")
-        return
-    end
-    if role == "Owner" then
-        announce("Your friend is steering. Use Stop Drive to regain control.")
-        return
-    end
-    actionRemote:FireServer("Rotate", direction)
-end
-
-function gravity.shift(key)
-    if gravity.panel.Visible and not scrim.Enabled and not GuiService.MenuIsOpen
-        and not UserInputService:GetFocusedTextBox() and not (chatInput and chatInput.IsFocused) and role ~= "Owner" then
-        local control = key == 1 and gravity.forward or gravity.backward
-        if control.Visible and control.Interactable then
-            InputTrace.mark("shift.capture", key)
-            if InputTrace.enabled then
-                gravity.rollProbe = { pose = cameraRig.roll or CFrame.identity, expires = os.clock() + 0.65 }
-            end
-            local request = key
-            if gravity.navigator.toggle.Visible then
-                request = { axis = gravity.axis, quarter = key, frame = gravity.orientation, ticket = gravity.ticket }
-            end
-            actionRemote:FireServer("GravityShift", request)
-            InputTrace.mark("shift.send", key)
+gravity.sphere = require(ReplicatedStorage:WaitForChild("ParallaxGravityNavigator")).new(rotation, label, function()
+    local visible = not watchingId and role ~= "Owner"
+    local config = levelsById[currentStage].gravity
+    return {
+        view = currentView, frame = gravity.orientation, name = gravity.orientationName, config = config,
+        visible = visible, enabled = visible and focus ~= nil and not puzzleFinished and hud.Visible
+            and (not config or gravity.orientation ~= nil) and not scrim.Enabled and not GuiService.MenuIsOpen
+            and not UserInputService:GetFocusedTextBox() and not (chatInput and chatInput.IsFocused),
+        ready = gravity.canShift and gravity.ticket ~= nil, ticket = gravity.ticket,
+        context = table.concat({currentStage, currentView, tostring(role), tostring(partnerId),
+            tostring(gravity.ticket), tostring(gravity.orientation), tostring(cameraRig.resetRevision)}, "/"),
+    }
+end, function(result, state)
+    if result.axis then
+        InputTrace.mark("shift.capture", result.sign)
+        if InputTrace.enabled then
+            gravity.rollProbe = { pose = cameraRig.roll or CFrame.identity, expires = os.clock() + 0.65 }
         end
+        actionRemote:FireServer("GravityShift", {axis = result.axis, quarter = result.sign,
+            frame = state.frame, ticket = state.ticket})
+        InputTrace.mark("shift.send", result.sign)
+    else
+        actionRemote:FireServer("Rotate", result.sign)
     end
-end
+end)
 
-gravity.forward.Activated:Connect(function() gravity.shift(1) end)
-gravity.backward.Activated:Connect(function() gravity.shift(-1) end)
 function gravity.sampleMotion(kind)
     if not InputTrace.enabled then return end
     local target = role == "Driver" and partnerId and Players:GetPlayerByUserId(partnerId) or player
@@ -1387,15 +1262,13 @@ end)
 
 dialInteraction.driveButton.Activated:Connect(dialInteraction.request)
 gui.Destroying:Once(dialInteraction.clear)
-left.Activated:Connect(function() rotate(-1) end)
-right.Activated:Connect(function() rotate(1) end)
 local function dismissModal()
     if not scrim.Enabled then return end
     closeOtherModals(nil)
     ops:close()
 end
 GuiService.MenuOpened:Connect(function()
-    gravity.pickerOpen(false)
+    gravity.sphere:cancel()
     dismissModal()
     hud.Visible = false
     topGui.Enabled = false
@@ -1406,25 +1279,7 @@ GuiService.MenuClosed:Connect(function()
 end)
 UserInputService.InputBegan:Connect(function(input, processed)
     if UserInputService:GetFocusedTextBox() or (chatInput and chatInput.IsFocused) then return end
-    if gravity.navigator.panel.Visible and not processed
-        and (input.KeyCode == Enum.KeyCode.DPadLeft or input.KeyCode == Enum.KeyCode.DPadRight) then
-        local selected = GuiService.SelectedObject
-        if selected and selected:IsDescendantOf(gravity.navigator.panel) then
-            GuiService.SelectedObject = if input.KeyCode == Enum.KeyCode.DPadLeft
-                then selected.NextSelectionLeft else selected.NextSelectionRight
-        end
-        return
-    end
-    if gravity.navigator.panel.Visible and input.KeyCode == Enum.KeyCode.ButtonA then
-        for axis, control in gravity.navigator.axes do
-            if GuiService.SelectedObject == control and control.Interactable then
-                gravity.selectAxis(axis)
-                gravity.pickerOpen(false)
-                break
-            end
-        end
-        return
-    end
+    if gravity.sphere.pad then return end
     if input.KeyCode == Enum.KeyCode.Space
         or (input.KeyCode == Enum.KeyCode.ButtonA and not (processed and GuiService.SelectedObject)) then
         gravity.requestJump()
@@ -1436,25 +1291,11 @@ UserInputService.InputBegan:Connect(function(input, processed)
         dismissModal()
         return
     end
-    if gravity.navigator.panel.Visible and input.KeyCode == Enum.KeyCode.ButtonB then
-        gravity.pickerOpen(false)
-        return
-    end
     if processed or scrim.Enabled then return end
-    if input.KeyCode == Enum.KeyCode.Q then
-        rotate(-1)
-    elseif input.KeyCode == Enum.KeyCode.E then
-        rotate(1)
-    elseif input.KeyCode == Enum.KeyCode.P then
+    if input.KeyCode == Enum.KeyCode.P then
         controlRemote:FireServer("Ping")
     elseif input.KeyCode == Enum.KeyCode.ButtonY then
-        gravity.pickerOpen(not gravity.navigator.panel.Visible, true)
-    elseif input.KeyCode == Enum.KeyCode.X or input.KeyCode == Enum.KeyCode.Y or input.KeyCode == Enum.KeyCode.Z then
-        gravity.selectAxis(input.KeyCode.Name)
-    elseif gravity.orientation and (input.KeyCode == Enum.KeyCode.R or input.KeyCode == Enum.KeyCode.DPadUp) then
-        gravity.shift(1)
-    elseif gravity.orientation and (input.KeyCode == Enum.KeyCode.F or input.KeyCode == Enum.KeyCode.DPadDown) then
-        gravity.shift(-1)
+        gravity.sphere:focus()
     elseif role == "Driver" and (input.KeyCode == Enum.KeyCode.G or input.KeyCode == Enum.KeyCode.ButtonX) then
         dialInteraction.request()
     end
@@ -1494,13 +1335,11 @@ controlRemote.OnClientEvent:Connect(function(event, payload)
         incomingOwnerId = nil
         friendsShade.Visible = false
         role = payload.role
-        gravity.driveAxis = nil
         partnerId = payload.partnerId
         updateControls()
         announce("Drive active — Stop Drive to release.")
     elseif event == "Stopped" then
         role, partnerId = nil, nil
-        gravity.driveAxis = nil
         cameraRig.reset()
         syncExpiresAt = 0
         updateControls()
@@ -1574,8 +1413,7 @@ stateRemote.OnClientEvent:Connect(function(data)
     end
     gravity.orientation, gravity.orientationName, gravity.ticket = nextGravityFrame, data.gravity, data.gravityTicket
     if changed or data.entered then
-        gravity.ownAxis, gravity.driveAxis, gravity.quickAxis = nil, nil, nil
-        gravity.pickerOpen(false)
+        gravity.sphere:cancel()
     end
     gravity.canShift = data.gravityCanShift == true
     if changed or data.entered or data.cameraReset ~= cameraRig.resetRevision then
@@ -1622,7 +1460,6 @@ stateRemote.OnClientEvent:Connect(function(data)
     elseif dialChanged then
         announce(dialTurned and "Tower turned. Line up the sight window." or "Tower returned to its resting position.")
     end
-    viewLabel.Text = (currentView + 1) .. "/4"
     seamPill.Visible = level.mechanic == "Seam" and watchingId == nil
     updateHint()
     if data.entered then
@@ -1992,11 +1829,10 @@ local function updateSizes()
     levelsButton.Position, levelsButton.Size = UDim2.fromOffset(target, 0), UDim2.new(1, -target * 2, 1, 0)
     currency.Size = UDim2.fromOffset(currencyWidth, touch and 44 or 36)
     local short = safeRoot.AbsoluteSize.Y < 280
-    local povButtonSize = (touch or not short) and 44 or 36
-    rotation.Size = UDim2.fromOffset(44, povButtonSize * 2 + 28)
-    rotation.Position = UDim2.new(1, -14, short and 0.42 or 0.5, 0)
-    left.Size, right.Size = UDim2.new(1, 0, 0, povButtonSize), UDim2.new(1, 0, 0, povButtonSize)
-    right.Position = UDim2.new(0, 0, 1, -povButtonSize)
+    local diameter = short and 64 or (touch and 84 or 94)
+    rotation.Size = UDim2.fromOffset(diameter, diameter)
+    local sphereHeight = if short then 0.36 elseif touch then 0.39 else 0.46
+    rotation.Position = UDim2.new(1, -12, sphereHeight, 0)
 
     local contentTop = (canUseBar and 0 or height + barPadding) + (below and groupHeight + barPadding or 0) + barPadding
     local chatRight, chatBottom = chatClearance()
@@ -2042,8 +1878,7 @@ local function updateSizes()
     end
     hintArea.Size = UDim2.fromOffset(math.min(hintWidth, safeWidth - barPadding * 2), 0)
     hintArea.Position = UDim2.fromOffset(hintX, hintY)
-    rail.Position = UDim2.new(1, -66, 0, math.max(contentTop, currencyY + (touch and 44 or 36) + gap))
-    gravity.navigator:layout(safeWidth)
+    rail.Position = UDim2.new(1, -diameter - 24, 0, math.max(contentTop, currencyY + (touch and 44 or 36) + gap))
     placeToast()
 end
 topArea:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateSizes)
