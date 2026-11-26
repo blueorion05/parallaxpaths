@@ -2,9 +2,77 @@
 
 ## Status
 
-The overhaul is **not complete**. An isolated end-to-end prototype and two
-existing-geometry pilots are implemented and tested. The default game has not
-been migrated. Nothing was published or saved to Roblox.
+Levels 1–12 now use the continuous sphere in the actual game runtime and have
+all been cleared by real mouse-drag and keyboard gameplay in a local Studio copy.
+The full sixteen-level overhaul remains incomplete: Levels 13–16 retain their
+existing controllers. Nothing was published or saved to Roblox.
+
+## Integrated Levels 1–12 milestone
+
+- Mounted the existing continuous Orientation, Camera, Session, Optics,
+  OpticalCatalogue, Renderer and Skins in `default.project.json`. Added
+  `Runtime`, `Navigator` and `Visibility` adapters. Existing ServerMain entry,
+  progression, hints, operations, rewards, replay and automatic advancement remain
+  the authoritative runtime. The isolated pilot scripts are disabled in the saved copy.
+- Server reconstruction uses validated rotation history and trusted room/avatar
+  positions. Three route bits select private collision masks independently per
+  avatar. Every collidable deck requires supported crossing evidence. Suspension
+  cannot count as crossing, seam transfer or goal completion.
+- Levels 1–12 retain world gravity and their normal Humanoid controller.
+  Bounded server suspension uses constraints, never anchoring or teleporting.
+  Release restores the controller and keeps the continuous camera orientation.
+  The existing sphere pointer/touch/gamepad bindings now use continuous rotation
+  and the blue Renderer; the preset resolver is bypassed for these levels.
+  Legacy Rotate requests are rejected for integrated levels. Levels 13–16 keep
+  their original path; no geometry was rebuilt.
+- Seam transfer validates continuous camera ray alignment and depth. Tower
+  alignment evaluates the rotated authored landmarks only after the native dial
+  request and its movement interval. The reflection retains its paired-depth rule.
+- Client previews evaluate continuously and fade route parts, while only server
+  validity enables collision. Obstruction fading shares the single camera update.
+  Room landmark compilation retries when descendants are still replicating.
+- Fixed a crossing-evidence bug found on Level 6: supported downhill travel can
+  legitimately exceed five studs/second vertically. Evidence still requires a
+  living Humanoid reporting support, a collidable route hit, and current server
+  authorization; vertical speed alone no longer rejects the slope.
+
+Actual clears: Levels **1–12**. The first session cleared 1–4 with automatic
+advancement (including the real seam transfer). After Studio was closed, the
+documented memory-only fixture resumed at 5, then at 6 for the slope fix; those
+seeded prior flags are not counted as clear evidence. Real input cleared 5–12,
+including both Level 8 crossings, the Level 11 G dial and every Level 12 deck.
+Level 12 advanced to the unchanged Level 13 runtime. Initial Level 6 and 12
+movement attempts fell; corrected attempts cleared normally. No avatar placement
+or direct completion grants were used to obtain these clears.
+
+Checks passed: real horizontal/diagonal and circular sphere gestures; retained
+orientation after release (zero basis change during the measured release check);
+normal world gravity; automatic progression; existing SelectLevel action for
+replay; grounded suspension under W/Space without anchoring (0.322 studs of settling
+in the replay check); native menu cancellation released the hold. Existing
+EarlyOptics, ChapterOptics, Illusions, GravityRoutes, Progression, LiveOperations
+and InputTrace suites passed. Source syntax and default Rojo build passed.
+The catalogue scan found valid geometry for every applicable Level 1–12 route,
+including the turned Tower and reflection. The prior adversarial occlusion suites
+remain the optical correctness evidence; they were not reimplemented.
+
+Saved development place: `ParallaxContinuousRuntime.rbxl` (local, place ID zero),
+with trace/seed attributes removed. Backup: `Parallax-before-runtime-20261126.rbxl`.
+Pre-existing uncommitted work was preserved in `before-runtime-20261126.patch`.
+Modified integration files: `default.project.json`, `ServerMain.server.luau`,
+`ClientMain.client.luau`, `MovementGuard.luau`, continuous `Camera.luau` and
+`OpticalCatalogue.luau`; new continuous `Runtime.luau`, `Navigator.luau` and
+`Visibility.luau`. This report records the previously uncommitted integration
+and tested fixes together; unrelated prior edits remain outside this checkpoint.
+
+No remaining single-player puzzle incompatibility was found in Levels 1–12.
+Physical touch/gamepad devices, two-client privacy and Drive/Watch transitions
+have not been verified in this integration pass. Their paths are connected but
+must not be reported as tested. End-to-end marketplace/save/rejoin tests were
+not run; persistence keys and receipt/reward implementations are unchanged.
+
+The sections below preserve earlier prototype and optical milestone history;
+their statements about the default runtime being unmigrated describe those checkpoints.
 
 The optical blockers in Levels 2, 7 and 10 are now resolved in the isolated
 pilots. The full catalogue still needs integration and end-to-end verification.

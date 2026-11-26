@@ -7,10 +7,10 @@ function Camera.base(level)
     local arm=Vector3.new(math.cos(angle)*level.radius,level.height,math.sin(angle)*level.radius)
     return CFrame.lookAt(arm,Vector3.zero)
 end
-function Camera.pose(level,focus,position,frame)
+function Camera.pose(level,focus,position,frame,followAfterTransfer)
     local base=Camera.base(level)
     local config=level.camera or {}
-    if config.lockOrigin then
+    if config.lockOrigin and not followAfterTransfer then
         local pose=CFrame.new(focus)*frame*base
         -- Keep the optical ray origin on its authored orbit while tracking the
         -- avatar. Construct the aim in the camera basis, retaining its roll.

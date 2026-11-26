@@ -80,6 +80,12 @@ function Guard.check(data, stage, root, group)
     if support then
         motion.groundY, motion.airSince = position.Y, nil
         if stage.bridgeParts[support] then
+            if data.continuous then
+                local humanoid=root.Parent:FindFirstChildOfClass("Humanoid")
+                local index=support:GetAttribute("ContinuousRoute")
+                if data.continuous.hold or not humanoid or humanoid.FloorMaterial==Enum.Material.Air
+                    or not data.continuous.active[index] then return true end
+            end
             data.crossedBridges = data.crossedBridges or {}
             data.crossedBridges[support] = true
         elseif stage.puzzle and support.Parent == stage.puzzle.route and data.routeActive then
@@ -94,7 +100,8 @@ function Guard.check(data, stage, root, group)
 end
 
 function Guard.crossed(data, stage)
-    if stage.puzzle then return data.routeActive == true and data.routeCrossed == true end
+    if stage.puzzle and not stage.continuousRoutes then return data.routeActive == true and data.routeCrossed == true end
+    if stage.puzzle and data.routeActive~=true then return false end
     for part in stage.bridgeParts do
         if not data.crossedBridges or not data.crossedBridges[part] then return false end
     end

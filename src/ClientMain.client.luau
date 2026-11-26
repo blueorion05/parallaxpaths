@@ -9,6 +9,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local registry = require(ReplicatedStorage:WaitForChild("ParallaxLevelRegistry"))
 local CameraProfile = require(ReplicatedStorage:WaitForChild("ParallaxCameraProfile"))
 local GravityShift = require(ReplicatedStorage:WaitForChild("ParallaxGravityShift"))
+local ContinuousCamera=require(ReplicatedStorage.Continuous.Camera)
+local ContinuousCatalogue=require(ReplicatedStorage.Continuous.OpticalCatalogue)
+local ContinuousVisibility=require(ReplicatedStorage.Continuous.Visibility).new()
 local InputTrace = require(ReplicatedStorage:WaitForChild("ParallaxInputTrace"))
 local Presentation = require(ReplicatedStorage:WaitForChild("ParallaxPresentation"))
 local OperationsUI = require(ReplicatedStorage:WaitForChild("ParallaxOperationsUI"))
@@ -541,12 +544,15 @@ local function updateRoomAppearance(room, reveal)
     local active = id == currentStage
     local level = levelsById[id]
     local config = level and level.puzzle
+    if id and id<=12 and not active then
+        for _,p in room:GetDescendants() do if p:IsA("BasePart") and p:GetAttribute("ContinuousRoute") then p.LocalTransparencyModifier=1 end end
+    end
     if config then
         for _, groupName in { config.route, "PerspectiveRouteTrim" } do
             local geometry = room:FindFirstChild(groupName)
             if geometry then
                 for _, part in geometry:GetChildren() do
-                    if part:IsA("BasePart") then
+                    if part:IsA("BasePart") and not part:GetAttribute("ContinuousRoute") then
                         presentation:bridge(part, active and routeActive)
                         part.Transparency = 0
                     end
@@ -639,6 +645,8 @@ local function getControls()
     return controls
 end
 local function setControlsEnabled(enabled)
+    gravity.controlsAllowed = enabled
+    enabled = enabled and not gravity.dragging
     suppressMovement = not enabled
     local c = getControls()
     if c then
@@ -647,7 +655,8 @@ local function setControlsEnabled(enabled)
 end
 
 function gravity.refresh()
-    if gravity.sphere then gravity.sphere:refresh() end
+    if gravity.legacySphere then gravity.legacySphere:refresh() end
+    if gravity.continuousSphere then gravity.continuousSphere:refresh() end
 end
 
 local function updateHint()
@@ -805,7 +814,7 @@ local function updateControls()
     gravity.refresh()
     dialInteraction.update()
     controlBanner.Visible = role ~= nil or watchingId ~= nil
-    touchDrive.Visible = role == "Driver" and UserInputService.TouchEnabled
+    touchDrive.Visible = (role == "Driver" or (currentStage<=12 and not getControls())) and UserInputService.TouchEnabled
     seamPill.Visible = levelsById[currentStage].mechanic == "Seam" and watchingId == nil
     stopButton.Text = watchingId and "Exit Watch" or "Stop Drive"
     rosterStop.Visible, rosterStop.Text = controlBanner.Visible, stopButton.Text
@@ -1197,19 +1206,24 @@ decline.Activated:Connect(function()
     updateControls()
 end)
 
-gravity.sphere = require(ReplicatedStorage:WaitForChild("ParallaxGravityNavigator")).new(rotation, label, function()
-    local visible = not watchingId and role ~= "Owner"
+local LegacySphere=require(ReplicatedStorage:WaitForChild("ParallaxGravityNavigator"))
+local function sphereState(continuous)
+    local visible = (currentStage<=12)==continuous and not watchingId and role ~= "Owner"
     local config = levelsById[currentStage].gravity
+    local subject = role == "Driver" and partnerId and Players:GetPlayerByUserId(partnerId) or player
+    local humanoid = subject and subject.Character and subject.Character:FindFirstChildOfClass("Humanoid")
     return {
-        view = currentView, frame = gravity.orientation, name = gravity.orientationName, config = config,
-        visible = visible, enabled = visible and focus ~= nil and not puzzleFinished and hud.Visible
-            and (not config or gravity.orientation ~= nil) and not scrim.Enabled and not GuiService.MenuIsOpen
+        view = currentView, frame = gravity.orientation, name = gravity.orientationName, config = config,profile=levelsById[currentStage],
+        visible = visible, enabled = visible and humanoid ~= nil and humanoid.Health > 0
+            and focus ~= nil and not puzzleFinished and hud.Visible
+            and (not continuous or gravity.continuous~=nil) and (not config or gravity.orientation ~= nil) and not scrim.Enabled and not GuiService.MenuIsOpen
             and not UserInputService:GetFocusedTextBox() and not (chatInput and chatInput.IsFocused),
         ready = gravity.canShift and gravity.ticket ~= nil, ticket = gravity.ticket,
-        context = table.concat({currentStage, currentView, tostring(role), tostring(partnerId),
+        context = table.concat({currentStage, continuous and tostring(gravity.continuous and gravity.continuous.epoch) or currentView, tostring(role), tostring(partnerId),
             tostring(gravity.ticket), tostring(gravity.orientation), tostring(cameraRig.resetRevision)}, "/"),
     }
-end, function(result, state)
+end
+local function legacySphereSend(result,state)
     if result.axis then
         InputTrace.mark("shift.capture", result.sign)
         if InputTrace.enabled then
@@ -1219,9 +1233,31 @@ end, function(result, state)
             frame = state.frame, ticket = state.ticket})
         InputTrace.mark("shift.send", result.sign)
     else
-        actionRemote:FireServer("Rotate", result.sign)
+        actionRemote:FireServer("Rotate", {view = result.view, from = state.view, stage = currentStage,
+            revision = cameraRig.resetRevision})
     end
+end
+local function suspendSphere(dragging)
+    gravity.dragging = dragging
+    setControlsEnabled(gravity.controlsAllowed)
+    if dragging then
+        actionRemote:FireServer("StopMotion")
+        gravity.sentMove, gravity.desiredMove, gravity.moveProbe = nil, nil, nil
+    end
+end
+gravity.legacySphere=LegacySphere.new(rotation,label,function() return sphereState(false) end,legacySphereSend,suspendSphere)
+gravity.continuousSphere=require(ReplicatedStorage.Continuous.Navigator).new(rotation,label,
+    function() return sphereState(true) end,function(message) actionRemote:FireServer("Sphere",message) end,suspendSphere,LegacySphere)
+gravity.sphere=gravity.continuousSphere
+gravity.refresh()
+remoteFolder:WaitForChild("SphereState").OnClientEvent:Connect(function(snapshot)
+    if type(snapshot)~="table" or snapshot.stage~=currentStage then return end
+    gravity.continuous=snapshot
+    gravity.continuousSphere:sync(snapshot)
+    if snapshot.seamError~=nil then seamLinked=snapshot.seamError<=0.8 end
 end)
+
+player.CharacterRemoving:Connect(function() gravity.sphere:reset() end)
 
 function gravity.sampleMotion(kind)
     if not InputTrace.enabled then return end
@@ -1233,8 +1269,13 @@ function gravity.sampleMotion(kind)
 end
 
 function gravity.requestJump()
-    if scrim.Enabled or GuiService.MenuIsOpen or UserInputService:GetFocusedTextBox()
+    if gravity.dragging or scrim.Enabled or GuiService.MenuIsOpen or UserInputService:GetFocusedTextBox()
         or (chatInput and chatInput.IsFocused) or (role ~= "Driver" and puzzleFinished) then return end
+    if currentStage<=12 and not role and not watchingId and not suppressMovement then
+        local humanoid=player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+        if humanoid then humanoid.Jump=true end
+        return
+    end
     if role ~= "Driver" and (role or not gravity.orientation or suppressMovement) then return end
     InputTrace.mark("jump.capture")
     gravity.sampleMotion("jumpProbe")
@@ -1405,6 +1446,10 @@ stateRemote.OnClientEvent:Connect(function(data)
         furthestLevel, allCompleted, saveAvailable = progress.furthest, progress.allCompleted, progress.saveAvailable
     end
     currentStage, currentView, focus = data.stage, data.view, data.focus
+    if changed then gravity.sphere:reset();ContinuousVisibility:clear() end
+    gravity.sphere=currentStage<=12 and gravity.continuousSphere or gravity.legacySphere
+    gravity.continuous=data.continuous
+    if data.continuous then gravity.continuousSphere:sync(data.continuous) end
     local nextGravityFrame = GravityShift.frame(data.gravityFrame) and data.gravityFrame or GravityShift.id(data.gravity)
     if gravity.orientation and nextGravityFrame and gravity.orientation ~= nextGravityFrame and not changed then
         InputTrace.mark("shift.state", data.gravity or nextGravityFrame)
@@ -1413,7 +1458,7 @@ stateRemote.OnClientEvent:Connect(function(data)
     end
     gravity.orientation, gravity.orientationName, gravity.ticket = nextGravityFrame, data.gravity, data.gravityTicket
     if changed or data.entered then
-        gravity.sphere:cancel()
+        gravity.sphere:reset()
     end
     gravity.canShift = data.gravityCanShift == true
     if changed or data.entered or data.cameraReset ~= cameraRig.resetRevision then
@@ -1569,6 +1614,64 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
     local character = subject and subject.Character
     local root = character and character:FindFirstChild("HumanoidRootPart")
     local position = root and root.Position
+    if currentStage<=12 then
+        if not root or not gravity.continuous then ContinuousVisibility:clear();return end
+        local snapshot=gravity.continuous
+        local frame
+        if watchingId then
+            frame=root:GetAttribute("ParallaxContinuousFrame") or CFrame.identity
+        else frame=gravity.continuousSphere:tick(dt) end
+        local room=roomsFolder:FindFirstChild("SharedStage"..currentStage)
+        if not room then return end
+        local pose,aim=ContinuousCamera.pose(level,focus,position,frame,seamCrossed)
+        if not (level.camera and level.camera.lockOrigin and not seamCrossed) then
+            local query=cameraRig.obstacles
+            query.FilterDescendantsInstances={room}
+            query.CollisionGroup=root.CollisionGroup
+            local arm=pose.Position-position
+            local hit=workspace:Spherecast(position,0.65,arm,query)
+            if hit then pose=CFrame.new(position+arm.Unit*math.max(1,hit.Distance-0.3))*pose.Rotation end
+        end
+        cameraRig.camera,cameraRig.root,cameraRig.aim=camera,root,aim
+        camera.CFrame,camera.Focus=pose,CFrame.new(aim)
+        camera.FieldOfView=level.fov
+        if not role and not watchingId and not getControls() and not suppressMovement then
+            local function down(key,code) return touchKeys[key] or UserInputService:IsKeyDown(code) end
+            local move=Vector2.new((down("D",Enum.KeyCode.D) and 1 or 0)-(down("A",Enum.KeyCode.A) and 1 or 0),
+                (down("W",Enum.KeyCode.W) and 1 or 0)-(down("S",Enum.KeyCode.S) and 1 or 0))
+            if move.Magnitude==0 and gravity.driveStick.Magnitude>=0.15 then move=gravity.driveStick end
+            local humanoid=character:FindFirstChildOfClass("Humanoid")
+            if humanoid then humanoid:Move(ContinuousCamera.direction(frame,level,move,Vector3.yAxis),false) end
+        end
+        ContinuousVisibility:update(camera,root,room,dt)
+        if cameraRig.continuousRoom~=room then
+            local ready,routes=pcall(ContinuousCatalogue.compile,room,level)
+            if not ready then return end -- room descendants may still be replicating
+            cameraRig.continuousRoutes=routes
+            cameraRig.continuousRoom=room
+        end
+        local previews={}
+        for index,puzzle in cameraRig.continuousRoutes do
+            local score=ContinuousCatalogue.evaluate(puzzle,level,pose,dialTurned,false,false)
+            previews[index]=math.clamp(1-score/4,0,1)
+        end
+        for _,p in room:GetDescendants() do
+            local index=p:IsA("BasePart") and p:GetAttribute("ContinuousRoute")
+            if index then
+                local active=not watchingId and snapshot.active[index]==true
+                local target=active and 0 or 1-0.55*(previews[index] or 0)
+                if level.puzzle and not routeActive then target=math.max(target,0.55) end
+                p.LocalTransparencyModifier+=(target-p.LocalTransparencyModifier)*(1-math.exp(-dt*18))
+            end
+        end
+        if level.mechanic=="Seam" then
+            seamLabel.Text=seamCrossed and "SEAM CROSSED • FIND THE GOAL"
+                or (seamLinked and "ALIGNED! STEP ON THE CYAN TILE" or "ROTATE TO ALIGN THE TRACKS")
+            seamLabel.TextColor3=seamLinked and P.mint or P.peach
+        end
+        return
+    end
+    ContinuousVisibility:clear()
     local config = profile.camera or {}
     local lockOrigin = config.lockOrigin and not seamCrossed
     if cameraRig.camera ~= camera or cameraRig.root ~= root or cameraRig.profile ~= profile
@@ -1577,6 +1680,10 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
     end
     cameraRig.camera, cameraRig.root, cameraRig.profile, cameraRig.position = camera, root, profile, position
     local snap = presentation.reduceMotion or cameraRig.aim == nil
+    if gravity.sphere.start then
+        local humanoid = root and character:FindFirstChildOfClass("Humanoid")
+        if not humanoid or humanoid.Health <= 0 then gravity.sphere:reset() end
+    end
     local function alpha(speed)
         return snap and 1 or 1 - math.exp(-dt * speed)
     end
@@ -1613,7 +1720,18 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
     end
     local pose = CameraProfile.followPose(profile, focus, aim, cameraRig.angle, cameraRig.roll, lockOrigin)
     local room = roomsFolder:FindFirstChild("SharedStage" .. currentStage)
-    camera.CFrame = lockOrigin and pose or cameraRig.avoidObstacles(pose, aim, room, root, config, dt, snap)
+    local base = lockOrigin and pose or cameraRig.avoidObstacles(pose, aim, room, root, config, dt, snap)
+    if not watchingId and role ~= "Owner" then
+        local function endpoint(candidateView, candidateFrame)
+            local frame = GravityShift.frame(candidateFrame) or CFrame.identity
+            local targetAim = CameraProfile.followTarget(profile, focus, position, frame, lockOrigin)
+            return CameraProfile.followPose(profile, focus, targetAim, CameraProfile.angle(profile, candidateView),
+                frame, lockOrigin)
+        end
+        camera.CFrame = gravity.sphere:cameraPose(base, aim, targetRoll.UpVector, endpoint, dt)
+    else
+        camera.CFrame = base
+    end
     camera.Focus = CFrame.new(aim)
     local aspect = camera.ViewportSize.X / math.max(1, camera.ViewportSize.Y)
     camera.FieldOfView = CameraProfile.fov(profile, aspect)
@@ -1671,7 +1789,7 @@ RunService.Heartbeat:Connect(function()
     end
     if not mode then return end
     local x, forward = 0, 0
-    local active = (mode == "Drive" or not puzzleFinished) and not scrim.Enabled and not GuiService.MenuIsOpen
+    local active = not gravity.dragging and (mode == "Drive" or not puzzleFinished) and not scrim.Enabled and not GuiService.MenuIsOpen
         and not UserInputService:GetFocusedTextBox() and not (chatInput and chatInput.IsFocused)
     if active and mode == "Drive" then
         local function down(key, code)

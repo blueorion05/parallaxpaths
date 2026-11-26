@@ -1,6 +1,7 @@
 -- Only the opt-in optical pilots use this catalogue. All dimensions are derived
 -- from existing architecture; no camera angles or view indices are solutions.
 local Catalogue={}
+local Optics=require(script.Parent.Optics)
 local function part(room,name)
     local p=room:FindFirstChild(name,true)
     assert(p and p:IsA("BasePart") and p.Anchored,"Missing optical landmark "..name)
@@ -13,7 +14,7 @@ end
 function Catalogue.compile(room,level)
     local routes={}
     for _,config in level.opticalBridges or (level.puzzle and {level.puzzle}) or {} do
-        local puzzle={route=room[config.route],tolerance=config.tolerance,parts={},name=config.route}
+        local puzzle={route=room[config.route],tolerance=config.tolerance,parts={},name=config.route,config=config}
         if config.pairs then
             puzzle.pairs={}
             for _,names in config.pairs do table.insert(puzzle.pairs,{part(room,names[1]),part(room,names[2])}) end
@@ -74,5 +75,23 @@ function Catalogue.compile(room,level)
         table.insert(routes,puzzle)
     end
     return routes
+end
+function Catalogue.evaluate(puzzle,level,camera,dialTurned,dialMoving,active)
+    local config=puzzle.config
+    if config and config.dial then
+        if not dialTurned or dialMoving then return math.huge,false end
+        local rotor=puzzle.route.Parent[config.rotor]
+        local pivot=puzzle.route.Parent:GetAttribute("ContinuousRotorBase") or rotor:GetPivot()
+        local pose=pivot*CFrame.fromAxisAngle(Vector3.yAxis,math.rad(config.turn))
+        local transformed=table.clone(puzzle)
+        transformed.pairs={}
+        local function point(marker)
+            return {Position=if marker:IsDescendantOf(rotor) then pose:PointToWorldSpace(marker:GetAttribute("ContinuousRotorPoint")
+                or pivot:PointToObjectSpace(marker.Position)) else marker.Position}
+        end
+        for _,pair in puzzle.pairs do table.insert(transformed.pairs,{point(pair[1]),point(pair[2])}) end
+        return Optics.evaluate(transformed,camera,level.fov,active)
+    end
+    return Optics.evaluate(puzzle,camera,level.fov,active)
 end
 return Catalogue

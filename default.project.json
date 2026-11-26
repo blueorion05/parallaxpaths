@@ -48,6 +48,12 @@
       },
       "ParallaxCoilTools": {
         "$path": "src/CoilTools.luau"
+      },
+      "Continuous": {
+        "$className": "Folder",
+        "$ignoreUnknownInstances": true,
+        "Runtime": { "$path": "src/continuous/Runtime.luau" },
+        "Session": { "$path": "src/continuous/Session.luau" }
       }
     },
     "StarterPlayer": {
@@ -96,6 +102,18 @@
       },
       "ParallaxOperationsUI": {
         "$path": "src/OperationsUI.luau"
+      },
+      "Continuous": {
+        "$className": "Folder",
+        "$ignoreUnknownInstances": true,
+        "Orientation": { "$path": "src/continuous/Orientation.luau" },
+        "Camera": { "$path": "src/continuous/Camera.luau" },
+        "Optics": { "$path": "src/continuous/Optics.luau" },
+        "OpticalCatalogue": { "$path": "src/continuous/OpticalCatalogue.luau" },
+        "Renderer": { "$path": "src/continuous/Renderer.luau" },
+        "Skins": { "$path": "src/continuous/Skins.luau" },
+        "Navigator": { "$path": "src/continuous/Navigator.luau" },
+        "Visibility": { "$path": "src/continuous/Visibility.luau" }
       }
     }
   }
