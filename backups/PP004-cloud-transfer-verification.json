@@ -1,0 +1,394 @@
+{
+  "prompt": "PP-MECH-004R-CLOUD",
+  "date": "2026-11-26",
+  "baseGitCheckpoint": "2fae863",
+  "mechanicsCheckpoint": "8f2579b",
+  "destination": {
+    "placeId": 127176765363804,
+    "universeId": 10772215833,
+    "preTransferHistoryLatest": 135,
+    "preTransferLoadedPlaceVersion": 132,
+    "savedDevelopmentVersion": 136,
+    "reopenedPlaceVersion": 136,
+    "unexpectedCloudChanges": false,
+    "published": false,
+    "saveResponse": {
+      "location": "TeamCreate",
+      "status": "Saved",
+      "version": 136
+    }
+  },
+  "candidate": {
+    "file": "PP004-migration-candidate.rbxl",
+    "sha256": "CD5C1FF309A1EAA551C8B948344DFFBE82D9F9A03C93B4DF8E2E01172CA079B9",
+    "bytes": 185192
+  },
+  "backup": {
+    "file": "backups/PP004-main-before-cloud-transfer.rbxl",
+    "sha256": "904A22279D0617005FFE3C63C5C3E49CEE6134798B70020E8B722822DD471624",
+    "bytes": 207385,
+    "reopenedBeforeTransfer": true,
+    "reopenedAfterReferenceWindowsClosed": true,
+    "originalScriptFingerprintMatches": 34,
+    "templatesInspected": 16,
+    "archivedStagesInspected": 16,
+    "horizonDescendants": 60,
+    "initialExportSha256": "601A6A4CE443191529B17D18EFEAA5C22B3A8AC1335FB1D3CA5D3CCB8311DFDF",
+    "initialExportBytes": 205652,
+    "note": "Local serialization changed after reference windows closed; current file was reopened again and all 32 stage models plus the original script fingerprints rechecked. The earlier integrated backup remains unchanged."
+  },
+  "preTransferScriptFingerprints": {
+    "ReplicatedStorage.Continuous.Renderer": {
+      "bytes": 2078,
+      "hash": "3533455437"
+    },
+    "ReplicatedStorage.ParallaxLevelRegistry": {
+      "bytes": 14212,
+      "hash": "2675271438"
+    },
+    "ServerScriptService.ParallaxGravityController": {
+      "bytes": 6700,
+      "hash": "363592029"
+    },
+    "ServerScriptService.ParallaxProgression": {
+      "bytes": 3351,
+      "hash": "3980275123"
+    },
+    "StarterPlayer.StarterPlayerScripts.ParallaxClient": {
+      "bytes": 95299,
+      "hash": "3506142877"
+    },
+    "ReplicatedStorage.ParallaxGravityNavigator": {
+      "bytes": 10100,
+      "hash": "854444953"
+    },
+    "ServerScriptService.ParallaxMovementGuard": {
+      "bytes": 4785,
+      "hash": "736904235"
+    },
+    "ServerScriptService.ParallaxPuzzleHints": {
+      "bytes": 2734,
+      "hash": "1732675326"
+    },
+    "ServerScriptService.ParallaxReceiptJournal": {
+      "bytes": 3673,
+      "hash": "3967458075"
+    },
+    "ReplicatedStorage.ParallaxPresentation": {
+      "bytes": 9228,
+      "hash": "2421114774"
+    },
+    "ServerScriptService.ParallaxRewardRules": {
+      "bytes": 5010,
+      "hash": "157656255"
+    },
+    "ServerScriptService.ParallaxPuzzleRules": {
+      "bytes": 7457,
+      "hash": "2361233479"
+    },
+    "ReplicatedStorage.Continuous.Camera": {
+      "bytes": 1881,
+      "hash": "1128914296"
+    },
+    "ReplicatedStorage.ParallaxOperationsUI": {
+      "bytes": 17107,
+      "hash": "1235666004"
+    },
+    "ServerScriptService.ParallaxGravityAnimation": {
+      "bytes": 1990,
+      "hash": "562618583"
+    },
+    "ReplicatedStorage.ParallaxCameraProfile": {
+      "bytes": 2317,
+      "hash": "182199803"
+    },
+    "ServerScriptService.ParallaxLiveOperations": {
+      "bytes": 27929,
+      "hash": "3616426553"
+    },
+    "ServerScriptService.Continuous.Runtime": {
+      "bytes": 9571,
+      "hash": "635566442"
+    },
+    "ServerScriptService.Continuous.Session": {
+      "bytes": 1211,
+      "hash": "641479805"
+    },
+    "ServerScriptService.ParallaxProductRegistry": {
+      "bytes": 796,
+      "hash": "4089406516"
+    },
+    "ReplicatedStorage.ParallaxInterface": {
+      "bytes": 4599,
+      "hash": "1043620227"
+    },
+    "ReplicatedStorage.ParallaxGravityOrientation": {
+      "bytes": 3077,
+      "hash": "901530241"
+    },
+    "ReplicatedStorage.Continuous.Skins": {
+      "bytes": 535,
+      "hash": "2387265868"
+    },
+    "ReplicatedStorage.ParallaxInputTrace": {
+      "bytes": 4488,
+      "hash": "2915664787"
+    },
+    "ReplicatedStorage.Continuous.Navigator": {
+      "bytes": 4011,
+      "hash": "1394023758"
+    },
+    "ReplicatedStorage.Continuous.Visibility": {
+      "bytes": 1478,
+      "hash": "2724167638"
+    },
+    "StarterPlayer.StarterPlayerScripts.ParallaxGravityAnimationClient": {
+      "bytes": 4428,
+      "hash": "3871468862"
+    },
+    "ReplicatedStorage.Continuous.Orientation": {
+      "bytes": 1919,
+      "hash": "1585893538"
+    },
+    "ReplicatedStorage.ParallaxSphereGesture": {
+      "bytes": 2719,
+      "hash": "212177912"
+    },
+    "ServerScriptService.ParallaxCoilTools": {
+      "bytes": 2492,
+      "hash": "1805103485"
+    },
+    "ReplicatedStorage.Continuous.Optics": {
+      "bytes": 4682,
+      "hash": "971384920"
+    },
+    "ReplicatedStorage.Continuous.OpticalCatalogue": {
+      "bytes": 5696,
+      "hash": "2314350400"
+    },
+    "ServerScriptService.ParallaxServer": {
+      "bytes": 69409,
+      "hash": "3727683466"
+    },
+    "ReplicatedStorage.ParallaxGravityShift": {
+      "bytes": 3460,
+      "hash": "253437407"
+    }
+  },
+  "preTransferGeometryManifest": {
+    "horizon": {
+      "signature": "2026572355",
+      "descendants": 60
+    },
+    "ParallaxStages": {
+      "Stage2": {
+        "signature": "3806945168",
+        "descendants": 99
+      },
+      "Stage16": {
+        "signature": "2314571031",
+        "descendants": 78
+      },
+      "Stage11": {
+        "signature": "1678810418",
+        "descendants": 104
+      },
+      "Stage10": {
+        "signature": "3220115758",
+        "descendants": 121
+      },
+      "Stage13": {
+        "signature": "626509990",
+        "descendants": 102
+      },
+      "Stage15": {
+        "signature": "2705529829",
+        "descendants": 77
+      },
+      "Stage4": {
+        "signature": "2806772027",
+        "descendants": 27
+      },
+      "Stage14": {
+        "signature": "1114344187",
+        "descendants": 78
+      },
+      "Stage1": {
+        "signature": "2259243762",
+        "descendants": 68
+      },
+      "Stage7": {
+        "signature": "1681595506",
+        "descendants": 56
+      },
+      "Stage9": {
+        "signature": "2978968404",
+        "descendants": 102
+      },
+      "Stage12": {
+        "signature": "2411704414",
+        "descendants": 130
+      },
+      "Stage6": {
+        "signature": "1801414747",
+        "descendants": 80
+      },
+      "Stage8": {
+        "signature": "3620250586",
+        "descendants": 125
+      },
+      "Stage5": {
+        "signature": "1281434626",
+        "descendants": 115
+      },
+      "Stage3": {
+        "signature": "419760169",
+        "descendants": 20
+      }
+    },
+    "ParallaxStages_PrePhase5": {
+      "Stage2": {
+        "signature": "1635477310",
+        "descendants": 34
+      },
+      "Stage16": {
+        "signature": "3050587341",
+        "descendants": 112
+      },
+      "Stage11": {
+        "signature": "2712849353",
+        "descendants": 104
+      },
+      "Stage10": {
+        "signature": "2099507379",
+        "descendants": 121
+      },
+      "Stage13": {
+        "signature": "2557243152",
+        "descendants": 102
+      },
+      "Stage15": {
+        "signature": "633972368",
+        "descendants": 84
+      },
+      "Stage4": {
+        "signature": "4180904827",
+        "descendants": 27
+      },
+      "Stage14": {
+        "signature": "3589654837",
+        "descendants": 115
+      },
+      "Stage1": {
+        "signature": "2815885237",
+        "descendants": 26
+      },
+      "Stage7": {
+        "signature": "1532460758",
+        "descendants": 72
+      },
+      "Stage9": {
+        "signature": "2685777493",
+        "descendants": 102
+      },
+      "Stage12": {
+        "signature": "493756783",
+        "descendants": 130
+      },
+      "Stage6": {
+        "signature": "3028051184",
+        "descendants": 31
+      },
+      "Stage8": {
+        "signature": "2049638195",
+        "descendants": 72
+      },
+      "Stage5": {
+        "signature": "1784252131",
+        "descendants": 47
+      },
+      "Stage3": {
+        "signature": "1743147550",
+        "descendants": 20
+      }
+    }
+  },
+  "integration": {
+    "productionSources": 38,
+    "passiveTestModules": 6,
+    "sourceMatchesAfterReopen": 44,
+    "lineEndingsNormalized": true,
+    "removed": [
+      "ServerStorage.ParallaxStages.Stage1–Stage16",
+      "ServerStorage.ParallaxStages_PrePhase5.Stage1–Stage16",
+      "ServerStorage.ParallaxStages",
+      "ServerStorage.ParallaxStages_PrePhase5"
+    ],
+    "registeredLevels": 0,
+    "worldGravity": 196.1999969482422,
+    "activeScripts": [
+      "ServerScriptService.ParallaxServer",
+      "StarterPlayer.StarterPlayerScripts.ParallaxClient",
+      "StarterPlayer.StarterPlayerScripts.ParallaxGravityAnimationClient"
+    ],
+    "finalEditRooms": 0,
+    "finalEditTransientObjects": 0,
+    "finalEditFixtureAttributes": 0,
+    "horizonDescendants": 60
+  },
+  "tests": {
+    "context": "Actual main cloud-backed place reopened from Studio Home after save, development version 136",
+    "regressions": [
+      "Continuous",
+      "ContinuousOptics",
+      "Progression",
+      "CleanSlate"
+    ],
+    "physicalChecks": 18,
+    "runtimePhysicalChecks": 12,
+    "fixtureGuardNote": "Temporary Play-only ModuleScript copies replaced game.PlaceId==0 with true after separately asserting exact main IDs and RunService:IsStudio(). Saved tests unchanged.",
+    "realMouse": {
+      "centerDrag": true,
+      "rimDrag": true,
+      "stationaryHoldDisplacementStuds": 0,
+      "settledScreenUpY": 1.000000715,
+      "releaseBlendFrames": 16,
+      "rimStartNormalizedRadius": 0.83409345,
+      "rimReleaseAngleRadians": 0.23584306
+    },
+    "realAvatarRemotes": [
+      "floor gravity and landing",
+      "east-wall gravity and landing",
+      "ceiling gravity and landing",
+      "cancellation retaining released gravity",
+      "floor recovery landing"
+    ],
+    "keyboardWalkStuds": 14.086359977722168,
+    "keyboardJumpRiseStuds": 5.649818658828735,
+    "keyboardLanding": true,
+    "deathRespawn": true,
+    "respawnPhysicalBodies": 1,
+    "emptySelector": true,
+    "continueVisible": false,
+    "rojoBuild": true,
+    "diffCheck": true
+  },
+  "dataSafety": {
+    "studioMemoryProfiles": true,
+    "liveDataStoreAccess": false,
+    "playerDataReset": false,
+    "purchaseOrMonetizationSettingsChanged": false
+  },
+  "remaining": [
+    "Physical touch/gamepad tests",
+    "Two-client Drive/Watch and private bridges",
+    "Existing plugin warnings",
+    "Existing asset-type mismatch rbxassetid://203785492"
+  ],
+  "harnessCorrections": [
+    "Transient local-place guard replacement pattern corrected; both physical suites rerun passed",
+    "Strict float equality changed to tolerance in inspection only",
+    "Source comparison normalized CRLF/LF"
+  ],
+  "worktreeNote": "The older top-level Parallax-before-cloud-integration-20261126.rbxl has a local binary change after reference windows closed. Left untouched and excluded from cloud-transfer checkpoint."
+}

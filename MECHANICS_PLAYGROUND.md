@@ -1,9 +1,10 @@
-# Core engine development — PP-MECH-004R
+# Core engine development — PP-MECH-004R-CLOUD
 
-The intended sole destination is main place 127176765363804, universe 10772215833.
-Cloud transfer remains pending explicit user authorization; do not publish.
-Team Create autosaves. Use the single PP004-migration-candidate.rbxl for validation
-until its transfer is approved. ParallaxContinuousRuntime.rbxl is backup/reference.
+The sole development destination is main place 127176765363804, universe 10772215833.
+The user authorized transfer; cloud development version 136 was saved, reopened and
+tested on 26 November 2026. Do not publish. Team Create autosaves. The single
+PP004-migration-candidate.rbxl and ParallaxContinuousRuntime.rbxl are recovery
+references, not active development destinations.
 
 The user's verified PP003 source was recovered from their temporary file to
 backups/PP003-mechanics-source.rbxl. Keep it unchanged. Orientation, Physics,
@@ -27,6 +28,10 @@ explicit daily operations remain available through the unchanged schemas.
 
 # Backups and restore
 
+- backups/PP004-main-before-cloud-transfer.rbxl: refreshed from the confirmed main
+  destination before transfer; reopened with all 16 stages, 16 archived stages,
+  horizon and all 34 original script fingerprints matching the destination. Its
+  final restored-file SHA-256 is recorded in PP004-cloud-transfer-verification.json.
 - Parallax-before-cloud-integration-20261126.rbxl: reopened in Studio, all 16 stages
   and 16 archived stages inspected. Geometry signatures and the horizon matched
   the connected main place. SHA-256: 38763513C6D62DB8BA1CDE1F7B0264D54983033D9CC61233AB1E4F8ABF991EBC.
@@ -57,5 +62,6 @@ Actual mouse checks passed for center dragging, rim input, stationary hold under
 W/Space, screen-upright visual and release blending. Actual W/Space movement,
 jump/landing and death/respawn passed. Post-removal boot, selector and invalid-level
 requests passed. Studio emitted pre-existing plugin warnings and asset-type warning
-203785492. Physical touch/gamepad, multiplayer Drive/Watch and cloud-place gameplay
-are pending; no cloud save or publish was performed.
+203785492. Physical touch/gamepad and multiplayer Drive/Watch are pending.
+Cloud-place gameplay passed after the authorized transfer; no publish was performed.
+See backups/PP004-cloud-transfer-verification.json for transfer and restore evidence.

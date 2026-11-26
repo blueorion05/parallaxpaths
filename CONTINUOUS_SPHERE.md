@@ -672,3 +672,55 @@ actual cloud-place gameplay after authorized transfer remain untested.
 Base Git checkpoint: c79b5b8765bc9a4b3d159ee17d099361db9e65ca, following 8f2579b.
 The migration checkpoint includes the candidate, immutable recovered/integrated
 backups, verification manifest, focused code changes and regression fixtures.
+
+## PP-MECH-004R-CLOUD — authorized main-place transfer, 26 November 2026
+
+The user explicitly authorized cloud development transfer without publishing.
+Studio Version History was refreshed and showed latest version 135 before editing;
+destination IDs, script fingerprints, stage geometry and horizon matched the prior
+inspection. No unexpected newer cloud changes were found. The old loaded session
+reported 132; after saving and reopening the cloud place it reports 136, confirming
+the loaded-session metadata was stale.
+
+A refreshed full-place backup, backups/PP004-main-before-cloud-transfer.rbxl, was
+exported and reopened before transfer. All 16 templates, 16 archived stage models,
+horizon and 34 original script fingerprints matched. After reference files closed,
+local backup serialization changed; the refreshed backup was reopened again, all
+32 stages and original script fingerprints rechecked, and its final hash recorded.
+The earlier integrated backup remains unchanged. The older top-level backup also
+has a local binary change; it was left untouched and excluded from this checkpoint.
+
+Transferred the candidate's 38 production sources and six passive test modules
+into the confirmed destination. Deleted ServerStorage.ParallaxStages and
+ServerStorage.ParallaxStages_PrePhase5 with Stage1–Stage16 in each. Preserved the
+other Studio-owned assets and settings. Saved to Team Create as development
+version 136, closed the place and reopened the actual cloud experience. All 44
+sources match the candidate with Studio line-ending normalization. Main place
+127176765363804 / universe 10772215833 is now the sole development destination.
+
+Actual reopened cloud-runtime verification passed:
+
+- Zero registered levels, neutral spawn and level stat 0, empty selector with
+  Continue hidden, one sphere and one physical body per avatar.
+- Continuous, geometric Optics, Progression and CleanSlate regressions.
+- Real center/rim mouse input, coherent noncardinal camera/gravity release,
+  zero physical displacement under W/Space while held, settled screen-up Y
+  1.000000715 and 16 observed release blend frames. Rim angle 0.235843 radians.
+- Real-avatar validated remote transitions to floor, east wall and ceiling,
+  cancellation retaining gravity, then recovery to floor.
+- All 18 Physical and 12 RuntimePhysical fixture checks, including 35-degree
+  diagonal support, moving jumps/landings, falling, watchdog release, cumulative
+  suspension limits, reticket validation and cleanup. The transient cloud-Studio
+  copies relaxed only the local PlaceId==0 test guard; saved tests are unchanged.
+- Real W moved 14.08636 studs; Space rose 5.64982 studs and landed. Death/respawn
+  reset gravity and restored exactly one body.
+- Rojo build and diff checks. Final Edit mode: version 136, no stage models,
+  empty room container, no transient test objects/attributes, three active scripts,
+  preserved 60-descendant horizon and unchanged world gravity.
+
+No publish, live DataStore access, purchase or monetization-setting changes occurred.
+All Studio play uses in-memory profiles. Physical touch/gamepad and two-client
+Drive/Watch/private-bridge checks remain pending. Existing plugin warnings and
+asset-type mismatch 203785492 remain. Transient test-guard, strict float-equality,
+and line-ending-comparison harness errors were corrected and checks rerun.
+Full transfer evidence: backups/PP004-cloud-transfer-verification.json.

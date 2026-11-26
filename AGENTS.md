@@ -2,14 +2,15 @@
 # Parallax Paths — Development Instructions
 
 
-## Active development direction — PP-MECH-004R, 26 November 2026
+## Active development direction — PP-MECH-004R-CLOUD, 26 November 2026
 
 The user's authorized clean-slate migration supersedes the historical catalogue
-freeze and local-only workflow below. The intended destination is main place
-127176765363804, universe 10772215833. Do not publish. Do not overwrite or cloud-save
-the main place until the user explicitly authorizes transfer of the verified candidate.
-Team Create autosaves, so prepare changes in the single PP004-migration-candidate.rbxl
-until transfer is authorized. ParallaxContinuousRuntime.rbxl is a reference only.
+freeze and local-only workflow below. Main place 127176765363804, universe
+10772215833, is now the single development destination. The user explicitly
+authorized the candidate transfer; cloud development version 136 was saved,
+reopened and tested. Do not publish. Team Create autosaves. Keep the single
+PP004-migration-candidate.rbxl as a recovery reference, not a second development
+destination. ParallaxContinuousRuntime.rbxl is also a reference only.
 
 Mechanics source: backups/PP003-mechanics-source.rbxl, recovered byte-for-byte from
 the user's verified temporary PP003 file, plus repository implementation at 8f2579b
@@ -22,8 +23,8 @@ gravity is universal and independent of content IDs. Preserve save schemas, curr
 inventory, purchases, private bridge support, independent POV and consent-based Sync.
 All Studio sessions must use memory profiles, including cloud-backed place testing.
 
-Stage1–Stage16 and their PrePhase5 archive are removed only from the candidate after
-verified external backup restoration and production-runtime tests. Keep the complete
+Stage1–Stage16 and their PrePhase5 archive were removed from the candidate and main
+development place after verified backup restoration and runtime tests. Keep the complete
 external backups; Git alone does not preserve Studio-owned geometry. See
 MECHANICS_PLAYGROUND.md and the PP-MECH-004R report in CONTINUOUS_SPHERE.md.
 Historical installers/catalogue instructions below are inactive. Do not design levels
@@ -212,8 +213,8 @@ For multi-axis rooms, require observed support on each configured course in orde
 
 ## Current Priority
 
-Validate the zero-content production runtime in PP004-migration-candidate.rbxl.
-Main-place transfer requires explicit cloud-save authorization. Do not design levels.
+Develop the zero-content production runtime in the main cloud-backed place.
+Cloud version 136 contains the verified migration. Do not publish or design levels.
 
 Do not implement mandatory co-op puzzles or party-based
 progression.
