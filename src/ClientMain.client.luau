@@ -1242,7 +1242,7 @@ local function sphereState(continuous)
         view = currentView, frame = gravity.orientation, name = gravity.orientationName, config = config,profile=levelsById[currentStage],
         sensitivity=presentation.cameraSpeed,
         visible = visible, enabled = visible and humanoid ~= nil and humanoid.Health > 0
-            and focus ~= nil and (not puzzleFinished or role == "Driver") and hud.Visible
+            and focus ~= nil and hud.Visible
             and gravity.continuous~=nil and not scrim.Enabled and not GuiService.MenuIsOpen
             and not UserInputService:GetFocusedTextBox() and not (chatInput and chatInput.IsFocused),
         ready = gravity.canShift and gravity.ticket ~= nil, ticket = gravity.ticket,
@@ -1297,7 +1297,7 @@ end
 
 function gravity.requestJump()
     if watchingId or gravity.dragging or scrim.Enabled or GuiService.MenuIsOpen or UserInputService:GetFocusedTextBox()
-        or (chatInput and chatInput.IsFocused) or (role ~= "Driver" and puzzleFinished) then return end
+        or (chatInput and chatInput.IsFocused) then return end
     local physical=gravity.continuous and gravity.continuous.physical
     if not physical and not role and not watchingId and not suppressMovement then
         local humanoid=player.Character and player.Character:FindFirstChildOfClass("Humanoid")
@@ -1336,6 +1336,7 @@ local function dismissModal()
     if not scrim.Enabled then return end
     closeOtherModals(nil)
     ops:close()
+    updateControls()
 end
 GuiService.MenuOpened:Connect(function()
     gravity.sphere:cancel()
@@ -1898,7 +1899,7 @@ RunService.Heartbeat:Connect(function()
     end
     if not mode then return end
     local x, forward = 0, 0
-    local active = not gravity.dragging and (mode == "Drive" or not puzzleFinished) and not scrim.Enabled and not GuiService.MenuIsOpen
+    local active = not gravity.dragging and not scrim.Enabled and not GuiService.MenuIsOpen
         and not UserInputService:GetFocusedTextBox() and not (chatInput and chatInput.IsFocused)
     if active and ((mode == "Drive" and UserInputService.PreferredInput ~= Enum.PreferredInput.Touch)
         or (physical and not native)) then

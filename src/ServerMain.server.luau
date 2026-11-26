@@ -1091,7 +1091,7 @@ RunService.PreSimulation:Connect(function(dt)
         local input = sessions[player] or data.gravityInput
         local physical=data.continuous and data.continuous.physics
         local direction = Vector3.zero
-        if input and now - input.lastInput <= 0.25 and not data.finished then
+        if input and now - input.lastInput <= 0.25 then
             if physical then
                 direction=ContinuousCamera.direction(data.continuous.protocol.frame,levelsById[data.stage],Vector2.new(input.x,input.z),controller.up)
             else
@@ -1099,7 +1099,7 @@ RunService.PreSimulation:Connect(function(dt)
                 direction = GravityShift.direction(theta, data.gravityFrame, input.x, input.z)
             end
         end
-        local jump = not data.finished and now <= (data.jumpUntil or -1)
+        local jump = now <= (data.jumpUntil or -1)
         if data.jumpUntil and not jump then
             InputTrace.mark("jump.expired", nil, player.UserId)
             data.jumpUntil = nil
@@ -1227,7 +1227,7 @@ RunService.Heartbeat:Connect(function()
                 session.traceMove = nil
                 InputTrace.mark("move.applied", nil, owner.UserId)
             end
-            if now <= (ownerData.jumpUntil or -1) and not ownerData.finished
+            if now <= (ownerData.jumpUntil or -1)
                 and humanoid.FloorMaterial ~= Enum.Material.Air then
                 ownerData.jumpUntil = nil
                 humanoid.Jump = true
@@ -1313,7 +1313,7 @@ actionRemote.OnServerEvent:Connect(function(player, action, direction, ...)
         local owner = controlling[player] or player
         local data = playerStates[owner]
         local session = sessions[owner]
-        if not data or data.finished or data.skipPending or data.isDriver
+        if not data or data.skipPending or data.isDriver
             or (owner ~= player and (not session or session.driver ~= player))
             or (owner == player and not data.gravityController) then
             InputTrace.mark("jump.rejected", "context", owner.UserId)

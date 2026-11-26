@@ -157,7 +157,8 @@ function Runtime.message(data,root,message,now)
     elseif not s.hold then return false end
     if not s.protocol:accept(message,now) then return false end
     if action=="Begin" then
-        if s.hold or now-s.lastEnd<0.25 or data.finished or data.skipPending then return false end
+        -- Completion prevents repeat rewards, not post-clear locomotion.
+        if s.hold or now-s.lastEnd<0.25 or data.skipPending then return false end
         local humanoid=root.Parent:FindFirstChildOfClass("Humanoid")
         if not humanoid or humanoid.Health<=0 or root.Anchored then return false end
         if s.physics then

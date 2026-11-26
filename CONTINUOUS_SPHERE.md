@@ -818,3 +818,51 @@ Full machine-readable evidence: tests/Sync.results.json. The four-client and
 focused replay runs passed independently; the long lifecycle run was not repeated
 after its isolated replay refresh fix because the focused final regression covers
 that failure.
+
+## PP-UI-FIX-001 — Post-completion gameplay, 27 November 2026
+
+Fixed in main place 127176765363804 / universe 10772215833, based on the
+Level 2 repository checkpoint 15f6661. Nothing was published and no level model
+or registry entry was changed.
+
+The completed-attempt flag was incorrectly used as a locomotion/input lock.
+Closing Release Complete refreshed the GUI but left client movement intent,
+jump requests and sphere interaction blocked. Server motion/jump processing and
+continuous sphere Begin also rejected a finished attempt.
+
+- ClientMain now permits post-clear movement intent, jumping and continuous
+  sphere interaction, with existing modal/menu/chat/Watch/Drive restrictions.
+  General Back/Escape dismissal explicitly refreshes controls.
+- ServerMain allows movement and jump processing for completed attempts.
+- continuous/Runtime allows a completed player's sphere hold through the
+  existing epoch, rate, alive, cooldown, suspension and skip-pending checks.
+- Completion/progression flags stay intact. completeLevel's finished guard and
+  reward journal still prevent duplicate awards; closing is not Replay.
+
+Actual two-client Studio verification completed **Level 2 — The Rising Path**,
+the current last registered level, using the production navigator and validated
+movement remotes. The memory-only Stage2 fixture seeded access, then the avatar
+walked to the wall, rotated vertically, landed and walked to the portal. No
+teleport, completion injection or geometry mutation was used.
+
+All **15 checks passed**: actual Release Complete modal, close without Replay,
+same character and completed level, movement, wall-relative jump, center/rim
+sphere input, camera rotation, gravity release, general Back dismissal, Settings
+dismissal and unchanged reward balance (15 Gleams before/after). The observer
+received no Level 2 completion or currency. Tests invoke the existing UI handler
+functions and navigator/remotes through the temporary scripted dispatcher;
+native mouse/touch/gamepad interaction was not manually certified.
+
+Initial tests incorrectly targeted Level 1, which now auto-advances to Level 2;
+those popup checks were invalid and are not claimed as passing. The corrected
+retention check requires the same completed level/character, rather than frozen
+coordinates while input resumes (observed residual motion about 1.6 studs).
+
+Regression: tests/CompletionDismiss.server.luau with tests/Sync.client.luau.
+Evidence: tests/CompletionDismiss.results.json. Rojo build and whitespace checks
+passed. All **43 mapped sources** matched Studio after line-ending normalization.
+Temporary dispatcher, test script/remote and Stage2 fixture attribute were removed;
+both Stage1 and Stage2 templates remain intact. Studio profiles stayed in memory.
+
+Remaining manual checklist: native close button and Escape/gamepad Back, physical
+touch devices, and input focus while Roblox menus/chat/Backpack are open.

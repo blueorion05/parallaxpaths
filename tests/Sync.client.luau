@@ -23,6 +23,28 @@ do
                 if role=="Driver" then controlRemote:FireServer("Drive",0,0)
                 else actionRemote:FireServer("GravityMove",Vector3.zero) end
             elseif action=="jump" then gravity.requestJump()
+            elseif action=="dismissCompletion" then hideCompletion();updateControls()
+            elseif action=="dismissModal" then dismissModal()
+            elseif action=="showCompletion" then completionPanel.Visible=true;updateControls()
+            elseif action=="settings" then setSettingsOpen(p)
+            elseif action=="wallTurn" then
+                if not gravity.sphere:begin(Vector2.zero) then return false end
+                gravity.sphere:drag(Vector2.new(0,-math.pi/(0.7*presentation.cameraSpeed)))
+                task.wait(1)
+                gravity.sphere:finish(true)
+            elseif action=="walkPlane" then
+                local untilTime=os.clock()+9
+                repeat
+                    local root=player.Character.HumanoidRootPart
+                    local delta=p.target-root.Position
+                    delta-=p.up*delta:Dot(p.up)
+                    if delta.Magnitude<0.45 or puzzleFinished then break end
+                    local direction=delta.Unit*math.min(1,delta.Magnitude/4)
+                    local forward=ContinuousCamera.direction(gravity.sphere.frame,levelsById[currentStage],Vector2.yAxis,p.up)
+                    actionRemote:FireServer("GravityMove",Vector3.new(direction:Dot(forward:Cross(p.up)),0,direction:Dot(forward)))
+                    task.wait(0.065)
+                until os.clock()>untilTime
+                actionRemote:FireServer("StopMotion")
             elseif action=="select" then actionRemote:FireServer("SelectLevel",p)
             elseif action=="stallCamera" then cameraBroadcast=false
             elseif action=="aimYaw" then
@@ -66,7 +88,8 @@ do
                     dragging=gravity.sphere.start~=nil,position=root and root.Position,
                     pose=camera.CFrame,focus=camera.Focus,fov=camera.FieldOfView,
                     packets=#sharedCamera.packets,proxy=hold~=nil,enabled=sphereState(true).enabled,
-                    rendered=cameraRig.root~=nil,completed=completedLevels[1]==true,gleams=ops.state.gleams or 0,
+                    rendered=cameraRig.root~=nil,popup=completionPanel.Visible,modal=scrim.Enabled,finished=puzzleFinished,stage=currentStage,
+                    stageCompleted=completedLevels[currentStage]==true,up=root and root:GetAttribute("ParallaxContinuousUp"),completed=completedLevels[1]==true,gleams=ops.state.gleams or 0,
                     packet=sharedCamera.packets[#sharedCamera.packets]}
             end
             return true

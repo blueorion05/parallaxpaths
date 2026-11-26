@@ -1,0 +1,92 @@
+{
+  "scenario": "PP-UI-FIX-001",
+  "date": "2026-11-27",
+  "verification": {
+    "ok": true,
+    "result": {
+      "failures": [],
+      "level": 2,
+      "checks": {
+        "1": {
+          "name": "Vertical sphere input",
+          "passed": true
+        },
+        "2": {
+          "name": "Wall gravity",
+          "passed": true
+        },
+        "3": {
+          "name": "Level 2 server-confirmed clear",
+          "passed": true
+        },
+        "4": {
+          "name": "Release popup blocks sphere while open",
+          "passed": true
+        },
+        "5": {
+          "name": "Close restores HUD and sphere",
+          "passed": true
+        },
+        "6": {
+          "name": "Close retains completed Level 2 and character",
+          "passed": true,
+          "detail": {
+            "drift": 1.5915164947509766,
+            "finished": true,
+            "stage": 2,
+            "sameCharacter": true
+          }
+        },
+        "7": {
+          "name": "Completed avatar moves",
+          "passed": true
+        },
+        "8": {
+          "name": "Completed avatar jumps off wall",
+          "passed": true
+        },
+        "9": {
+          "name": "Completed avatar center grab",
+          "passed": true
+        },
+        "10": {
+          "name": "Completed camera follows sphere",
+          "passed": true
+        },
+        "11": {
+          "name": "Completed avatar rim grab",
+          "passed": true
+        },
+        "12": {
+          "name": "Completed gravity accepts release",
+          "passed": true
+        },
+        "13": {
+          "name": "Back dismissal restores controls",
+          "passed": true
+        },
+        "14": {
+          "name": "Settings dismissal restores controls",
+          "passed": true
+        },
+        "15": {
+          "name": "Dismissal cannot duplicate rewards",
+          "passed": true,
+          "detail": {
+            "after": 15,
+            "before": 15
+          }
+        }
+      }
+    }
+  },
+  "finalSourceComparison": {
+    "sources": 43,
+    "mismatches": [],
+    "templates": 2,
+    "place": 127176765363804,
+    "testScript": false,
+    "testAttrs": [],
+    "universe": 10772215833
+  }
+}
