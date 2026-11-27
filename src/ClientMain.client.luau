@@ -1240,6 +1240,7 @@ CameraView:bind(hud,function()
             and (selected==nil or selected==gravity.continuousSphere.grip)}
 end)
 gui.Destroying:Once(function() CameraView:destroy() end)
+ContinuousHold:bind(script,gui)
 gravity.refresh()
 remoteFolder:WaitForChild("SphereState").OnClientEvent:Connect(function(snapshot)
     if type(snapshot)~="table" or snapshot.stage~=currentStage or snapshot.subjectId~=controlledSubjectId() then return end
@@ -1652,6 +1653,13 @@ cameraRemote.OnClientEvent:Connect(function(packet)
     sharedCamera:push(packet,os.clock())
 end)
 local lastCameraPacket=0
+local function clearCameraPresentation()
+    CameraView:clearNearAvatar()
+    ContinuousHold:clear()
+    ContinuousVisibility:clear()
+    if CameraView.outline then CameraView.outline.Enabled=false;CameraView.outline.Adornee=nil end
+    if CameraView.marker then CameraView.marker.Visible=false end
+end
 RunService:BindToRenderStep("ParallaxCameraBroadcast",Enum.RenderPriority.Camera.Value+2,function()
     local now=os.clock()
     if not cameraBroadcast or watchingId or role=="Owner" or now-lastCameraPacket<0.05 then return end
@@ -1681,9 +1689,9 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
             humanoid.Jump = false
         end
     end
-    if not focus then return end
+    if not focus then clearCameraPresentation();return end
     local camera = workspace.CurrentCamera
-    if not camera then return end
+    if not camera then clearCameraPresentation();return end
     if camera.CameraType ~= Enum.CameraType.Scriptable then camera.CameraType = Enum.CameraType.Scriptable end
     local level = levelsById[currentStage]
     local profile, view, orientation = level, currentView, gravity.orientation
@@ -1695,34 +1703,37 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
             ContinuousHold:prepare(target.Character,camera,sample.holding)
             camera.CFrame,camera.Focus,camera.FieldOfView=sample.pose,sample.focus,sample.fov
             ContinuousHold:update(target.Character,camera,sample.holding,-sample.frame.UpVector,dt)
-            CameraView:avatarClearance(camera,target.Character)
+            local visual=ContinuousHold:displayed(target.Character)
             local room=roomsFolder:FindFirstChild("SharedStage"..currentStage)
             local targetRoot=target.Character and target.Character:FindFirstChild("HumanoidRootPart")
             if room and targetRoot then
-                ContinuousVisibility:update(camera,targetRoot,room,dt)
-                CameraView:mark(camera,targetRoot,ContinuousVisibility.obscured)
+                ContinuousVisibility:update(camera,targetRoot,room,dt,visual)
+                CameraView:avatarClearance(camera,target.Character,visual)
+                CameraView:mark(camera,targetRoot,ContinuousVisibility.obscured,visual)
                 local canonical=ContinuousCamera.pose(level,focus,targetRoot.Position,sample.frame,seamCrossed)
                 local preview=table.clone(sample)
                 preview.presentationOptical=(sample.pose.Position-canonical.Position).Magnitude<.05
                 cameraRig.paintRoutes(room,level,canonical,preview,dt)
-            end
-        else ContinuousHold:clear() end
+            else clearCameraPresentation() end
+        else clearCameraPresentation() end
         return
     end
     local character = subject and subject.Character
     local root = character and character:FindFirstChild("HumanoidRootPart")
     local position = root and root.Position
     if gravity.continuous then
-        if not root or not gravity.continuous then ContinuousVisibility:clear();ContinuousHold:clear();return end
+        if not root or not gravity.continuous then clearCameraPresentation();return end
         local snapshot=gravity.continuous
-        local held=role ~= "Owner" and gravity.continuousSphere.start~=nil
-        ContinuousHold:prepare(character,camera,held)
         local frame
         if watchingId then
             frame=root:GetAttribute("ParallaxContinuousFrame") or CFrame.identity
         else frame=gravity.continuousSphere:tick(dt) end
+        -- tick can cancel a disabled/interrupted gesture. Capture only its final
+        -- state, before applying this frame's camera pose.
+        local held=role ~= "Owner" and gravity.continuousSphere.start~=nil
+        ContinuousHold:prepare(character,camera,held)
         local room=roomsFolder:FindFirstChild("SharedStage"..currentStage)
-        if not room then return end
+        if not room then clearCameraPresentation();return end
         local pose,aim=ContinuousCamera.pose(level,focus,position,frame,seamCrossed)
         local opticalPose=pose
         local viewFov
@@ -1737,7 +1748,6 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
         camera.CFrame,camera.Focus=pose,CFrame.new(aim)
         camera.FieldOfView=viewFov
         ContinuousHold:update(character,camera,held,proposedDown,dt)
-        CameraView:avatarClearance(camera,character)
         if not snapshot.physical and not role and not watchingId and not getControls() and not suppressMovement then
             local function down(code) return UserInputService:IsKeyDown(code) end
             local move=Vector2.new((down(Enum.KeyCode.D) and 1 or 0)-(down(Enum.KeyCode.A) and 1 or 0),
@@ -1746,8 +1756,10 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
             local humanoid=character:FindFirstChildOfClass("Humanoid")
             if humanoid then humanoid:Move(ContinuousCamera.direction(frame,level,move,Vector3.yAxis),false) end
         end
-        ContinuousVisibility:update(camera,root,room,dt)
-        CameraView:mark(camera,root,ContinuousVisibility.obscured)
+        local visual=ContinuousHold:displayed(character)
+        ContinuousVisibility:update(camera,root,room,dt,visual)
+        CameraView:avatarClearance(camera,character,visual)
+        CameraView:mark(camera,root,ContinuousVisibility.obscured,visual)
         if RunService:IsStudio() then
             camera:SetAttribute("ParallaxCameraZone",CameraView.zone and CameraView.zone.name or "OpticalExterior")
             camera:SetAttribute("ParallaxZoomMode",CameraView.last.optical and "OpticalLens" or "Dolly")
@@ -1849,6 +1861,8 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
 end)
 
 script.Destroying:Once(function()
+    clearCameraPresentation()
+    ContinuousHold:destroy()
     RunService:UnbindFromRenderStep("ParallaxCamera")
     RunService:UnbindFromRenderStep("ParallaxCameraBroadcast")
 end)

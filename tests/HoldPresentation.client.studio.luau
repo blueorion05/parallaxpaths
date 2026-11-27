@@ -26,7 +26,10 @@ for _,limbs in {{"Torso","Left Arm","Right Leg"},{"UpperTorso","LeftHand","Right
         local hold,view=Hold.new(),View.new()
         -- Near-camera fade is temporary and must end before hold captures it.
         view:avatarClearance(camera,character)
-        assert(character.Hat.Handle.LocalTransparencyModifier==1)
+        assert(character.Hat.Handle.LocalTransparencyModifier>0 and character.Hat.Handle.LocalTransparencyModifier<1)
+        for _,p in character:GetDescendants() do if p:IsA("BasePart") and p.Transparency<1 then
+            assert(p.LocalTransparencyModifier==character.Hat.Handle.LocalTransparencyModifier,"Fragmented avatar fade")
+        end end
         view:clearNearAvatar()
         local expected=camera.CFrame.Rotation:Inverse()*root.CFrame.Rotation
         hold:prepare(character,camera,true)
@@ -37,7 +40,7 @@ for _,limbs in {{"Torso","Left Arm","Right Leg"},{"UpperTorso","LeftHand","Right
             hold:update(character,camera,true,Vector3.new(.4,-.7,.3).Unit,1/60)
             assert(O.angle(camera.CFrame.Rotation:Inverse()*hold.pose.Rotation,expected)<.002,"Held orientation changed")
             assert((hold.pose.Position-root.Position).Magnitude<.001)
-            view:avatarClearance(camera,character)
+            view:avatarClearance(camera,character,hold:displayed(character))
         end
         view:clearNearAvatar()
         hold:update(character,camera,false,-Vector3.yAxis,.08)
@@ -45,7 +48,7 @@ for _,limbs in {{"Torso","Left Arm","Right Leg"},{"UpperTorso","LeftHand","Right
         hold:prepare(character,camera,true)
         hold:update(character,camera,true,-Vector3.yAxis,0)
         assert(O.angle(displayed,hold.pose)<.002,"Regrab snapped")
-        for i=1,30 do view:clearNearAvatar();hold:update(character,camera,false,-Vector3.yAxis,1/60);view:avatarClearance(camera,character) end
+        for i=1,30 do view:clearNearAvatar();hold:update(character,camera,false,-Vector3.yAxis,1/60);view:avatarClearance(camera,character,hold:displayed(character)) end
         view:clearNearAvatar()
         assert(not hold.visual)
         for _,p in character:GetDescendants() do if p:IsA("BasePart") then assert(p.LocalTransparencyModifier==0,"Persistent fade") end end

@@ -29,7 +29,7 @@ function Visibility:clear()
     self.root,self.camera,self.room,self.obscured=nil,nil,nil,nil
     self.decor,self.decorActive,self.nextDecor=nil,nil,nil
 end
-function Visibility:update(camera,root,room,dt)
+function Visibility:update(camera,root,room,dt,visual)
     if self.root~=root or self.camera~=camera or self.room~=room then self:clear() end
     self.root,self.camera,self.room=root,camera,room
     if not self.decor then
@@ -40,7 +40,14 @@ function Visibility:update(camera,root,room,dt)
     end
     local active={}
     local up=root:GetAttribute("ParallaxContinuousUp") or Vector3.yAxis
-    local blockers=camera:GetPartsObscuringTarget({root.Position,root.Position+up*1.5},{root.Parent})
+    local points={root.Position,root.Position+up*1.5}
+    -- Clear the whole displayed silhouette, including accessories and held
+    -- limbs, before the camera considers a coherent close-range avatar fade.
+    visual=visual or root.Parent
+    for _,p in visual:GetDescendants() do
+        if p:IsA("BasePart") and p.Transparency<1 and #points<32 then table.insert(points,p.Position) end
+    end
+    local blockers=camera:GetPartsObscuringTarget(points,{root.Parent,visual})
     -- Nonqueryable facade decoration is intentionally absent from engine casts.
     -- Cache it and test a padded avatar sightline at 10 Hz without enabling queries.
     if os.clock()>=(self.nextDecor or 0) then

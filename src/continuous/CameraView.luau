@@ -109,7 +109,7 @@ function View:bind(parent,getState)
     self.marker=marker
     table.insert(self.links,Input.WindowFocusReleased:Connect(function() self.pinchFrom=nil end))
 end
-function View:mark(camera,root,obscured)
+function View:mark(camera,root,obscured,visual)
     if not self.marker then return end
     local p,onScreen=camera:WorldToViewportPoint(root.Position)
     local height=camera.ViewportSize.Y*5/(2*math.max(.1,p.Z)*math.tan(math.rad(camera.FieldOfView/2)))
@@ -128,8 +128,7 @@ function View:mark(camera,root,obscured)
         h.Parent=self.marker
         self.outline=h
     end
-    local hold=workspace:FindFirstChild("SphereHoldPresentation")
-    self.outline.Adornee=hold and hold:FindFirstChild("HeldAvatar") or root.Parent
+    self.outline.Adornee=visual or root.Parent
     self.outline.Enabled=obscured==true and onScreen
 end
 function View:destroy()
@@ -141,27 +140,31 @@ end
 function View:clearNearAvatar()
     for p,value in self.nearAvatar or {} do if p.Parent then p.LocalTransparencyModifier=value end end
     self.nearAvatar=nil
+    self.avatarFade=0
 end
-function View:avatarClearance(camera,character)
-    local hold=workspace:FindFirstChild("SphereHoldPresentation")
-    local visual=hold and hold:FindFirstChild("HeldAvatar") or character
+function View:avatarClearance(camera,character,visual)
+    visual=visual or character
     if self.nearCharacter~=visual then self:clearNearAvatar();self.nearCharacter=visual end
     self.nearAvatar=self.nearAvatar or {}
-    local active={}
-    local root=visual and visual:FindFirstChild("HumanoidRootPart")
+    -- Clearance and environment fading run first. If the camera still enters
+    -- the avatar, fade its entire silhouette equally, never isolated accessories
+    -- or body sections. Keep a visible silhouette even at the closest range.
+    local fade=0
     if visual then for _,p in visual:GetDescendants() do
-        local closeAccessory=root and p:FindFirstAncestorOfClass("Accessory")
-            and (camera.CFrame.Position-root.Position).Magnitude<10
-        if p:IsA("BasePart") and (closeAccessory or (camera.CFrame.Position-p.Position).Magnitude<p.Size.Magnitude/2+3) then
-            active[p]=true
-            if self.nearAvatar[p]==nil then self.nearAvatar[p]=p.LocalTransparencyModifier end
-            p.LocalTransparencyModifier=1
+        if p:IsA("BasePart") and p.Transparency<1 then
+            local gap=(camera.CFrame.Position-p.Position).Magnitude-p.Size.Magnitude/2
+            fade=math.max(fade,.65*math.clamp((1.5-gap)/1.5,0,1))
         end
     end end
-    for p,value in self.nearAvatar do
-        if not p.Parent then self.nearAvatar[p]=nil
-        elseif not active[p] then p.LocalTransparencyModifier=value;self.nearAvatar[p]=nil end
-    end
+    if fade>0 and visual then for _,p in visual:GetDescendants() do
+        if p:IsA("BasePart") and p.Transparency<1 then
+            if self.nearAvatar[p]==nil then self.nearAvatar[p]=p.LocalTransparencyModifier end
+            local baseline=self.nearAvatar[p]
+            p.LocalTransparencyModifier=baseline+(1-baseline)*fade
+        end
+    end end
+    if fade==0 then self:clearNearAvatar() end
+    self.avatarFade=fade
 end
 function View:pose(level,canonical,authoredAim,root,room,frame,dt)
     if self.root~=root or self.room~=room then self:resetFraming() end
@@ -199,11 +202,20 @@ function View:pose(level,canonical,authoredAim,root,room,frame,dt)
         -- Prefer the selected orbit. When it is buried against a wall, find
         -- clearance away from the support plane without touching sphere/gravity.
         local best=clearance(direction)
-        if best<6 then
+        if best<math.min(desired,8) then
             for _,lift in {.6,1.2,2.4} do
                 local candidate=(direction+frame.UpVector*lift).Unit
                 local distance=clearance(candidate)
                 if distance>best+1 then direction,best=candidate,distance end
+            end
+            -- Confined corners sometimes have no clearance above the selected
+            -- arm. Search either side before accepting a camera inside the rig.
+            if best<math.min(desired,8) then
+                for _,side in {-1,1} do
+                    local candidate=(direction+canonical.RightVector*side*1.5+frame.UpVector*.6).Unit
+                    local distance=clearance(candidate)
+                    if distance>best+1 then direction,best=candidate,distance end
+                end
             end
         end
         self.boomDirection=(self.boomDirection or direction):Lerp(direction,1-math.exp(-dt*10)).Unit

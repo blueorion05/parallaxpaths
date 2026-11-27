@@ -1,6 +1,18 @@
 
 # Parallax Paths — Development Instructions
 
+## Active presentation correction — PP-CHAR-FIX-002, 27 November 2026
+
+The user authorized abandoned-avatar lifecycle and coherent near-wall visibility
+repairs in main place 127176765363804. Keep proxy ownership explicit and use the
+independent ParallaxAvatarPresentationLifecycle script to observe controller
+teardown; callbacks owned by a destroyed controller can be skipped by Roblox.
+Do not select proxy/fade/outline targets through Workspace name searches. Prefer
+camera clearance and environment fading; any close-avatar fade must preserve one
+coherent silhouette and restore before hold capture. See AVATAR_PRESENTATION.md
+for actual reproduction, tests and limitations. Preserve PP-CHAR-FIX-001 pose
+capture, physics, gestures, zoom settings, geometry and progression. Do not publish.
+
 ## Active character correction — PP-CHAR-FIX-001, 27 November 2026
 
 The user authorized character integrity and sphere-hold orientation repairs in

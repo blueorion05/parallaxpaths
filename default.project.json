@@ -82,6 +82,9 @@
       "StarterPlayerScripts": {
         "$className": "StarterPlayerScripts",
         "$ignoreUnknownInstances": true,
+        "ParallaxAvatarPresentationLifecycle": {
+          "$path": "src/AvatarPresentationLifecycle.client.luau"
+        },
         "ParallaxClient": {
           "$path": "src/ClientMain.client.luau"
         },
