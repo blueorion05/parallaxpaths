@@ -1,6 +1,17 @@
 
 # Parallax Paths — Development Instructions
 
+## Active development direction ? PP-LV05-BUILD-002, 27 November 2026
+
+The user authorized Level 5 ? The Sealed Observatory, superseding the previous
+Level 5 prompt. IDs 1?5 are playable in main place 127176765363804. Preserve
+Levels 1?4 and shared sphere controls, gravity and physics. A separate unnumbered
+waiting platform receives players after completing the dynamically latest
+available playable level; it is session context 0, never progression. No Celestial
+Nexus is authorized. See SEALED_OBSERVATORY.md for construction, verification and
+the existing fixed-camera interior visibility blocker. IDs 6?16 and historical
+saves remain reserved. Do not publish or construct further levels without a new request.
+
 ## Active development direction — PP-LV04-BUILD-001, 27 November 2026
 
 The user authorized Level 4 — The Broken Aqueduct, replacing the temporary

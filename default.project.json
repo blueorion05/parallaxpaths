@@ -24,6 +24,7 @@
         "RisingPath": { "$path": "src/levels/RisingPath.luau" },
         "CelestialRing": { "$path": "src/levels/CelestialRing.luau" },
         "BrokenAqueduct": { "$path": "src/levels/BrokenAqueduct.luau" },
+        "SealedObservatory": { "$path": "src/levels/SealedObservatory.luau" },
         "WelcomeIsland": { "$path": "src/levels/WelcomeIsland.luau" }
       }
     },
@@ -97,6 +98,7 @@
         "Action": { "$className": "RemoteEvent" },
         "State": { "$className": "RemoteEvent" }
       },
+      "ParallaxCompletionWaiting": { "$path": "src/CompletionWaiting.luau" },
       "ParallaxTutorialGate": { "$path": "src/TutorialGate.luau" },
       "ParallaxTutorial": { "$path": "src/Tutorial.luau" },
       "ParallaxSyncCamera": { "$path": "src/SyncCamera.luau" },

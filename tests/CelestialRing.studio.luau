@@ -3,7 +3,7 @@ assert(not game:GetService("RunService"):IsRunning())
 local m=game.ReplicatedStorage.ParallaxLevelRegistry:Clone()
 m.Parent=game.ReplicatedStorage
 local levels=require(m);m:Destroy()
-assert(#levels==4 and not levels[4].placeholder and levels[3].id==3 and levels[3].available)
+assert(#levels==5 and not levels[4].placeholder and levels[3].id==3 and levels[3].available)
 assert(levels[2].id==2 and levels[3].template=="Stage3")
 assert(not levels[3].puzzle and not levels[3].gravity)
 local r=game.ServerStorage.ParallaxStages.Stage3

@@ -18,6 +18,7 @@ local GravityShift = require(ReplicatedStorage:WaitForChild("ParallaxGravityShif
 local Continuous = require(script.Parent.Continuous.Runtime)
 local ContinuousCamera = require(ReplicatedStorage.Continuous.Camera)
 local Development = require(ReplicatedStorage.Continuous.Development)
+local Waiting = require(ReplicatedStorage:WaitForChild("ParallaxCompletionWaiting"))
 local InputTrace = require(ReplicatedStorage:WaitForChild("ParallaxInputTrace"))
 local LiveOperations = require(script.Parent:WaitForChild("ParallaxLiveOperations"))
 local RewardRules = require(script.Parent:WaitForChild("ParallaxRewardRules"))
@@ -135,7 +136,7 @@ for _, level in ipairs(registry) do
     end
 end
 local emptyContent = #levels == 0
-if emptyContent then levelsById[0] = Development.profile end
+levelsById[0] = if emptyContent then Development.profile else Waiting.profile
 Players.CharacterAutoLoads = false
 
 local nextLevel = {}
@@ -700,6 +701,7 @@ local function clearConnections(player)
 end
 
 local loadRoom
+local enterWaiting
 
 local function releaseRoom(id)
     local stage = stages[id]
@@ -781,7 +783,8 @@ local function completeLevel(player, id)
     local successor = nextLevel[id]
     local advance = accessibleLevel(data, successor) and successor or nil
     local token = {}
-    data.advance = advance and token or nil
+    local waiting = successor == nil and id == levelIds[#levelIds]
+    data.advance = (advance or waiting) and token or nil
     if firstClear and data.canSave then
         local entry = pendingProgress[data] or { player = player, revision = 0 }
         entry.revision += 1
@@ -795,11 +798,11 @@ local function completeLevel(player, id)
         caughtUp = successor == nil and not allCompleted,
     })
     operations:clear(player, data, not firstClear, id)
-    if advance then
+    if advance or waiting then
         task.delay(1.5, function()
             if playerStates[player] == data and data.advance == token and data.stage == id
-                and accessibleLevel(data, advance) then
-                enterLevel(player, advance, true)
+                and (waiting or accessibleLevel(data, advance)) then
+                if waiting then enterWaiting(player) else enterLevel(player, advance, true) end
             end
         end)
     end
@@ -831,13 +834,30 @@ local function traverseSeam(player, room, hit)
     sendPuzzleState(player)
 end
 
+-- Unnumbered session destination; excluded from unlocks, rewards and registry.
+enterWaiting = function(player)
+    local data = playerStates[player]
+    if not data then return end
+    clearConnections(player)
+    local previous = data.stage
+    local stage = loadRoom(0)
+    stage.players += 1
+    data.stage, data.view, data.finished, data.advance = 0, 0, false, nil
+    data.levelStat.Value = 0
+    data.tutorialMode = nil
+    player:SetAttribute("ParallaxTutorialActive", false)
+    resetPuzzle(data)
+    teleportToStart(player, true)
+    releaseRoom(previous)
+end
+
 -- The folder is reserved for transient rooms. Templates stay in ServerStorage.
 for _, child in ipairs(rooms:GetChildren()) do child:Destroy() end
 
 loadRoom = function(id)
     if stages[id] then return stages[id] end
-    if id == 0 and emptyContent then
-        local stage = { room = Development.create(rooms), level = Development.profile, players = 0,
+    if id == 0 then
+        local stage = { room = if emptyContent then Development.create(rooms) else Waiting.create(rooms), level = levelsById[0], players = 0,
             development = true, bridgeParts = {}, supportQueries = {}, continuousRoutes = {} }
         stages[0] = stage
         return stage

@@ -20,7 +20,8 @@ local Interface = require(ReplicatedStorage:WaitForChild("ParallaxInterface"))
 local levelsById = {}
 for _, level in ipairs(registry) do levelsById[level.id] = level end
 local emptyContent = #registry == 0
-if emptyContent then levelsById[0] = require(ReplicatedStorage.Continuous.Development).profile end
+levelsById[0] = if emptyContent then require(ReplicatedStorage.Continuous.Development).profile
+    else require(ReplicatedStorage:WaitForChild("ParallaxCompletionWaiting")).profile
 
 local player = Players.LocalPlayer
 local remoteFolder = ReplicatedStorage:WaitForChild("ParallaxRemotes")
@@ -1040,7 +1041,7 @@ refreshNavigation = function()
     local showSkip = offerSkip(successor) and not accessible(successor)
     skipButton.Interactable = showSkip == true
     skipButton.Selectable = skipButton.Interactable
-    levelsButton.Text = if currentStage == 0 then "Mechanics" else "Level " .. currentStage
+    levelsButton.Text = if currentStage == 0 then levelsById[0].name else "Level " .. currentStage
 end
 prevStage.Activated:Connect(function()
     if interactionGate and interactionGate:intercept(prevStage) then return end

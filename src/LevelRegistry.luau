@@ -1,4 +1,4 @@
--- PP-LV04-BUILD-001. IDs 1–4 are playable; IDs 5–16 stay reserved.
+-- PP-LV05-BUILD-002. IDs 1–4 are playable; IDs 5–16 stay reserved.
 return {
     {
         id = 1, template = "Stage1", name = "First Alignment", available = true,
@@ -53,5 +53,22 @@ return {
             },
         },
         environment = { clock = 13.2, ambient = Color3.fromRGB(155, 161, 172), density = 0.16 },
+    },
+    {
+        id = 5, template = "Stage5", name = "The Sealed Observatory", available = true,
+        chapter = "Celestial Ruins", difficulty = "Medium", mechanic = "Gravity",
+        description = "Align the azure fragments, find the recessed entrance and follow the turning passage to the central portal.",
+        radius = 155, height = 28, yaw = 67, fov = 62,
+        camera = { lockOrigin = true, weight = 0 },
+        hint = "Matching golden edges lead to an azure wall and a recessed passage.", optionalHint = true,
+        opticalBridges = {
+            { kind = "Alignment", route = "ApproachRoute", tolerance = 0.04,
+                pairs = {
+                    { "Near1Left", "Far1Left" }, { "Near1Right", "Far1Right" },
+                    { "Near2Left", "Far2Left" }, { "Near2Right", "Far2Right" },
+                },
+            },
+        },
+        environment = { clock = 13.2, ambient = Color3.fromRGB(155,161,172), density = 0.16 },
     },
 }
