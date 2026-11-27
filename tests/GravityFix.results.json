@@ -1,0 +1,149 @@
+{
+  "prompt": "PP-GRAVITY-FIX-001",
+  "date": "2026-11-27",
+  "place": 127176765363804,
+  "levels": {
+    "1": {
+      "ok": true,
+      "result": [
+        "protocol-driven yaw-only alignment; stationary hold drift 0.321",
+        "full-speed supported traversal without jumping; server-confirmed clear; tutorial dismissed; geometry stationary",
+        "replay resets optical and gravity state",
+        "arbitrary pitch/yaw/roll gravity release; cancellation; misalignment removes support",
+        "unaligned crossing falls; death/respawn resets gravity and optics; completed-level tutorial stays dismissed",
+        "private bridge collision mask and noncolliding avatar groups"
+      ]
+    },
+    "2": {
+      "ok": true,
+      "result": [
+        "Vertical 90-degree rotation, hold drift 0.320 studs; wall landing alive",
+        "Spawn to wall to correctly oriented portal: server-confirmed clear, no jumps, teleports or moving geometry"
+      ]
+    },
+    "3": {
+      "ok": true,
+      "result": [
+        "Circular 90-degree roll, hold drift 0.313 studs; wall landing alive",
+        "Spawn to right interior to correctly oriented portal: server-confirmed clear, no jumps, teleports or moving geometry"
+      ]
+    },
+    "4": {
+      "ok": true,
+      "result": [
+        "Horizontal alignment activates all three private spans; floor gravity retained; no tutorial",
+        "Crossed three optical spans and two intermediate walkways alive, no jumps",
+        "Safe terrace view adjustment removes optical support; vertical gravity reorientation, supported tower ascent and server-confirmed Level4 completion",
+        "All permanent geometry stationary"
+      ]
+    }
+  },
+  "physical": {
+    "ok": true,
+    "value": {
+      "worstMs": 0.46459999975922983,
+      "samples": 411,
+      "passed": [
+        "floor support",
+        "heading-only release",
+        "tilted gravity floor support",
+        "tilted gravity surface speed",
+        "moving tilted gravity jump",
+        "moving tilted gravity landing",
+        "diagonal corner support",
+        "three-face corner budget recovery",
+        "three-face corner jump",
+        "three-face corner landing",
+        "35 degree diagonal support",
+        "diagonal walk",
+        "diagonal braking",
+        "diagonal jump",
+        "diagonal landing",
+        "unsupported gravity falls",
+        "watchdog releases suspension",
+        "bounded cumulative airborne budget"
+      ],
+      "meanMs": 0.0931639902893391
+    }
+  },
+  "dome": {
+    "ok": true,
+    "result": [
+      "Horizontal alignment activates both private spans; floor gravity retained; no tutorial",
+      "Crossed both required optical spans and reached wall apron",
+      "Wall gravity ascent entered elevated recess; no jump or teleport",
+      "Acute roof/wall/passage corner: supported hold exceeds airborne budget without consuming it",
+      "Server-authorized jump escapes the actual corner; landing restores availability",
+      "Regrab after landing; unchanged dome geometry"
+    ]
+  },
+  "multiplayer": {
+    "ok": true,
+    "result": {
+      "ok": true,
+      "checks": [
+        "Native navigator Begin",
+        "Independent client has no proxy",
+        "Independent avatars untouched",
+        "Held full orientation",
+        "Release restores visible character",
+        "Zoom accepted",
+        "Other POV remains independent",
+        "Watcher input blocked",
+        "Watch target Begin",
+        "Watch holds shared target pose",
+        "Watch has one proxy and leaves watcher avatar intact",
+        "Watch cancellation cleans both proxies",
+        "Watch leaves no models",
+        "Guide owner cannot manipulate sphere",
+        "Guide helper Begin",
+        "Guide hold shared only with owner",
+        "Guide preserves helper avatar",
+        "Guide release restores both views",
+        "Guide leaves no models",
+        "Stop restores independent control"
+      ]
+    }
+  },
+  "earnedDataPreserved": true,
+  "baseline": {
+    "position": [
+      1493.07470703125,
+      39.35005187988281,
+      -47.234745025634766
+    ],
+    "up": [
+      -0.774450779,
+      -0.580031216,
+      0.252566665
+    ],
+    "speed": 0.0054,
+    "support": null,
+    "airAfterNativeHold": 0,
+    "normals": [
+      [
+        0,
+        -1,
+        0
+      ],
+      [
+        -0.373340607,
+        0,
+        0.927694499
+      ],
+      [
+        -0.391987503,
+        0,
+        -0.919970691
+      ]
+    ],
+    "duplicateControllers": false
+  },
+  "notes": [
+    "Dome fixture landing predicate tightened after an initial legitimate airborne expiry; final fixture passed.",
+    "Native ceiling W was blocked by adjacent wall; A/S moved on supported roof.",
+    "One unaligned start-terrace key smoke check stepped off edge, fell, died and respawned; excluded as supported movement pass.",
+    "Physical suite used a temporary cloned rig in the main Play session, adapting only the place-zero fixture guard in memory.",
+    "Physical mobile/gamepad and prolonged multiplayer/network testing remain deferred."
+  ]
+}

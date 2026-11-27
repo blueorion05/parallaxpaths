@@ -138,7 +138,12 @@ function Runtime.snapshot(data)
     return {stage=data.stage,epoch=s.protocol.epoch,sequence=s.protocol.sequence,frame=s.protocol.frame,
         active=s.active,scores=s.scores,mask=s.mask,holding=s.hold~=nil,
         physical=s.physics~=nil,up=s.physics and s.physics.base.up,
-        air=s.physics and s.physics.airRemaining or s.air,rejected=s.rejected}
+        air=s.physics and s.physics.airRemaining or s.air,rejected=s.rejected,notice=s.notice}
+end
+
+function Runtime.feedback(data, reason)
+    local s = data.continuous
+    s.notice = {id = (s.notice and s.notice.id or 0) + 1, reason = reason}
 end
 
 function Runtime.message(data,root,message,now)
@@ -158,11 +163,15 @@ function Runtime.message(data,root,message,now)
     if not s.protocol:accept(message,now) then return false end
     if action=="Begin" then
         -- Completion prevents repeat rewards, not post-clear locomotion.
-        if s.hold or now-s.lastEnd<0.25 or data.skipPending then return false end
+        if s.hold then return false, "AlreadyHolding" end
+        if now-s.lastEnd<0.25 then return false, "Cooldown" end
+        if data.skipPending then return false, "Unavailable" end
         local humanoid=root.Parent:FindFirstChildOfClass("Humanoid")
         if not humanoid or humanoid.Health<=0 or root.Anchored then return false end
         if s.physics then
-            if s.physics.base.root~=root or not s.physics:begin(now) then return false end
+            if s.physics.base.root~=root then return false, "Unavailable" end
+            local accepted, reason = s.physics:begin(now)
+            if not accepted then return false, reason end
             s.hold={root=root,position=s.physics.hold.Position}
             data.jumpUntil=nil
             return true
@@ -205,6 +214,7 @@ function Runtime.motion(data,dt,direction,jump,now,speed)
     assert(s and s.physics,"Continuous physics was not authorized at entry")
     local support,launched=s.physics:step(dt,direction,jump,now,speed)
     if s.physics.expired then
+        Runtime.feedback(data, s.physics.expired)
         s.physics.expired=nil
         Runtime.release(data,now)
     end

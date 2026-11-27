@@ -24,8 +24,10 @@ function Physics.new(character)
 end
 
 function Physics:begin(now)
-    if self.holding or now-self.lastEnd < 0.25 or self.base.humanoid.Health <= 0 then return false end
-    if not self.support and self.airRemaining <= 0 then return false end
+    if self.holding then return false, "AlreadyHolding" end
+    if now-self.lastEnd < 0.25 then return false, "Cooldown" end
+    if self.base.humanoid.Health <= 0 then return false, "Unavailable" end
+    if not self.support and self.airRemaining <= 0 then return false, "AirBudget" end
     self.holding, self.started, self.lastPacket = true, now, now
     self.deadline = now + (if self.support then 12 else self.airRemaining)
     self.airborneHold = not self.support
@@ -50,10 +52,16 @@ end
 function Physics:step(dt, direction, jump, now, speed)
     local base = self.base
     speed = speed or 16
-    if self.holding and (now > self.deadline or now-self.lastPacket > 0.6
-        or base.humanoid.Health <= 0 or (base.root.Position-self.hold.Position).Magnitude > 6) then
+    local reason
+    if self.holding then
+        if base.humanoid.Health <= 0 then reason = "Unavailable"
+        elseif (base.root.Position-self.hold.Position).Magnitude > 6 then reason = "Displacement"
+        elseif now > self.deadline then reason = self.airborneHold and "AirBudget" or "HoldLimit"
+        elseif now-self.lastPacket > 0.6 then reason = "Watchdog" end
+    end
+    if reason then
         self:finish(nil, now)
-        self.expired = true
+        self.expired = reason
     end
     if self.holding then
         -- Cancel global gravity while the bounded positional constraint settles.

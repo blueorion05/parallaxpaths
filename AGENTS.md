@@ -1,6 +1,18 @@
 
 # Parallax Paths — Development Instructions
 
+## Active gravity correction — PP-GRAVITY-FIX-001, 27 November 2026
+
+The user authorized demonstrated stuck-state, sphere refusal feedback and deliberate
+recovery repairs in main place 127176765363804. Acute dome corners require a
+nonnegative contact cone, not a dot-weighted sum of nonorthogonal face normals.
+Keep nearby-contact limits, server physics/rotation authorization, cumulative
+air suspension and watchdogs intact. Return to Start is an explicit current-level
+attempt restart through existing entry/reset conventions; preserve earned data.
+See GRAVITY_RECOVERY.md for actual reproduction, verification and limitations.
+Preserve geometry, sphere mapping, camera policy, presentation and progression.
+The camera/framing/obstruction/accessory backlog remains deferred. Do not publish.
+
 ## Active presentation correction — PP-CHAR-FIX-002, 27 November 2026
 
 The user authorized abandoned-avatar lifecycle and coherent near-wall visibility

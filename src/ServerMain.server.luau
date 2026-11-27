@@ -717,14 +717,14 @@ local function releaseRoom(id)
     end
 end
 
-local function enterLevel(player, id, resetView)
+local function enterLevel(player, id, resetView, restart)
     local data = playerStates[player]
     data.advance = nil
     data.tutorialMode=nil
     player:SetAttribute("ParallaxTutorialActive",false)
     local previous = data.stage
     if previous == id then
-        if data.finished then
+        if data.finished or restart then
             clearConnections(player)
             data.finished = false
             data.seamCrossed = false
@@ -1363,8 +1363,11 @@ actionRemote.OnServerEvent:Connect(function(player, action, direction, ...)
         if not alive or not stage or not data.continuous or data.isDriver or root.Anchored then return end
         if not verifyMovement(owner,data,stage,root) then return end
         if type(direction)~="table" or direction.epoch~=data.continuous.protocol.epoch then return end
-        local ok=Continuous.message(data,root,direction,os.clock())
-        if not ok then data.continuous.rejected=true end
+        local ok,reason=Continuous.message(data,root,direction,os.clock())
+        if not ok then
+            data.continuous.rejected=true
+            if direction.action=="Begin" then Continuous.feedback(data,reason or "Unavailable") end
+        end
         sendSphereState(owner)
         return
     end
@@ -1490,6 +1493,15 @@ actionRemote.OnServerEvent:Connect(function(player, action, direction, ...)
         root:SetAttribute("ParallaxCameraGravity", destination)
         root:SetAttribute("ParallaxCameraFrame", nextFrame)
         sendPuzzleState(chosen)
+        return
+    end
+    if action == "ReturnToStart" then
+        if direction ~= nil or requester.skipPending or requester.stage < 1
+            or os.clock() - (requester.lastSelect or -100) < 0.5 then return end
+        local alive, _, root = isAlive(player)
+        if not alive or (root.Anchored and not controlling[player]) then return end
+        requester.lastSelect = os.clock()
+        enterLevel(player, requester.stage, true, true)
         return
     end
     if action == "SelectLevel" then

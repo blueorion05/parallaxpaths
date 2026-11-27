@@ -911,7 +911,7 @@ local function refreshLevels(resetScroll)
         local unlocked = completed == true or skipped == true or id == furthestLevel
         if level.placeholder then unlocked = completedLevels[3] == true end
         local status = completed and "Solved · Replay" or (skipped and "Skipped · Replay" or (unlocked and "Unlocked" or "Locked"))
-        if current then status = completed and "Current · Solved" or (skipped and "Current · Skipped" or "Current") end
+        if current then status = "Current · Return to Start" end
         if level.placeholder then
             status = current and "Current · Welcome" or (unlocked and "Welcome · Visit" or "Locked")
         end
@@ -923,7 +923,12 @@ local function refreshLevels(resetScroll)
             UDim2.fromOffset(10, 3), 14, unlocked and P.white or P.muted, true)
         label(row, "Status", status .. "  ·  " .. level.chapter, UDim2.new(1, -20, 0, 18),
             UDim2.fromOffset(10, 26), 12, unlocked and P.mint or P.muted)
-        if unlocked then row.Activated:Connect(function() requestLevel(id) end) end
+        if unlocked then row.Activated:Connect(function()
+            if current and not level.placeholder then
+                if interactionGate and interactionGate:intercept(row) then return end
+                actionRemote:FireServer("ReturnToStart")
+            else requestLevel(id) end
+        end) end
     end
     if resetScroll then levelRows.CanvasPosition = Vector2.zero end
 end
@@ -1242,10 +1247,27 @@ end)
 gui.Destroying:Once(function() CameraView:destroy() end)
 ContinuousHold:bind(script,gui)
 gravity.refresh()
+local sphereNoticeKey
+local sphereNotices = {
+    AirBudget = "Air hold used up. Land to recharge, or use Levels → Return to Start.",
+    Cooldown = "Wait a moment, then grab the sphere again.",
+    AlreadyHolding = "Release the sphere before grabbing again.",
+    Unavailable = "Sphere unavailable. Wait for your character, then try again.",
+    HoldLimit = "Hold time reached. Release, then grab again.",
+    Watchdog = "Sphere released after an input interruption. Try grabbing again.",
+    Displacement = "Sphere released because your character moved too far. Try again.",
+}
 remoteFolder:WaitForChild("SphereState").OnClientEvent:Connect(function(snapshot)
     if type(snapshot)~="table" or snapshot.stage~=currentStage or snapshot.subjectId~=controlledSubjectId() then return end
     gravity.continuous=snapshot
     gravity.continuousSphere:sync(snapshot)
+    if snapshot.notice then
+        local key = tostring(snapshot.epoch) .. "/" .. tostring(snapshot.notice.id)
+        if key ~= sphereNoticeKey then
+            sphereNoticeKey = key
+            announce(sphereNotices[snapshot.notice.reason] or sphereNotices.Unavailable, 3)
+        end
+    end
     if snapshot.seamError~=nil then seamLinked=snapshot.seamError<=0.8 end
 end)
 

@@ -11,6 +11,42 @@ local function tangent(vector, up)
     return vector - up * vector:Dot(up)
 end
 
+local function contactCone(normals, up)
+    -- Contact forces add with nonnegative magnitudes. Weighting each normal by
+    -- its dot with up only works for orthogonal faces; an acute wedge needs
+    -- unequal forces on both walls. In 3D at most three generators are needed.
+    local function supported(vector)
+        return (vector - up).Magnitude < 0.025
+    end
+    for i, a in normals do
+        for j = i + 1, #normals do
+            local b = normals[j]
+            local ab = a:Dot(b)
+            local determinant = 1 - ab * ab
+            if determinant > 1e-4 then
+                local x = (a:Dot(up) - ab * b:Dot(up)) / determinant
+                local y = (b:Dot(up) - ab * a:Dot(up)) / determinant
+                if x >= 0 and y >= 0 and supported(a*x + b*y) then
+                    return (a*x + b*y).Unit
+                end
+            end
+            for k = j + 1, #normals do
+                local c = normals[k]
+                local volume = a:Dot(b:Cross(c))
+                if math.abs(volume) > 1e-4 then
+                    local x = up:Dot(b:Cross(c)) / volume
+                    local y = a:Dot(up:Cross(c)) / volume
+                    local z = a:Dot(b:Cross(up)) / volume
+                    if x >= 0 and y >= 0 and z >= 0 then
+                        return (a*x + b*y + c*z).Unit
+                    end
+                end
+            end
+        end
+    end
+    return nil
+end
+
 local function collider(root, radius)
     local part = Instance.new("Part")
     part.Name = "ParallaxGravityBody"
@@ -136,7 +172,7 @@ function GravityController:probeSupport()
         -- In a three-face corner gravity may lie inside the contact cone while
         -- every individual face is too steep. Collect only nearby contacts;
         -- distant walls must never create support or replenish an air hold.
-        local normals, combined, support = {}, Vector3.zero, nil
+        local normals, support = {}, nil
         for _, axis in {Vector3.xAxis, Vector3.yAxis, Vector3.zAxis} do
             for _, sign in {-1, 1} do
                 local direction = axis * sign
@@ -147,16 +183,14 @@ function GravityController:probeSupport()
                     local duplicate = false
                     for _, normal in normals do if normal:Dot(candidate.Normal) > 0.98 then duplicate = true end end
                     if not duplicate then
-                        table.insert(normals, candidate.Normal)
-                        combined += candidate.Normal * candidate.Normal:Dot(self.up)
+                        table.insert(normals, candidate.Normal.Unit)
                         support = support or candidate
                     end
                 end
             end
         end
-        if #normals >= 2 and combined.Magnitude > 0.01 and combined.Unit:Dot(self.up) > 0.95 then
-            return support, combined.Unit
-        end
+        local normal = contactCone(normals, self.up)
+        if normal then return support, normal end
         return hit, hit and hit.Normal
     end
     return workspace:Raycast(self.root.Position, -self.up * (self.height + 0.45), self.query)
