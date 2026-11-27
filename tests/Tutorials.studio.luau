@@ -45,6 +45,18 @@ nav:tick(1/240)
 assert(O.angle(nav.target,CFrame.identity)>0,"Unguided slow gamepad motion was filtered out")
 assert(O.angle(nav.target,Camera.drag(CFrame.identity,levels[1],Vector2.zero,Vector2.new(.2,0)*(2.8/240),false,1))<1e-5)
 
+-- Guided rim input is an observer of the production mapping, including radial travel.
+local path={Vector2.new(.85,0),Vector2.new(.7,.45),Vector2.new(.2,.9),Vector2.new(-.5,.7)}
+local function rimTrial(guide)
+    local n=setmetatable({start={profile=levels[3],sensitivity=.7},guide=guide,
+        previous=path[1],target=CFrame.identity,freeGrab=true,gestureTravel=0}, {__index=Navigator})
+    for i=2,#path do n:drag(path[i]) end
+    return n.target,n.gestureTravel
+end
+local guided,travel=rimTrial("rim")
+local normal=rimTrial(nil)
+assert(O.angle(guided,normal)<1e-6 and travel>.16,"Tutorial distorted clockwise rim input")
+
 local Controller=fresh(game.ReplicatedStorage.ParallaxTutorial)
 local function harness(stage)
     local folder=Instance.new("Folder")

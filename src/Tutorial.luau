@@ -18,13 +18,13 @@ local steps = {
     },
     [3] = {
         { kind = "rim", text = "Circle the outer edge clockwise, then let go.",
-            gamepad = "Press Y to focus the sphere. Move the right stick right to roll clockwise, then let go.", cue = ">" },
+            gamepad = "Press Y to focus the sphere. Circle the right stick clockwise, then let go.", cue = ">" },
         { kind = "walk", text = "Keep rolling clockwise to the right wall. Then walk along the blue path.", cue = "↻" },
         { kind = "goal", text = "Follow the arrows to the golden portal. You can roll again if you need to.", cue = "↻" },
     },
     [4] = {
         { target = "levels", title = "Levels", text = "Choose an unlocked level or revisit a puzzle you have solved." },
-        { target = "hint", title = "Hint", text = "Hint helps with puzzles in Levels 1?3. Level 4 hints are coming later." },
+        { target = "hint", title = "Hint", text = "Hint helps with puzzles in Levels 1-3. Level 4 hints are coming later." },
         { target = "inventory", title = "Equipment / Inventory", text = "Owned coils appear in your Roblox Backpack. Buying equipment is optional." },
         { target = "friends", title = "Friends / Sync", text = "Play on your own, or agree to Sync with a friend. Either person can stop." },
         { target = "gleams", title = "Gleams", text = "This is your Gleams balance. This island gives no puzzle rewards." },
@@ -35,9 +35,17 @@ local steps = {
 function Tutorial.new(gui, topGui, ui, targets, context, done, cancelGesture)
     local self = setmetatable({ targets = targets, context = context, done = done,
         cancelGesture = cancelGesture, seen = {}, dismissed = {}, index = 1 }, Tutorial)
-    self.root = ui.frame(gui, "Tutorial", UDim2.fromScale(1,1), UDim2.new(), nil, 1)
+    self.safeRoot=gui
+    self.spot=Instance.new("ScreenGui")
+    self.spot.Name,self.spot.ResetOnSpawn="ParallaxTutorialSpotlight",false
+    self.spot.ScreenInsets=Enum.ScreenInsets.None
+    self.spot.ClipToDeviceSafeArea=false
+    self.spot.DisplayOrder,self.spot.Parent=topGui.DisplayOrder+1,topGui.Parent
+    self.root = ui.frame(self.spot, "Tutorial", UDim2.fromScale(1,1), UDim2.new(), nil, 1)
     self.root.ZIndex = 20
+    self.dimParts={}
     self.card = ui.frame(self.root, "Instruction", UDim2.fromOffset(410,128), UDim2.new(.5,0,0,66))
+    self.card.ZIndex=5
     self.card.AnchorPoint = Vector2.new(.5,0)
     self.card.BackgroundTransparency = .88
     ui.rounded(self.card, 10)
@@ -60,7 +68,11 @@ function Tutorial.new(gui, topGui, ui, targets, context, done, cancelGesture)
     self.skip = ui.button(self.actions, "SkipTutorial", "Skip Tutorial", UDim2.fromOffset(140,44), UDim2.new(1,-12,0,96))
     self.skip.AnchorPoint, self.skip.ZIndex = Vector2.new(1,0), 30
     self.skip.Activated:Connect(function() self:finish(true) end)
+    self.demo=ui.frame(self.root,"GestureDemo",UDim2.fromOffset(14,14),UDim2.new(),Color3.new(1,1,1),.05)
+    self.demo.AnchorPoint,self.demo.ZIndex=Vector2.one/2,7
+    ui.rounded(self.demo,100,Color3.new(1,1,1))
     self.outline = ui.frame(self.root, "Target", UDim2.new(), UDim2.new(), nil, 1)
+    self.outline.ZIndex=6
     ui.rounded(self.outline, 12)
     self.stroke = Instance.new("UIStroke")
     self.stroke.Color, self.stroke.Thickness, self.stroke.Parent = amber, 3, self.outline
@@ -68,8 +80,56 @@ function Tutorial.new(gui, topGui, ui, targets, context, done, cancelGesture)
     self.cue.AnchorPoint, self.cue.TextXAlignment = Vector2.new(.5,0), Enum.TextXAlignment.Center
     self.root.Visible, self.skip.Visible = false, false
     self.root:SetAttribute("Gesture", nil)
-    gui.Destroying:Once(function() self:clearArrows(); self.actions:Destroy() end)
+    gui.Destroying:Once(function() self:clearArrows(); self.actions:Destroy();self.spot:Destroy() end)
     return self
+end
+
+-- Passive rectangles leave real controls and instruction text uncovered.
+function Tutorial:updateSpotlight(target,circle,enabled)
+    local key=tostring(enabled)..tostring(circle)..tostring(target and target.AbsolutePosition)..tostring(target and target.AbsoluteSize)..tostring(self.card.AbsolutePosition)..tostring(self.card.AbsoluteSize)..tostring(self.root.AbsoluteSize)
+    if self.dimKey==key then return end
+    self.dimKey=key
+    local count=0
+    local origin=self.root.AbsolutePosition
+    local size=self.root.AbsoluteSize
+    local card=self.card.AbsolutePosition-origin
+    local cs=self.card.AbsoluteSize
+    local function emit(x,y,w,h)
+        if w<=0 or h<=0 then return end
+        count+=1
+        local p=self.dimParts[count]
+        if not p then
+            p=Instance.new("Frame");p.Name="PassiveDim";p.BorderSizePixel=0
+            p.BackgroundColor3=Color3.new(0,0,0);p.BackgroundTransparency=.38
+            p.Active=false;p.ZIndex=1;p.Parent=self.root;self.dimParts[count]=p
+        end
+        p.Position,p.Size,p.Visible=UDim2.fromOffset(x,y),UDim2.fromOffset(w,h),true
+    end
+    local function rect(x,y,w,h)
+        local l,r=math.max(x,card.X-4),math.min(x+w,card.X+cs.X+4)
+        local t,b=math.max(y,card.Y-4),math.min(y+h,card.Y+cs.Y+4)
+        if l>=r or t>=b then emit(x,y,w,h);return end
+        emit(x,y,w,t-y);emit(x,b,w,y+h-b)
+        emit(x,t,l-x,b-t);emit(r,t,x+w-r,b-t)
+    end
+    if enabled and target then
+        local pos=target.AbsolutePosition-origin-Vector2.one*4
+        local ts=target.AbsoluteSize+Vector2.one*8
+        rect(0,0,size.X,pos.Y);rect(0,pos.Y+ts.Y,size.X,size.Y-pos.Y-ts.Y)
+        if circle then
+            local radius=ts.X/2
+            for y=0,ts.Y-1,2 do
+                local dy=y+1-ts.Y/2
+                local half=math.sqrt(math.max(0,radius*radius-dy*dy))
+                rect(0,pos.Y+y,pos.X+radius-half,math.min(2,ts.Y-y))
+                rect(pos.X+radius+half,pos.Y+y,size.X-pos.X-radius-half,math.min(2,ts.Y-y))
+            end
+        else
+            rect(0,pos.Y,pos.X,ts.Y);rect(pos.X+ts.X,pos.Y,size.X-pos.X-ts.X,ts.Y)
+        end
+    end
+    for i=count+1,#self.dimParts do self.dimParts[i].Visible=false end
+    self.root:SetAttribute("Spotlight",enabled and target~=nil)
 end
 
 function Tutorial:clearArrows()
@@ -81,6 +141,8 @@ function Tutorial:finish(remember)
     self.active, self.paused, self.character = nil, nil, nil
     self.root.Visible, self.skip.Visible = false, false
     self.root:SetAttribute("Gesture", nil)
+    self.root:SetAttribute("Spotlight", false)
+    self.dimKey=nil
     self:clearArrows()
     if id then
         self.dismissed[id] = true
@@ -218,7 +280,8 @@ function Tutorial:tick()
     self.root:SetAttribute("Step", self.index)
     self.root:SetAttribute("Gesture", self:gestureMode())
     self.card.Size = UDim2.fromOffset(math.min(360, math.max(200,c.width-140)), menu and 126 or 74)
-    self.card.Position = UDim2.new(0,12,0,48)
+    local safeOffset=self.safeRoot.AbsolutePosition-self.root.AbsolutePosition
+    self.card.Position = UDim2.fromOffset(safeOffset.X+12,safeOffset.Y+48)
     self.card.AnchorPoint = Vector2.zero
     self.title.Text = (menu and (step.title .. "  ·  ") or "Let's try it  ·  ") .. self.index .. " / " .. #steps[self.active]
     self.copy.Text = c.gamepad and step.gamepad or step.text
@@ -236,8 +299,23 @@ function Tutorial:tick()
         self.outline.Size = UDim2.fromOffset(target.AbsoluteSize.X+10,target.AbsoluteSize.Y+10)
     end
     local pulse = c.motion == false and .2 or (.2 + .25*(1+math.sin(os.clock()*4))/2)
+    local lesson=not menu and (step.kind=="horizontal" or step.kind=="vertical" or step.kind=="rim")
+    self:updateSpotlight(target,not menu,menu or lesson)
+    self.outline.Visible=self.outline.Visible and (menu or lesson)
+    local corner=self.outline:FindFirstChildOfClass("UICorner")
+    if corner then corner.CornerRadius=not menu and UDim.new(1,0) or UDim.new(0,10) end
+    self.stroke.Color=Color3.fromRGB(225,245,255)
     self.stroke.Transparency = pulse
-    self.cue.Visible = not menu
+    self.demo.Visible=lesson
+    if lesson and target then
+        local t=c.motion==false and .65 or (os.clock()%2)/2
+        local point=Vector2.new(.25+.5*t,.5)
+        if self.active==2 then point=Vector2.new(.5,.75-.5*t)
+        elseif self.active==3 then local a=-math.pi/2+t*math.pi*2;point=Vector2.new(.5+.4*math.cos(a),.5+.4*math.sin(a)) end
+        local pos=target.AbsolutePosition-self.root.AbsolutePosition+point*target.AbsoluteSize
+        self.demo.Position=UDim2.fromOffset(pos.X,pos.Y)
+    end
+    self.cue.Visible = false
     if not menu and self.active == 3 then
         local angle = c.motion == false and -.6 or os.clock()*1.8
         self.cue.Text, self.cue.AnchorPoint = ">", Vector2.new(.5,.5)

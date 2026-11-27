@@ -68,14 +68,12 @@ function Navigator:begin(point)
     self.dragFrom=self.session.frame
     self.guide=state.tutorialGesture
     self.gestureTravel=0
+    self.padPrevious=nil
     if self.guide=="rim" and point.Magnitude<0.7 then
-        if game:GetService("UserInputService").PreferredInput==Enum.PreferredInput.Gamepad then
-            self.previous=Vector2.new(.85,0)
-        else self.start=nil;return false end
+        if game:GetService("UserInputService").PreferredInput~=Enum.PreferredInput.Gamepad then self.start=nil;return false end
     end
     self.freeGrab=point.Magnitude>=O.freeGrabRadius
     if self.guide=="horizontal" or self.guide=="vertical" then self.freeGrab=false end
-    if self.guide=="rim" then self.freeGrab=true end
     if workspace:GetAttribute("ParallaxTraceInput") then self.grip:SetAttribute("ArcBegin",point) end
     self:packet("Begin",self.session.frame)
     self.beginSequence=self.sequence
@@ -89,10 +87,6 @@ function Navigator:drag(point)
     if (point-self.previous).Magnitude<O.inputFilter then return end
     if self.guide=="horizontal" then point=Vector2.new(point.X,self.previous.Y)
     elseif self.guide=="vertical" then point=Vector2.new(self.previous.X,point.Y)
-    elseif self.guide=="rim" then
-        if point.Magnitude<.35 then return end
-        -- Tangential travel only: no pitch/yaw from moving into the centre.
-        point=point.Unit*self.previous.Magnitude
     end
     if self.guide=="vertical" then self.gestureTravel+=self.previous.Y-point.Y end
     if workspace:GetAttribute("ParallaxTraceInput") then
@@ -103,11 +97,8 @@ function Navigator:drag(point)
     if self.guide=="rim" then
         local angle=math.atan2(self.previous.X*point.Y-self.previous.Y*point.X,self.previous:Dot(point))
         self.gestureTravel+=angle
-        local base=Camera.base(self.start.profile).Rotation
-        self.target=(self.target*base*CFrame.Angles(0,0,-angle*self.start.sensitivity)*base:Inverse()):Orthonormalize()
-    else
-        self.target=Camera.drag(self.target,self.start.profile,self.previous,point,self.freeGrab,self.start.sensitivity)
     end
+    self.target=Camera.drag(self.target,self.start.profile,self.previous,point,self.freeGrab,self.start.sensitivity)
     self.previous=point
 end
 
@@ -139,11 +130,14 @@ function Navigator:tick(dt)
     if self.start and (not state.enabled or self.start.context~=state.context) then self:cancel() end
     if self.start and self.stick then
         local delta=self.stick*(2.8*math.min(dt,0.05))
-        if not self.guide then
+        if not self.guide or self.guide=="rim" then
             self.target=Camera.drag(self.target,state.profile,Vector2.zero,delta,self.freeGrab,self.start.sensitivity)
-        elseif self.guide=="rim" then
-            local a=math.atan2(self.previous.Y,self.previous.X)+delta.X
-            self:drag(Vector2.new(math.cos(a),math.sin(a))*.85)
+            if self.guide=="rim" and self.stick.Magnitude>.18 then
+                if self.padPrevious then
+                    self.gestureTravel+=math.atan2(self.padPrevious.X*self.stick.Y-self.padPrevious.Y*self.stick.X,self.padPrevious:Dot(self.stick))
+                end
+                self.padPrevious=self.stick
+            end
         else self:drag(self.previous+delta) end
     end
     if self.start then

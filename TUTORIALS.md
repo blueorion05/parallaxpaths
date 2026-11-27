@@ -1,3 +1,54 @@
+# PP-TUTORIAL-FIX-002 ? 27 November 2026
+
+Main place 127176765363804 saved as cloud version **176**, not published or reopened.
+This section supersedes earlier tutorial presentation and rim-transform descriptions.
+
+- A passive full-screen ScreenInsets.None layer dims everything except the live focus
+  control and safe-area instruction card. Sphere cutouts/emphasis are circular;
+  menu cutouts follow the real button. Skip remains above the spotlight layer.
+- A looping white dot demonstrates rightward, upward and clockwise movement. It
+  only renders UI and never sends sphere packets. Reduced motion uses a static cue.
+- Only gesture lessons dim gameplay. Successful released actions clear the dimming
+  for walking/jumping/portal steps. All six menu steps retain their own spotlight.
+  Paused contexts, Skip, death/recovery and teardown use the existing lifecycle.
+- Confirmed Level 3 cause: guided rim drag substituted an inverse camera-local
+  Z-axis transform, and normalized pointer radius, instead of calling Camera.drag.
+  Both substitutions are removed. Rim guidance now observes signed travel while
+  using the exact production drag calculation. Gamepad motion likewise uses the
+  normal stick calculation; guidance observes circular stick travel only.
+- No core Orientation/Camera, physics, progression, rewards, Sync or geometry changed.
+  Level 4 Hint remains disabled, and Levels 1-3 retain Hint replay.
+
+Actual Studio verification:
+
+- Native Level 1 drag passed through the circular spotlight and cleared dimming;
+  Hint replay and actual death/respawn restored the first gesture spotlight.
+- Native Level 2 walking entered the upward lesson; screenshot verified the undimmed
+  sphere/white demo. An accepted upward release cleared dimming for the jump step.
+- Native clockwise Level 3 mouse path was tested during guidance and, after Skip
+  and respawn to the same frame, without guidance. Server-confirmed frames were
+  identical: **0 radians difference**. Guided release advanced and cleared dimming.
+- Controlled memory-profile Level 4 arrival fixture: screenshots verified Levels
+  then Hint focus, and native Next completed all six spotlights and removed overlay.
+  Hint stayed disabled. This did not fabricate a new Level 3 clear.
+- Desktop and iPhone 17 Pro landscape screenshots verified cutouts and text placement.
+  Phone Skip activated at measured device-inset-adjusted coordinates. The automation
+  tool's instance-center click omitted phone insets; this was diagnosed via actual
+  InputBegan/Activated observations, not treated as a game control fix.
+- Installed Tutorial, continuous SO(3)/protocol, optics and LiveOperations suites passed.
+  Added a regression requiring guided/unguided rim equality with varying pointer
+  radius and sensitivity. Level 1 client regression passed traversal, clear, replay,
+  unrestricted arbitrary rotations, cancellation, fall recovery and private collisions.
+- Studio left in Edit, default viewport, no fixture attributes or persisted test code.
+  Existing plugin/animation/asset warnings remain; some test-command assertions were
+  corrected during verification. No new game-script exception remained in final runs.
+
+Remaining: physical mobile/gamepad, two-client Watch/Drive, live durable reconnect,
+full Level 3 route repetition and reopening cloud version 176. The pre-existing
+modified recovery file is excluded from this checkpoint.
+
+---
+
 # PP-TUTORIAL-FIX-001 ? 27 November 2026
 
 Supersedes the presentation and Hint replay details below. Main place saved as

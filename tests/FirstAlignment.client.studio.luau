@@ -66,7 +66,7 @@ local ok,issue=xpcall(function()
     local root=player.Character.HumanoidRootPart
     waitFor("spawn settled",function() return root.AssemblyLinearVelocity.Magnitude<.5 end)
     sequence,epoch=snapshot.sequence,snapshot.epoch
-    local tutorial=player.PlayerGui.ParallaxHUD.SafeArea.Tutorial
+    local tutorial=player.PlayerGui.ParallaxTutorialSpotlight.Tutorial
     assert(tutorial.Visible and tutorial:GetAttribute("Stage")==1)
     rotate(CFrame.fromAxisAngle(Vector3.yAxis,-.10))
     local drift=rotate(CFrame.fromAxisAngle(Vector3.yAxis,math.rad(-27)))
