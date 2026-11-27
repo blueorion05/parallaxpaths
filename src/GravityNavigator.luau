@@ -123,7 +123,8 @@ function Sphere:refresh()
         elseif self.pending then "Settling"
         elseif self.pad then "Right stick to spin / B to exit"
         elseif Input.PreferredInput == Enum.PreferredInput.Gamepad then "Y to focus sphere"
-        else "Drag to rotate"
+        else ""
+    self.caption.Visible = self.caption.Text ~= ""
 end
 
 function Sphere:begin(point)

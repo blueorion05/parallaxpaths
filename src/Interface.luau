@@ -24,14 +24,22 @@ local marks = {
 
 function Interface.icon(parent, kind, color, size, position)
     if Assets.icons[kind] ~= nil then
+        local slot = Instance.new("Frame")
+        slot.Name, slot.BackgroundTransparency = "Icon", 1
+        slot.Size, slot.Position = UDim2.fromOffset(size, size), position
+        slot:SetAttribute("Artwork", kind)
+        slot.Parent = parent
+        local optical = Assets.presentation[kind] or { scale = 1, x = 0, y = 0 }
         local icon = Instance.new("ImageLabel")
-        icon.Name, icon.BackgroundTransparency = "Icon", 1
+        icon.Name, icon.BackgroundTransparency = "Artwork", 1
         icon.Image, icon.ScaleType = Assets.icons[kind], Enum.ScaleType.Fit
-        icon.Size, icon.Position = UDim2.fromOffset(size, size), position
+        icon.AnchorPoint = Vector2.one / 2
+        icon.Size = UDim2.fromScale(optical.scale, optical.scale)
+        icon.Position = UDim2.fromScale(0.5 + optical.x, 0.5 + optical.y)
         icon:SetAttribute("Artwork", kind)
-        icon.Parent = parent
+        icon.Parent = slot
         -- Full-colour artwork is never tinted with a level's palette.
-        return icon
+        return slot
     end
     local icon = Instance.new("Frame")
     icon.Name, icon.BackgroundTransparency = "Icon", 1
@@ -71,10 +79,11 @@ function Interface.buttonFeedback(button, presentation)
         presentation:animate(scale, 0.1, { Scale = amount })
         if outline then outline.Transparency = focused and ready and 0.12 or 0.65 end
         local artwork = button:FindFirstChild("Icon")
+        if artwork and artwork:IsA("Frame") then artwork = artwork:FindFirstChild("Artwork") end
         if artwork and artwork:IsA("ImageLabel") then
             presentation:animate(artwork, 0.1, { ImageTransparency = not ready and 0.56 or locked and 0.3 or 0 })
         end
-        if button:GetAttribute("IconOnly") then
+        if button:GetAttribute("IconOnly") or button:GetAttribute("HUDControl") then
             presentation:animate(button, 0.1, { BackgroundTransparency = not ready and 0.88
                 or state == Enum.GuiState.Press and 0.35 or (focused or state == Enum.GuiState.Hover) and 0.48 or 0.76 })
         end
@@ -83,6 +92,7 @@ function Interface.buttonFeedback(button, presentation)
             unavailable = Interface.icon(button, "Lock", Color3.fromRGB(195, 215, 224), 11,
                 UDim2.new(1, -4, 0, 4))
             unavailable.Name, unavailable.AnchorPoint = "Unavailable", Vector2.new(1, 0)
+            unavailable.ZIndex = button.ZIndex + 2
         end
         if unavailable then unavailable.Visible = showLock end
     end
@@ -98,6 +108,7 @@ function Interface.buttonFeedback(button, presentation)
     end)
     button.ChildAdded:Connect(function(child) if child.Name == "Icon" then task.defer(refresh) end end)
     button:GetAttributeChangedSignal("IconOnly"):Connect(refresh)
+    button:GetAttributeChangedSignal("HUDControl"):Connect(refresh)
     button:GetAttributeChangedSignal("ShowLock"):Connect(refresh)
     button:GetAttributeChangedSignal("Locked"):Connect(refresh)
     refresh()

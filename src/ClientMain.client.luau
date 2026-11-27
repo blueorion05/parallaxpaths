@@ -202,17 +202,21 @@ skipButton.Selectable = false
 local currency = button(hud, "Gleams", "", UDim2.fromOffset(110, 36), UDim2.new(1, -8, 0, 6))
 currency.AnchorPoint = Vector2.new(1, 0)
 currency:SetAttribute("ShowLock", false)
-currency.BackgroundTransparency = 0.65
-Interface.icon(currency, "Gem", P.peach, 32, UDim2.new(0, 2, 0.5, -16))
-local currencyText = label(currency, "Balance", "Loading", UDim2.new(1, -38, 1, 0), UDim2.fromOffset(36, 0), 12, P.white, true)
+currency:SetAttribute("HUDControl", true)
+currency.AutoButtonColor = false
+local currencyIcon = Interface.icon(currency, "Gem", P.peach, 32, UDim2.new(0, 3, 0.5, 0))
+currencyIcon.AnchorPoint = Vector2.new(0, 0.5)
+local currencyText = label(currency, "Balance", "Loading", UDim2.new(1, -47, 1, 0), UDim2.fromOffset(39, 0), 14, P.white, true)
 currency.Interactable, currency.Selectable = false, false
 
-local levelNav = frame(dock, "LevelNavigation", UDim2.fromOffset(144, 40), UDim2.fromScale(0.5, 0.5), P.navy, 0.08)
+local levelNav = frame(dock, "LevelNavigation", UDim2.fromOffset(144, 40), UDim2.fromScale(0.5, 0.5), P.navy, 1)
 levelNav.AnchorPoint = Vector2.new(0.5, 0.5)
-rounded(levelNav, 10, P.mint)
+rounded(levelNav, 10)
 local prevStage = button(levelNav, "PreviousLevel", "", UDim2.fromOffset(32, 40), UDim2.fromOffset(0, 0))
 local levelsButton = button(levelNav, "CurrentLevel", "Level 1", UDim2.new(1, -64, 1, 0), UDim2.fromOffset(32, 0))
 local nextStage = button(levelNav, "NextLevel", "", UDim2.fromOffset(32, 40), UDim2.new(1, -32, 0, 0))
+levelsButton:SetAttribute("HUDControl", true)
+levelsButton.AutoButtonColor = false
 for index, arrow in { prevStage, nextStage } do
     arrow:SetAttribute("IconOnly", true)
     arrow.AutoButtonColor = false
@@ -2031,7 +2035,9 @@ local function updateSizes()
     local target = touch and 44 or 40
     local height = touch and 44 or math.clamp(available.Y - 8, 32, 40)
     local levelWidth = target * 2 + 72
-    local currencyWidth = 110
+    local balanceWidth = game:GetService("TextService"):GetTextSize(currencyText.Text,
+        currencyText.TextSize, currencyText.Font, Vector2.new(1000, 100)).X
+    local currencyWidth = math.max(72, math.ceil(balanceWidth) + 48)
     local gap = 6
     local usable = available.X - barPadding * 2
     local canUseBar = available.Y >= height and usable >= levelWidth
@@ -2044,6 +2050,8 @@ local function updateSizes()
     if compact then gap = 4 end
     local itemWidth = compact and target or labeledWidth
     local below = rowWidth(itemWidth, gap) > width
+    local currencyInRow = canUseBar and not below and rowWidth(itemWidth, gap) + currencyWidth + gap <= width
+    local navigationWidth = width - (currencyInRow and currencyWidth + gap or 0)
     if below then itemWidth = labeledWidth end
     local groupWidth = itemWidth * 3 + gap * 2
     local groupHeight = below and (touch and 44 or 38) or height
@@ -2080,7 +2088,7 @@ local function updateSizes()
     end
     local side = below and 0 or groupWidth + gap
     local minCenter = side + levelWidth / 2
-    local maxCenter = width - side - levelWidth / 2
+    local maxCenter = navigationWidth - side - levelWidth / 2
     local center = math.clamp(screenCenter - barPadding, minCenter, math.max(minCenter, maxCenter))
     levelNav.Size = UDim2.fromOffset(levelWidth, height)
     levelNav.Position = UDim2.new(0, center, 0.5, 0)
@@ -2092,7 +2100,8 @@ local function updateSizes()
     prevStage.Size, nextStage.Size = UDim2.new(0, target, 1, 0), UDim2.new(0, target, 1, 0)
     nextStage.Position = UDim2.new(1, -target, 0, 0)
     levelsButton.Position, levelsButton.Size = UDim2.fromOffset(target, 0), UDim2.new(1, -target * 2, 1, 0)
-    currency.Size = UDim2.fromOffset(currencyWidth, touch and 44 or 36)
+    local currencyHeight = currencyInRow and height or (touch and 44 or 40)
+    currency.Size = UDim2.fromOffset(currencyWidth, currencyHeight)
     local short = safeRoot.AbsoluteSize.Y < 280
     local diameter = short and 64 or (touch and 84 or 94)
     rotation.Size = UDim2.fromOffset(diameter, diameter)
@@ -2122,12 +2131,15 @@ local function updateSizes()
     local currencyRight = barPadding
     -- Keep the balance beside the native leaderboard when both fit on the same row.
     local playerListClearance = 250 + gap
-    if StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.PlayerList)
+    if not touch and StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.PlayerList)
         and safeWidth >= playerListClearance + currencyWidth + 126 + barPadding * 2 then
         currencyRight += playerListClearance
     end
-    currency.Position = UDim2.new(1, -currencyRight, 0, currencyY)
-    local overflowRight = overflowY == currencyY and currencyWidth + gap + currencyRight - barPadding or 0
+    currency.Parent = currencyInRow and dock or hud
+    currency.AnchorPoint = Vector2.new(1, currencyInRow and 0.5 or 0)
+    currency.Position = currencyInRow and UDim2.fromScale(1, 0.5) or UDim2.new(1, -currencyRight, 0, currencyY)
+    currency:SetAttribute("Layout", currencyInRow and "PrimaryRow" or "SecondaryRight")
+    local overflowRight = not currencyInRow and overflowY == currencyY and currencyWidth + gap + currencyRight - barPadding or 0
     overflow.Size = UDim2.new(1, -overflowX - barPadding - overflowRight, 0, groupHeight + 4)
     local hintX = chatOpen and chatRight or barPadding
     local hintY = contentTop
@@ -2138,15 +2150,17 @@ local function updateSizes()
             hintX, hintY, hintWidth = barPadding, math.max(contentTop, chatBottom), 218
         end
     end
-    if hintY == currencyY and currencyRight > barPadding then
+    if not currencyInRow and hintY == currencyY then
         hintWidth = math.min(hintWidth, math.max(0, safeWidth - currencyRight - currencyWidth - gap - hintX))
     end
     hintArea.Size = UDim2.fromOffset(math.min(hintWidth, safeWidth - barPadding * 2), 0)
     hintArea.Position = UDim2.fromOffset(hintX, hintY)
-    rail.Position = UDim2.new(1, -diameter - 24, 0, math.max(contentTop, currencyY + (touch and 44 or 36) + gap))
+    rail.Position = UDim2.new(1, -diameter - 24, 0,
+        math.max(contentTop, currencyInRow and 0 or currencyY + currencyHeight + gap))
     placeToast()
 end
 topArea:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateSizes)
+currencyText:GetPropertyChangedSignal("Text"):Connect(updateSizes)
 GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(updateSizes)
 task.spawn(function()
     while gui.Parent do

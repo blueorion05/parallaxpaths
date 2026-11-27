@@ -14,6 +14,21 @@ Assets.icons = table.freeze({
     StarterSphere = "rbxassetid://114219391307927", -- StarterBlueSphere.png
 })
 
+-- Optical presentation in square slots; offsets are fractions of the slot.
+-- Measure the primary object, not its orbit, rays or sparkles. Artwork is intact.
+Assets.presentation = table.freeze({
+    Gift = table.freeze({ scale = 1.04, x = 0.01, y = 0 }),
+    Shop = table.freeze({ scale = 1.10, x = 0.01, y = 0.02 }),
+    Friends = table.freeze({ scale = 1.14, x = 0, y = -0.02 }),
+    Left = table.freeze({ scale = 1.02, x = 0, y = 0 }),
+    Right = table.freeze({ scale = 1.02, x = 0, y = 0 }),
+    Settings = table.freeze({ scale = 0.96, x = 0, y = 0 }),
+    Hint = table.freeze({ scale = 1.16, x = 0, y = -0.025 }),
+    Skip = table.freeze({ scale = 0.98, x = 0, y = 0 }),
+    Gem = table.freeze({ scale = 1.18, x = 0, y = -0.025 }),
+    StarterSphere = table.freeze({ scale = 1.12, x = 0.035, y = 0.025 }),
+})
+
 function Assets.ready()
     for _, id in Assets.icons do if id == "" then return false end end
     return true
