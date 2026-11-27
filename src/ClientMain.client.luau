@@ -381,6 +381,10 @@ toastText.TextXAlignment = Enum.TextXAlignment.Center
 toastText.TextWrapped = true
 toastText.TextTruncate = Enum.TextTruncate.None
 local toastSerial = 0
+local arrival = require(ReplicatedStorage:WaitForChild("ParallaxLevelArrival")).new(safeRoot,
+    function() return presentation.reduceMotion end)
+local arrivalStage
+local requestedArrival
 local chatWindow = TextChatService:FindFirstChildOfClass("ChatWindowConfiguration")
 local chatInput = TextChatService:FindFirstChildOfClass("ChatInputBarConfiguration")
 
@@ -402,6 +406,8 @@ local function placeToast()
     local bottom = scrim.Enabled and 6 or 62
     toast.Position = UDim2.new(0.5, 0, 1, -bottom)
     local area = safeRoot.AbsoluteSize
+    arrival:layout(area, UserInputService.PreferredInput == Enum.PreferredInput.Touch, rotation.AbsoluteSize.X)
+    arrival:suppress(scrim.Enabled or GuiService.MenuIsOpen)
     local gutter = toast.Visible and scrim.Enabled and area.Y >= 260 and 48 or 0
     dialogs.Position = UDim2.fromOffset(0, gutter)
     dialogs.Size = UDim2.new(1, 0, 1, -2 * gutter)
@@ -410,6 +416,7 @@ toast:GetPropertyChangedSignal("Visible"):Connect(placeToast)
 local completionToastUntil = 0
 local function announce(message, duration, accent)
     if not duration and os.clock() < completionToastUntil then return end
+    arrival:cancel()
     toastSerial += 1
     local serial = toastSerial
     toastText.Text = tostring(message)
@@ -898,6 +905,7 @@ local lastSelection = -math.huge
 local function requestLevel(id)
     if id and os.clock() - lastSelection >= 0.55 then
         lastSelection = os.clock()
+        requestedArrival = {id = id, character = player.Character, expires = os.clock() + 3}
         actionRemote:FireServer("SelectLevel", id)
     end
 end
@@ -940,6 +948,7 @@ option("Effects quality", 1, function() return qualities[presentation.quality] e
 end)
 option("Reduce motion", 2, function() return presentation.reduceMotion and "On" or "Off" end, function()
     presentation.reduceMotion = not presentation.reduceMotion
+    arrival:applyMotionPreference()
     presentation:applyQuality()
 end)
 local volumePercent = 60
@@ -1369,12 +1378,14 @@ local function dismissModal()
     updateControls()
 end
 GuiService.MenuOpened:Connect(function()
+    arrival:suppress(true)
     gravity.sphere:cancel()
     dismissModal()
     hud.Visible = false
     topGui.Enabled = false
 end)
 GuiService.MenuClosed:Connect(function()
+    arrival:suppress(scrim.Enabled)
     hud.Visible = not scrim.Enabled
     topGui.Enabled = hud.Visible
 end)
@@ -1615,7 +1626,15 @@ stateRemote.OnClientEvent:Connect(function(data)
         if changed then presentation:wash(P.navy, 0.66, 0.25) end
         presentation:cue("Enter")
         completionToastUntil = 0
-        announce(level.chapter .. "  ·  " .. level.name)
+        local explicitEntry = requestedArrival and requestedArrival.id == currentStage
+            and requestedArrival.character == player.Character and os.clock() <= requestedArrival.expires
+        requestedArrival = nil
+        if arrivalStage ~= currentStage or explicitEntry then
+            arrivalStage = currentStage
+            toastSerial += 1
+            toast.Visible = false
+            arrival:show(level)
+        end
     elseif data.progression and shade.Visible then
         refreshLevels(false)
     end

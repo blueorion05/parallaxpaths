@@ -128,6 +128,9 @@
       "ParallaxUIAssets": {
         "$path": "src/UIAssets.luau"
       },
+      "ParallaxLevelArrival": {
+        "$path": "src/LevelArrival.luau"
+      },
       "ParallaxOperationsUI": {
         "$path": "src/OperationsUI.luau"
       },
