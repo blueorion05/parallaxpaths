@@ -1,6 +1,15 @@
 
 # Parallax Paths — Development Instructions
 
+## Active camera direction ? PP-CAMERA-001, 27 November 2026
+
+The user authorized mouse-wheel, pinch and gamepad camera zoom and avatar
+visibility work in main place 127176765363804. Optical cameras retain authored
+origins with visual-only lens zoom; server optics and private support remain
+unchanged. No level geometry or sphere/gravity physics changes are authorized.
+See CAMERA_ZOOM.md for actual Studio verification, remaining interior-view/device
+checks and the unmodified progression/Guide/Watch contracts. Do not publish.
+
 ## Active development direction ? PP-LV05-BUILD-002, 27 November 2026
 
 The user authorized Level 5 ? The Sealed Observatory, superseding the previous

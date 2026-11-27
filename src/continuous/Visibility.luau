@@ -1,21 +1,69 @@
 -- One caller: the existing coordinated camera render step.
 local Visibility={}
 Visibility.__index=Visibility
-function Visibility.new() return setmetatable({faded={}},Visibility) end
+local function intersects(part,from,to)
+    local origin=part.CFrame:PointToObjectSpace(from)
+    local delta=part.CFrame:VectorToObjectSpace(to-from)
+    local half=part.Size/2+Vector3.one*2
+    local enter,leave=0,1
+    for _,axis in {"X","Y","Z"} do
+        local o,d,h=origin[axis],delta[axis],half[axis]
+        if math.abs(d)<1e-6 then
+            if math.abs(o)>h then return false end
+        else
+            local a,b=(-h-o)/d,(h-o)/d
+            enter,leave=math.max(enter,math.min(a,b)),math.min(leave,math.max(a,b))
+            if enter>leave then return false end
+        end
+    end
+    return true
+end
+function Visibility.new()
+    local overlap=OverlapParams.new()
+    overlap.FilterType=Enum.RaycastFilterType.Include
+    return setmetatable({faded={},overlap=overlap},Visibility)
+end
 function Visibility:clear()
     for p,value in self.faded do if p.Parent then p.LocalTransparencyModifier=value end end
     table.clear(self.faded)
-    self.root,self.camera,self.room=nil,nil,nil
+    self.root,self.camera,self.room,self.obscured=nil,nil,nil,nil
+    self.decor,self.decorActive,self.nextDecor=nil,nil,nil
 end
 function Visibility:update(camera,root,room,dt)
     if self.root~=root or self.camera~=camera or self.room~=room then self:clear() end
     self.root,self.camera,self.room=root,camera,room
+    if not self.decor then
+        self.decor={}
+        for _,p in room:GetDescendants() do
+            if p:IsA("BasePart") and not p.CanQuery and p.Transparency<1 then table.insert(self.decor,p) end
+        end
+    end
     local active={}
-    for _,p in camera:GetPartsObscuringTarget({root.Position,root.Position+Vector3.yAxis*1.5},{root.Parent}) do
-        if p:IsA("BasePart") and p.CanCollide and not p:GetAttribute("OpticalClue") and not p:GetAttribute("ContinuousRoute") then
+    local up=root:GetAttribute("ParallaxContinuousUp") or Vector3.yAxis
+    local blockers=camera:GetPartsObscuringTarget({root.Position,root.Position+up*1.5},{root.Parent})
+    -- Nonqueryable facade decoration is intentionally absent from engine casts.
+    -- Cache it and test a padded avatar sightline at 10 Hz without enabling queries.
+    if os.clock()>=(self.nextDecor or 0) then
+        self.nextDecor=os.clock()+.1
+        self.decorActive={}
+        local from,to=camera.CFrame.Position,root.Position+up
+        for _,p in self.decor do
+            if p.Parent and intersects(p,from,to) then table.insert(self.decorActive,p) end
+        end
+    end
+    for _,p in self.decorActive or {} do table.insert(blockers,p) end
+    -- A fixed optical origin cannot be slid out of a wall without changing the
+    -- puzzle rays. Fade camera-containing geometry locally as well as blockers.
+    self.overlap.FilterDescendantsInstances={room}
+    for _,p in workspace:GetPartBoundsInBox(camera.CFrame,Vector3.one*1.5,self.overlap) do table.insert(blockers,p) end
+    self.obscured=false
+    for _,p in blockers do
+        if p:IsA("BasePart") and p:IsDescendantOf(room) and p.Transparency<1
+            and not p:GetAttribute("OpticalClue") and not p:GetAttribute("ContinuousRoute") then
             active[p]=true
+            self.obscured=true
             if self.faded[p]==nil then self.faded[p]=p.LocalTransparencyModifier end
-            p.LocalTransparencyModifier+=(math.max(self.faded[p],0.7)-p.LocalTransparencyModifier)*(1-math.exp(-dt*15))
+            p.LocalTransparencyModifier+=(math.max(self.faded[p],0.85)-p.LocalTransparencyModifier)*(1-math.exp(-dt*15))
         end
     end
     for p,original in self.faded do

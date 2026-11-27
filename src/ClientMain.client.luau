@@ -10,6 +10,7 @@ local registry = require(ReplicatedStorage:WaitForChild("ParallaxLevelRegistry")
 local CameraProfile = require(ReplicatedStorage:WaitForChild("ParallaxCameraProfile"))
 local GravityShift = require(ReplicatedStorage:WaitForChild("ParallaxGravityShift"))
 local ContinuousCamera=require(ReplicatedStorage.Continuous.Camera)
+local CameraView=require(ReplicatedStorage.Continuous.CameraView).new()
 local ContinuousCatalogue=require(ReplicatedStorage.Continuous.OpticalCatalogue)
 local ContinuousVisibility=require(ReplicatedStorage.Continuous.Visibility).new()
 local ContinuousHold=require(ReplicatedStorage.Continuous.HoldPresentation).new()
@@ -418,6 +419,7 @@ cameraRig.obstacles.RespectCanCollide = true
 
 function cameraRig.reset()
     gravity.moveProbe = nil
+    CameraView:resetFraming()
     cameraRig.aim, cameraRig.angle, cameraRig.roll = nil, nil, nil
     cameraRig.clearance, cameraRig.lift = nil, nil
     cameraRig.root, cameraRig.position, cameraRig.profile = nil, nil, nil
@@ -1230,6 +1232,14 @@ interactionGate=require(ReplicatedStorage:WaitForChild("ParallaxTutorialGate")).
     end,updateControls)
 tutorial.onMode=function(t) interactionGate:sync(t) end
 gui.Destroying:Once(function() interactionGate:destroy() end)
+CameraView:bind(hud,function()
+    local selected=GuiService.SelectedObject
+    return {level=levelsById[currentStage],gesture=gravity.continuousSphere.start~=nil,
+        enabled=focus~=nil and not watchingId and role~="Owner" and not scrim.Enabled and not GuiService.MenuIsOpen
+            and not (chatInput and chatInput.IsFocused)
+            and (selected==nil or selected==gravity.continuousSphere.grip)}
+end)
+gui.Destroying:Once(function() CameraView:destroy() end)
 gravity.refresh()
 remoteFolder:WaitForChild("SphereState").OnClientEvent:Connect(function(snapshot)
     if type(snapshot)~="table" or snapshot.stage~=currentStage or snapshot.subjectId~=controlledSubjectId() then return end
@@ -1684,7 +1694,8 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
             local targetRoot=target.Character and target.Character:FindFirstChild("HumanoidRootPart")
             if room and targetRoot then
                 ContinuousVisibility:update(camera,targetRoot,room,dt)
-                cameraRig.paintRoutes(room,level,sample.pose,sample,dt)
+                CameraView:mark(camera,targetRoot,ContinuousVisibility.obscured)
+                cameraRig.paintRoutes(room,level,ContinuousCamera.pose(level,focus,targetRoot.Position,sample.frame,seamCrossed),sample,dt)
             end
         else ContinuousHold:clear() end
         return
@@ -1702,24 +1713,19 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
         local room=roomsFolder:FindFirstChild("SharedStage"..currentStage)
         if not room then return end
         local pose,aim=ContinuousCamera.pose(level,focus,position,frame,seamCrossed)
-        if not (level.camera and level.camera.lockOrigin and not seamCrossed) then
-            local query=cameraRig.obstacles
-            query.FilterDescendantsInstances={room}
-            query.CollisionGroup=root.CollisionGroup
-            local arm=pose.Position-position
-            local hit=workspace:Spherecast(position,0.65,arm,query)
-            if hit then pose=CFrame.new(position+arm.Unit*math.max(1,hit.Distance-0.3))*pose.Rotation end
-        end
+        local opticalPose=pose
+        local viewFov
+        pose,aim,viewFov=CameraView:pose(level,pose,aim,root,room,frame,dt)
         cameraRig.camera,cameraRig.root,cameraRig.aim=camera,root,aim
         local held=role ~= "Owner" and gravity.continuousSphere.start~=nil
         local proposedDown=snapshot.physical and -frame.UpVector or -Vector3.yAxis
-        -- Optical previews and server validation must use the same rays during a
-        -- hold. The upright avatar proxy still uses this unmodified camera.
+        -- Route previews use the canonical optical rays, independently of zoom.
+        -- Hold cosmetics use the final displayed camera; gameplay is untouched.
         if not (level.camera and level.camera.lockOrigin) then
             pose=ContinuousHold:cameraPose(character,pose,held,proposedDown,dt)
         end
         camera.CFrame,camera.Focus=pose,CFrame.new(aim)
-        camera.FieldOfView=level.fov
+        camera.FieldOfView=viewFov
         ContinuousHold:update(character,camera,held,proposedDown,dt)
         if not snapshot.physical and not role and not watchingId and not getControls() and not suppressMovement then
             local function down(code) return UserInputService:IsKeyDown(code) end
@@ -1730,7 +1736,14 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
             if humanoid then humanoid:Move(ContinuousCamera.direction(frame,level,move,Vector3.yAxis),false) end
         end
         ContinuousVisibility:update(camera,root,room,dt)
-        cameraRig.paintRoutes(room,level,pose,{active=snapshot.active,routeActive=routeActive,dialTurned=dialTurned},dt)
+        CameraView:mark(camera,root,ContinuousVisibility.obscured)
+        if RunService:IsStudio() then
+            camera:SetAttribute("ParallaxZoomMode",CameraView.last.optical and "OpticalLens" or "Dolly")
+            camera:SetAttribute("ParallaxZoomTarget",CameraView.last.target)
+            camera:SetAttribute("ParallaxZoomValue",CameraView.last.value)
+            camera:SetAttribute("ParallaxOpticalOrigin",opticalPose.Position)
+        end
+        cameraRig.paintRoutes(room,level,opticalPose,{active=snapshot.active,routeActive=routeActive,dialTurned=dialTurned},dt)
         if level.mechanic=="Seam" then
             seamLabel.Text=seamCrossed and "SEAM CROSSED • FIND THE GOAL"
                 or (seamLinked and "ALIGNED! STEP ON THE CYAN TILE" or "ROTATE TO ALIGN THE TRACKS")

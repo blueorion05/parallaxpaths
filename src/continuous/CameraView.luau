@@ -1,0 +1,146 @@
+-- PP-CAMERA-001. Local presentation only: never sends gameplay/sphere requests.
+-- Optical cameras retain their exact authored ray origin. Lens/framing changes
+-- are deliberately excluded from both the server evaluator and route previews.
+local Camera=require(script.Parent.Camera)
+local View={}
+View.__index=View
+local MIN_DISTANCE,MAX_DISTANCE=8,80
+local MIN_FOV,MAX_FOV=20,85
+function View.optical(level)
+    return level.puzzle~=nil or (level.opticalBridges~=nil and #level.opticalBridges>0)
+end
+function View.new()
+    local self=setmetatable({value=1,target=1},View)
+    self.query=RaycastParams.new()
+    self.query.FilterType=Enum.RaycastFilterType.Include
+    self.query.RespectCanCollide=true
+    return self
+end
+function View:limits(level)
+    if View.optical(level) then
+        local base=math.tan(math.rad(level.fov/2))
+        return math.tan(math.rad(MIN_FOV/2))/base,math.tan(math.rad(MAX_FOV/2))/base
+    end
+    return MIN_DISTANCE/36,MAX_DISTANCE/36
+end
+function View:adjust(steps,level)
+    if type(steps)~="number" or steps~=steps then return end
+    local low,high=self:limits(level)
+    self.target=math.clamp(self.target*math.exp(-math.clamp(steps,-20,20)*.14),low,high)
+end
+function View:pinch(scale,phase,level)
+    if phase==Enum.UserInputState.Begin then self.pinchFrom=self.target end
+    if self.pinchFrom and type(scale)=="number" and scale>0 and scale<100 then
+        local low,high=self:limits(level)
+        self.target=math.clamp(self.pinchFrom/scale,low,high)
+    end
+    if phase==Enum.UserInputState.End or phase==Enum.UserInputState.Cancel then self.pinchFrom=nil end
+end
+function View:resetFraming()
+    self.root,self.room,self.aim,self.distance=nil,nil,nil,nil
+    self.pinchFrom=nil
+end
+function View:zoom(steps,processed)
+    local s=self.inputState and self.inputState()
+    if not s or not s.enabled or not s.level or game:GetService("UserInputService"):GetFocusedTextBox()
+        or (processed and not s.gesture) then return false end
+    self:adjust(steps,s.level)
+    return true
+end
+function View:bind(parent,getState)
+    local Input=game:GetService("UserInputService")
+    local Actions=game:GetService("ContextActionService")
+    self.links={}
+    self.inputState=getState
+    local function allowed()
+        local s=getState()
+        return s.enabled and s.level and not Input:GetFocusedTextBox(),s
+    end
+    table.insert(self.links,Input.InputChanged:Connect(function(input,processed)
+        if input.UserInputType~=Enum.UserInputType.MouseWheel then return end
+        self:zoom(input.Position.Z,processed)
+    end))
+    table.insert(self.links,Input.TouchPinch:Connect(function(_,scale,_,phase,processed)
+        local ok,s=allowed()
+        if processed or not ok or s.gesture then self.pinchFrom=nil;return end
+        self:pinch(scale,phase,s.level)
+    end))
+    Actions:BindActionAtPriority("ParallaxCameraZoom",function(_,phase,input)
+        local ok,s=allowed()
+        if not ok then return Enum.ContextActionResult.Pass end
+        if phase==Enum.UserInputState.Begin then
+            self:adjust(input.KeyCode==Enum.KeyCode.DPadUp and 1 or -1,s.level)
+        end
+        return Enum.ContextActionResult.Sink
+    end,false,4000,Enum.KeyCode.DPadUp,Enum.KeyCode.DPadDown)
+    local marker=Instance.new("TextLabel")
+    marker.Name,marker.Size,marker.AnchorPoint="CharacterLocation",UDim2.fromOffset(58,20),Vector2.one/2
+    marker.BackgroundColor3,marker.BackgroundTransparency=Color3.fromRGB(19,32,57),.25
+    marker.TextColor3,marker.TextSize,marker.Font=Color3.fromRGB(103,247,225),11,Enum.Font.GothamBold
+    marker.BorderSizePixel,marker.Visible,marker.Active=0,false,false
+    marker.Parent=parent
+    local corner=Instance.new("UICorner");corner.CornerRadius=UDim.new(0,8);corner.Parent=marker
+    self.marker=marker
+    table.insert(self.links,Input.WindowFocusReleased:Connect(function() self.pinchFrom=nil end))
+end
+function View:mark(camera,root,obscured)
+    if not self.marker then return end
+    local p,onScreen=camera:WorldToViewportPoint(root.Position)
+    local height=camera.ViewportSize.Y*5/(2*math.max(.1,p.Z)*math.tan(math.rad(camera.FieldOfView/2)))
+    self.marker.Visible=not onScreen or height<14 or obscured==true
+    local parent=self.marker.Parent
+    local size,origin=parent.AbsoluteSize,parent.AbsolutePosition
+    local point=Vector2.new(p.X,p.Y)-origin
+    if p.Z<0 then point=size-point end
+    local x,y=math.clamp(point.X,32,math.max(32,size.X-32)),math.clamp(point.Y-24,20,math.max(20,size.Y-20))
+    self.marker.Position=UDim2.fromOffset(x,y)
+    self.marker.Text=onScreen and "YOU" or (point.X<32 and "< YOU" or (point.X>size.X-32 and "YOU >" or (point.Y<20 and "^ YOU" or "YOU v")))
+    if not self.outline then
+        local h=Instance.new("Highlight")
+        h.Name,h.FillTransparency,h.OutlineTransparency="CharacterLocationOutline",1,.3
+        h.OutlineColor,h.DepthMode=Color3.fromRGB(103,247,225),Enum.HighlightDepthMode.AlwaysOnTop
+        h.Parent=self.marker
+        self.outline=h
+    end
+    local hold=workspace:FindFirstChild("SphereHoldPresentation")
+    self.outline.Adornee=hold and hold:FindFirstChild("HeldAvatar") or root.Parent
+    self.outline.Enabled=obscured==true and onScreen
+end
+function View:destroy()
+    for _,link in self.links or {} do link:Disconnect() end
+    game:GetService("ContextActionService"):UnbindAction("ParallaxCameraZoom")
+    if self.marker then self.marker:Destroy() end
+end
+function View:pose(level,canonical,authoredAim,root,room,frame,dt)
+    if self.root~=root or self.room~=room then self:resetFraming() end
+    self.root,self.room=root,room
+    local low,high=self:limits(level)
+    self.target=math.clamp(self.target,low,high)
+    self.value+=(self.target-self.value)*(1-math.exp(-math.min(dt,.1)*16))
+    self.value=math.clamp(self.value,low,high)
+    local target=root.Position+frame.UpVector*1.1
+    self.aim=(self.aim or target):Lerp(target,1-math.exp(-math.min(dt,.1)*18))
+    -- A rapid respawn/transfer is a new framing context; ordinary walking follows
+    -- smoothly. Never interpolate an optical ray origin or a sphere orientation.
+    if (self.aim-target).Magnitude>12 then self.aim=target end
+    local pose,fov
+    if View.optical(level) then
+        pose=Camera.aim(canonical,self.aim,frame.UpVector)
+        fov=math.deg(2*math.atan(math.tan(math.rad(level.fov/2))*self.value))
+    else
+        self.query.FilterDescendantsInstances={room}
+        self.query.CollisionGroup=root.CollisionGroup
+        local direction=frame:VectorToWorldSpace(Camera.base(level).Position).Unit
+        local desired=36*self.value
+        local hit=workspace:Spherecast(target,.75,direction*desired,self.query)
+        local safe=hit and math.max(.5,hit.Distance-.3) or desired
+        -- Retract immediately to stay in front of a wall; ease out without jitter.
+        self.distance=math.min(safe,(self.distance or safe)+(safe-(self.distance or safe))*(1-math.exp(-dt*12)))
+        pose=Camera.aim(CFrame.new(target+direction*self.distance)*canonical.Rotation,self.aim,frame.UpVector)
+        fov=level.fov
+    end
+    self.last={optical=View.optical(level),origin=canonical.Position,renderOrigin=pose.Position,
+        fov=fov,distance=(pose.Position-root.Position).Magnitude,value=self.value,target=self.target}
+    return pose,self.aim,fov
+end
+return View
