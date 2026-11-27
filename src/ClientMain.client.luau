@@ -680,7 +680,7 @@ end
 local function updateHint()
     local level = levelsById[currentStage]
     local paid = currentStage >= 9
-    local enabled = currentStage >= 1 and currentStage <= 4 or (currentStage ~= 0 and presentation.hints and not puzzleFinished and not routeActive)
+    local enabled = currentStage >= 1 and currentStage <= 3 or (currentStage ~= 0 and currentStage ~= 4 and presentation.hints and not puzzleFinished and not routeActive)
     hintButton.Interactable, hintButton.Selectable = enabled, enabled
     hintCard.Visible = enabled and showedHint and currentStage > 4
     local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
@@ -688,7 +688,7 @@ local function updateHint()
     local freeHint = level.hintSteps and level.hintSteps[hintTier] or tutorial or level.hint
     hint.Text = paidHintText or (seamCrossed and "Across the seam! Reach the golden goal." or freeHint)
     local cost = ops.state.stage == currentStage and ops.state.hintCost
-    hintButton:SetAttribute("Tooltip", currentStage <= 4 and "Replay tutorial" or (paid and cost and ("Hint: " .. cost .. " tickets") or "Hint"))
+    hintButton:SetAttribute("Tooltip", currentStage == 4 and "Hints coming later" or currentStage <= 3 and "Replay tutorial" or (paid and cost and ("Hint: " .. cost .. " tickets") or "Hint"))
 end
 
 local function displayHint()
@@ -706,8 +706,8 @@ local function displayHint()
     end)
 end
 local function showHint()
-    if currentStage == 0 then return end
-    if tutorial and currentStage <= 4 and not watchingId and not role then
+    if currentStage == 0 or currentStage == 4 then return end
+    if tutorial and currentStage <= 3 and not watchingId and not role then
         tutorial:start(currentStage, true)
         return
     end
@@ -1241,7 +1241,7 @@ local function sphereState(continuous)
         view = currentView, frame = gravity.orientation, name = gravity.orientationName, config = config,profile=levelsById[currentStage],
         sensitivity=presentation.cameraSpeed,
         tutorialGesture=tutorial and tutorial:gestureMode(),
-        onGesture=function(kind,angle) if tutorial then tutorial:gesture(kind,angle) end end,
+        onGesture=function(kind,angle,directed) if tutorial then tutorial:gesture(kind,angle,directed) end end,
         visible = visible, enabled = visible and humanoid ~= nil and humanoid.Health > 0
             and focus ~= nil and hud.Visible
             and gravity.continuous~=nil and not scrim.Enabled and not GuiService.MenuIsOpen

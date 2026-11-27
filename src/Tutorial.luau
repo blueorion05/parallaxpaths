@@ -6,29 +6,29 @@ local steps = {
     [1] = {
         { kind = "horizontal", text = "Drag the middle of the blue sphere sideways, then let go.",
             gamepad = "Press Y to focus the blue sphere. Move the right stick sideways, then let go.", cue = "↔" },
-        { kind = "walk", text = "Line up the golden path edges. Walk with your usual movement controls.", cue = "↔" },
+        { kind = "walk", text = "Line up the gold edges. Walk along the blue path.", cue = "↔" },
         { kind = "goal", text = "Follow the arrows to the golden portal. Keep the paths lined up.", cue = "↔" },
     },
     [2] = {
         { kind = "walk", text = "Walk along the blue path toward the wall.", cue = "↕" },
-        { kind = "vertical", text = "Drag the middle of the sphere upward, then let go. Turn until the wall feels like your floor.",
+        { kind = "vertical", text = "Drag the sphere upward, then let go. Make the wall your floor.",
             gamepad = "Press Y to focus the sphere. Move the right stick up, then let go. Turn the wall into your floor.", cue = "↑" },
         { kind = "jump", text = "The wall can be your floor! Try a jump: Space, the jump button, or gamepad A.", cue = "↕" },
         { kind = "goal", text = "Walk up your new floor toward the golden portal.", cue = "↕" },
     },
     [3] = {
-        { kind = "rim", text = "Drag around the outer edge of the sphere to roll. Let go to land on the right inner wall.",
-            gamepad = "Press Y to focus the sphere. Move the right stick left to roll toward the right inner wall, then let go.", cue = ">" },
-        { kind = "walk", text = "Let yourself land. Walk along the blue path on the right inner wall.", cue = "↻" },
+        { kind = "rim", text = "Circle the outer edge clockwise, then let go.",
+            gamepad = "Press Y to focus the sphere. Move the right stick right to roll clockwise, then let go.", cue = ">" },
+        { kind = "walk", text = "Keep rolling clockwise to the right wall. Then walk along the blue path.", cue = "↻" },
         { kind = "goal", text = "Follow the arrows to the golden portal. You can roll again if you need to.", cue = "↻" },
     },
     [4] = {
         { target = "levels", title = "Levels", text = "Choose an unlocked level or revisit a puzzle you have solved." },
-        { target = "hint", title = "Hint", text = "Use Hint to replay this tour or the tutorial for your current puzzle." },
-        { target = "inventory", title = "Equipment / Inventory", text = "Owned coils appear in the Roblox Backpack. The Shop shows equipment; buying is always optional." },
-        { target = "friends", title = "Friends / Sync", text = "Friends can help if you both agree. Either person can stop Sync. Every puzzle can be solved on your own." },
-        { target = "gleams", title = "Gleams", text = "This is your Gleams balance. Solving puzzles can earn Gleams. This welcome island gives no completion reward." },
-        { target = "settings", title = "Settings", text = "Adjust sound, motion, camera speed and hints here. You can take your time." },
+        { target = "hint", title = "Hint", text = "Hint helps with puzzles in Levels 1?3. Level 4 hints are coming later." },
+        { target = "inventory", title = "Equipment / Inventory", text = "Owned coils appear in your Roblox Backpack. Buying equipment is optional." },
+        { target = "friends", title = "Friends / Sync", text = "Play on your own, or agree to Sync with a friend. Either person can stop." },
+        { target = "gleams", title = "Gleams", text = "This is your Gleams balance. This island gives no puzzle rewards." },
+        { target = "settings", title = "Settings", text = "Change sound, motion, camera speed and hints. Take your time." },
     },
 }
 
@@ -39,9 +39,13 @@ function Tutorial.new(gui, topGui, ui, targets, context, done, cancelGesture)
     self.root.ZIndex = 20
     self.card = ui.frame(self.root, "Instruction", UDim2.fromOffset(410,128), UDim2.new(.5,0,0,66))
     self.card.AnchorPoint = Vector2.new(.5,0)
-    ui.rounded(self.card, 12, amber)
-    self.title = ui.label(self.card, "Step", "", UDim2.new(1,-24,0,25), UDim2.fromOffset(12,8), 14, amber, true)
-    self.copy = ui.label(self.card, "Instruction", "", UDim2.new(1,-24,0,62), UDim2.fromOffset(12,34), 15)
+    self.card.BackgroundTransparency = .88
+    ui.rounded(self.card, 10)
+    self.title = ui.label(self.card, "Step", "", UDim2.new(1,-24,0,20), UDim2.fromOffset(12,3), 12, amber, true)
+    self.copy = ui.label(self.card, "Instruction", "", UDim2.new(1,-24,0,44), UDim2.fromOffset(12,24), 16)
+    self.copy.TextStrokeTransparency = .25
+    self.copy.TextStrokeColor3 = Color3.fromRGB(12,22,32)
+    self.title.TextStrokeTransparency = .3
     self.copy.TextWrapped, self.copy.TextTruncate = true, Enum.TextTruncate.None
     self.next = ui.button(self.card, "Next", "Next", UDim2.fromOffset(104,44), UDim2.new(1,-116,1,-52))
     self.next.Activated:Connect(function()
@@ -118,10 +122,10 @@ function Tutorial:gestureMode()
     return ({ "horizontal", "vertical", "rim" })[self.active]
 end
 
-function Tutorial:gesture(kind, angle)
+function Tutorial:gesture(kind, angle, directed)
     if not self.active or self.paused then return end
     local step = steps[self.active][self.index]
-    if step.kind == kind and angle >= (kind == "horizontal" and .035 or .16) then
+    if (kind == "horizontal" or (directed or 0) >= .16) and step.kind == kind and angle >= (kind == "horizontal" and .035 or .16) then
         if kind == "horizontal" then self:advance() else self.gestureReleased = kind end
     end
 end
@@ -143,11 +147,17 @@ function Tutorial:makeArrows(room)
         local cf = CFrame.lookAt(position, position + forward, up)
         for _, sign in {-1,1} do
             local p = Instance.new("Part")
-            p.Name, p.Size = "GuideArrow", Vector3.new(.13,.035,1.1)
-            p.CFrame = cf * CFrame.new(sign * .34,0,.34) * CFrame.Angles(0,sign * -.65,0)
-            p.Color, p.Material, p.Transparency = amber, Enum.Material.SmoothPlastic, .38
+            p.Name, p.Size = "GuideArrow", Vector3.new(.42,.06,2.1)
+            p.CFrame = cf * CFrame.new(sign * .55,0,.55) * CFrame.Angles(0,sign * .65,0)
+            p.Color, p.Material, p.Transparency = Color3.fromRGB(120,255,240), Enum.Material.Neon, .08
             p.Anchored, p.CanCollide, p.CanTouch, p.CanQuery, p.CastShadow = true,false,false,false,false
             p:SetAttribute("PrivateRoute", route)
+            local edge=p:Clone()
+            edge.Name="ArrowOutline"
+            edge.Size+=Vector3.new(.3,0,.16)
+            edge.CFrame-=up*.04
+            edge.Color,edge.Material=Color3.fromRGB(15,35,52),Enum.Material.SmoothPlastic
+            edge.Parent=folder
             p.Parent = folder
         end
     end
@@ -207,7 +217,9 @@ function Tutorial:tick()
     self.root:SetAttribute("Stage", self.active)
     self.root:SetAttribute("Step", self.index)
     self.root:SetAttribute("Gesture", self:gestureMode())
-    self.card.Size = UDim2.fromOffset(math.min(410, math.max(200,c.width-24)), menu and 168 or 128)
+    self.card.Size = UDim2.fromOffset(math.min(360, math.max(200,c.width-140)), menu and 126 or 74)
+    self.card.Position = UDim2.new(0,12,0,48)
+    self.card.AnchorPoint = Vector2.zero
     self.title.Text = (menu and (step.title .. "  ·  ") or "Let's try it  ·  ") .. self.index .. " / " .. #steps[self.active]
     self.copy.Text = c.gamepad and step.gamepad or step.text
     self.next.Visible = menu
@@ -227,11 +239,11 @@ function Tutorial:tick()
     self.stroke.Transparency = pulse
     self.cue.Visible = not menu
     if not menu and self.active == 3 then
-        local angle = c.motion == false and -.6 or -os.clock()*1.8
+        local angle = c.motion == false and -.6 or os.clock()*1.8
         self.cue.Text, self.cue.AnchorPoint = ">", Vector2.new(.5,.5)
         self.cue.Size = UDim2.fromOffset(20,24)
         self.cue.Position = UDim2.fromScale(.5+.43*math.cos(angle), .5+.43*math.sin(angle))
-        self.cue.Rotation = math.deg(angle)-90
+        self.cue.Rotation = math.deg(angle)+90
     else
         self.cue.Text, self.cue.AnchorPoint, self.cue.Rotation = menu and "↑" or step.cue, Vector2.new(.5,0), 0
         self.cue.Size = UDim2.fromOffset(80,42)
@@ -241,7 +253,7 @@ function Tutorial:tick()
         if not self.arrows or self.arrowRoom ~= c.room then self:makeArrows(c.room) end
         if self.arrows then
             for _, p in self.arrows:GetChildren() do
-                p.Transparency = p:GetAttribute("PrivateRoute") and not c.routeActive and 1 or .38
+                p.Transparency = p:GetAttribute("PrivateRoute") and not c.routeActive and 1 or (.08 + (c.motion == false and 0 or .1*(1+math.sin(os.clock()*3))/2))
             end
         end
         if self.lastPosition and c.moving and not c.holding then
@@ -251,7 +263,7 @@ function Tutorial:tick()
         end
         self.lastPosition = root.Position
         if self.gestureReleased == step.kind and c.room and not c.holding
-            and c.up:Dot(c.room.GoalPad.CFrame.UpVector) > .92 then self:advance()
+            and (step.kind == "rim" or c.up:Dot(c.room.GoalPad.CFrame.UpVector) > .92) then self:advance()
         elseif step.kind == "walk" and self.distance >= (self.active == 2 and 12 or 3) then self:advance()
         elseif step.kind == "jump" and self.jumpUntil and os.clock() <= self.jumpUntil
             and not c.holding and root.AssemblyLinearVelocity:Dot(c.up) > 8 then self:advance()

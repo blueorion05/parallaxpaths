@@ -1,3 +1,35 @@
+# PP-TUTORIAL-FIX-001 ? 27 November 2026
+
+Supersedes the presentation and Hint replay details below. Main place saved as
+cloud version 174; not published or reopened. Existing level geometry is unchanged.
+
+- Floating translucent 74-pixel gameplay guidance, outlined type, compact progress,
+  clockwise cue and existing safe-area Skip. Short menu copy uses a 126-pixel area.
+- Accepted releases carry signed input travel: Level 2 requires upward dragging;
+  Level 3 requires clockwise screen-space rim travel. Physics mapping, sensitivity,
+  smoothing and suspension are preserved. Because the existing roll mapping is
+  unchanged, continue clockwise toward the right wall after the first roll lesson.
+- Larger cyan Neon chevrons with dark outlines and a restrained pulse follow the
+  actual surfaces. Private bridge chevrons remain conditional on local route validity.
+- Level 4 retains its one-time arrival tour; Hint is disabled/reserved for a future
+  puzzle. Levels 1?3 retain manual Hint replay.
+
+Verified with native Studio mouse input: L1 horizontal accepted/vertical filtered;
+L2 downward rejected/upward release plus wall gravity accepted; L3 counterclockwise
+rejected/clockwise accepted. Real screenshots verified path arrows on L1 ground and
+L3 wall, compact desktop and iPhone landscape placement. Skip removed arrows;
+L1 Hint replay and movement after dismissal passed. A controlled memory-profile L4
+arrival fixture started its tour, and Hint did not restart it after Skip.
+Tutorial, continuous SO(3)/protocol, optics and LiveOperations suites passed, as did
+Rojo build and whitespace checks. No progression, rewards, Sync or physics files changed.
+
+Remaining: physical devices/gamepad and two-client checks; full clockwise Level 3
+traversal and real Level 3-to-4 transition were not repeated in this refinement.
+Studio left in Edit, default viewport, no fixture attributes. The pre-existing
+modified recovery file is excluded from the checkpoint.
+
+---
+
 # PP-TUTORIAL-001 — Gameplay tutorials and menu welcome
 
 Implemented 27 November 2026 in main place **127176765363804**, universe

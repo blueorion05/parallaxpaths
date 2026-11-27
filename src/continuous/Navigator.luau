@@ -49,7 +49,7 @@ function Navigator:sync(snapshot)
         self.gestureCompletion=nil
         local state=self.getState()
         if not snapshot.rejected and not snapshot.holding and state.context==gesture.context and state.onGesture then
-            state.onGesture(gesture.mode,O.angle(gesture.from,snapshot.frame))
+            state.onGesture(gesture.mode,O.angle(gesture.from,snapshot.frame),gesture.directed)
         end
     end
 end
@@ -67,6 +67,7 @@ function Navigator:begin(point)
     self.start,self.previous=state,point
     self.dragFrom=self.session.frame
     self.guide=state.tutorialGesture
+    self.gestureTravel=0
     if self.guide=="rim" and point.Magnitude<0.7 then
         if game:GetService("UserInputService").PreferredInput==Enum.PreferredInput.Gamepad then
             self.previous=Vector2.new(.85,0)
@@ -93,6 +94,7 @@ function Navigator:drag(point)
         -- Tangential travel only: no pitch/yaw from moving into the centre.
         point=point.Unit*self.previous.Magnitude
     end
+    if self.guide=="vertical" then self.gestureTravel+=self.previous.Y-point.Y end
     if workspace:GetAttribute("ParallaxTraceInput") then
         self.grip:SetAttribute("ArcPrevious",self.previous)
         self.grip:SetAttribute("ArcPoint",point)
@@ -100,6 +102,7 @@ function Navigator:drag(point)
     end
     if self.guide=="rim" then
         local angle=math.atan2(self.previous.X*point.Y-self.previous.Y*point.X,self.previous:Dot(point))
+        self.gestureTravel+=angle
         local base=Camera.base(self.start.profile).Rotation
         self.target=(self.target*base*CFrame.Angles(0,0,-angle*self.start.sensitivity)*base:Inverse()):Orthonormalize()
     else
@@ -119,7 +122,7 @@ function Navigator:finish(commit)
     self:packet(commit and "End" or "Cancel",commit and self.frame or self.session.frame)
     self.ending=self.sequence
     self.gestureCompletion=commit and self.guide and {
-        sequence=self.sequence,mode=self.guide,from=self.dragFrom,context=start.context,
+        sequence=self.sequence,mode=self.guide,from=self.dragFrom,context=start.context,directed=self.gestureTravel,
     } or nil
     self.suspend(false)
     self:refresh()

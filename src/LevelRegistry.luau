@@ -42,7 +42,7 @@ return {
         description = "A peaceful place to learn the menus. More puzzles are coming soon.",
         radius = 70, height = 30, yaw = 65, fov = 52,
         camera = { lockOrigin = true, weight = 0.25, panLimit = 10 },
-        hint = "Use Hint to replay the menu tour.", optionalHint = true,
+        hint = "Hints for this island are coming later.", optionalHint = true,
         environment = { clock = 13.2, ambient = Color3.fromRGB(155, 161, 172), density = 0.16 },
     },
 }
