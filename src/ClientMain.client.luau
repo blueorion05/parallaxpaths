@@ -383,6 +383,9 @@ toastText.TextTruncate = Enum.TextTruncate.None
 local toastSerial = 0
 local arrival = require(ReplicatedStorage:WaitForChild("ParallaxLevelArrival")).new(safeRoot,
     function() return presentation.reduceMotion end)
+local completionBanner = require(ReplicatedStorage.ParallaxLevelArrival).new(safeRoot,
+    function() return presentation.reduceMotion end, true)
+local pendingArrival, lastCompletionKey
 local arrivalStage
 local requestedArrival
 local chatWindow = TextChatService:FindFirstChildOfClass("ChatWindowConfiguration")
@@ -408,6 +411,8 @@ local function placeToast()
     local area = safeRoot.AbsoluteSize
     arrival:layout(area, UserInputService.PreferredInput == Enum.PreferredInput.Touch, rotation.AbsoluteSize.X)
     arrival:suppress(scrim.Enabled or GuiService.MenuIsOpen)
+    completionBanner:layout(area, UserInputService.PreferredInput == Enum.PreferredInput.Touch, rotation.AbsoluteSize.X)
+    completionBanner:suppress(scrim.Enabled or GuiService.MenuIsOpen)
     local gutter = toast.Visible and scrim.Enabled and area.Y >= 260 and 48 or 0
     dialogs.Position = UDim2.fromOffset(0, gutter)
     dialogs.Size = UDim2.new(1, 0, 1, -2 * gutter)
@@ -417,6 +422,8 @@ local completionToastUntil = 0
 local function announce(message, duration, accent)
     if not duration and os.clock() < completionToastUntil then return end
     arrival:cancel()
+    completionBanner:cancel()
+    pendingArrival = nil
     toastSerial += 1
     local serial = toastSerial
     toastText.Text = tostring(message)
@@ -493,6 +500,12 @@ ops.onOpening = function()
 end
 
 local currentStage, currentView = if emptyContent then 0 else registry[1].id, 0
+completionBanner.onFinished = function()
+    completionToastUntil = 0
+    local level = pendingArrival
+    pendingArrival = nil
+    if level and level.id == currentStage then arrival:show(level) end
+end
 local focus
 local cameraRig = { obstacles = RaycastParams.new() }
 cameraRig.obstacles.FilterType = Enum.RaycastFilterType.Include
@@ -949,6 +962,7 @@ end)
 option("Reduce motion", 2, function() return presentation.reduceMotion and "On" or "Off" end, function()
     presentation.reduceMotion = not presentation.reduceMotion
     arrival:applyMotionPreference()
+    completionBanner:applyMotionPreference()
     presentation:applyQuality()
 end)
 local volumePercent = 60
@@ -1379,6 +1393,7 @@ local function dismissModal()
 end
 GuiService.MenuOpened:Connect(function()
     arrival:suppress(true)
+    completionBanner:suppress(true)
     gravity.sphere:cancel()
     dismissModal()
     hud.Visible = false
@@ -1386,6 +1401,7 @@ GuiService.MenuOpened:Connect(function()
 end)
 GuiService.MenuClosed:Connect(function()
     arrival:suppress(scrim.Enabled)
+    completionBanner:suppress(scrim.Enabled)
     hud.Visible = not scrim.Enabled
     topGui.Enabled = hud.Visible
 end)
@@ -1625,7 +1641,7 @@ stateRemote.OnClientEvent:Connect(function(data)
         setSelectorOpen(false)
         if changed then presentation:wash(P.navy, 0.66, 0.25) end
         presentation:cue("Enter")
-        completionToastUntil = 0
+        if not completionBanner.active then completionToastUntil = 0 end
         local explicitEntry = requestedArrival and requestedArrival.id == currentStage
             and requestedArrival.character == player.Character and os.clock() <= requestedArrival.expires
         requestedArrival = nil
@@ -1633,13 +1649,15 @@ stateRemote.OnClientEvent:Connect(function(data)
             arrivalStage = currentStage
             toastSerial += 1
             toast.Visible = false
-            arrival:show(level)
+            if completionBanner.active then pendingArrival = level else arrival:show(level) end
         end
     elseif data.progression and shade.Visible then
         refreshLevels(false)
     end
     if currentStage > 4 and (firstState or changed) and not level.optionalHint then showHint() end
-    if data.completion and levelsById[data.completion.id] then
+    local completionKey = data.completion and (tostring(data.completion.id) .. ":" .. tostring(data.cameraReset))
+    if data.completion and levelsById[data.completion.id] and completionKey ~= lastCompletionKey then
+        lastCompletionKey = completionKey
         completionId = data.completion.id
         presentation:cue("Complete")
         local room = roomsFolder:FindFirstChild("SharedStage" .. completionId)
@@ -1653,8 +1671,12 @@ stateRemote.OnClientEvent:Connect(function(data)
             revealPanel(completionPanel, completionScale)
             updateControls()
         else
-            completionToastUntil = os.clock() + 1.5
-            announce("Level complete", 1.5, P.peach)
+            completionToastUntil = os.clock() + 3.25
+            arrival:cancel()
+            toastSerial += 1
+            toast.Visible = false
+            pendingArrival = nil
+            completionBanner:show(levelsById[completionId], data.completion)
         end
     elseif newlyCompletedAll then
         announce(allCompletedMessage)

@@ -115,7 +115,9 @@ tour,c,done,cleanup=harness(4)
 tour:arrive(4,{},{});tour:tick()
 assert(tour.root.Visible and not tour:gestureMode(),"Menu tour applied sphere restrictions")
 for _=1,6 do tour:advance() end
-assert(done[4]==1 and not tour.root.Visible and not tour.skip.Visible)
+assert(done[4]==1 and not tour:gestureMode() and not tour.skip.Visible)
+task.wait(.35) -- Card exit is visual only; restrictions/status clear immediately.
+assert(not tour.root.Visible)
 assert(c.stage==4 and not c.finished,"Menu tour changed puzzle completion")
 cleanup()
 return {checks={"additive status serialization and returning eligibility","reserved save preservation",

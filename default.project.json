@@ -131,6 +131,9 @@
       "ParallaxLevelArrival": {
         "$path": "src/LevelArrival.luau"
       },
+      "ParallaxMessagePresentation": {
+        "$path": "src/MessagePresentation.luau"
+      },
       "ParallaxOperationsUI": {
         "$path": "src/OperationsUI.luau"
       },

@@ -1,3 +1,14 @@
+# Guided Focus Cards and Completion Banner — 27 November 2026
+
+Main development place saved as cloud version **187**, not published. The new
+navy focus-card hierarchy, responsive Skip, quieter cyan sphere emphasis and
+completion-banner family supersede the visual presentation below. Tutorial
+progression/status, gesture mapping and server advancement remain unchanged.
+See [GUIDED_MESSAGES.md](GUIDED_MESSAGES.md) for exact motion timings, shared
+components, genuine clear verification, captures and remaining device checks.
+
+---
+
 # PP-TUTORIAL-FIX-002 ? 27 November 2026
 
 Main place 127176765363804 saved as cloud version **176**, not published or reopened.
