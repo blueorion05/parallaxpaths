@@ -5,7 +5,7 @@ local module=game.ReplicatedStorage.ParallaxLevelRegistry:Clone()
 module.Parent=game.ReplicatedStorage
 local levels=require(module)
 module:Destroy()
-assert(#levels==4 and levels[4].placeholder == true and levels[1].id==1 and levels[2].id==2 and levels[2].available)
+assert(#levels==4 and not levels[4].placeholder and levels[1].id==1 and levels[2].id==2 and levels[2].available)
 assert(levels[2].template==r.Name and not levels[2].puzzle and not levels[2].gravity)
 assert(r.StartTerrace.Position.Y+r.StartTerrace.Size.Y/2==0)
 assert(r.RisingWall.Position.Z-r.RisingWall.Size.Z/2==4)
@@ -25,4 +25,4 @@ for _,p in r:GetDescendants() do
     end
 end
 assert(solid==2 and r.StartTerrace.Size.X>=28 and r.RisingWall.Size.X>=28)
-return "PASS: IDs 1/2/3 plus temporary welcome island; continuous L; beginner clearance; portal faces approach with wall-relative up; only two colliders"
+return "PASS: IDs 1/2/3/4; continuous L; beginner clearance; portal faces approach with wall-relative up; only two colliders"

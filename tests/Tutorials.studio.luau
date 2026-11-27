@@ -7,11 +7,11 @@ local function fresh(module)
 end
 local Progress=fresh(game.ServerScriptService.ParallaxProgression)
 local levels=fresh(game.ReplicatedStorage.ParallaxLevelRegistry)
-assert(#levels==4 and levels[4].placeholder and levels[4].id==4)
+assert(#levels==4 and not levels[4].placeholder and levels[4].id==4)
 local old={version=2,highestUnlocked=16,completed={["1"]=true,["2"]=true,["4"]=true,["16"]=true},
     tutorials={["1"]=true,["3"]=false,["5"]=true},rewards={gleams=99},custom="preserved"}
 local p=Progress.read(old)
-assert(Progress.resolve(p,levels)==3,"Historical ID 4 must not bypass Level 3")
+assert(Progress.resolve(p,levels)==4,"Historical highest unlock must remain compatible")
 assert(p.tutorials[1] and not p.tutorials[3] and not p.tutorials[5])
 p.tutorials[2]=true
 local record=Progress.merge(old,p,levels)
@@ -22,16 +22,16 @@ local reconnect=Progress.read(record)
 assert(reconnect.tutorials[1] and reconnect.tutorials[2],"Status lost on serialization/reconnect")
 reconnect.completed[3]=true
 local last,all=Progress.resolve(reconnect,levels)
-assert(last==4 and all,"Placeholder must not become a fourth required clear")
+assert(last==4 and all,"Existing saved completions must be preserved")
 local clean=Progress.read({version=2,highestUnlocked=3,completed={["1"]=true,["2"]=true}})
 local wallet={skips=1}
 local skipRecord=Progress.merge(nil,clean,levels)
-assert(not Progress.spendSkip(skipRecord,wallet,levels,3) and wallet.skips==1)
-assert(not Progress.read(skipRecord).completed[3] and not Progress.read(skipRecord).skipped[3])
+assert(Progress.spendSkip(skipRecord,wallet,levels,3) and wallet.skips==0)
+assert(not Progress.read(skipRecord).completed[3] and Progress.read(skipRecord).skipped[3])
 local template=game.ServerStorage.ParallaxStages.Stage4
-assert(template:GetAttribute("ParallaxPlaceholder") and template:GetAttribute("BuildId")=="PP-TUTORIAL-001")
-assert(template.WelcomeTerrace.CanCollide and not template.GoalPad.CanTouch and not template.GoalPad.CanCollide)
-assert(template.GoalPad.Position.Y < template.FallZone.Position.Y)
+assert(not template:GetAttribute("ParallaxPlaceholder") and template:GetAttribute("BuildId")=="PP-LV04-BUILD-001")
+assert(template.DestinationTerrace.CanCollide and template.GoalPad.CanTouch and not template.GoalPad.CanCollide)
+assert(template.GoalPad.Position.Y > template.FallZone.Position.Y)
 
 -- Unguided gamepad motion keeps its existing subpixel response at high frame rates.
 local Navigator=fresh(game.ReplicatedStorage.Continuous.Navigator)
@@ -122,14 +122,14 @@ cleanup()
 
 tour,c,done,cleanup=harness(4)
 tour:arrive(4,{},{});tour:tick()
-assert(tour.root.Visible and not tour:gestureMode(),"Menu tour applied sphere restrictions")
-for _=1,6 do tour:advance() end
-assert(done[4]==1 and not tour:gestureMode() and not tour.skip.Visible)
+assert(not tour.active and not tour:gestureMode(),"Retired welcome tour appeared in Level 4")
+tour:start(4,true)
+assert(not tour.active and not done[4] and not tour.skip.Visible)
 task.wait(.35) -- Card exit is visual only; restrictions/status clear immediately.
 assert(not tour.root.Visible)
-assert(c.stage==4 and not c.finished,"Menu tour changed puzzle completion")
+assert(c.stage==4 and not c.finished,"Tutorial changed puzzle completion")
 cleanup()
 return {checks={"additive status serialization and returning eligibility","reserved save preservation",
-    "Level 3 prerequisite and skip rejection","placeholder geometry and non-completion semantics",
+    "normal Level 3 successor and skip rules","playable Level 4 geometry",
     "completed-level manual replay","idempotent dismissal","menu/Watch/Drive suspension",
-    "recovery epoch reset","Level 3 rim configuration","separate six-step Level 4 tour"}}
+    "recovery epoch reset","Level 3 rim configuration","Level 4 has no tutorial"}}

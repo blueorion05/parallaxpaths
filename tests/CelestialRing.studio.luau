@@ -3,7 +3,7 @@ assert(not game:GetService("RunService"):IsRunning())
 local m=game.ReplicatedStorage.ParallaxLevelRegistry:Clone()
 m.Parent=game.ReplicatedStorage
 local levels=require(m);m:Destroy()
-assert(#levels==4 and levels[4].placeholder == true and levels[3].id==3 and levels[3].available)
+assert(#levels==4 and not levels[4].placeholder and levels[3].id==3 and levels[3].available)
 assert(levels[2].id==2 and levels[3].template=="Stage3")
 assert(not levels[3].puzzle and not levels[3].gravity)
 local r=game.ServerStorage.ParallaxStages.Stage3
@@ -44,4 +44,4 @@ for _,p in r.CelestialRuins:GetChildren() do
     if p.Name=="GoldenCornerOrnament" then ornaments+=1 end
 end
 assert(ornaments==8)
-return "PASS: Levels 1–3 plus temporary welcome island; four connected deep faces; continuous azure lane; eight corner ornaments; roll-oriented portal; four colliders only"
+return "PASS: Levels 1–4 registered; four connected deep faces; continuous azure lane; eight corner ornaments; roll-oriented portal; four colliders only"

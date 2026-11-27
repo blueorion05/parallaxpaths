@@ -1,4 +1,4 @@
--- PP-TUTORIAL-001. ID 4 is a temporary welcome island; IDs 5–16 stay reserved.
+-- PP-LV04-BUILD-001. IDs 1–4 are playable; IDs 5–16 stay reserved.
 return {
     {
         id = 1, template = "Stage1", name = "First Alignment", available = true,
@@ -37,12 +37,21 @@ return {
         environment = { clock = 13.2, ambient = Color3.fromRGB(155, 161, 172), density = 0.16 },
     },
     {
-        id = 4, template = "Stage4", name = "Welcome Island", available = true,
-        placeholder = true, chapter = "Celestial Ruins", difficulty = "Welcome", mechanic = "Walk",
-        description = "A peaceful place to learn the menus. More puzzles are coming soon.",
-        radius = 70, height = 30, yaw = 65, fov = 52,
-        camera = { lockOrigin = true, weight = 0.25, panLimit = 10 },
-        hint = "Hints for this island are coming later.", optionalHint = true,
+        id = 4, template = "Stage4", name = "The Broken Aqueduct", available = true,
+        chapter = "Celestial Ruins", difficulty = "Easy", mechanic = "Gravity",
+        description = "Realign the broken aqueduct, cross to the tower, and follow its azure wall to the portal.",
+        radius = 155, height = 28, yaw = 67, fov = 58,
+        camera = { lockOrigin = true, weight = 0 },
+        hint = "Matching gold diamonds continue along the azure aqueduct and up the tower.", optionalHint = true,
+        opticalBridges = {
+            { kind = "Alignment", route = "AqueductRoute", tolerance = 0.055,
+                pairs = {
+                    { "Near1Left", "Far1Left" }, { "Near1Right", "Far1Right" },
+                    { "Near2Left", "Far2Left" }, { "Near2Right", "Far2Right" },
+                    { "Near3Left", "Far3Left" }, { "Near3Right", "Far3Right" },
+                },
+            },
+        },
         environment = { clock = 13.2, ambient = Color3.fromRGB(155, 161, 172), density = 0.16 },
     },
 }

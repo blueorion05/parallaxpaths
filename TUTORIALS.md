@@ -1,3 +1,11 @@
+# Level 4 replacement — 27 November 2026
+
+PP-LV04-BUILD-001 replaces the temporary Welcome Island with The Broken Aqueduct.
+The Level 4 menu-tour step table is retired; this puzzle has no tutorial. Levels
+1–3 guidance is unchanged. The placeholder-specific installation and verification
+entries below are historical. See [BROKEN_AQUEDUCT.md](BROKEN_AQUEDUCT.md) for the
+current Level 4 geometry, verified route, camera limitation and version 211 save.
+
 # PP-TUTORIAL-FIX-003 ? 27 November 2026
 
 Main development place 127176765363804 saved to Roblox as **version 190**. Not

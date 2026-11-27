@@ -1,6 +1,16 @@
 
 # Parallax Paths — Development Instructions
 
+## Active development direction — PP-LV04-BUILD-001, 27 November 2026
+
+The user authorized Level 4 — The Broken Aqueduct, replacing the temporary
+Welcome Island. IDs 1–4 are playable in main place 127176765363804. Levels 1–3
+and shared mechanics, controls, physics and UI behavior are preserved. The old
+Level 4 menu-tour content is retired; this puzzle has no tutorial. See
+BROKEN_AQUEDUCT.md for construction, verified traversal, cloud version 211 and
+the existing camera limitation. IDs 5–16 and historical saves remain reserved.
+Do not publish or construct further levels without a new request.
+
 ## Active onboarding direction ? PP-TUTORIAL-001, 27 November 2026
 
 The user authorized gameplay tutorials for the existing Levels 1?3 and a temporary
