@@ -391,7 +391,8 @@ ops.onMessage = announce
 
 local MenuKit = require(ReplicatedStorage.ParallaxMenuKit)
 local syncHUD = require(ReplicatedStorage.ParallaxSyncHUD).new(safeRoot, currency, presentation, controlRemote,
-    { rotation, seamPill, hintArea, arrival.root, completionBanner.root })
+    { rotation, overflow, seamPill, hintArea, arrival.root, completionBanner.root,
+        ops.modal.card, selector, completionPanel })
 local refreshNavigation, refreshRoster
 
 local function closeOtherModals(keep)
@@ -771,12 +772,12 @@ local function updateControls()
     local other = otherId and Players:GetPlayerByUserId(otherId)
     local mode = role or (watchingId and "Watch") or (watchedBy ~= "" and "Audience") or nil
     syncHUD:session(mode, (other and other.DisplayName) or (mode == "Audience" and watchedBy) or "Player",
-        role and syncExpiresAt or nil)
+        role and syncExpiresAt or nil, otherId)
     ops.modal.reserved = mode and 52 or 0
     ops.modal:resize()
     selector.Size = UDim2.new(1, -24, 1, mode and -76 or -24)
     selector.Position = UDim2.new(0.5, 0, 0.5, mode and -26 or 0)
-    syncHUD:update(modal or GuiService.MenuIsOpen or (tutorial and tutorial.active ~= nil and tutorial.active ~= false), modal)
+    syncHUD:update(modal or GuiService.MenuIsOpen or (tutorial and tutorial.active ~= nil and tutorial.active ~= false))
     seamPill.Visible = levelsById[currentStage].mechanic == "Seam" and watchingId == nil
     if refreshNavigation then refreshNavigation() end
 end
@@ -1843,7 +1844,7 @@ RunService.Heartbeat:Connect(function()
         gravity.refresh()
         dialInteraction.update()
     end
-    syncHUD:update(scrim.Enabled or GuiService.MenuIsOpen or (tutorial and tutorial.active and true), scrim.Enabled)
+    syncHUD:update(scrim.Enabled or GuiService.MenuIsOpen or (tutorial and tutorial.active and true))
     local physical=gravity.continuous and gravity.continuous.physical
     local mode = not watchingId and (role == "Driver" and "Drive" or (not role and (gravity.orientation or physical) and "GravityMove" or nil))
     if gravity.moveMode ~= mode then
@@ -1951,9 +1952,7 @@ local function updateSphereLayout()
     local sphereHeight = if short then 0.36 elseif touch then 0.39 else 0.46
     local rest = UDim2.new(1, -12, sphereHeight, 0)
     rotation.Size = UDim2.fromOffset(diameter, diameter)
-    if syncHUD.sphereRest ~= rest then
-        syncHUD.sphereRest, rotation.Position = rest, rest
-    end
+    rotation.Position = rest
 end
 
 local function updateSizes()

@@ -155,3 +155,48 @@ tests remain open.
 - [Matching viewport with touch capability off](artifacts/hud-responsive/after-matched-viewport-touch-false.jpg), [hybrid keyboard input](artifacts/hud-responsive/after-hybrid-keyboard.jpg), and [30 Gleams](artifacts/hud-responsive/after-phone-30-gleams.jpg).
 - [iPhone 7](artifacts/hud-responsive/after-iphone-7.jpg), [Galaxy A06](artifacts/hud-responsive/after-galaxy-a06.jpg), [iPad](artifacts/hud-responsive/after-ipad.jpg), [desktop](artifacts/hud-responsive/after-desktop.jpg), and [narrow overflow](artifacts/hud-responsive/after-narrow-overflow.jpg).
 - [Sync below the primary row](artifacts/hud-responsive/after-sync-primary.jpg) and [Sync following secondary Gleams](artifacts/hud-responsive/after-sync-secondary.jpg).
+
+## Compact Sync cards and HUD isolation — 27 November 2026
+
+The old notification update wrote directly to the sphere position whenever a
+card intersected it. The previous phone capture shows the 84 px sphere shifted
+from x=653 to x=381. The notification layer now reads protected bounds and
+positions its own cards. It tries the live Gleams right edge with a 6 px gap
+first, then searches for nearby clear space when that position is blocked.
+The sphere keeps the PP-UI-008 responsive position and size.
+
+Incoming cards are 56 px high, with a thumbnail, name, request type, X and
+checkmark actions, and a 2 px timer. Both actions retain 44×44 hit targets.
+Hover and gamepad selection reveal the action descriptions in the subtitle
+slot. Pending, Watch and Guide share the same horizontal layout. Guide keeps
+the STOP label, Watch retains Exit, and incoming cards retain their 280 ms
+entrance and 200 ms exit. Reduced Motion was checked for stationary placement
+through the fade. The authoritative 20-second request lifetime and consent
+protocol remain in the existing server path.
+
+Studio measurements below use GUI coordinates. The world sphere, Gleams,
+toolbar dock, navigation buttons, and sampled native jump control had **zero
+position, size, or visibility differences** before, during, and after incoming
+delivery in each row. The selected object was unchanged during delivery.
+
+| Studio case | Viewport | Sphere x, y and size | Incoming x, y and size | Gap and right-edge error |
+| --- | --- | --- | --- | --- |
+| iPhone 17 Pro, both landscapes, touch | 749×381 | 653, 83.97 · 84×84 | 509, 6 · 234×56 | 6 px, 0 px |
+| iPhone 17 Pro, right landscape, native touch off and keyboard input | 749×381 | 643, 101.58 · 94×94 | 509, 6 · 234×56 | 6 px, 0 px |
+| Matching desktop viewport with touch capability off, dock under native topbar | 749×381 | 643, 101.58 · 94×94 | 406, 56 · 234×56 | 6 px, 103 px left |
+| iPad Pro M5 | 1375×1031 | 1279, 337.47 · 84×84 | 1135, 6 · 234×56 | 6 px, 0 px |
+| Narrow touch viewport | 479×319 | 403, 61.96 · 64×64 | 166, 57 · 234×56 | 7 px, 73 px left |
+| Desktop | 928×587.2 | 822, 196.43 · 94×94 | 688, 6 · 234×56 | 6 px, 0 px |
+
+The two-client memory-profile run passed 19 checks after Roblox's startup
+insets settled, including nonmodal movement, accept, decline, expiry, cancel,
+both Guide STOP paths, Watch camera packets, Watch Exit, and watched-player
+STOP. Screenshot states used PlayServer presentation fixtures. Physical
+devices and full hardware gamepad navigation remain unverified. Rojo build
+and the Git whitespace check passed. Main development place **127176765363804**
+was saved and reopened at cloud **version 208**, with all four changed sources
+matching the workspace. The fixtures were removed before saving. Nothing was
+published.
+
+- Incoming [phone left](artifacts/sync-compact/phone-left.jpg), [phone right](artifacts/sync-compact/phone-right.jpg), [tablet](artifacts/sync-compact/tablet.jpg), [desktop](artifacts/sync-compact/desktop.jpg), and [narrow fallback](artifacts/sync-compact/narrow.jpg)
+- [Pending request](artifacts/sync-compact/pending.jpg), [active Guide](artifacts/sync-compact/guide-stop.jpg), and [Watch](artifacts/sync-compact/watch-exit.jpg)

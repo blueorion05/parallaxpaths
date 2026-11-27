@@ -18,6 +18,8 @@ Kit.colors = table.freeze({
     gold = Color3.fromRGB(255, 220, 146),
     reward = Color3.fromRGB(109, 76, 42),
     danger = Color3.fromRGB(133, 53, 77),
+    syncDecline = Color3.fromRGB(83, 44, 63),
+    syncAccept = Color3.fromRGB(27, 83, 72),
 })
 
 local C = Kit.colors

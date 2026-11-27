@@ -8,6 +8,7 @@ HUD.__index = HUD
 function HUD.new(root, currency, presentation, remote, barriers)
     local layer = Kit.surface(root, "SyncNotifications", UDim2.fromScale(1, 1))
     layer.BackgroundTransparency, layer.Active, layer.ZIndex = 1, false, 29
+    layer.ClipsDescendants = true
     local self = setmetatable({ layer = layer, currency = currency, presentation = presentation,
         remote = remote, queue = {}, barriers = barriers }, HUD)
     return self
@@ -53,83 +54,177 @@ function HUD:cancel()
     self.remote:FireServer("Cancel", self.outgoing.driverId, self.outgoing.token)
 end
 
-local function overlaps(a, b, y, height, object, origin)
-    if not object.Visible then return false end
-    local p, size = object.AbsolutePosition - origin, object.AbsoluteSize
-    return a < p.X + size.X and b > p.X and y < p.Y + size.Y and y + height > p.Y
+local height, gutter = 56, 6
+
+local function visible(object)
+    while object and object:IsA("GuiObject") do
+        if not object.Visible then return false end
+        object = object.Parent
+    end
+    return not object or not object:IsA("ScreenGui") or object.Enabled
 end
 
-function HUD:position(width, height)
-    local origin, available = self.layer.AbsolutePosition, self.layer.AbsoluteSize
-    if available.X < width + 16 then return nil end
-    local chip = self.currency.AbsolutePosition - origin
-    local right = math.clamp(chip.X + self.currency.AbsoluteSize.X, width + 8, available.X - 4)
-    local y = math.max(6, chip.Y + self.currency.AbsoluteSize.Y + 6)
-    return UDim2.fromOffset(right, y)
+function HUD:position(preferred, minimum)
+    local origin, area = self.layer.AbsolutePosition, self.layer.AbsoluteSize
+    local chip = self.currency.AbsolutePosition + self.currency.AbsoluteSize - origin
+    local anchor, top = math.min(chip.X, area.X - 4), math.max(gutter, chip.Y + gutter)
+    local obstacles = {}
+    local function reserve(object)
+        if not object or not visible(object) or object.AbsoluteSize.X <= 0 or object.AbsoluteSize.Y <= 0 then return end
+        local p = object.AbsolutePosition - origin
+        table.insert(obstacles, { min = p, max = p + object.AbsoluteSize })
+    end
+    for _, object in self.barriers do reserve(object) end
+    local touchGui = self.layer:FindFirstAncestorOfClass("PlayerGui"):FindFirstChild("TouchGui")
+    local controls = touchGui and touchGui:FindFirstChild("TouchControlFrame")
+    if controls then
+        reserve(controls:FindFirstChild("JumpButton"))
+        local stick = controls:FindFirstChild("DynamicThumbstickFrame")
+        reserve(stick and stick:FindFirstChild("StartImage"))
+        reserve(controls:FindFirstChild("ThumbstickFrame"))
+    end
+    reserve(self.currency)
+
+    local function widthAt(right, y)
+        if y < gutter or y + height > area.Y - gutter then return 0 end
+        local left = math.max(gutter, right - preferred)
+        for _, rect in obstacles do
+            if y < rect.max.Y + 3 and y + height > rect.min.Y - 3 and right > rect.min.X - 3 then
+                left = math.max(left, rect.max.X + 3)
+            end
+        end
+        return math.floor(right - left)
+    end
+
+    local position, width
+    local bestDistance = math.huge
+    local function consider(right, y)
+        if right > area.X - 4 then return end
+        local distance = math.abs(right - anchor) + math.abs(y - top)
+        if distance >= bestDistance then return end
+        local candidate = widthAt(right, y)
+        if candidate >= minimum then
+            position, width, bestDistance = UDim2.fromOffset(right, y), candidate, distance
+        end
+    end
+    consider(anchor, top)
+    if not position then
+        local function considerRow(y)
+            consider(anchor, y)
+            for _, rect in obstacles do consider(rect.min.X - 3, y) end
+        end
+        considerRow(top)
+        for _, rect in obstacles do
+            considerRow(rect.min.Y - height - 3)
+            considerRow(rect.max.Y + 3)
+        end
+        considerRow(area.Y - height - gutter)
+    end
+    if not position then return nil end
+    -- Shorten the slide where its swept bounds would cross a reserved control.
+    local right, y = position.X.Offset, position.Y.Offset
+    local travel = 0
+    for step = 4, 32, 4 do
+        if widthAt(right + step, y) < width then break end
+        travel = step
+    end
+    return position, width, travel
+end
+
+local function compactCard(layer, id, name, status, actions, userId, icon, incoming)
+    local card = Kit.surface(layer, id, UDim2.fromOffset(234, height), nil, C.base,
+        incoming and "CanvasGroup" or "Frame")
+    card.AnchorPoint, card.Active = Vector2.new(1, 0), false
+    Kit.round(card, 12)
+    if userId then Kit.avatar(card, userId, 34, UDim2.fromOffset(8, 10))
+    else Kit.art(card, icon, 29, UDim2.fromOffset(10, 13)) end
+    local actionsWidth = 0
+    for _, action in actions do actionsWidth += (action.width or 44) + 4 end
+    local title = Kit.text(card, "DisplayName", name, UDim2.new(1, -54 - actionsWidth, 0, 20),
+        UDim2.fromOffset(50, 8), 14, C.text, true)
+    local subtitle = Kit.text(card, "Status", status, UDim2.new(1, -54 - actionsWidth, 0, 17),
+        UDim2.fromOffset(50, 28), 11, C.cyan)
+    title.TextWrapped, subtitle.TextWrapped = false, false
+    local focused, hovered
+    local function describe()
+        local description = Input.PreferredInput == Enum.PreferredInput.Gamepad and focused
+            or (Input.PreferredInput == Enum.PreferredInput.KeyboardAndMouse and hovered)
+        subtitle.Text = description or card:GetAttribute("Status")
+    end
+    card:SetAttribute("Status", status)
+    card:GetAttributeChangedSignal("Status"):Connect(describe)
+    local right = 5
+    for index = #actions, 1, -1 do
+        local action = actions[index]
+        local width = action.width or 44
+        right += width
+        local control = Kit.action(card, action.id, action.text or "", UDim2.fromOffset(width, 44),
+            UDim2.new(1, -right, 0, 5), action.callback, action.style)
+        control:SetAttribute("Tooltip", action.description)
+        control:SetAttribute("SelectionDescription", action.description)
+        if action.icon then Kit.art(control, action.icon, 25, UDim2.fromOffset(9, 9)) end
+        control.MouseEnter:Connect(function() hovered = action.hint or action.description; describe() end)
+        control.MouseLeave:Connect(function() hovered = nil; describe() end)
+        control.SelectionGained:Connect(function() focused = action.hint or action.description; describe() end)
+        control.SelectionLost:Connect(function() focused = nil; describe() end)
+        right += 4
+    end
+    return card
 end
 
 function HUD:hideIncoming()
     local card = self.incoming
     if not card then return end
-    self.incoming = nil
+    self.incoming, self.exiting = nil, card
     card.object.Interactable = false
-    card.motion:play(0.20, 1, card.object.Position + UDim2.fromOffset(22, 0), nil, function()
+    card.motion:play(0.20, 1, card.position + UDim2.fromOffset(card.travel, 0), nil, function()
         card.object:Destroy()
         if self.exiting == card then self.exiting = nil end
     end)
-    self.exiting = card
 end
 
-function HUD:showIncoming(item, position)
-    local card = Kit.surface(self.layer, "DriveRequest", UDim2.fromOffset(268, 112), position, C.base, "CanvasGroup")
-    card.AnchorPoint, card.Active = Vector2.new(1, 0), false
-    Kit.round(card)
-    Kit.avatar(card, item.ownerId, 37, UDim2.fromOffset(9, 9))
-    Kit.text(card, "Type", "GUIDE REQUEST", UDim2.new(1, -91, 0, 16), UDim2.fromOffset(54, 6), 10, C.cyan, true)
-    Kit.text(card, "Requester", item.ownerName, UDim2.new(1, -91, 0, 21), UDim2.fromOffset(54, 22), 14, C.text, true)
-    Kit.art(card, "Drive", 26, UDim2.new(1, -32, 0, 8))
-    Kit.text(card, "Explanation", "They’re asking you to guide their character.",
-        UDim2.new(1, -18, 0, 20), UDim2.fromOffset(9, 46), 11, C.muted)
-    for index, action in { "Decline", "Accept" } do
-        Kit.action(card, action, index == 1 and "Decline" or "Start guiding", UDim2.new(0.5, -13, 0, 42),
-            UDim2.new((index - 1) / 2, index == 1 and 8 or 5, 0, 65),
-            function() self:respond(action, item) end, index == 1 and "surface" or "primary")
-    end
-    local timeout = Kit.surface(card, "Timeout", UDim2.new(1, 0, 0, 3), UDim2.new(0, 0, 1, -3), C.cyan)
+function HUD:showIncoming(item, position, width, travel)
+    local card = compactCard(self.layer, "DriveRequest", item.ownerName, "Guide request", {
+        { id = "Decline", icon = "Close", description = "Decline request", hint = "Decline", style = "syncDecline",
+            callback = function() self:respond("Decline", item) end },
+        { id = "Accept", icon = "Check", description = "Accept request", hint = "Accept", style = "syncAccept",
+            callback = function() self:respond("Accept", item) end },
+    }, item.ownerId, nil, true)
+    card.Size, card.Position = UDim2.fromOffset(width, height), position
+    local timeout = Kit.surface(card, "Timeout", UDim2.new(1, 0, 0, 2), UDim2.new(0, 0, 1, -2), C.cyan)
     local motion = Kit.motion(card, function() return self.presentation.reduceMotion end)
     card.GroupTransparency = 1
-    if not self.presentation.reduceMotion then card.Position += UDim2.fromOffset(32, 0) end
-    self.incoming = { object = card, item = item, motion = motion, timeout = timeout, position = position }
+    if not self.presentation.reduceMotion then card.Position += UDim2.fromOffset(travel, 0) end
+    self.incoming = { object = card, item = item, motion = motion, timeout = timeout, position = position, travel = travel }
     motion:play(0.28, 0, position)
     self.presentation:cue("Invite")
 end
 
-function HUD:session(mode, name, expires)
-    local key = mode and (mode .. ":" .. name) or nil
+local statuses = { Driver = "You are guiding", Owner = "Guiding you", Watch = "Watching", Audience = "Watching you" }
+
+function HUD:session(mode, name, expires, userId)
+    local key = mode and (mode .. ":" .. tostring(userId) .. ":" .. name) or nil
     if key == self.sessionKey then return end
     self.sessionKey, self.sessionExpires = key, expires
-    if self.active then self.active:Destroy(); self.active = nil end
+    if self.active then self.active:Destroy(); self.active, self.stopButton = nil, nil end
     if not mode then return end
-    local card = Kit.surface(self.layer, "ActiveSync", UDim2.fromOffset(275, 50), nil, C.base)
-    card.AnchorPoint = Vector2.new(1, 0)
-    Kit.round(card, 11)
-    Kit.art(card, (mode == "Watch" or mode == "Audience") and "Watch" or "Drive", 27, UDim2.fromOffset(7, 10))
-    local title = mode == "Driver" and ("Guiding " .. name) or mode == "Owner" and (name .. " is guiding you")
-        or mode == "Watch" and ("Watching " .. name) or ("Watched by " .. name)
-    Kit.text(card, "Session", title, UDim2.new(1, -126, 0, 27), UDim2.fromOffset(38, 3), 13, C.text, true)
-    local time = Kit.text(card, "Time", "", UDim2.new(1, -127, 0, 15), UDim2.fromOffset(38, 28), 11, C.cyan)
-    self.stopButton = Kit.action(card, "Stop", mode == "Watch" and "Exit" or "STOP",
-        UDim2.fromOffset(75, 44), UDim2.new(1, -79, 0, 3), self.onStop, mode == "Watch" and "primary" or "danger")
-    Kit.art(self.stopButton, mode == "Watch" and "Exit" or "Stop", 12, UDim2.fromOffset(5, 16))
-    self.active, self.time = card, time
+    local watch = mode == "Watch" or mode == "Audience"
+    self.active = compactCard(self.layer, "ActiveSync", name, statuses[mode], {
+        { id = "Stop", text = mode == "Watch" and "Exit" or "STOP", width = 62,
+            description = watch and "End Watch" or "Stop guiding", callback = self.onStop,
+            style = mode == "Watch" and "primary" or "danger" },
+    }, userId, watch and "Watch" or "Drive")
+    self.activeMode = mode
+    self.stopButton = self.active:FindFirstChild("Stop")
 end
 
-function HUD:update(blocked, modal)
+function HUD:update(blocked)
     local now = workspace:GetServerTimeNow()
     local item = self:first()
-    local incomingPosition = not blocked and not self.active and item and self:position(268, 112)
-    if self.incoming and (not incomingPosition or item ~= self.incoming.item) then
-        if blocked then
+    local position, width, travel
+    if item and not blocked and not self.active then position, width, travel = self:position(234, 204) end
+    if self.incoming and (not position or item ~= self.incoming.item) then
+        if not position and (blocked or item) then
             self.incoming.object:Destroy()
             self.incoming = nil
         else
@@ -137,72 +232,49 @@ function HUD:update(blocked, modal)
         end
     end
     if blocked and self.exiting then self.exiting.object:Destroy(); self.exiting = nil end
-    if incomingPosition then
-        if not self.incoming and not self.exiting then self:showIncoming(item, incomingPosition) end
+    if position then
+        if not self.incoming and not self.exiting then self:showIncoming(item, position, width, travel) end
         local card = self.incoming
         if card then
-            if card.position ~= incomingPosition then
-                card.position = incomingPosition
-                card.motion:play(0.12, 0, incomingPosition)
+            card.travel = travel
+            card.object.Size = UDim2.fromOffset(width, height)
+            if card.position ~= position then
+                card.position = position
+                card.motion:play(0.12, 0, position)
+                card.object.Position = position
             end
-            card.timeout.Size = UDim2.new(math.clamp((item.expiresAt - now) / item.seconds, 0, 1), 0, 0, 3)
+            card.timeout.Size = UDim2.new(math.clamp((item.expiresAt - now) / item.seconds, 0, 1), 0, 0, 2)
         end
     end
     if self.outgoing and self.outgoing.expiresAt <= now then self.outgoing = nil end
-    local pendingPos = self.outgoing and not blocked and not self.incoming and not self.exiting and not self.active
-        and self:position(248, 47)
+    local pendingPos, pendingWidth
+    if self.outgoing and not blocked and not self.incoming and not self.exiting and not self.active then
+        pendingPos, pendingWidth = self:position(214, 162)
+    end
     if self.pendingCard and (not pendingPos or self.pendingItem ~= self.outgoing) then
         self.pendingCard:Destroy()
         self.pendingCard = nil
     end
     if pendingPos then
         if not self.pendingCard then
-            local card = Kit.surface(self.layer, "PendingDrive", UDim2.fromOffset(248, 47), pendingPos, C.base)
-            card.AnchorPoint = Vector2.new(1, 0)
-            Kit.round(card)
-            Kit.art(card, "PendingRequest", 26, UDim2.fromOffset(6, 10))
-            Kit.text(card, "Status", "Waiting for " .. self.outgoing.driverName,
-                UDim2.new(1, -112, 1, 0), UDim2.fromOffset(34, 0), 13, C.text, true)
-            Kit.action(card, "Cancel", "Cancel", UDim2.fromOffset(68, 44), UDim2.new(1, -72, 0, 2),
-                function() self:cancel() end)
-            self.pendingCard, self.pendingItem = card, self.outgoing
+            self.pendingCard = compactCard(self.layer, "PendingDrive", self.outgoing.driverName, "Request pending", {
+                { id = "Cancel", icon = "Close", description = "Cancel request", style = "syncDecline",
+                    callback = function() self:cancel() end },
+            }, self.outgoing.driverId)
+            self.pendingItem = self.outgoing
         end
-        self.pendingCard.Position = pendingPos
+        self.pendingCard.Size, self.pendingCard.Position = UDim2.fromOffset(pendingWidth, height), pendingPos
     end
     if self.active then
-        local visible = not GuiService.MenuIsOpen
-        self.active.Visible = visible
-        if visible then
-            self.active.Position = self:position(275, 50) or UDim2.new(1, -8, 0, 8)
-            local control = self.sessionExpires and math.max(0, math.ceil(self.sessionExpires - os.clock()))
-            local preferred = Input.PreferredInput
-            local shortcut = preferred == Enum.PreferredInput.Gamepad and "R3 to exit" or
-                (preferred == Enum.PreferredInput.KeyboardAndMouse and "K to exit" or "")
-            self.time.Text = if control then (control .. "s" .. (shortcut ~= "" and "  ·  " .. shortcut or ""))
-                else shortcut
+        local activePos, activeWidth = self:position(226, 176)
+        self.active.Visible = activePos ~= nil and not GuiService.MenuIsOpen
+        if self.active.Visible then
+            self.active.Size, self.active.Position = UDim2.fromOffset(activeWidth, height), activePos
+            local seconds = self.sessionExpires and math.max(0, math.ceil(self.sessionExpires - os.clock()))
+            local status = statuses[self.activeMode]
+            self.active:SetAttribute("Status", seconds and (status .. " · " .. seconds .. "s") or status)
         end
     end
-    -- Keep compact-screen interactions apart without moving Sync away from Gleams.
-    local sphere=self.barriers[1]
-    if sphere and self.sphereRest then
-        local card=self.active or (self.incoming and self.incoming.object) or self.pendingCard
-        local target=self.sphereRest
-        if card and card.Visible then
-            local p=card.AbsolutePosition-self.layer.AbsolutePosition
-            local parent=sphere.Parent
-            local rest=self.sphereRest
-            local sp=parent.AbsolutePosition-self.layer.AbsolutePosition+
-                Vector2.new(parent.AbsoluteSize.X*rest.X.Scale+rest.X.Offset,parent.AbsoluteSize.Y*rest.Y.Scale+rest.Y.Offset)
-                -sphere.AnchorPoint*sphere.AbsoluteSize
-            if sp.X+sphere.AbsoluteSize.X>p.X-8 and sp.X<p.X+card.AbsoluteSize.X
-                and sp.Y+sphere.AbsoluteSize.Y>p.Y-8 and sp.Y<p.Y+card.AbsoluteSize.Y+8 then
-                local right=p.X-10
-                target=UDim2.new(0,right, self.sphereRest.Y.Scale,self.sphereRest.Y.Offset)
-            end
-        end
-        sphere.Position=target
-    end
-
 end
 
 return HUD
