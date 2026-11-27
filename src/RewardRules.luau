@@ -50,6 +50,7 @@ function Rewards.read(raw)
     data.gleamTitle = raw.gleamTitle == true
     data.gleamClears = table.clone(type(raw.gleamClears) == "table" and raw.gleamClears or {})
     data.optIn = raw.optIn == true
+    data.vipAura = raw.vipAura ~= false
     local spheres = type(raw.ownedSpheres) == "table" and raw.ownedSpheres or {}
     data.ownedSpheres = table.clone(spheres)
     data.ownedSpheres[Rewards.starterSphere] = true
@@ -113,11 +114,22 @@ function Rewards.calendar(data, day)
     return Rewards.intro, math.clamp(streak + (data.lastDay < day and 1 or 0), 1, 7), streak
 end
 
-function Rewards.claim(data, now)
+-- Receipts and admin grants deliberately bypass this gameplay multiplier.
+function Rewards.earnedGleams(amount, multiplier)
+    return math.floor(amount * (multiplier or 1))
+end
+
+function Rewards.dailyReward(reward, multiplier, bonus)
+    local effective = table.clone(reward)
+    effective.gleams = Rewards.earnedGleams(reward.gleams or 0, multiplier) + (bonus or 0)
+    return effective
+end
+
+function Rewards.claim(data, now, multiplier, bonus)
     local day = Rewards.day(now)
     if data.lastDay >= day then return false, "Already claimed today." end
     local schedule, index, streak = Rewards.calendar(data, day)
-    local reward = schedule[index]
+    local reward = Rewards.dailyReward(schedule[index], multiplier, bonus)
     if schedule == Rewards.intro then
         if streak == 0 then table.clear(data.introHistory) end
         table.insert(data.introHistory, day)
@@ -147,26 +159,26 @@ function Rewards.challengeMode(day)
     return day % 2 == 0 and "Replay a solved level" or "Solve any level"
 end
 
-function Rewards.onClear(data, now, replay)
+function Rewards.onClear(data, now, replay, multiplier)
     local day = Rewards.day(now)
     if data.challengeDay >= day or (day % 2 == 0 and not replay) then return false end
     data.challengeDay = day
-    data.gleams += Rewards.challengeGleams
+    data.gleams += Rewards.earnedGleams(Rewards.challengeGleams, multiplier)
     return true
 end
 
-function Rewards.firstClear(data, id)
+function Rewards.firstClear(data, id, multiplier)
     local key = tostring(id)
     if data.gleamClears[key] then return false end
     data.gleamClears[key] = true
-    data.gleams += Rewards.clearGleams
+    data.gleams += Rewards.earnedGleams(Rewards.clearGleams, multiplier)
     return true
 end
 
 function Rewards.applyClears(data, pending)
     local awarded = 0
-    for id in pending do
-        if Rewards.firstClear(data, id) then awarded += 1 end
+    for id, multiplier in pending do
+        if Rewards.firstClear(data, id, type(multiplier) == "number" and multiplier or 1) then awarded += 1 end
     end
     return awarded
 end

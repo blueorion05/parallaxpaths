@@ -44,6 +44,11 @@ function Operations.new(context, remote)
         end
     end
     for _, pass in Config.passes do
+        if validId(pass.id) then
+            assert(not self.passIds or not self.passIds[pass.id], "Duplicate Parallax gamepass ID")
+            self.passIds = self.passIds or {}
+            self.passIds[pass.id] = true
+        end
         self.passes[pass.key] = pass
         self.options[pass.key] = pass
     end
@@ -60,7 +65,7 @@ function Operations.new(context, remote)
         for _, pass in Config.passes do
             if validId(pass.id) and pass.id == passId then
                 self:checkPass(player, data, pass.key, true)
-                self:send(player)
+                self:send(player, self:owns(data, pass.key) and "Permanent benefit unlocked." or "Ownership verification pending. Please reopen the shop shortly.")
                 break
             end
         end
@@ -160,10 +165,25 @@ end
 
 function Operations:canSkip(data)
     local highest = Progress.resolve(data.progress, self.context.levels)
-    return not self.context.byId[data.stage].placeholder
-        and not (self.context.byId[self.context.successor[data.stage]] or {}).placeholder
+    local current = self.context.byId[data.stage]
+    local successor = self.context.byId[self.context.successor[data.stage]]
+    return data.stage > 0 and current ~= nil and not current.placeholder
+        and successor ~= nil and not successor.placeholder
         and self.flags.Skips and data.canSave and not data.finished and data.stage == highest
         and not data.progress.completed[data.stage] and self.context.successor[data.stage] ~= nil
+end
+
+function Operations:owns(data, key)
+    local cached = data.entitlements and data.entitlements[key]
+    return cached ~= nil and cached.owned == true
+end
+
+function Operations:rewardMultiplier(data)
+    return self:owns(data, "VIP") and Config.benefits.vipGleamsMultiplier or 1
+end
+
+function Operations:dailyBonus(data)
+    return self:owns(data, "VIP") and Config.benefits.vipDailyGleams or 0
 end
 
 function Operations:inSocial(player, data)
@@ -178,34 +198,57 @@ function Operations:checkPass(player, data, key, force)
     local now = os.time()
     data.entitlements = data.entitlements or {}
     local cached = data.entitlements[key]
+    if cached and cached.checking then
+        -- A purchase finishing during an older query must get a fresh lookup.
+        if force then cached.refreshRequested = true end
+        return cached.owned
+    end
     if not force and cached and cached.expires > now then return cached.owned end
-    local ok, ownership = pcall(function() return Market:GetPassOwnershipAsync(player, pass.id) end)
-    local owned = ok and type(ownership) == "table" and ownership.Owned == true
-    data.entitlements[key] = { owned = owned, expires = now + (ok and 90 or 15) }
-    if key == "VIP" and player.Parent == Players then player:SetAttribute("ParallaxVIP", owned) end
-    return owned
+    cached = cached or { owned = false, expires = 0 }
+    data.entitlements[key] = cached
+    cached.checking = true
+    local ok, ownership = pcall(function() return Market:UserOwnsGamePassAsync(player.UserId, pass.id) end)
+    if self.context.state(player) ~= data then cached.checking = false; return false end
+    if cached.refreshRequested then
+        cached.refreshRequested, cached.checking = nil, false
+        return self:checkPass(player, data, key, true)
+    end
+    -- An outage is not proof of revocation. Keep the last verified entitlement.
+    if ok and type(ownership) == "boolean" then
+        cached.owned = ownership
+        cached.verified = true
+    else ok = false end
+    cached.expires, cached.checking = now + (ok and 90 or 15), false
+    if self.context.state(player) ~= data then return false end
+    if key == "VIP" and player.Parent == Players then player:SetAttribute("ParallaxVIP", cached.owned) end
+    return cached.owned
 end
 
 function Operations:movement(player, data, humanoid)
     local now = os.time()
     data.coilTools = data.coilTools or {}
     data.coilEligibility = data.coilEligibility or {}
-    local usable = not data.tutorialMode and self:inSocial(player, data)
+    local usable = not data.tutorialMode and not data.isDriver and self.context.canUseCoils(player)
     for _, key in Coils.keys do
         local cached = data.entitlements and data.entitlements[key]
         data.coilEligibility[key] = Rules.hasTrial(data.wallet, key, now)
-            or (cached and cached.owned and cached.expires > now) or false
+            or (cached and cached.owned) or false
     end
     local coil = Coils.reconcile(player, data.coilTools, data.coilEligibility, usable)
+    local changed = data.equippedCoil ~= coil
+    data.equippedCoil = coil
     if data.isDriver then return end
     local enabled = coil and usable
     local fast = enabled and (coil == "Speed" or coil == "Dual")
     local high = enabled and (coil == "Jump" or coil == "Dual")
-    data.allowedSpeed, data.allowedRise = fast and 22 or 16, high and 16 or 12
+    data.allowedJump = high and Config.benefits.jumpMultiplier or 1
+    data.allowedSpeed = 16 * (fast and Config.benefits.speedMultiplier or 1)
+    data.allowedRise = 12 * data.allowedJump ^ 2
     if humanoid.WalkSpeed ~= data.allowedSpeed then humanoid.WalkSpeed = data.allowedSpeed end
-    local power, height = high and 66 or 50, high and 11 or 7.2
+    local power, height = 50 * data.allowedJump, 7.2 * data.allowedJump ^ 2
     if humanoid.JumpPower ~= power then humanoid.JumpPower = power end
     if humanoid.JumpHeight ~= height then humanoid.JumpHeight = height end
+    if changed then self:send(player) end
 end
 
 function Operations:public(data)
@@ -213,12 +256,19 @@ function Operations:public(data)
     local now = os.time()
     local day = Rules.day(now)
     local schedule, claimNumber, claimProgress = Rules.calendar(wallet, day)
+    local effectiveSchedule = {}
+    for index, reward in schedule do
+        effectiveSchedule[index] = Rules.dailyReward(reward, self:rewardMultiplier(data), self:dailyBonus(data))
+    end
     local hint = Hints[data.stage]
     return {
         tickets = wallet.tickets, skips = wallet.skips, pranks = wallet.pranks, title = wallet.title,
         optIn = wallet.optIn, trial = wallet.trials, stage = data.stage,
         gleams = wallet.gleams, gleamTitle = wallet.gleamTitle, gleamTitleCost = Rules.gleamTitleCost,
-        schedule = schedule, challengeGleams = Rules.challengeGleams, claimProgress = claimProgress,
+        schedule = effectiveSchedule, challengeGleams = Rules.earnedGleams(Rules.challengeGleams, self:rewardMultiplier(data)), claimProgress = claimProgress,
+        vip = self:owns(data, "VIP"), vipAura = wallet.vipAura,
+        vipMultiplier = Config.benefits.vipGleamsMultiplier, vipDailyGleams = Config.benefits.vipDailyGleams,
+        speedMultiplier = Config.benefits.speedMultiplier, jumpMultiplier = Config.benefits.jumpMultiplier,
         introductory = schedule == Rules.intro, claimedToday = wallet.lastDay == day,
         ownedSpheres = wallet.ownedSpheres, equippedSphere = wallet.equippedSphere, preferences = wallet.preferences,
         streak = Rules.streak(wallet, day),
@@ -227,7 +277,7 @@ function Operations:public(data)
         nextStage = self.context.successor[data.stage],
         claimable = self.flags.Rewards and wallet.lastDay < day, resetAt = (day + 1) * Rules.daySeconds,
         claimNumber = claimNumber, claimDays = #schedule,
-        reward = schedule[claimNumber], challenge = Rules.challengeMode(day), challengeDone = wallet.challengeDay >= day,
+        reward = effectiveSchedule[claimNumber], challenge = Rules.challengeMode(day), challengeDone = wallet.challengeDay >= day,
         shop = self.flags.Shop and Config.purchasesEnabled and not Run:IsStudio(),
     }
 end
@@ -242,22 +292,24 @@ function Operations:send(player, message, tier, stageId, claimed, preferenceAck)
     view.social = self:inSocial(player, data)
     view.catalogue = {}
     for _, entry in Config.products do
+        if entry.legacy and entry.id == 0 then continue end
         if entry.key ~= "Skip" or self:canSkip(data) then
-            table.insert(view.catalogue, { key = entry.key, name = entry.label, ready = view.shop and validId(entry.id),
-                id = view.shop and entry.id or nil })
+            table.insert(view.catalogue, { key = entry.key, name = entry.label,
+                ready = view.shop and view.save and self.products[entry.id] == entry,
+                id = view.shop and entry.id or nil, description = entry.description, icon = entry.icon })
         end
     end
     view.gleamPacks = {}
     for _, entry in Config.gleamPacks do
         local ready = view.shop and view.save and self.products[entry.id] == entry
         table.insert(view.gleamPacks, { key = entry.key, name = entry.label, ready = ready,
-            id = ready and entry.id or nil, amount = ready and entry.amount or nil })
+            id = ready and entry.id or nil, amount = entry.amount, icon = entry.icon, description = entry.description })
     end
     for _, entry in Config.passes do
-        local cached = data.entitlements and data.entitlements[entry.key]
         table.insert(view.catalogue, { key = entry.key, name = entry.label, pass = true,
-            ready = view.shop and validId(entry.id), id = view.shop and entry.id or nil,
-            owned = cached and cached.owned and cached.expires > os.time() })
+            ready = view.shop and view.save and validId(entry.id), id = view.shop and entry.id or nil,
+            owned = self:owns(data, entry.key), description = entry.description, icon = entry.icon,
+            equipped = data.equippedCoil == entry.key, usable = data.coilEligibility and data.coilEligibility[entry.key] })
     end
     if tier and Hints[stageId] and data.stage == stageId and (data.wallet.hints[tostring(stageId)] or 0) >= tier then
         local hint = Hints[stageId]
@@ -327,9 +379,9 @@ function Operations:clear(player, data, replay, id)
     if replay and (not self.flags.Rewards or data.wallet.challengeDay >= Rules.day(os.time())) then return end
     task.spawn(function()
         local function recordClear(_, wallet, now, awarded)
-            local challenged = self.flags.Rewards and Rules.onClear(wallet, now, replay)
-            return not replay or challenged, challenged and ("Daily challenge complete. +" .. Rules.challengeGleams .. " Gleams.")
-                or (awarded > 0 and ("+" .. awarded * Rules.clearGleams .. " Gleams for first solves.") or nil)
+            local challenged = self.flags.Rewards and Rules.onClear(wallet, now, replay, self:rewardMultiplier(data))
+            return not replay or challenged, challenged and ("Daily challenge complete. +" .. Rules.earnedGleams(Rules.challengeGleams, self:rewardMultiplier(data)) .. " Gleams.")
+                or (awarded > 0 and "First-solve Gleams credited." or nil)
         end
         local _, message, _payload, retry = self:change(player, data, recordClear)
         for attempt = 1, 2 do
@@ -476,6 +528,17 @@ end
 
 function Operations:tick(player, data, humanoid)
     self:movement(player, data, humanoid)
+    local root = humanoid.RootPart
+    local showAura = self:owns(data, "VIP") and data.wallet.vipAura and humanoid.Health > 0
+    if data.vipEffect and (data.vipEffect.Parent ~= root or not showAura) then
+        data.vipEffect:Destroy()
+        data.vipEffect = nil
+    end
+    if showAura and root and not data.vipEffect then
+        local aura = Instance.new("Sparkles") -- Built-in texture; no invented asset ID.
+        aura.Name, aura.SparkleColor = "ParallaxVIPAura", Color3.fromRGB(255, 211, 146)
+        aura.Parent, data.vipEffect = root, aura
+    end
     local social = data.wallet.optIn and self:inSocial(player, data)
     if player:GetAttribute("ParallaxSocialEffects") ~= social then
         player:SetAttribute("ParallaxSocialEffects", social)
@@ -515,6 +578,7 @@ function Operations:tick(player, data, humanoid)
                 if player.Parent ~= Players then return end
                 self:checkPass(player, data, key, true)
             end
+            if self.context.state(player) == data then self:send(player) end
         end)
     end
 end
@@ -539,7 +603,9 @@ function Operations:receive(player, action, first, second)
         else
             data.nextClaimWrite = stamp + 3
             local ok
-            ok, message, claimed = self:change(player, data, function(_, wallet, now) return Rules.claim(wallet, now) end)
+            ok, message, claimed = self:change(player, data, function(_, wallet, now)
+                return Rules.claim(wallet, now, self:rewardMultiplier(data), self:dailyBonus(data))
+            end)
             if ok then self:metric(player, "DailyClaim") else claimed = nil end
         end
     elseif action == "Hint" and first == data.stage and type(second) == "number"
@@ -572,9 +638,28 @@ function Operations:receive(player, action, first, second)
             self:metric(player, "LevelSkipped", first)
             self.context.enter(player, nextId)
         end
-    elseif action == "Purchase" and type(first) == "string" and #first <= 12
+    elseif action == "Purchase" and type(first) == "string" and #first <= 32
         and ((first == "Skip" and type(second) == "number") or (first ~= "Skip" and second == nil)) then
         message = self:prompt(player, data, first, second)
+    elseif action == "EquipCoil" and type(first) == "string" and second == nil then
+        local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+        if humanoid and self.context.canUseCoils(player) and (first == "None" or table.find(Coils.keys, first)) then
+            self:movement(player, data, humanoid)
+            local tool = data.coilTools[first]
+            if first == "None" or (tool and data.coilEligibility[first]) then
+                humanoid:UnequipTools()
+                if tool then humanoid:EquipTool(tool) end
+                self:movement(player, data, humanoid)
+                message = first == "None" and "Coil unequipped." or "Coil equipped."
+            else message = "This coil is not owned and has no active trial." end
+        end
+    elseif action == "VIPAura" and type(first) == "boolean" and second == nil and self:owns(data, "VIP") then
+        local _
+        _, message = self:change(player, data, function(_, wallet)
+            if wallet.vipAura == first then return false end
+            wallet.vipAura = first
+            return true, first and "VIP aura enabled." or "VIP aura disabled."
+        end)
     elseif action == "EquipSphere" and type(first) == "string" and #first <= 32 and second == nil then
         local _
         _, message = self:change(player, data, function(_, wallet) return Rules.equip(wallet, first) end)

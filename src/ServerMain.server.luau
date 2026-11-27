@@ -776,7 +776,7 @@ local function completeLevel(player, id)
     local firstClear = not data.progress.completed[id]
     if firstClear then
         data.gleamPending = data.gleamPending or {}
-        data.gleamPending[id] = true
+        data.gleamPending[id] = operations:rewardMultiplier(data)
     end
     data.finished = true
     data.progress.completed[id] = true
@@ -1182,7 +1182,7 @@ RunService.PreSimulation:Connect(function(dt)
         if physical then
             support,launched=Continuous.motion(data,dt,direction,jump,now,data.allowedSpeed or 16)
         else
-            support,launched=controller:step(direction,jump,data.allowedSpeed or 16)
+            support,launched=controller:step(direction,jump,data.allowedSpeed or 16,data.allowedJump or 1)
         end
         if InputTrace.enabled then
             if direction ~= data.traceDirection then
@@ -1593,6 +1593,9 @@ operations = LiveOperations.new({
     saveDelta = function(delta) activeSaves += delta end,
     eligible = function(player)
         return not cameraRelay.watching[player] and not controlling[player] and not controlledBy[player] and isAlive(player)
+    end,
+    canUseCoils = function(player)
+        return not cameraRelay.watching[player] and not controlling[player] and isAlive(player)
     end,
     enter = function(player, id) enterLevel(player, id, true) end,
 }, operationsRemote)

@@ -41,6 +41,8 @@ Assets.slots=table.freeze({
     GleamsMedium={image="",fallback="Gem",scale=1,x=0,y=0},
     GleamsLarge={image="",fallback="Gem",scale=1,x=0,y=0},
     GleamsPremium={image="",fallback="Gem",scale=1,x=0,y=0},
+    GleamsVault={image="",fallback="Gem",scale=1,x=0,y=0},
+    GleamsTreasury={image="",fallback="Gem",scale=1,x=0,y=0},
     VIPEmblem={image="",fallback="VIP",scale=1,x=0,y=0},
     SpeedCoil={image="",fallback="Coil",scale=1,x=0,y=0},
     JumpCoil={image="",fallback="Coil",scale=1,x=0,y=0},

@@ -2,6 +2,11 @@
 -- lets us retire that slot without forgetting any acknowledged purchase IDs.
 local Journal = {}
 
+-- One durable per-account pending slot serializes receipts across servers.
+-- Reward + applied marker commit together in the existing profile. Only then
+-- does the permanent receipt ledger become done; clearing the slot is last.
+-- A crash at any boundary can therefore resume without duplicating a grant.
+
 local function accountKey(userId)
     return "user_" .. userId
 end
@@ -53,10 +58,14 @@ end
 function Journal.process(profileStore, receiptStore, rewards, info, product)
     if type(info.PurchaseId) ~= "string" or #info.PurchaseId < 1 or #info.PurchaseId > 50
         or type(info.PlayerId) ~= "number" or info.PlayerId <= 0 or info.PlayerId % 1 ~= 0
-        or not product or product.id ~= info.ProductId then return false end
+        or not product or product.id ~= info.ProductId
+        or not table.find({ "gleams", "tickets", "skips", "pranks" }, product.balance)
+        or type(product.amount) ~= "number" or product.amount < 1 or product.amount >= 2 ^ 52
+        or product.amount % 1 ~= 0 then return false end
     local previous = receiptStore:GetAsync(info.PurchaseId)
     if previous and previous.done then
-        return previous.userId == info.PlayerId and previous.productId == info.ProductId
+        if previous.userId ~= info.PlayerId or previous.productId ~= info.ProductId then return false end
+        return true, profileStore:GetAsync(accountKey(info.PlayerId)), false
     end
     for _ = 1, 2 do
         local record = profileStore:UpdateAsync(accountKey(info.PlayerId), function(old)

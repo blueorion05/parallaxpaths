@@ -6,14 +6,14 @@ local Input = game:GetService("UserInputService")
 local Kit = require(script.Parent.ParallaxMenuKit)
 local Skins = require(script.Parent.Continuous.Skins)
 local C = Kit.colors
-local categories = { "Featured", "Passes", "VIP", "Hints & Skips", "Cosmetics", "Social" }
+local categories = { "Featured", "Gamepasses", "VIP", "Skip Level", "Cosmetics", "Social" }
 local products = {
-    Speed = { "Passes", "SpeedCoil", "Run faster in the solved Plaza replay." },
-    Jump = { "Passes", "JumpCoil", "Jump higher in the solved Plaza replay." },
-    Dual = { "Passes", "DualCoil", "Combine both coils in the solved Plaza replay." },
-    VIP = { "VIP", "VIP", "Display the gold VIP Explorer nameplate." },
-    Hints = { "Hints & Skips", "Ticket", "Unlock optional clues in Levels 9 and later." },
-    Skip = { "Hints & Skips", "Credit", "Unlock the immediate next eligible level." },
+    Speed = { "Gamepasses", "SpeedCoil", "Permanent movement boost while equipped." },
+    Jump = { "Gamepasses", "JumpCoil", "Permanent jump boost while equipped." },
+    Dual = { "Gamepasses", "DualCoil", "Permanent speed and jump boosts while equipped." },
+    VIP = { "VIP", "VIP", "Permanent VIP benefits." },
+    Hints = { "Skip Level", "Ticket", "Unlock optional clues in Levels 9 and later." },
+    Skip = { "Skip Level", "Credit", "Unlock the immediate next eligible level." },
     Pranks = { "Social", "ConfettiCharges", "Send confetti to opted-in players in the Plaza replay." },
 }
 local pages = {
@@ -236,6 +236,10 @@ function Panel:showRewards()
     Kit.text(today, "Reward", title, UDim2.new(1, -98, 0, 38), UDim2.fromOffset(84, 31), 21, C.gold, true)
     self:button("Claim", s.claimedToday and "Claimed today" or (s.claimable and s.save and "Claim reward" or "Claim unavailable"),
         s.claimable and s.save and self:call("Claim") or nil, s.claimable and s.save and "reward" or "inset")
+    if s.vip then
+        self:copy("VIPDaily", "VIP: eligible Gleams multiplied by " .. tostring(s.vipMultiplier)
+            .. "; +" .. s.vipDailyGleams .. " extra daily Gleams included with this claim.", 45)
+    end
     local streak = self:row("Streak", 45, C.inset)
     Kit.text(streak, "Progress", s.claimProgress .. (s.introductory and " / 7 consecutive days" or " / 7 weekly rewards"),
         UDim2.new(0.55, -8, 0, 35), UDim2.fromOffset(10, 0), 12, C.text, true)
@@ -340,6 +344,7 @@ end
 function Panel:showShop()
     local s = self.state
     self:balance("Gem", "Wallet", s.save == false and "Balance unavailable" or ((s.gleams or 0) .. " Gleams"))
+    self:button("GetGleams", "Get Gleams", function() self:show("Gleams") end, "inset")
     local tabs = self:row("Categories", 86)
     tabs.BackgroundTransparency = 1
     for index, category in categories do
@@ -352,6 +357,24 @@ function Panel:showShop()
                     self:render(true)
                 end)
             end, category == self.category and "primary" or "inset").TextSize = 12
+    end
+    if self.category == "VIP" then
+        self:copy("VIPBenefits", string.format("VIP earns %sx eligible Gleams and +%d daily Gleams. Purchased Gleams and creator grants keep their exact amounts.",
+            tostring(s.vipMultiplier or 2), s.vipDailyGleams or 0), 64)
+        if s.vip then
+            self:button("VIPAura", s.vipAura and "Disable VIP aura" or "Enable VIP aura",
+                self:call("VIPAura", not s.vipAura), "inset")
+        end
+    end
+    if self.category == "Gamepasses" then
+        self:copy("Permanent", string.format("One-time purchases. Coils: %sx speed / %sx jump strength. Equip one in your Backpack; effects do not stack.",
+            tostring(s.speedMultiplier or 1), tostring(s.jumpMultiplier or 1)), 58)
+        for _, offer in s.catalogue or {} do
+            if offer.equipped then
+                self:button("UnequipCoil", "Unequip coil", self:call("EquipCoil", "None"), "inset")
+                break
+            end
+        end
     end
     local entries = {}
     if self.category == "Cosmetics" or self.category == "Featured" then
@@ -382,19 +405,26 @@ function Panel:showShop()
     end
     for _, offer in s.catalogue or {} do
         local product = products[offer.key]
-        if not product or (self.category ~= product[1] and (self.category ~= "Featured" or offer.key ~= "VIP")) then continue end
+        if not product or (self.category ~= product[1] and not (self.category == "Gamepasses" and offer.pass)
+            and (self.category ~= "Featured" or offer.key ~= "VIP")) then continue end
         local price, status = self:price(offer)
-        local caption = price and "Review purchase" or "Unavailable"
+        local caption = price and "Buy" or "Unavailable"
+        local callback = price and function()
+            if offer.key == "Skip" then self:skip(s.stage) else self:purchase(offer, price .. " Robux") end
+        end or nil
         if offer.owned then
-            status, caption = "Owned", "Owned"
+            status, caption = "Owned · permanent", "Owned"
+            callback = nil
+            if offer.key ~= "VIP" then
+                caption = offer.equipped and "Equipped" or "Equip"
+                callback = not offer.equipped and self:call("EquipCoil", offer.key) or nil
+            end
         elseif s.trial and (s.trial[offer.key] or 0) > workspace:GetServerTimeNow() then
             status = "Trial active  ·  " .. status
         end
-        table.insert(entries, { key = offer.key, name = offer.name, detail = product[3], icon = product[2],
+        table.insert(entries, { key = offer.key, name = offer.name, detail = product[3], icon = offer.icon or product[2],
             available = offer.owned or price ~= nil, status = status, caption = caption,
-            callback = price and not offer.owned and function()
-                if offer.key == "Skip" then self:skip(s.stage) else self:purchase(offer, price .. " Robux") end
-            end or nil })
+            callback = callback })
     end
     local ordered = {}
     for _, available in { true, false } do
@@ -406,13 +436,13 @@ end
 function Panel:showGleams()
     local s = self.state
     self:balance("Gem", "Wallet", s.save == false and "Balance unavailable" or ((s.gleams or 0) .. " Gleams"))
-    self:copy("Earn", "Earn Gleams by solving puzzles, claiming daily rewards, and completing Daily Challenges.", 49)
+    self:copy("Earn", "Earn Gleams through puzzles and daily rewards. Packs are repeatable purchases; VIP does not multiply them.", 49)
     local entries = {}
     for index, offer in s.gleamPacks or {} do
         local price, status = self:price(offer)
-        table.insert(entries, { key = offer.key, name = offer.name, icon = ({ "GleamsSmall", "GleamsMedium", "GleamsLarge", "GleamsPremium" })[index] or "Gem", size = 62 + index * 3,
+        table.insert(entries, { key = offer.key, name = offer.name, icon = offer.icon or "Gem", size = 62 + index * 3,
             detail = offer.amount and (offer.amount .. " Gleams") or nil,
-            available = price ~= nil, status = status, caption = price and "Review purchase" or "Unavailable",
+            available = price ~= nil, status = status, caption = price and "Buy" or "Unavailable",
             callback = price and function() self:purchase(offer, status) end or nil })
     end
     self:grid(entries, 2)

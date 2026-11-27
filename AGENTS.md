@@ -1,6 +1,19 @@
 
 # Parallax Paths — Development Instructions
 
+## Active monetization direction — PP-MON-001, 28 November 2026
+
+The user authorized the existing shop/economy/inventory monetization extension in
+main place 127176765363804. ProductRegistry owns all 11 offerings and benefit
+values; all IDs remain unconfigured (0) and purchasesEnabled remains false.
+Authenticated catalogue inspection found no passes or developer products. Do not
+create duplicates, change live prices, or publish without approval. Preserve the
+single durable receipt handler, persistent skip credits, gameplay-only VIP Gleams
+multiplier and existing trials. Coils now work in active puzzles through the
+server gravity controller; they do not stack. See MONETIZATION.md for the exact
+setup table, actual Studio tests, device limits and pending bypass review.
+All Studio tests remain memory-only. Do not publish.
+
 ## Active universal camera correction — PP-CAMERA-002, 27 November 2026
 
 The user authorized shared apparent-size zoom and enclosed-camera repairs in main

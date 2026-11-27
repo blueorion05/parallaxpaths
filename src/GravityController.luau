@@ -196,7 +196,7 @@ function GravityController:probeSupport()
     return workspace:Raycast(self.root.Position, -self.up * (self.height + 0.45), self.query)
 end
 
-function GravityController:step(direction, jump, speed)
+function GravityController:step(direction, jump, speed, jumpMultiplier)
     local root, up = self.root, self.up
     local mass = root.AssemblyMass
     local velocity = root.AssemblyLinearVelocity
@@ -216,7 +216,7 @@ function GravityController:step(direction, jump, speed)
     end
     local launched = contact and jump
     if launched then
-        local jumpSpeed = math.sqrt(2 * workspace.Gravity * 6)
+        local jumpSpeed = math.sqrt(2 * workspace.Gravity * 6) * (jumpMultiplier or 1)
         root:ApplyImpulse(up * (jumpSpeed - velocity:Dot(up)) * mass)
         self.jumpUntil = now + 0.2
         self.supportSince = nil

@@ -212,7 +212,7 @@ end
 function Runtime.motion(data,dt,direction,jump,now,speed)
     local s=data.continuous
     assert(s and s.physics,"Continuous physics was not authorized at entry")
-    local support,launched=s.physics:step(dt,direction,jump,now,speed)
+    local support,launched=s.physics:step(dt,direction,jump,now,speed,data.allowedJump or 1)
     if s.physics.expired then
         Runtime.feedback(data, s.physics.expired)
         s.physics.expired=nil

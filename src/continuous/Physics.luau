@@ -49,7 +49,7 @@ function Physics:finish(frame, now)
     return true
 end
 
-function Physics:step(dt, direction, jump, now, speed)
+function Physics:step(dt, direction, jump, now, speed, jumpMultiplier)
     local base = self.base
     speed = speed or 16
     local reason
@@ -82,7 +82,7 @@ function Physics:step(dt, direction, jump, now, speed)
     end
     self.frame = frame
     base.up, base.facing = up, facing.Unit
-    local support, launched = base:step(direction, jump, speed)
+    local support, launched = base:step(direction, jump, speed, jumpMultiplier)
     if support then
         if base.supportNormal then
             local normal=base.supportNormal

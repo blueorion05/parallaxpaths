@@ -10,7 +10,7 @@ local colors = {
 local function create(key, backpack)
     local tool = Instance.new("Tool")
     tool.Name = key .. " Coil"
-    tool.ToolTip = "Boosts apply in the solved Plaza replay."
+    tool.ToolTip = "Equip one coil for a gravity-aware boost. Coil effects do not stack."
     tool.CanBeDropped = false
     tool.Grip = CFrame.new(0, -0.3, 0)
     local handle = Instance.new("Part")
@@ -54,7 +54,9 @@ function Coils.reconcile(player, state, eligible, usable)
         end
         if tool then
             tool.Enabled = usable
-            if tool.Parent == character then equipped = key end
+            if tool.Parent == character then
+                if not usable or equipped then tool.Parent = backpack else equipped = key end
+            end
         end
     end
     return equipped
