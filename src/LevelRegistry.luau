@@ -1,4 +1,4 @@
--- PP-LV03-BUILD-002. Historical IDs 4–16 remain reserved in existing saves.
+-- PP-TUTORIAL-001. ID 4 is a temporary welcome island; IDs 5–16 stay reserved.
 return {
     {
         id = 1, template = "Stage1", name = "First Alignment", available = true,
@@ -7,7 +7,6 @@ return {
         radius = 110, height = 30, yaw = 130, fov = 48,
         camera = { lockOrigin = true, weight = 0 },
         hint = "Align the matching golden path edges.", tutorial = "Drag the blue sphere sideways.",
-        progressiveTutorial = true,
         environment = { clock = 13.2, ambient = Color3.fromRGB(155, 161, 172), density = 0.16 },
         puzzle = {
             kind = "Alignment", observation = "ObservationZone", route = "AlignmentRoute",
@@ -35,6 +34,15 @@ return {
         camera = { lockOrigin = true, weight = 0.18, panLimit = 8 },
         hint = "The azure path wraps around all four inner surfaces.",
         tutorial = "Rotate the sphere circularly, release onto the right surface, then walk to the portal.",
+        environment = { clock = 13.2, ambient = Color3.fromRGB(155, 161, 172), density = 0.16 },
+    },
+    {
+        id = 4, template = "Stage4", name = "Welcome Island", available = true,
+        placeholder = true, chapter = "Celestial Ruins", difficulty = "Welcome", mechanic = "Walk",
+        description = "A peaceful place to learn the menus. More puzzles are coming soon.",
+        radius = 70, height = 30, yaw = 65, fov = 52,
+        camera = { lockOrigin = true, weight = 0.25, panLimit = 10 },
+        hint = "Use Hint to replay the menu tour.", optionalHint = true,
         environment = { clock = 13.2, ambient = Color3.fromRGB(155, 161, 172), density = 0.16 },
     },
 }

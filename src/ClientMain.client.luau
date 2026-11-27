@@ -501,6 +501,8 @@ local seamStart, seamEnd = nil, nil
 local seamLinked, seamCrossed, puzzleFinished = false, false, false
 local availableLevels, completedLevels, skippedLevels = {}, {}, {}
 local furthestLevel, allCompleted, saveAvailable
+local tutorial
+local tutorialStatuses = {}
 local showedHint = false
 local hintTier = 0
 local paidHintText
@@ -525,7 +527,7 @@ dialInteraction.caption.TextXAlignment = Enum.TextXAlignment.Center
 
 local function highlightRoute(level, room)
     if not room then return end
-    for _, name in level.puzzle.clues do
+    for _, name in level.puzzle.clues or {} do
         local feature = room:FindFirstChild(name, true)
         local outline = feature and presentation:glow(feature, P.mint, 0.65, false)
         if outline then table.insert(routeOutlines, outline) end
@@ -678,28 +680,15 @@ end
 local function updateHint()
     local level = levelsById[currentStage]
     local paid = currentStage >= 9
-    local enabled = currentStage ~= 0 and presentation.hints and not puzzleFinished and not routeActive
+    local enabled = currentStage >= 1 and currentStage <= 4 or (currentStage ~= 0 and presentation.hints and not puzzleFinished and not routeActive)
     hintButton.Interactable, hintButton.Selectable = enabled, enabled
-    hintCard.Visible = enabled and showedHint
+    hintCard.Visible = enabled and showedHint and currentStage > 4
     local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
     local tutorial = touch and level.touchTutorial or level.tutorial
     local freeHint = level.hintSteps and level.hintSteps[hintTier] or tutorial or level.hint
     hint.Text = paidHintText or (seamCrossed and "Across the seam! Reach the golden goal." or freeHint)
-    if level.progressiveTutorial then
-        local s = gravity.continuous
-        if s and gravity.tutorialEpoch ~= s.epoch then
-            gravity.tutorialEpoch, gravity.tutorialTurned = s.epoch, false
-        end
-        if s and math.abs(s.frame.LookVector.X) > 0.06 then gravity.tutorialTurned = true end
-        hintCard.Visible = presentation.hints and not puzzleFinished and s ~= nil and not watchingId and role ~= "Owner" and role ~= "Driver"
-        hint.Text = s and s.active[1] and "Walk to the portal."
-            or gravity.tutorialTurned and "Align the paths." or "Drag the blue sphere sideways."
-        if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad and not gravity.tutorialTurned then
-            hint.Text = "Rotate the blue sphere sideways."
-        end
-    end
     local cost = ops.state.stage == currentStage and ops.state.hintCost
-    hintButton:SetAttribute("Tooltip", paid and cost and ("Hint: " .. cost .. " tickets") or "Hint")
+    hintButton:SetAttribute("Tooltip", currentStage <= 4 and "Replay tutorial" or (paid and cost and ("Hint: " .. cost .. " tickets") or "Hint"))
 end
 
 local function displayHint()
@@ -718,6 +707,10 @@ local function displayHint()
 end
 local function showHint()
     if currentStage == 0 then return end
+    if tutorial and currentStage <= 4 and not watchingId and not role then
+        tutorial:start(currentStage, true)
+        return
+    end
     if not presentation.hints then return end
     if currentStage >= 9 then
         ops:hint(currentStage, math.min(hintTier + 1, 3))
@@ -960,6 +953,7 @@ option("Tutorial hints", 5, function() return presentation.hints and "On" or "Of
     if not presentation.hints then
         showedHint = false
         presentation:clearHintOutlines()
+        if tutorial then tutorial:finish(false) end
     end
     updateHint()
 end)
@@ -1003,8 +997,12 @@ local function refreshLevels(resetScroll)
         local skipped = skippedLevels[id]
         local current = id == currentStage
         local unlocked = completed == true or skipped == true or id == furthestLevel
+        if level.placeholder then unlocked = completedLevels[3] == true end
         local status = completed and "Solved · Replay" or (skipped and "Skipped · Replay" or (unlocked and "Unlocked" or "Locked"))
         if current then status = completed and "Current · Solved" or (skipped and "Current · Skipped" or "Current") end
+        if level.placeholder then
+            status = current and "Current · Welcome" or (unlocked and "Welcome · Visit" or "Locked")
+        end
         local row = button(levelRows, "Level" .. id, "", UDim2.new(1, -9, 0, 51), UDim2.fromOffset(0, 0),
             current and Color3.fromRGB(33, 79, 85) or P.navyLight)
         row.LayoutOrder = index
@@ -1103,7 +1101,8 @@ local function setSelectorOpen(open)
 end
 
 local function accessible(id)
-    return id ~= nil and (completedLevels[id] or skippedLevels[id] or id == furthestLevel)
+    return id ~= nil and (id ~= 4 or completedLevels[3] == true)
+        and (completedLevels[id] or skippedLevels[id] or id == furthestLevel)
 end
 
 local function neighbors()
@@ -1241,6 +1240,8 @@ local function sphereState(continuous)
     return {
         view = currentView, frame = gravity.orientation, name = gravity.orientationName, config = config,profile=levelsById[currentStage],
         sensitivity=presentation.cameraSpeed,
+        tutorialGesture=tutorial and tutorial:gestureMode(),
+        onGesture=function(kind,angle) if tutorial then tutorial:gesture(kind,angle) end end,
         visible = visible, enabled = visible and humanoid ~= nil and humanoid.Health > 0
             and focus ~= nil and hud.Visible
             and gravity.continuous~=nil and not scrim.Enabled and not GuiService.MenuIsOpen
@@ -1275,13 +1276,37 @@ end
 gravity.continuousSphere=require(ReplicatedStorage.Continuous.Navigator).new(rotation,label,
     function() return sphereState(true) end,function(message) actionRemote:FireServer("Sphere",message) end,suspendSphere,LegacySphere)
 gravity.sphere=gravity.continuousSphere
+tutorial=require(ReplicatedStorage:WaitForChild("ParallaxTutorial")).new(safeRoot,topGui,
+    {frame=frame,label=label,button=button,rounded=rounded},
+    {sphere=gravity.sphere.grip,levels=levelsButton,hint=hintButton,inventory=shopButton,
+        friends=syncButton,gleams=currency,settings=settingsButton},
+    function()
+        local character=player.Character
+        local root=character and character:FindFirstChild("HumanoidRootPart")
+        local s=gravity.continuous
+        return {stage=currentStage,character=character,root=root,epoch=s and s.epoch,
+            humanoid=character and character:FindFirstChildOfClass("Humanoid"),
+            up=s and s.up or Vector3.yAxis,holding=s and s.holding,
+            room=roomsFolder:FindFirstChild("SharedStage"..currentStage),
+            routeActive=s and s.active and s.active[1],finished=puzzleFinished,
+            moving=gravity.desiredMove~=nil and gravity.desiredMove.Magnitude>.1,
+            blocked=watchingId~=nil or role~=nil or scrim.Enabled or GuiService.MenuIsOpen
+                or UserInputService:GetFocusedTextBox()~=nil or (chatInput and chatInput.IsFocused),
+            width=safeRoot.AbsoluteSize.X,motion=not presentation.reduceMotion,
+            gamepad=UserInputService.PreferredInput==Enum.PreferredInput.Gamepad}
+    end,
+    function(id)
+        actionRemote:FireServer("TutorialDone",id)
+        closeOtherModals(nil)
+        updateControls()
+    end,
+    function() gravity.sphere:cancel() end)
 gravity.refresh()
 remoteFolder:WaitForChild("SphereState").OnClientEvent:Connect(function(snapshot)
     if type(snapshot)~="table" or snapshot.stage~=currentStage or snapshot.subjectId~=controlledSubjectId() then return end
     gravity.continuous=snapshot
     gravity.continuousSphere:sync(snapshot)
     if snapshot.seamError~=nil then seamLinked=snapshot.seamError<=0.8 end
-    if levelsById[currentStage].progressiveTutorial then updateHint() end
 end)
 
 player.CharacterRemoving:Connect(function() gravity.sphere:reset();ContinuousHold:clear() end)
@@ -1307,6 +1332,7 @@ function gravity.requestJump()
     if role ~= "Driver" and (role or (not gravity.orientation and not physical) or suppressMovement) then return end
     InputTrace.mark("jump.capture")
     gravity.sampleMotion("jumpProbe")
+    if tutorial then tutorial:jump() end
     actionRemote:FireServer("MoveJump")
     InputTrace.mark("jump.send")
 end
@@ -1360,6 +1386,10 @@ UserInputService.InputBegan:Connect(function(input, processed)
     end
     if scrim.Enabled and (input.KeyCode == Enum.KeyCode.Escape or input.KeyCode == Enum.KeyCode.ButtonB) then
         dismissModal()
+        return
+    end
+    if input.KeyCode == Enum.KeyCode.ButtonB and tutorial and tutorial.active then
+        tutorial:finish(true)
         return
     end
     if processed or scrim.Enabled then return end
@@ -1500,6 +1530,7 @@ stateRemote.OnClientEvent:Connect(function(data)
     if data.progression then
         local progress = data.progression
         availableLevels = progress.levels
+        tutorialStatuses = progress.tutorials or {}
         completedLevels = {}
         skippedLevels = {}
         for _, id in ipairs(progress.completed) do completedLevels[id] = true end
@@ -1557,7 +1588,7 @@ stateRemote.OnClientEvent:Connect(function(data)
     end
     local level = levelsById[currentStage]
     if firstState or changed or data.entered then presentation:applyEnvironment(level.environment) end
-    if level.tutorial and presentation.hints and (firstState or changed or data.entered) and not puzzleFinished then
+    if currentStage > 4 and level.tutorial and presentation.hints and (firstState or changed or data.entered) and not puzzleFinished then
         displayHint()
     end
     if dialChanged then presentation:cue("Tower") end
@@ -1584,7 +1615,7 @@ stateRemote.OnClientEvent:Connect(function(data)
     elseif data.progression and shade.Visible then
         refreshLevels(false)
     end
-    if (firstState or changed) and not level.optionalHint then showHint() end
+    if currentStage > 4 and (firstState or changed) and not level.optionalHint then showHint() end
     if data.completion and levelsById[data.completion.id] then
         completionId = data.completion.id
         presentation:cue("Complete")
@@ -1607,6 +1638,9 @@ stateRemote.OnClientEvent:Connect(function(data)
     end
     if changed or firstState or data.entered then updateControls() else refreshNavigation() end
     if friendsShade.Visible then refreshRoster() end
+    if (firstState or changed or data.entered) and presentation.hints then
+        tutorial:arrive(currentStage,completedLevels,tutorialStatuses)
+    end
 end)
 
 function cameraRig.avoidObstacles(pose, aim, room, root, config, dt, snap)
@@ -1690,6 +1724,7 @@ RunService:BindToRenderStep("ParallaxCameraBroadcast",Enum.RenderPriority.Camera
 end)
 
 RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value + 1, function(dt)
+    if tutorial then tutorial:tick() end
     if suppressMovement and not controls and role ~= "Owner" then
         local character = player.Character
         local humanoid = character and character:FindFirstChildOfClass("Humanoid")

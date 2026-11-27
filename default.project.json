@@ -22,7 +22,8 @@
         "$className": "Folder",
         "FirstAlignment": { "$path": "src/levels/FirstAlignment.luau" },
         "RisingPath": { "$path": "src/levels/RisingPath.luau" },
-        "CelestialRing": { "$path": "src/levels/CelestialRing.luau" }
+        "CelestialRing": { "$path": "src/levels/CelestialRing.luau" },
+        "WelcomeIsland": { "$path": "src/levels/WelcomeIsland.luau" }
       }
     },
     "ServerScriptService": {
@@ -95,6 +96,7 @@
         "Action": { "$className": "RemoteEvent" },
         "State": { "$className": "RemoteEvent" }
       },
+      "ParallaxTutorial": { "$path": "src/Tutorial.luau" },
       "ParallaxSyncCamera": { "$path": "src/SyncCamera.luau" },
       "ParallaxPresentation": {
         "$path": "src/Presentation.luau"

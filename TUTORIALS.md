@@ -1,0 +1,96 @@
+# PP-TUTORIAL-001 — Gameplay tutorials and menu welcome
+
+Implemented 27 November 2026 in main place **127176765363804**, universe
+10772215833. Explicit cloud save succeeded as **version 171**. Studio was left
+in Edit with its default viewport, LandscapeSensor orientation and no fixture or
+trace attributes. Not published. Version 171 has not been reopened for verification.
+
+## Behavior and files
+
+- `src/Tutorial.luau` owns private, short instructions, pulsing real-control
+  highlights, directional cues, Skip Tutorial and local ground arrows. Arrows are
+  anchored, noncollidable, nontouchable and nonqueryable; Level 1 bridge arrows
+  follow its actual private optical activation and authored rotated geometry.
+- `src/continuous/Navigator.luau` filters guided horizontal, vertical and rim
+  gestures in the existing pointer/touch/gamepad input layer. Only accepted released
+  rotations advance a gesture lesson. Vertical/roll lessons also check the released
+  gravity against the real goal surface. Walking requires movement intent and actual
+  displacement; jumping requires jump input followed by real upward velocity.
+- `src/ClientMain.client.luau` integrates arrival eligibility, Hint replay,
+  existing menu targets, jump input, motion preferences and Watch/Drive/menu
+  suspension. Skip has its own TopbarSafeInsets layer and 44-pixel touch target;
+  finishing/skipping closes custom menus and releases tutorial restrictions.
+  Recovery epochs restart active lessons. A missing optional alignment clue list
+  is now handled safely. Gamepad B dismisses guidance outside sphere focus/menus.
+- `src/Progression.luau`, `src/ServerMain.server.luau` and
+  `src/LiveOperations.luau` merge a bounded additive `tutorials` dismissal map into
+  the existing save record. Skip and completion both suppress repetition. Existing
+  keys, historical completion/skips and wallet fields remain intact. Status writes
+  are coalesced through the existing save queue; repeated dismissal is ignored.
+  Studio continues using memory profiles exclusively.
+- `src/levels/WelcomeIsland.luau` and `INSTALL_TUTORIAL_WELCOME.luau` add only
+  the small Level 4 sandstone/slate terrace and low parapets. Levels 1–3 templates
+  were preserved. The installer refuses to replace an unexpected Stage4.
+- `src/LevelRegistry.luau` registers ID 4 as a temporary placeholder. It requires
+  real Level 3 completion, cannot be skipped into, has no successor and cannot
+  complete or award clear rewards. It is excluded from released-puzzle completion
+  and release-version bookkeeping. The selector presents it as a welcome visit.
+  Reserved historical records remain unchanged; IDs 5–16 stay unregistered.
+
+The menu tour runs only on Level 4 and highlights Levels, Hint, the real Shop
+equipment entry, Friends/Sync, Gleams and Settings. Equipment copy explains the
+existing native Backpack; there is no invented Inventory screen. The tour opens
+no checkout, spends nothing and never requires another player.
+
+Hint can manually replay guidance even on completed levels/attempts and with
+automatic hints off. It does not re-enter the level or reset gravity, attempt
+epoch, progress or rewards. Completing guidance never completes a level.
+
+Rojo build passed. The eight changed runtime/builder sources were synchronized
+through targeted Studio MCP writes following `default.project.json`; exact
+repository/Studio source equality was verified. Rojo plugin transport was not used.
+
+## Actual verification
+
+- Native mouse/keyboard Level 1 horizontal guidance, walking, supported clear and
+  automatic Level 2 entry. Guided diagonal input filtered unwanted pitch.
+- A separate memory-profile Level 2 fixture: native walking, upward sphere drag,
+  wall-relative gravity, real Space jump, supported clear and automatic Level 3 entry.
+- Native Level 3 outer-rim roll, right-face landing and keyboard traversal; real
+  server-confirmed Level 3 clear automatically entered Level 4 and started its tour.
+- Native Next through all six real menu highlights; Hint replay; Skip while the
+  Friends menu was open; menus closed and walking worked after dismissal.
+- Runtime-only Level 4 goal-proximity/touch fixture produced no clear or reward.
+  Tour finish/replay left its balance unchanged. Invalid Level 5 selection and
+  Level 4 skip were rejected; repeated/foreign tutorial status messages were inert.
+- Actual death/respawn during active Level 1 guidance restarted its first step.
+  Death after dismissal did not replay guidance. Completed-level Hint replay
+  preserved released non-upright gravity, attempt epoch, completions and currency.
+- Final walking-intent gate passed native input after the client settled; passive
+  displacement was rejected in the controller fixture. Simulated gamepad B dismissed.
+- iPhone 17 Pro simulator, both landscape directions: wrapped copy, real highlight,
+  44-pixel Next/Skip and clear touch-control space. Default viewport restored.
+- `tests/Tutorials.studio.luau`: saved-status round trip, returning/completed-level
+  eligibility, manual replay on a finished attempt, reserved records, prerequisites,
+  skip rejection, idempotency, suspended contexts, recovery, unrestricted high-frame-rate
+  gamepad response and Level 3/4 configuration.
+- Installed First Alignment, Rising Path and Celestial Ring geometry regressions;
+  continuous SO(3)/protocol, optical evaluator and LiveOperations suites passed.
+  Updated First Alignment client regression passed supported traversal, clear,
+  replay, arbitrary rotations, cancellation, fall recovery and private collisions.
+- Final Rojo build, source equality and Git whitespace checks passed. Existing
+  Studio plugin/Animation Spoofer and asset-type warning 203785492 remain. No new
+  game-script exception remained in successful final runs; intentional test-command
+  assertions and an expected movement-guard correction appeared during testing.
+
+## Remaining checklist
+
+- Physical phones/tablets in both landscapes and physical gamepad interaction.
+- Two-client independent tutorials/POV, Watch and consent-based Drive handoffs.
+  Their blocked-context cleanup was exercised with a controller fixture, not live peers.
+- Real network reconnect with durable records. Serialization/returning eligibility
+  was tested in memory; no live DataStore access occurred.
+- Reopen cloud version 171 before a release milestone. No publish is authorized.
+
+Git checkpoint subject: `Add gameplay tutorials and temporary menu welcome`.
+The pre-existing modified recovery `.rbxl` is excluded from the task checkpoint.

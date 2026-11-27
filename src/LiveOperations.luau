@@ -21,7 +21,7 @@ local function validId(id)
 end
 
 local function copyProgress(progress)
-    return { highest = progress.highest, completed = table.clone(progress.completed), skipped = table.clone(progress.skipped) }
+    return { highest = progress.highest, completed = table.clone(progress.completed), skipped = table.clone(progress.skipped), tutorials = table.clone(progress.tutorials or {}) }
 end
 
 function Operations.new(context, remote)
@@ -89,6 +89,7 @@ function Operations:refresh(data, record)
     end
     local progress = Progress.read(record)
     data.progress.highest = math.max(data.progress.highest, progress.highest)
+    for id in progress.tutorials do data.progress.tutorials[id] = true end
     for id in progress.completed do data.progress.completed[id] = true end
     for id in progress.skipped do data.progress.skipped[id] = true end
     for id in data.progress.completed do data.progress.skipped[id] = nil end
@@ -157,7 +158,9 @@ end
 
 function Operations:canSkip(data)
     local highest = Progress.resolve(data.progress, self.context.levels)
-    return self.flags.Skips and data.canSave and not data.finished and data.stage == highest
+    return not self.context.byId[data.stage].placeholder
+        and not (self.context.byId[self.context.successor[data.stage]] or {}).placeholder
+        and self.flags.Skips and data.canSave and not data.finished and data.stage == highest
         and not data.progress.completed[data.stage] and self.context.successor[data.stage] ~= nil
 end
 
@@ -265,7 +268,10 @@ function Operations:join(player, data, profile)
             if player.Parent ~= Players then return end
             self:checkPass(player, data, pass.key, false)
         end
-        local release = self.context.levels[#self.context.levels]
+        local release
+        for _, level in self.context.levels do
+            if not level.placeholder then release = level end
+        end
         if not release then return end -- No automatic release writes with empty content.
         local latest = release.id
         local returning = data.wallet.seenRelease > 0 and data.wallet.seenRelease < latest

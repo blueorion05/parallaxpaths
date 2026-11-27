@@ -293,7 +293,7 @@ local function saveProgress(player, data)
     data = data or playerStates[player]
     if not data or not data.canSave then return end
     local snapshot = { highest = data.progress.highest, completed = table.clone(data.progress.completed),
-        skipped = table.clone(data.progress.skipped) }
+        skipped = table.clone(data.progress.skipped), tutorials = table.clone(data.progress.tutorials) }
     local pending = table.clone(data.gleamPending or {})
     activeSaves += 1
     local ok, result
@@ -342,7 +342,8 @@ task.spawn(function()
 end)
 
 local function accessibleLevel(data, id)
-    return id ~= nil and (id == Progress.resolve(data.progress, levels)
+    return id ~= nil and (id ~= 4 or data.progress.completed[3] == true)
+        and (id == Progress.resolve(data.progress, levels)
         or data.progress.completed[id] or data.progress.skipped[id])
 end
 
@@ -421,7 +422,7 @@ local function sendState(player, includeProgress, entered, completion)
             if data.progress.skipped[id] then table.insert(skipped, id) end
         end
         progression = { levels = levelIds, completed = completed, skipped = skipped, furthest = furthest,
-            allCompleted = allCompleted, saveAvailable = data.canSave }
+            allCompleted = allCompleted, saveAvailable = data.canSave, tutorials = table.clone(data.progress.tutorials) }
     end
     data.stateRevision = (data.stateRevision or 0) + 1
     stateRemote:FireClient(player, {
@@ -740,7 +741,7 @@ end
 local function completeLevel(player, id)
     local data = playerStates[player]
     if not data or data.isDriver or cameraRelay.watching[player] or id == 0 or data.stage ~= id
-        or data.finished or data.advance or data.skipPending then return end
+        or data.finished or data.advance or data.skipPending or levelsById[id].placeholder then return end
     if data.continuous and data.continuous.hold then return end
     if levelsById[id].mechanic == "Seam" and not data.seamCrossed then return end
     local stage = stages[id]
@@ -1251,6 +1252,19 @@ actionRemote.OnServerEvent:Connect(function(player, action, direction, ...)
     local requester = playerStates[player]
     if not requester or type(action) ~= "string" or #action > 16 or select("#", ...) ~= 0 then return end
     if cameraRelay.watching[player] and action ~= "Sync" then return end
+    if action == "TutorialDone" then
+        -- Presentation status only. No attempt, currency, reward or completion mutations.
+        if direction ~= requester.stage or direction < 1 or direction > 4
+            or controlling[player] or controlledBy[player] or requester.progress.tutorials[direction] then return end
+        requester.progress.tutorials[direction] = true
+        if requester.canSave then
+            local entry = pendingProgress[requester] or { player = player, revision = 0 }
+            entry.revision += 1
+            pendingProgress[requester] = entry
+        end
+        sendState(player, true)
+        return
+    end
     if action=="Sphere" then
         if controlledBy[player] then return end
         local owner=controlling[player] or player

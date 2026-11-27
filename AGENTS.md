@@ -1,6 +1,15 @@
 
 # Parallax Paths — Development Instructions
 
+## Active onboarding direction ? PP-TUTORIAL-001, 27 November 2026
+
+The user authorized gameplay tutorials for the existing Levels 1?3 and a temporary
+Level 4 Welcome Island in the main place 127176765363804. Preserve Level 1?3
+geometry and production mechanics. ID 4 is a non-completable menu destination,
+not a puzzle or reward source. IDs 5?16 and historical save records stay reserved.
+Do not publish or build further levels. See TUTORIALS.md for installation, status
+storage, actual Studio verification and remaining device/multiplayer checks.
+
 ## Active development direction — PP-LV03-BUILD-002, 27 November 2026
 
 The user authorized Level 3 — The Celestial Ring, superseding Sideways Sanctuary.
