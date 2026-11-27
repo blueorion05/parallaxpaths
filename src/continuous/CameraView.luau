@@ -10,17 +10,42 @@ function View.optical(level)
     return level.puzzle~=nil or (level.opticalBridges~=nil and #level.opticalBridges>0)
 end
 function View.new()
-    local self=setmetatable({value=1,target=1},View)
+    local self=setmetatable({value=1,target=1,zoomByMode={}},View)
     self.query=RaycastParams.new()
     self.query.FilterType=Enum.RaycastFilterType.Include
     self.query.RespectCanCollide=true
     return self
 end
+-- Boxes are relative to an existing authored part; no geometry is created.
+-- Ordered zones allow optical islands within follow areas. Retention padding
+-- and dwell time prevent boundary chatter. An optical zone uses canonical rays.
+function View:context(level,room,position,now)
+    local function inside(zone,padding)
+        local anchor=room:FindFirstChild(zone.reference)
+        if not anchor then return false end
+        local p=(anchor.CFrame*zone.frame):PointToObjectSpace(position)
+        local h=zone.size/2+Vector3.one*padding
+        return math.abs(p.X)<=h.X and math.abs(p.Y)<=h.Y and math.abs(p.Z)<=h.Z
+    end
+    local candidate
+    for _,zone in (level.camera or {}).zones or {} do
+        if inside(zone,-(zone.enterInset or 1)) then candidate=zone;break end
+    end
+    if self.zone and not candidate and inside(self.zone,self.zone.exitPadding or 3) then candidate=self.zone end
+    if candidate~=self.candidate then self.candidate,self.candidateAt=candidate,now end
+    if candidate~=self.zone and now-(self.candidateAt or now)>=(candidate and candidate.dwell or .18) then
+        self.zone=candidate
+        self.transitionFrom,self.transitionFov,self.transitionAge=self.displayed,self.displayedFov,0
+        self.distance=nil
+    end
+    return not (self.zone and self.zone.mode=="Follow") and View.optical(level)
+end
 function View:limits(level)
-    if View.optical(level) then
+    if View.optical(level) and not (self.zone and self.zone.mode=="Follow") then
         local base=math.tan(math.rad(level.fov/2))
         return math.tan(math.rad(MIN_FOV/2))/base,math.tan(math.rad(MAX_FOV/2))/base
     end
+    if self.zone and self.zone.mode=="Follow" then return .3,2 end
     return MIN_DISTANCE/36,MAX_DISTANCE/36
 end
 function View:adjust(steps,level)
@@ -39,6 +64,7 @@ end
 function View:resetFraming()
     self.root,self.room,self.aim,self.distance=nil,nil,nil,nil
     self.pinchFrom=nil
+    self.zone,self.candidate,self.candidateAt,self.displayed,self.transitionFrom=nil,nil,nil,nil,nil
 end
 function View:zoom(steps,processed)
     local s=self.inputState and self.inputState()
@@ -114,6 +140,12 @@ end
 function View:pose(level,canonical,authoredAim,root,room,frame,dt)
     if self.root~=root or self.room~=room then self:resetFraming() end
     self.root,self.room=root,room
+    local optical=self:context(level,room,root.Position,os.clock())
+    if self.opticalMode~=nil and self.opticalMode~=optical then
+        self.zoomByMode[self.opticalMode]=self.target
+        self.target=self.zoomByMode[optical] or self.target
+    end
+    self.opticalMode=optical
     local low,high=self:limits(level)
     self.target=math.clamp(self.target,low,high)
     self.value+=(self.target-self.value)*(1-math.exp(-math.min(dt,.1)*16))
@@ -124,14 +156,16 @@ function View:pose(level,canonical,authoredAim,root,room,frame,dt)
     -- smoothly. Never interpolate an optical ray origin or a sphere orientation.
     if (self.aim-target).Magnitude>12 then self.aim=target end
     local pose,fov
-    if View.optical(level) then
+    if optical then
         pose=Camera.aim(canonical,self.aim,frame.UpVector)
         fov=math.deg(2*math.atan(math.tan(math.rad(level.fov/2))*self.value))
     else
         self.query.FilterDescendantsInstances={room}
         self.query.CollisionGroup=root.CollisionGroup
-        local direction=frame:VectorToWorldSpace(Camera.base(level).Position).Unit
-        local desired=36*self.value
+        local arm=self.zone and self.zone.arm
+        local anchor=self.zone and room:FindFirstChild(self.zone.reference)
+        local direction=frame:VectorToWorldSpace(arm and anchor.CFrame:VectorToWorldSpace(arm) or Camera.base(level).Position).Unit
+        local desired=(arm and arm.Magnitude or 36)*self.value
         local hit=workspace:Spherecast(target,.75,direction*desired,self.query)
         local safe=hit and math.max(.5,hit.Distance-.3) or desired
         -- Retract immediately to stay in front of a wall; ease out without jitter.
@@ -139,7 +173,23 @@ function View:pose(level,canonical,authoredAim,root,room,frame,dt)
         pose=Camera.aim(CFrame.new(target+direction*self.distance)*canonical.Rotation,self.aim,frame.UpVector)
         fov=level.fov
     end
-    self.last={optical=View.optical(level),origin=canonical.Position,renderOrigin=pose.Position,
+    if self.transitionFrom then
+        self.transitionAge+=dt
+        local t=math.min(1,self.transitionAge/.6);t=t*t*(3-2*t)
+        local blended=self.transitionFrom:Lerp(pose,t)
+        -- Follow transitions stay on the avatar's side of opaque architecture.
+        -- An optical restoration reaches the authored origin exactly at t=1.
+        if not optical then
+            local delta=blended.Position-target
+            local hit=workspace:Spherecast(target,.75,delta,self.query)
+            if hit then blended=CFrame.new(target+delta.Unit*math.max(.5,hit.Distance-.3))*blended.Rotation end
+        end
+        pose=Camera.aim(blended,self.aim,frame.UpVector)
+        fov=(self.transitionFov or fov)+(fov-(self.transitionFov or fov))*t
+        if t>=1 then self.transitionFrom=nil end
+    end
+    self.displayed,self.displayedFov=pose,fov
+    self.last={optical=optical,transitioning=self.transitionFrom~=nil,origin=canonical.Position,renderOrigin=pose.Position,
         fov=fov,distance=(pose.Position-root.Position).Magnitude,value=self.value,target=self.target}
     return pose,self.aim,fov
 end

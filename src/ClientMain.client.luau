@@ -1634,9 +1634,10 @@ function cameraRig.paintRoutes(room,level,pose,snapshot,dt)
             local index=p:IsA("BasePart") and p:GetAttribute("ContinuousRoute")
             if index then
                 local active=snapshot.active and snapshot.active[index]==true
-                local target=active and 0 or 1-0.55*(previews[index] or 0)
+                local target=if snapshot.presentationOptical==false then 1 else (active and 0 or 1-0.55*(previews[index] or 0))
                 if level.puzzle and not snapshot.routeActive then target=math.max(target,0.55) end
-                p.LocalTransparencyModifier+=(target-p.LocalTransparencyModifier)*(1-math.exp(-dt*18))
+                if snapshot.presentationOptical==false then p.LocalTransparencyModifier=1
+                else p.LocalTransparencyModifier+=(target-p.LocalTransparencyModifier)*(1-math.exp(-dt*18)) end
             end
         end
 end
@@ -1695,7 +1696,10 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
             if room and targetRoot then
                 ContinuousVisibility:update(camera,targetRoot,room,dt)
                 CameraView:mark(camera,targetRoot,ContinuousVisibility.obscured)
-                cameraRig.paintRoutes(room,level,ContinuousCamera.pose(level,focus,targetRoot.Position,sample.frame,seamCrossed),sample,dt)
+                local canonical=ContinuousCamera.pose(level,focus,targetRoot.Position,sample.frame,seamCrossed)
+                local preview=table.clone(sample)
+                preview.presentationOptical=(sample.pose.Position-canonical.Position).Magnitude<.05
+                cameraRig.paintRoutes(room,level,canonical,preview,dt)
             end
         else ContinuousHold:clear() end
         return
@@ -1721,7 +1725,7 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
         local proposedDown=snapshot.physical and -frame.UpVector or -Vector3.yAxis
         -- Route previews use the canonical optical rays, independently of zoom.
         -- Hold cosmetics use the final displayed camera; gameplay is untouched.
-        if not (level.camera and level.camera.lockOrigin) then
+        if not CameraView.last.optical then
             pose=ContinuousHold:cameraPose(character,pose,held,proposedDown,dt)
         end
         camera.CFrame,camera.Focus=pose,CFrame.new(aim)
@@ -1738,12 +1742,13 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
         ContinuousVisibility:update(camera,root,room,dt)
         CameraView:mark(camera,root,ContinuousVisibility.obscured)
         if RunService:IsStudio() then
+            camera:SetAttribute("ParallaxCameraZone",CameraView.zone and CameraView.zone.name or "OpticalExterior")
             camera:SetAttribute("ParallaxZoomMode",CameraView.last.optical and "OpticalLens" or "Dolly")
             camera:SetAttribute("ParallaxZoomTarget",CameraView.last.target)
             camera:SetAttribute("ParallaxZoomValue",CameraView.last.value)
             camera:SetAttribute("ParallaxOpticalOrigin",opticalPose.Position)
         end
-        cameraRig.paintRoutes(room,level,opticalPose,{active=snapshot.active,routeActive=routeActive,dialTurned=dialTurned},dt)
+        cameraRig.paintRoutes(room,level,opticalPose,{presentationOptical=CameraView.last.optical and not CameraView.last.transitioning,active=snapshot.active,routeActive=routeActive,dialTurned=dialTurned},dt)
         if level.mechanic=="Seam" then
             seamLabel.Text=seamCrossed and "SEAM CROSSED • FIND THE GOAL"
                 or (seamLinked and "ALIGNED! STEP ON THE CYAN TILE" or "ROTATE TO ALIGN THE TRACKS")

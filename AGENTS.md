@@ -1,6 +1,14 @@
 
 # Parallax Paths — Development Instructions
 
+## Active hybrid camera direction ? PP-CAMERA-002, 27 November 2026
+
+The user authorized reusable optical/follow camera zones and Level5 interior
+camera configuration. Preserve authored optical origins and server support;
+follow-mode views suppress optical bridges. Preserve geometry, sphere and gravity.
+See HYBRID_CAMERA.md for verification and remaining device/collision checks.
+Do not publish.
+
 ## Active camera direction ? PP-CAMERA-001, 27 November 2026
 
 The user authorized mouse-wheel, pinch and gamepad camera zoom and avatar
