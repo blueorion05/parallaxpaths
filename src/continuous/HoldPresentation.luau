@@ -99,33 +99,39 @@ function Hold:begin(character,root,camera)
         line.Material,line.Color,line.Transparency,line.CastShadow=Enum.Material.Neon,Color3.fromRGB(118,226,211),0.45,false
         line.Parent=self.folder;self.lines[i]=line
     end
-    -- Retain the avatar's view-facing azimuth, with an upright screen-space up.
-    local look=camera.CFrame:VectorToObjectSpace(root.CFrame.LookVector)
-    look=Vector3.new(look.X,0,look.Z)
-    if look.Magnitude<0.01 then look=-Vector3.zAxis end
-    self.relative=CFrame.lookAlong(Vector3.zero,look.Unit,Vector3.yAxis)
-    self.pose,self.position,self.entryFrom,self.age=root.CFrame,root.Position,root.CFrame.Rotation,0
+    self.pose,self.position=root.CFrame,root.Position
     return true
+end
+
+-- Called before changing the displayed camera. Preserve the complete apparent
+-- orientation (including roll), and the displayed limb pose on a quick regrab.
+function Hold:prepare(character,camera,held)
+    local root=character and character:FindFirstChild("HumanoidRootPart")
+    local humanoid=character and character:FindFirstChildOfClass("Humanoid")
+    if not root or not humanoid or humanoid.Health<=0 or not camera then self:clear();return end
+    if self.character and self.character~=character then self:clear() end
+    if held and not self.visual then if not self:begin(character,root,camera) then return end end
+    if held and self.visual and not self.held then
+        self.position=self.pose.Position
+        self.relative=camera.CFrame.Rotation:Inverse()*self.pose.Rotation
+        for _,pair in self.parts do
+            if pair.visual.Parent then pair.offset=self.pose:ToObjectSpace(pair.visual.CFrame) end
+        end
+        self.releaseFrom=nil
+        self.held=true
+    end
 end
 
 function Hold:update(character,camera,held,down,dt)
     local root=character and character:FindFirstChild("HumanoidRootPart")
     local humanoid=character and character:FindFirstChildOfClass("Humanoid")
     if not root or not humanoid or humanoid.Health<=0 or not camera then self:clear();return end
-    if self.character and self.character~=character then self:clear() end
-    if held and not self.visual then if not self:begin(character,root,camera) then return end end
+    self:prepare(character,camera,held)
     if not self.visual then return end
-    if held and not self.held then
-        -- Regrabbing during the return blend starts from the displayed pose.
-        self.position,self.entryFrom,self.age=self.pose.Position,self.pose.Rotation,0
-        self.releaseFrom=nil
-    end
     self.held=held
     local blend=0
     if held then
-        self.age+=dt
-        local t=math.min(1,self.age/0.10);t=t*t*(3-2*t)
-        self.pose=CFrame.new(self.position)*self.entryFrom:Lerp(camera.CFrame.Rotation*self.relative,t)
+        self.pose=CFrame.new(self.position)*camera.CFrame.Rotation*self.relative
     else
         if not self.releaseFrom then
             self.releaseFrom,self.releaseOffset,self.elapsed=self.pose.Rotation,self.pose.Position-root.Position,0

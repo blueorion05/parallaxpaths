@@ -1666,6 +1666,9 @@ RunService:BindToRenderStep("ParallaxCameraBroadcast",Enum.RenderPriority.Camera
 end)
 
 RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value + 1, function(dt)
+    -- End the previous frame's near-camera fade before hold captures/restores
+    -- appearance. Otherwise either system can save the other's temporary hide.
+    CameraView:clearNearAvatar()
     if tutorial then
         tutorial:tick();interactionGate:sync(tutorial)
         if interactionGate.key then arrival:cancel();completionBanner:cancel() end
@@ -1689,6 +1692,7 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
         local target=watchingId and Players:GetPlayerByUserId(watchingId) or player
         local sample=sharedCamera:sample(os.clock())
         if sample and target and sample.character==target.Character then
+            ContinuousHold:prepare(target.Character,camera,sample.holding)
             camera.CFrame,camera.Focus,camera.FieldOfView=sample.pose,sample.focus,sample.fov
             ContinuousHold:update(target.Character,camera,sample.holding,-sample.frame.UpVector,dt)
             CameraView:avatarClearance(camera,target.Character)
@@ -1711,6 +1715,8 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
     if gravity.continuous then
         if not root or not gravity.continuous then ContinuousVisibility:clear();ContinuousHold:clear();return end
         local snapshot=gravity.continuous
+        local held=role ~= "Owner" and gravity.continuousSphere.start~=nil
+        ContinuousHold:prepare(character,camera,held)
         local frame
         if watchingId then
             frame=root:GetAttribute("ParallaxContinuousFrame") or CFrame.identity
@@ -1722,7 +1728,6 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
         local viewFov
         pose,aim,viewFov=CameraView:pose(level,pose,aim,root,room,frame,dt)
         cameraRig.camera,cameraRig.root,cameraRig.aim=camera,root,aim
-        local held=role ~= "Owner" and gravity.continuousSphere.start~=nil
         local proposedDown=snapshot.physical and -frame.UpVector or -Vector3.yAxis
         -- Route previews use the canonical optical rays, independently of zoom.
         -- Hold cosmetics use the final displayed camera; gameplay is untouched.

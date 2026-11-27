@@ -1,6 +1,16 @@
 
 # Parallax Paths — Development Instructions
 
+## Active character correction — PP-CHAR-FIX-001, 27 November 2026
+
+The user authorized character integrity and sphere-hold orientation repairs in
+main place 127176765363804. Near-camera fading must be restored before hold
+appearance capture; capture the full displayed camera-relative orientation before
+changing the camera. Preserve physical rig connections, collisions, bounded
+suspension, momentum, gravity release and sensible heading. See
+CHARACTER_INTEGRITY.md for reproduced cause, actual tests and remaining limits.
+Do not publish or change geometry, zoom policy, input mapping or progression.
+
 ## Active core correction ? PP-CORE-FIX-001, 27 November 2026
 
 The user authorized camera clearance/zoom, screen-relative arbitrary-gravity

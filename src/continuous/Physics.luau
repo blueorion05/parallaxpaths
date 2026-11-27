@@ -30,6 +30,7 @@ function Physics:begin(now)
     self.deadline = now + (if self.support then 12 else self.airRemaining)
     self.airborneHold = not self.support
     self.hold.Position = self.base.root.Position
+    self.holdRotation = self.base.root.CFrame.Rotation
     self.hold.MaxForce = self.base.root.AssemblyMass * math.max(workspace.Gravity, 1) * 8
     self.hold.Enabled, self.base.motor.Enabled = true, false
     self.base.jumpUntil = now + 0.2
@@ -57,7 +58,7 @@ function Physics:step(dt, direction, jump, now, speed)
     if self.holding then
         -- Cancel global gravity while the bounded positional constraint settles.
         base.force.Force = Vector3.yAxis * workspace.Gravity * base.root.AssemblyMass
-        base.orientation.CFrame = CFrame.lookAlong(Vector3.zero, base.facing, base.up)
+        base.orientation.CFrame = self.holdRotation
         return nil, false
     end
     local frame = self.frame:Lerp(self.target, 1-math.exp(-dt*18)):Orthonormalize()
