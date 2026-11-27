@@ -63,17 +63,8 @@ function HUD:position(width, height)
     local origin, available = self.layer.AbsolutePosition, self.layer.AbsoluteSize
     if available.X < width + 16 then return nil end
     local chip = self.currency.AbsolutePosition - origin
-    local right = math.clamp(chip.X + self.currency.AbsoluteSize.X, width + 8, available.X - 8)
+    local right = math.clamp(chip.X + self.currency.AbsoluteSize.X, width + 8, available.X - 4)
     local y = math.max(6, chip.Y + self.currency.AbsoluteSize.Y + 6)
-    for _, object in self.barriers do
-        if overlaps(right - width, right, y, height, object, origin) then
-            right = math.min(right, math.floor(object.AbsolutePosition.X - origin.X) - 8)
-        end
-    end
-    if right - width < 8 or y + height > available.Y - 8 then return nil end
-    for _, object in self.barriers do
-        if overlaps(right - width, right, y, height, object, origin) then return nil end
-    end
     return UDim2.fromOffset(right, y)
 end
 
@@ -129,7 +120,7 @@ function HUD:session(mode, name, expires)
     local time = Kit.text(card, "Time", "", UDim2.new(1, -127, 0, 15), UDim2.fromOffset(38, 28), 11, C.cyan)
     self.stopButton = Kit.action(card, "Stop", mode == "Watch" and "Exit" or "STOP",
         UDim2.fromOffset(75, 44), UDim2.new(1, -79, 0, 3), self.onStop, mode == "Watch" and "primary" or "danger")
-    Kit.art(self.stopButton, mode == "Watch" and "Back" or "Stop", 12, UDim2.fromOffset(5, 16))
+    Kit.art(self.stopButton, mode == "Watch" and "Exit" or "Stop", 12, UDim2.fromOffset(5, 16))
     self.active, self.time = card, time
 end
 
@@ -169,10 +160,10 @@ function HUD:update(blocked, modal)
             local card = Kit.surface(self.layer, "PendingDrive", UDim2.fromOffset(248, 47), pendingPos, C.base)
             card.AnchorPoint = Vector2.new(1, 0)
             Kit.round(card)
-            Kit.art(card, "Drive", 26, UDim2.fromOffset(6, 10))
+            Kit.art(card, "PendingRequest", 26, UDim2.fromOffset(6, 10))
             Kit.text(card, "Status", "Waiting for " .. self.outgoing.driverName,
                 UDim2.new(1, -112, 1, 0), UDim2.fromOffset(34, 0), 13, C.text, true)
-            Kit.action(card, "Cancel", "Cancel", UDim2.fromOffset(68, 41), UDim2.new(1, -72, 0, 3),
+            Kit.action(card, "Cancel", "Cancel", UDim2.fromOffset(68, 44), UDim2.new(1, -72, 0, 2),
                 function() self:cancel() end)
             self.pendingCard, self.pendingItem = card, self.outgoing
         end
@@ -182,8 +173,7 @@ function HUD:update(blocked, modal)
         local visible = not GuiService.MenuIsOpen
         self.active.Visible = visible
         if visible then
-            self.active.Position = not modal and self:position(275, 50)
-                or UDim2.new(0.5, 137, 1, -54)
+            self.active.Position = self:position(275, 50) or UDim2.new(1, -8, 0, 8)
             local control = self.sessionExpires and math.max(0, math.ceil(self.sessionExpires - os.clock()))
             local preferred = Input.PreferredInput
             local shortcut = preferred == Enum.PreferredInput.Gamepad and "R3 to exit" or
@@ -192,6 +182,27 @@ function HUD:update(blocked, modal)
                 else shortcut
         end
     end
+    -- Keep compact-screen interactions apart without moving Sync away from Gleams.
+    local sphere=self.barriers[1]
+    if sphere and self.sphereRest then
+        local card=self.active or (self.incoming and self.incoming.object) or self.pendingCard
+        local target=self.sphereRest
+        if card and card.Visible then
+            local p=card.AbsolutePosition-self.layer.AbsolutePosition
+            local parent=sphere.Parent
+            local rest=self.sphereRest
+            local sp=parent.AbsolutePosition-self.layer.AbsolutePosition+
+                Vector2.new(parent.AbsoluteSize.X*rest.X.Scale+rest.X.Offset,parent.AbsoluteSize.Y*rest.Y.Scale+rest.Y.Offset)
+                -sphere.AnchorPoint*sphere.AbsoluteSize
+            if sp.X+sphere.AbsoluteSize.X>p.X-8 and sp.X<p.X+card.AbsoluteSize.X
+                and sp.Y+sphere.AbsoluteSize.Y>p.Y-8 and sp.Y<p.Y+card.AbsoluteSize.Y+8 then
+                local right=p.X-10
+                target=UDim2.new(0,right, self.sphereRest.Y.Scale,self.sphereRest.Y.Offset)
+            end
+        end
+        sphere.Position=target
+    end
+
 end
 
 return HUD

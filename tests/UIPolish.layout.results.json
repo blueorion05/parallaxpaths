@@ -1,0 +1,62 @@
+{
+  "sessions": {
+    "1": {
+      "sphereStable": true,
+      "mode": "Pending"
+    },
+    "2": {
+      "sphereStable": true,
+      "mode": "Driver",
+      "gap": 6,
+      "rightError": 0
+    },
+    "3": {
+      "sphereStable": true,
+      "mode": "Owner",
+      "gap": 6,
+      "rightError": 0
+    },
+    "4": {
+      "sphereStable": true,
+      "mode": "Watch",
+      "gap": 6,
+      "rightError": 0
+    },
+    "5": {
+      "sphereStable": true,
+      "mode": "Audience",
+      "gap": 6,
+      "rightError": 0
+    }
+  },
+  "phoneRight": {
+    "viewport": {
+      "y": 323,
+      "x": 749
+    },
+    "truncations": [],
+    "card": {
+      "visible": true,
+      "x": 79.5,
+      "h": 299,
+      "w": 590,
+      "y": 12
+    }
+  },
+  "phonePending": {
+    "currency": {
+      "x": 659,
+      "y": 6,
+      "w": 84,
+      "h": 44
+    },
+    "card": {
+      "x": 495,
+      "y": 56,
+      "w": 248,
+      "h": 47
+    },
+    "rightError": 0,
+    "gap": 6
+  }
+}

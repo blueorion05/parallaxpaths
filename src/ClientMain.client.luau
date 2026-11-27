@@ -332,18 +332,8 @@ local replay = button(completionPanel, "Replay", "Replay", UDim2.fromOffset(104,
 local completionLevels = button(completionPanel, "Levels", "Levels", UDim2.fromOffset(104, 44),
     UDim2.new(1, -116, 0, 96), Color3.fromRGB(101, 69, 38))
 
-local toast = frame(safeRoot, "Toast", UDim2.new(1, -16, 0, 40), UDim2.new(0.5, 0, 1, -8), P.navy, 0.04)
-toast.AnchorPoint = Vector2.new(0.5, 1)
-local toastLimit = Instance.new("UISizeConstraint")
-toastLimit.MaxSize, toastLimit.Parent = Vector2.new(324, 40), toast
-rounded(toast, 10, P.mint)
-toast.Visible = false
-toast.ZIndex = 25
-local toastText = label(toast, "Message", "", UDim2.new(1, -16, 1, 0), UDim2.fromOffset(8, 0), 12, P.white)
-toastText.TextXAlignment = Enum.TextXAlignment.Center
-toastText.TextWrapped = true
-toastText.TextTruncate = Enum.TextTruncate.None
-local toastSerial = 0
+local notifications=require(ReplicatedStorage:WaitForChild("ParallaxContextNotifications")).new(safeRoot,
+    function() return presentation.reduceMotion end)
 local arrival = require(ReplicatedStorage:WaitForChild("ParallaxLevelArrival")).new(safeRoot,
     function() return presentation.reduceMotion end)
 local completionBanner = require(ReplicatedStorage.ParallaxLevelArrival).new(safeRoot,
@@ -369,36 +359,33 @@ local function chatClearance()
 end
 
 local function placeToast()
-    local bottom = scrim.Enabled and 6 or 62
-    toast.Position = UDim2.new(0.5, 0, 1, -bottom)
+    notifications:layout(safeRoot.AbsoluteSize,UserInputService.PreferredInput==Enum.PreferredInput.Touch)
+    notifications:suppress(scrim.Enabled or GuiService.MenuIsOpen)
     local area = safeRoot.AbsoluteSize
     arrival:layout(area, UserInputService.PreferredInput == Enum.PreferredInput.Touch, rotation.AbsoluteSize.X)
     arrival:suppress(scrim.Enabled or GuiService.MenuIsOpen)
     completionBanner:layout(area, UserInputService.PreferredInput == Enum.PreferredInput.Touch, rotation.AbsoluteSize.X)
     completionBanner:suppress(scrim.Enabled or GuiService.MenuIsOpen)
-    local gutter = toast.Visible and scrim.Enabled and area.Y >= 260 and 48 or 0
+    local gutter = 0
     dialogs.Position = UDim2.fromOffset(0, gutter)
     dialogs.Size = UDim2.new(1, 0, 1, -2 * gutter)
 end
-toast:GetPropertyChangedSignal("Visible"):Connect(placeToast)
 local completionToastUntil = 0
 local function announce(message, duration, accent)
-    if interactionGate and interactionGate.key then return end
-    if not duration and os.clock() < completionToastUntil then return end
-    arrival:cancel()
-    completionBanner:cancel()
-    pendingArrival = nil
-    toastSerial += 1
-    local serial = toastSerial
-    toastText.Text = tostring(message)
-    toastText.TextColor3 = accent or P.white
-    toast.UIStroke.Color = accent or P.mint
-    toast.Visible = true
-    presentation:animate(toast, 0, { BackgroundTransparency = 0.24 })
-    presentation:animate(toast, 0.18, { BackgroundTransparency = 0.04 })
-    task.delay(duration or 3.2, function()
-        if toastSerial == serial then toast.Visible = false end
-    end)
+    local text=tostring(message)
+    if text=="" then return end
+    local lower=text:lower()
+    local kind=(lower:find("failed") or lower:find("could not")) and "error"
+        or (lower:find("unavailable") or lower:find("wait") or lower:find("cannot") or lower:find("expired")) and "warning"
+        or (lower:find("gleams") or lower:find("claimed") or lower:find("reward")) and "rewards" or "information"
+    if interactionGate and interactionGate.key and kind~="error" and kind~="warning" then return end
+    if not duration and os.clock()<completionToastUntil and kind=="information" then return end
+    local title,detail=text,""
+    if #text>52 then
+        title=kind=="error" and "Please try again" or kind=="warning" and "Please note" or "Update"
+        detail=text
+    end
+    notifications:push(title,detail,kind,text,math.max(duration or 2.8,#text>100 and 5 or 2.8))
 end
 ops.onMessage = announce
 
@@ -948,13 +935,13 @@ syncHUD.onChanged = refreshRoster
 
 ops.onSync = function(panel)
     local C = MenuKit.colors
-    panel:copy("WatchGuide", "Watch — See what your friend sees.", 34)
-    panel:copy("DriveGuide", "Guide asks a friend to control your character and sphere to help you.", 36)
+    panel:copy("WatchGuide", "Watch: See another player's perspective.", 34)
+    panel:copy("DriveGuide", "Guide: Let another player help you move and rotate.", 36)
     local busy = role ~= nil or watchingId ~= nil
     if busy then panel:button("End", watchingId and "Exit Watch" or "STOP", stopAssistance, "danger") end
     local outgoing = syncHUD.outgoing
     if outgoing then
-        panel:copy("Outgoing", "Waiting for " .. outgoing.driverName, 30, true)
+        panel:copy("Outgoing", "REQUEST PENDING · Waiting for " .. outgoing.driverName, 42, true)
         panel:button("CancelRequest", "Cancel request", function() syncHUD:cancel() end)
     end
     local incoming = syncHUD:first()
@@ -979,11 +966,11 @@ ops.onSync = function(panel)
         local status = not level and "Loading" or not same and "Different chamber"
             or activity == "Watch" and "Watching" or activity == "Drive" and "Guiding"
             or (driveReady or watchReady) and "Available" or "Unavailable"
-        local card = panel:row("Member" .. other.UserId, 99)
-        MenuKit.avatar(card, other.UserId, 40, UDim2.fromOffset(8, 6))
-        MenuKit.text(card, "Name", other.DisplayName, UDim2.new(1, -70, 0, 22), UDim2.fromOffset(57, 4), 15, C.text, true)
+        local card = panel:row("Member" .. other.UserId, 112)
+        MenuKit.avatar(card, other.UserId, 44, UDim2.fromOffset(10, 9))
+        MenuKit.text(card, "Name", other.DisplayName, UDim2.new(1, -76, 0, 24), UDim2.fromOffset(64, 7), 16, C.text, true)
         MenuKit.text(card, "Availability", (level and ("Level " .. level.Value .. "  ·  ") or "") .. status,
-            UDim2.new(1, -70, 0, 20), UDim2.fromOffset(57, 26), 12, (driveReady or watchReady) and C.cyan or C.muted)
+            UDim2.new(1, -76, 0, 22), UDim2.fromOffset(64, 31), 13, (driveReady or watchReady) and C.cyan or C.muted)
         local confetti = same and ops.state.social and (ops.state.pranks or 0) > 0
             and other:GetAttribute("ParallaxSocialEffects") == true
         local width = confetti and 1 / 3 or 1 / 2
@@ -998,8 +985,8 @@ ops.onSync = function(panel)
             table.insert(actions, { "Gift", "Confetti", function() operationsRemote:FireServer("Prank", other.UserId) end })
         end
         for index, action in actions do
-            local control = MenuKit.action(card, action[1], "    " .. action[2], UDim2.new(width, -8, 0, 40),
-                UDim2.new((index - 1) * width, 5, 0, 52), action[3] or nil, index == 2 and "primary" or "inset")
+            local control = MenuKit.action(card, action[1], "    " .. action[2], UDim2.new(width, -12, 0, 44),
+                UDim2.new((index - 1) * width, 7, 0, 61), action[3] or nil, index == 2 and "primary" or "inset")
             control.TextSize = 12
             MenuKit.art(control, action[1], 18, UDim2.fromOffset(6, 11))
         end
@@ -1236,7 +1223,7 @@ interactionGate=require(ReplicatedStorage:WaitForChild("ParallaxTutorialGate")).
     {gui,topGui},actionRemote,function() return currentStage end,
     function()
         closeOtherModals(nil)
-        arrival:cancel();completionBanner:cancel();pendingArrival=nil;toast.Visible=false
+        arrival:cancel();completionBanner:cancel();pendingArrival=nil;notifications:clear()
         if role or watchingId then controlRemote:FireServer("Stop") end
     end,updateControls)
 tutorial.onMode=function(t) interactionGate:sync(t) end
@@ -1438,6 +1425,7 @@ stateRemote.OnClientEvent:Connect(function(data)
     lastStateRevision = data.revision
     local previousStage = currentStage
     local changed = previousStage ~= data.stage
+    if changed then notifications:clear() end
     local firstState = focus == nil
     local rotated = not firstState and not changed and currentView ~= data.view and not data.entered
     local appearanceChanged = firstState or changed or data.entered or currentView ~= data.view
@@ -1450,7 +1438,7 @@ stateRemote.OnClientEvent:Connect(function(data)
         table.clear(routeOutlines)
         presentation:animate(presentation.overlay, 0, { BackgroundTransparency = 1 })
         local previousPuzzle = levelsById[previousStage].puzzle
-        if previousPuzzle and toastText.Text == previousPuzzle.feedback then toast.Visible = false end
+        if previousPuzzle then notifications:clear(true) end
     end
     local dialChanged = not changed and not data.entered and (data.dialTurned == true) ~= dialTurned
     local newlyCompletedAll = false
@@ -1524,7 +1512,9 @@ stateRemote.OnClientEvent:Connect(function(data)
         highlightRoute(level, roomsFolder:FindFirstChild("SharedStage" .. currentStage))
         presentation:wash(P.mint, 0.94, 0.22)
         presentation:cue("Align")
-        announce(level.puzzle.feedback)
+        if not (tutorial and tutorial.active) then
+            notifications:push("Path aligned","The path is ready to cross.","success","path-aligned:"..currentStage,2.8)
+        end
     elseif dialChanged then
         announce(dialTurned and "Tower turned. Line up the sight window." or "Tower returned to its resting position.")
     end
@@ -1543,8 +1533,7 @@ stateRemote.OnClientEvent:Connect(function(data)
         requestedArrival = nil
         if arrivalStage ~= currentStage or explicitEntry then
             arrivalStage = currentStage
-            toastSerial += 1
-            toast.Visible = false
+            notifications:clear()
             if completionBanner.active then pendingArrival = level else arrival:show(level) end
         end
     elseif data.progression and shade.Visible then
@@ -1569,8 +1558,7 @@ stateRemote.OnClientEvent:Connect(function(data)
         else
             completionToastUntil = os.clock() + 3.25
             arrival:cancel()
-            toastSerial += 1
-            toast.Visible = false
+            notifications:clear()
             pendingArrival = nil
             completionBanner:show(levelsById[completionId], data.completion)
         end
@@ -1667,7 +1655,7 @@ end)
 RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value + 1, function(dt)
     if tutorial then
         tutorial:tick();interactionGate:sync(tutorial)
-        if interactionGate.key then arrival:cancel();completionBanner:cancel();toast.Visible=false end
+        if interactionGate.key then arrival:cancel();completionBanner:cancel() end
     end
     if suppressMovement and not controls and role ~= "Owner" then
         local character = player.Character
@@ -2036,6 +2024,7 @@ local function updateSizes()
     rotation.Size = UDim2.fromOffset(diameter, diameter)
     local sphereHeight = if short then 0.36 elseif touch then 0.39 else 0.46
     rotation.Position = UDim2.new(1, -12, sphereHeight, 0)
+    syncHUD.sphereRest=rotation.Position
 
     local contentTop = (canUseBar and 0 or height + barPadding) + (below and groupHeight + barPadding or 0) + barPadding
     local chatRight, chatBottom = chatClearance()

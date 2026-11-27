@@ -306,3 +306,50 @@ Actual Studio checks:
 Evidence: tests/GuideUI.results.json. Remaining Drive references under src are
 internal identifiers/protocols/icon keys/object names/comments. Physical devices
 and a full tutorial-aware mechanics regression remain outside this copy-only pass.
+
+## UI polish following PP-UI-006 — 27 November 2026
+
+Live Sync cards now follow the actual Gleams chip with a consistent six-pixel gap
+and right edge. Compact layouts move the sphere clear of the card. Sync player
+rows have larger actions, clearer availability/pending copy and a thumbnail
+fallback. Ping teammates retains its name because it sends a location ping.
+
+ContextNotifications replaces the generic centered toast with passive lower-left
+semantic feedback, measured supporting text, a lifetime bar, bounded queue,
+deduplication and reduced-motion fades. Menu feedback stays inline. Arrival and
+completion retain their existing cinematic presentation. Daily Rewards has a
+reflowing calendar and a more readable Aurora milestone; Shop/Get Gleams use
+count-aware bounded-width grids. Settings spacing is slightly increased.
+UIAssets centralizes the requested official artwork slots and optical metadata;
+all new slots remain blank and preserve existing art. No new artwork was uploaded.
+
+Actual main-place Studio verification:
+- Two real clients: 17/17 checks passed for incoming/pending alignment, nonmodal
+  movement while ignoring requests, authoritative 20-second expiry, decline,
+  cancel, Guide acceptance, both participants' STOP, Watch camera packets,
+  watcher Exit and watched-player STOP. See tests/UIPolish.results.json.
+- Notification runtime: 17/17 checks passed for slide/fade entry, expiry,
+  deduplication, bounded/draining queue, reduced-motion opacity-only animation,
+  focus preservation, old toast removal, errors retained while menus are open,
+  and arrival/completion banner display/expiry. Additional exit sampling showed
+  X moving from 12 to -4 while fading before hiding.
+- Studio emulation: iPhone 17 Pro in both landscapes, iPhone 7 narrow landscape,
+  iPad Pro M5 and Xbox/gamepad. Sampled menu text reported no TextFits failures.
+  Active Guide/Watch/audience cards had zero right-edge error and a six-pixel gap;
+  sphere positions remained stable. Phone pending card also had zero edge error.
+  Desktop and phone screenshots show notices above native joystick space and
+  Sync separated from the sphere. Gamepad menu selection remained visible.
+- Rojo build, Git whitespace check and exact normalized Studio/source equality
+  passed. Temporary dispatcher/remote/server script and Stage4 fixture were
+  removed before saving. No server mechanics/economy/geometry changes.
+
+Saved directly to main Team Create place 127176765363804, universe 10772215833,
+cloud version 202 using Save (not Publish). Existing modified recovery RBXL and
+the pre-existing untracked GuideUI.server.luau are excluded from this checkpoint.
+
+Evidence: artifacts/ui-polish/ contains before/after desktop, phone, tablet,
+narrow settings, rewards/shop and gamepad captures. Physical phones/tablets,
+physical gamepad and full gameplay completion traversal were not re-run in this
+presentation pass; cinematic completion was exercised through its existing UI
+component. The old four-client suite's 14 tutorial-gating failures described
+above remain pre-existing, not a passing full mechanics regression.

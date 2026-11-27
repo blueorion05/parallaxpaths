@@ -29,6 +29,35 @@ Assets.presentation = table.freeze({
     StarterSphere = table.freeze({ scale = 1.12, x = 0.035, y = 0.025 }),
 })
 
+-- Replace image only after official artwork is approved. Blank retains current art.
+-- Optical offsets apply to the complete original image inside a square slot.
+Assets.slots=table.freeze({
+    HintTicket={image="",fallback="Ticket",scale=1,x=0,y=0},
+    SkipCredit={image="",fallback="Credit",scale=1,x=0,y=0},
+    AuroraSphere={image="",fallback="Aurora",scale=1,x=0,y=0},
+    CompletionEmblem={image="",fallback="Completion",scale=1,x=0,y=0},
+    RewardChest={image="",fallback="Chest",scale=1,x=0,y=0},
+    GleamsSmall={image="",fallback="Gem",scale=1,x=0,y=0},
+    GleamsMedium={image="",fallback="Gem",scale=1,x=0,y=0},
+    GleamsLarge={image="",fallback="Gem",scale=1,x=0,y=0},
+    GleamsPremium={image="",fallback="Gem",scale=1,x=0,y=0},
+    VIPEmblem={image="",fallback="VIP",scale=1,x=0,y=0},
+    SpeedCoil={image="",fallback="Coil",scale=1,x=0,y=0},
+    JumpCoil={image="",fallback="Coil",scale=1,x=0,y=0},
+    DualCoil={image="",fallback="Coil",scale=1,x=0,y=0},
+    ConfettiCharges={image="",fallback="Gift",scale=1,x=0,y=0},
+    Passes={image="",fallback="Coil",scale=1,x=0,y=0},
+    Social={image="",fallback="Friends",scale=1,x=0,y=0},
+    Watch={image="",fallback="Watch",scale=1,x=0,y=0},
+    Guide={image="",fallback="Drive",scale=1,x=0,y=0},
+    Stop={image="",fallback="Stop",scale=1,x=0,y=0},
+    Exit={image="",fallback="Back",scale=1,x=0,y=0},
+    PendingRequest={image="",fallback="Drive",scale=1,x=0,y=0},
+})
+Assets.aliases=table.freeze({Ticket="HintTicket",Credit="SkipCredit",Aurora="AuroraSphere",
+    Completion="CompletionEmblem",Chest="RewardChest",VIP="VIPEmblem",Drive="Guide"})
+function Assets.slot(kind) return Assets.slots[Assets.aliases[kind] or kind] end
+
 function Assets.ready()
     for _, id in Assets.icons do if id == "" then return false end end
     return true

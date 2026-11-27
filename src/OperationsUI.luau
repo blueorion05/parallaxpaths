@@ -8,13 +8,13 @@ local Skins = require(script.Parent.Continuous.Skins)
 local C = Kit.colors
 local categories = { "Featured", "Passes", "VIP", "Hints & Skips", "Cosmetics", "Social" }
 local products = {
-    Speed = { "Passes", "Coil", "Run faster in the solved Plaza replay." },
-    Jump = { "Passes", "Coil", "Jump higher in the solved Plaza replay." },
-    Dual = { "Passes", "Coil", "Combine both coils in the solved Plaza replay." },
+    Speed = { "Passes", "SpeedCoil", "Run faster in the solved Plaza replay." },
+    Jump = { "Passes", "JumpCoil", "Jump higher in the solved Plaza replay." },
+    Dual = { "Passes", "DualCoil", "Combine both coils in the solved Plaza replay." },
     VIP = { "VIP", "VIP", "Display the gold VIP Explorer nameplate." },
     Hints = { "Hints & Skips", "Ticket", "Unlock optional clues in Levels 9 and later." },
     Skip = { "Hints & Skips", "Credit", "Unlock the immediate next eligible level." },
-    Pranks = { "Social", "Gift", "Send confetti to opted-in players in the Plaza replay." },
+    Pranks = { "Social", "ConfettiCharges", "Send confetti to opted-in players in the Plaza replay." },
 }
 local pages = {
     Rewards = { "Daily Rewards", "Gift", 590 }, Shop = { "Shop", "Shop", 650 },
@@ -59,7 +59,7 @@ function Panel.new(gui, remote, presentation)
                 self:render(false)
                 if before.gleams and payload.gleams > before.gleams then self:animateBalance(before.gleams, payload.gleams) end
             end
-            if message and self.onMessage then self.onMessage(message) end
+            if message then self:feedback(message) end
             if payload.hint and self.onHint then self.onHint(payload.stage, payload.hint) end
         elseif event == "Claimed" then
             self.presentation:cue("Complete")
@@ -94,9 +94,17 @@ function Panel.new(gui, remote, presentation)
     return self
 end
 
+function Panel:feedback(message)
+    if self.open then
+        self.feedbackText=tostring(message)
+        self:render(false)
+    elseif self.onMessage then self.onMessage(message) end
+end
+
 function Panel:show(page)
     if page == "Rewards" and self.auroraCelebration then page = "Aurora" end
     if self.onOpening then self.onOpening() end
+    if self.page~=page then self.feedbackText=nil end
     self.page, self.open = page, true
     self:render(true)
     self.modal:showContent()
@@ -237,7 +245,7 @@ function Panel:showRewards()
     Kit.surface(fill, "Progress", UDim2.fromScale(s.claimProgress / 7, 1), nil, C.gold)
     if s.introductory then
         local hero = self:row("Milestone", 120)
-        Kit.wash(hero, Color3.fromRGB(235, 253, 255), Color3.fromRGB(180, 162, 249))
+        Kit.wash(hero, Color3.fromRGB(46, 65, 96), Color3.fromRGB(37, 33, 77))
         Kit.art(hero, "Aurora", 116, UDim2.fromOffset(0, 2))
         Kit.text(hero, "Milestone", "DAY 7  ·  STREAK REWARD", UDim2.new(1, -129, 0, 22),
             UDim2.fromOffset(116, 8), 11, C.gold, true)
@@ -246,22 +254,32 @@ function Panel:showRewards()
         Kit.text(hero, "Requirement", "Claim on seven consecutive UTC days. A missed day restarts the streak.",
             UDim2.new(1, -129, 0, 53), UDim2.fromOffset(116, 59), 13, C.muted)
     end
-    local schedule = self:row("Calendar", 81)
-    schedule.BackgroundTransparency = 1
-    for day, reward in s.schedule do
-        local art, _, quantity = rewardDetails(reward)
-        local done, current = day <= s.claimProgress, day == s.claimNumber
-        local claimable = current and not done and s.claimable and s.save
-        local cell = Kit.surface(schedule, "Day" .. day, UDim2.new(1 / 7, -4, 1, 0),
-            UDim2.new((day - 1) / 7, 2, 0, 0), claimable and C.primary or (done and C.surface or C.inset))
-        Kit.round(cell, 8)
-        cell:SetAttribute("RewardState", done and "Claimed" or (claimable and "Claimable" or "Locked"))
-        Kit.text(cell, "Day", done and ("✓ " .. day) or ("Day " .. day), UDim2.new(1, 0, 0, 20),
-            nil, 10, current and C.text or C.muted, true).TextXAlignment = Enum.TextXAlignment.Center
-        local view = Kit.art(cell, art, 32, UDim2.new(0.5, 0, 0, 22))
-        view.AnchorPoint = Vector2.new(0.5, 0)
-        Kit.text(cell, "Quantity", quantity, UDim2.new(1, 0, 0, 20), UDim2.fromOffset(0, 55),
-            11, reward.sphere and C.gold or C.text, true).TextXAlignment = Enum.TextXAlignment.Center
+    local schedule = self:row("Calendar", 196)
+    schedule.BackgroundTransparency=1
+    local calendar=Instance.new("UIGridLayout")
+    calendar.CellPadding=UDim2.fromOffset(6,6)
+    calendar.SortOrder,calendar.Parent=Enum.SortOrder.LayoutOrder,schedule
+    local function resizeCalendar()
+        local width=math.max(1,self.list.AbsoluteSize.X-7)
+        local columns=width>=500 and 7 or 4
+        calendar.CellSize=UDim2.fromOffset(math.floor((width-(columns-1)*6)/columns),94)
+        calendar.FillDirectionMaxCells=columns
+        schedule.Size=UDim2.new(1,-7,0,math.ceil(#s.schedule/columns)*100-6)
+    end
+    self.resizeGrid=resizeCalendar
+    resizeCalendar()
+    for day,reward in s.schedule do
+        local art,_,quantity=rewardDetails(reward)
+        local done,current=day<=s.claimProgress,day==s.claimNumber
+        local claimable=current and not done and s.claimable and s.save
+        local cell=Kit.surface(schedule,"Day"..day,UDim2.fromScale(1,1),nil,claimable and C.primary or done and C.surface or C.inset)
+        cell.LayoutOrder=day
+        Kit.round(cell,9)
+        cell:SetAttribute("RewardState",done and "Claimed" or claimable and "Claimable" or "Locked")
+        Kit.text(cell,"Day","Day "..day,UDim2.new(1,0,0,22),nil,12,current and C.gold or C.muted,true).TextXAlignment=Enum.TextXAlignment.Center
+        local view=Kit.art(cell,art,34,UDim2.new(.5,0,0,24));view.AnchorPoint=Vector2.new(.5,0)
+        Kit.text(cell,"Quantity",quantity,UDim2.new(1,0,0,16),UDim2.fromOffset(0,60),12,C.text,true).TextXAlignment=Enum.TextXAlignment.Center
+        Kit.text(cell,"State",done and "Claimed" or claimable and "Ready" or "Locked",UDim2.new(1,0,0,16),UDim2.fromOffset(0,77),10,claimable and C.cyan or C.muted).TextXAlignment=Enum.TextXAlignment.Center
     end
     self:copy("Challenges", "Daily Challenges", 27, true)
     local challenge = self:row("Challenge", 51, C.inset)
@@ -272,16 +290,16 @@ function Panel:showRewards()
 end
 function Panel:grid(entries, maxColumns)
     if #entries == 0 then self:copy("Empty", "No offers are available here."); return end
-    local height, gap = 208, 8
+    local height, gap = 228, 10
     local grid = self:row("Collectibles", height)
     grid.BackgroundTransparency = 1
     local layout = Instance.new("UIGridLayout")
     layout.CellPadding, layout.SortOrder, layout.Parent = UDim2.fromOffset(gap, gap), Enum.SortOrder.LayoutOrder, grid
     local function resize()
         local width = math.max(1, self.list.AbsoluteSize.X - 7)
-        local columns = math.clamp(math.floor((width + gap) / 162), 1, maxColumns or 3)
+        local columns = math.min(#entries,math.clamp(math.floor((width + gap) / 184), 1, maxColumns or 3))
         layout.FillDirectionMaxCells = columns
-        layout.CellSize = UDim2.fromOffset(math.max(1, math.floor((width - gap * (columns - 1)) / columns)), height)
+        layout.CellSize = UDim2.fromOffset(math.max(1, math.min(250,math.floor((width - gap * (columns - 1)) / columns))), height)
         grid.Size = UDim2.new(1, -7, 0, math.ceil(#entries / columns) * (height + gap) - gap)
     end
     self.resizeGrid = resize
@@ -290,24 +308,24 @@ function Panel:grid(entries, maxColumns)
         local card = Kit.surface(grid, item.key, UDim2.fromScale(1, 1))
         card.LayoutOrder = index
         Kit.round(card)
-        local well = Kit.surface(card, "Artwork", UDim2.new(1, -12, 0, 76), UDim2.fromOffset(6, 6), C.inset)
+        local well = Kit.surface(card, "Artwork", UDim2.new(1, -16, 0, 84), UDim2.fromOffset(8, 8), C.inset)
         Kit.round(well, 9)
-        local art = Kit.art(well, item.icon, item.size or 68, UDim2.fromScale(0.5, 0.5))
+        local art = Kit.art(well, item.icon, item.size or 76, UDim2.fromScale(0.5, 0.5))
         art.AnchorPoint = Vector2.one / 2
-        local name = Kit.text(card, "Name", item.name, UDim2.new(1, -12, 0, 29), UDim2.fromOffset(6, 82), 14, C.text, true)
+        local name = Kit.text(card, "Name", item.name, UDim2.new(1, -12, 0, 29), UDim2.fromOffset(8, 96), 15, C.text, true)
         name.TextXAlignment = Enum.TextXAlignment.Center
         if item.detail then
-            Kit.text(card, "Description", item.detail, UDim2.new(1, -16, 0, 28),
-                UDim2.fromOffset(8, 109), 11, C.muted).TextXAlignment = Enum.TextXAlignment.Center
+            Kit.text(card, "Description", item.detail, UDim2.new(1, -16, 0, 34),
+                UDim2.fromOffset(8, 125), 12, C.muted).TextXAlignment = Enum.TextXAlignment.Center
         end
         if item.status ~= item.caption then
             Kit.text(card, "Status", item.status, UDim2.new(1, -16, 0, 20),
-                UDim2.fromOffset(8, 138), 11, item.available and C.gold or C.muted, true).TextXAlignment =
+                UDim2.fromOffset(8, 161), 12, item.available and C.gold or C.muted, true).TextXAlignment =
                 Enum.TextXAlignment.Center
         end
-        local button = Kit.action(card, "Action", item.caption or item.status, UDim2.new(1, -12, 0, 40),
-            UDim2.fromOffset(6, 162), item.callback, item.callback and "primary" or "inset")
-        button.TextSize = 12
+        local button = Kit.action(card, "Action", item.caption or item.status, UDim2.new(1, -16, 0, 44),
+            UDim2.new(0, 8, 1, -50), item.callback, item.callback and "primary" or "inset")
+        button.TextSize = 13
     end
 end
 
@@ -366,7 +384,7 @@ function Panel:showShop()
         local product = products[offer.key]
         if not product or (self.category ~= product[1] and (self.category ~= "Featured" or offer.key ~= "VIP")) then continue end
         local price, status = self:price(offer)
-        local caption = price and "Review purchase" or "Coming Soon"
+        local caption = price and "Review purchase" or "Unavailable"
         if offer.owned then
             status, caption = "Owned", "Owned"
         elseif s.trial and (s.trial[offer.key] or 0) > workspace:GetServerTimeNow() then
@@ -392,7 +410,7 @@ function Panel:showGleams()
     local entries = {}
     for index, offer in s.gleamPacks or {} do
         local price, status = self:price(offer)
-        table.insert(entries, { key = offer.key, name = offer.name, icon = "Gem", size = 34 + index * 9,
+        table.insert(entries, { key = offer.key, name = offer.name, icon = ({ "GleamsSmall", "GleamsMedium", "GleamsLarge", "GleamsPremium" })[index] or "Gem", size = 62 + index * 3,
             detail = offer.amount and (offer.amount .. " Gleams") or nil,
             available = price ~= nil, status = status, caption = price and "Review purchase" or "Unavailable",
             callback = price and function() self:purchase(offer, status) end or nil })
@@ -448,7 +466,7 @@ function Panel:preference(key, value)
             task.wait(attempt)
         end
         if sequence == self.preferenceSequence and next(self.pendingPreferences) and self.onMessage then
-            self.onMessage("Settings changed for this session. The save could not be confirmed.")
+            self:feedback("Settings changed for this session. The save could not be confirmed.")
         end
     end)
 end
@@ -468,10 +486,10 @@ function Panel:showSettings()
         end
     end
     local function toggle(key, name, enabled, callback, description)
-        local row = self:row(key, 60)
+        local row = self:row(key, 68)
         Kit.text(row, "Label", name, UDim2.new(1, -118, 0, 30), UDim2.fromOffset(12, 2), 14, C.text, true)
-        Kit.text(row, "Description", description, UDim2.new(1, -118, 0, 24),
-            UDim2.fromOffset(12, 30), 11, C.muted)
+        Kit.text(row, "Description", description, UDim2.new(1, -118, 0, 32),
+            UDim2.fromOffset(12, 29), 12, C.muted)
         Kit.action(row, "Toggle", enabled and "On" or "Off", UDim2.fromOffset(88, 42), UDim2.new(1, -98, 0.5, -21),
             callback, enabled and "primary" or "inset")
     end
@@ -558,6 +576,7 @@ function Panel:render(resetScroll)
     local heading = pages[page]
     if not heading then return end
     self.modal:heading(self.confirm and page == "Confirm" and self.confirm.title or heading[1], heading[2], heading[3])
+    if self.feedbackText then self:copy("Feedback",self.feedbackText,56,true) end
     if page == "Rewards" then
         self:showRewards()
     elseif page == "Shop" then

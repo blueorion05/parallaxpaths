@@ -31,16 +31,19 @@ local marks = {
 }
 
 function Interface.icon(parent, kind, color, size, position)
-    if Assets.icons[kind] ~= nil then
+    local configured=Assets.slot(kind)
+    if configured and configured.image=="" then kind=configured.fallback end
+    local approved=configured and configured.image~="" and configured.image
+    if approved or Assets.icons[kind] ~= nil then
         local slot = Instance.new("Frame")
         slot.Name, slot.BackgroundTransparency = "Icon", 1
         slot.Size, slot.Position = UDim2.fromOffset(size, size), position
         slot:SetAttribute("Artwork", kind)
         slot.Parent = parent
-        local optical = Assets.presentation[kind] or { scale = 1, x = 0, y = 0 }
+        local optical = approved and configured or Assets.presentation[kind] or { scale = 1, x = 0, y = 0 }
         local icon = Instance.new("ImageLabel")
         icon.Name, icon.BackgroundTransparency = "Artwork", 1
-        icon.Image, icon.ScaleType = Assets.icons[kind], Enum.ScaleType.Fit
+        icon.Image, icon.ScaleType = approved or Assets.icons[kind], Enum.ScaleType.Fit
         icon.AnchorPoint = Vector2.one / 2
         icon.Size = UDim2.fromScale(optical.scale, optical.scale)
         icon.Position = UDim2.fromScale(0.5 + optical.x, 0.5 + optical.y)

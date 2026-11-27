@@ -4,6 +4,7 @@ local Players = game:GetService("Players")
 local Interface = require(script.Parent.ParallaxInterface)
 local Renderer = require(script.Parent.Continuous.Renderer)
 local Skins = require(script.Parent.Continuous.Skins)
+local Assets=require(script.Parent.ParallaxUIAssets)
 
 local Kit = {}
 Kit.colors = table.freeze({
@@ -81,7 +82,8 @@ function Kit.action(parent, name, value, size, position, callback, style)
 end
 
 function Kit.art(parent, kind, size, position)
-    if kind == "Aurora" then
+    local slot=Assets.slot(kind)
+    if (kind == "Aurora" or kind=="AuroraSphere") and (not slot or slot.image=="") then
         local slot = Kit.surface(parent, "AuroraPreview", UDim2.fromOffset(size, size), position)
         slot.BackgroundTransparency = 1
         local render = Renderer.new(slot, Skins.auroraId)
@@ -97,6 +99,11 @@ local headshots = {}
 function Kit.avatar(parent, userId, size, position)
     local object = Kit.surface(parent, "Avatar", UDim2.fromOffset(size, size), position, C.inset, "ImageLabel")
     Kit.round(object, size / 2)
+    local fallback=Kit.text(object,"Placeholder","?",UDim2.fromScale(1,1),nil,math.floor(size*.45),C.muted,true)
+    fallback.TextXAlignment=Enum.TextXAlignment.Center
+    local function refreshFallback() fallback.Visible=not object.IsLoaded end
+    object:GetPropertyChangedSignal("IsLoaded"):Connect(refreshFallback)
+    refreshFallback()
     if userId > 0 then
         object.Image = string.format("rbxthumb://type=AvatarHeadShot&id=%d&w=150&h=150", userId)
         task.spawn(function()
