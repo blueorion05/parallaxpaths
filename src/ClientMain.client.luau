@@ -131,8 +131,7 @@ local safeRoot = frame(gui, "SafeArea", UDim2.fromScale(1, 1), UDim2.fromOffset(
 local hud = frame(safeRoot, "Gameplay", UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), P.navy, 1)
 local dialogs = frame(safeRoot, "Dialogs", UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), P.navy, 1)
 dialogs.ZIndex = 2
-local ops = OperationsUI.new(dialogs, operationsRemote, { frame = frame, rounded = rounded,
-    button = button, label = label, palette = P })
+local ops = OperationsUI.new(dialogs, operationsRemote, presentation)
 
 local topGui = Instance.new("ScreenGui")
 topGui.Name = "ParallaxTopbar"
@@ -210,7 +209,9 @@ currency:SetAttribute("HUDControl", true)
 currency.AutoButtonColor = false
 local currencyIcon = Interface.icon(currency, "Gem", P.peach, 32, UDim2.new(0, 3, 0.5, 0))
 currencyIcon.AnchorPoint = Vector2.new(0, 0.5)
-local currencyText = label(currency, "Balance", "Loading", UDim2.new(1, -47, 1, 0), UDim2.fromOffset(39, 0), 14, P.white, true)
+local currencyText = label(currency, "Balance", "Loading", UDim2.new(1, -63, 1, 0), UDim2.fromOffset(39, 0), 14, P.white, true)
+local currencyPlus = label(currency, "GetGleams", "+", UDim2.fromOffset(17, 24), UDim2.new(1, -21, 0.5, -12), 16, P.mint, true)
+currencyPlus.TextXAlignment = Enum.TextXAlignment.Center
 currency.Interactable, currency.Selectable = false, false
 
 local levelNav = frame(dock, "LevelNavigation", UDim2.fromOffset(144, 40), UDim2.fromScale(0.5, 0.5), P.navy, 1)
@@ -259,8 +260,7 @@ hint.AutomaticSize, hint.TextWrapped, hint.TextTruncate = Enum.AutomaticSize.Y, 
 local hintPadding = Instance.new("UIPadding")
 hintPadding.PaddingTop, hintPadding.PaddingBottom, hintPadding.Parent = UDim.new(0, 8), UDim.new(0, 8), hintCard
 
-local pingButton = button(dialogs, "PingButton", "Ping", UDim2.fromOffset(58, 30), UDim2.fromOffset(0, 0))
-pingButton.TextSize = 12
+
 local seamPill = frame(rail, "SeamStatus", UDim2.new(1, 0, 0, 34), UDim2.fromOffset(0, 0), P.navy, 0.07)
 rounded(seamPill, 10, P.peach)
 seamPill.LayoutOrder, seamPill.Visible = 4, false
@@ -269,12 +269,7 @@ seamLabel.TextXAlignment = Enum.TextXAlignment.Center
 
 local gravity = { driveStick = Vector2.zero }
 
-local controlBanner = frame(rail, "SyncBanner", UDim2.new(1, 0, 0, 48), UDim2.fromOffset(0, 0), P.navy, 0.06)
-controlBanner.LayoutOrder = 2
-rounded(controlBanner, 10, P.mint)
-controlBanner.Visible = false
-local bannerText = label(controlBanner, "Status", "SYNC ACTIVE", UDim2.new(1, -96, 1, 0), UDim2.fromOffset(9, 0), 12, P.white, true)
-local stopButton = button(controlBanner, "Stop", "Stop Drive", UDim2.fromOffset(82, 44), UDim2.new(1, -86, 0, 2), Color3.fromRGB(130, 56, 73))
+
 
 local shade = frame(dialogs, "LevelSelector", UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0),
     Color3.fromRGB(10, 18, 34), 1)
@@ -315,44 +310,7 @@ pageLabel.TextXAlignment = Enum.TextXAlignment.Center
 local continueLevel = button(selector, "Continue", "Continue", UDim2.fromOffset(108, 34),
     UDim2.new(1, -124, 1, -48), Color3.fromRGB(33, 115, 102))
 
-local settingsShade = frame(dialogs, "Settings", UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), P.navy, 1)
-settingsShade.Visible, settingsShade.Active, settingsShade.ZIndex = false, true, 22
-local settings = frame(settingsShade, "Panel", UDim2.new(1, -24, 1, -20), UDim2.fromScale(0.5, 0.5))
-settings.AnchorPoint = Vector2.new(0.5, 0.5)
-local settingsLimit = Instance.new("UISizeConstraint")
-settingsLimit.MaxSize = Vector2.new(410, 320)
-settingsLimit.Parent = settings
-rounded(settings, 15, P.mint)
-gradient(settings)
-local settingsScale = Instance.new("UIScale")
-settingsScale.Parent = settings
-label(settings, "Title", "Settings", UDim2.new(1, -107, 0, 42), UDim2.fromOffset(16, 4), 22, P.white, true)
-local closeSettings = button(settings, "Close", "Close", UDim2.fromOffset(66, 44), UDim2.new(1, -80, 0, 5))
-local options = Instance.new("ScrollingFrame")
-options.Size = UDim2.new(1, -24, 1, -61)
-options.Position = UDim2.fromOffset(12, 51)
-options.BackgroundTransparency = 1
-options.BorderSizePixel = 0
-options.ScrollBarThickness = 4
-options.CanvasSize = UDim2.fromOffset(0, 0)
-options.AutomaticCanvasSize = Enum.AutomaticSize.Y
-options.Parent = settings
-local optionLayout = Instance.new("UIListLayout")
-optionLayout.Padding = UDim.new(0, 6)
-optionLayout.SortOrder = Enum.SortOrder.LayoutOrder
-optionLayout.Parent = options
-local function option(name, order, getValue, change)
-    local row = button(options, name, "", UDim2.new(1, -7, 0, 40), UDim2.fromOffset(0, 0))
-    row.LayoutOrder = order
-    local function refresh() row.Text = name .. "  ·  " .. getValue() end
-    row.Activated:Connect(function()
-    if interactionGate and interactionGate:intercept(row) then return end
-        change()
-        refresh()
-    end)
-    refresh()
-    return refresh
-end
+
 
 local completionPanel = frame(dialogs, "Completion", UDim2.new(1, -24, 0, 152), UDim2.fromScale(0.5, 0.5))
 completionPanel.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -444,66 +402,18 @@ local function announce(message, duration, accent)
 end
 ops.onMessage = announce
 
--- Hidden roster. Its size and position adapt to small screens.
-local friendsShade = frame(dialogs, "Sync", UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), P.navy, 1)
-friendsShade.Active, friendsShade.ZIndex = true, 21
-local roster = frame(friendsShade, "SyncPanel", UDim2.new(1, -24, 1, -24), UDim2.fromScale(0.5, 0.5), P.navy)
-roster.AnchorPoint = Vector2.new(0.5, 0.5)
-local rosterLimit = Instance.new("UISizeConstraint")
-rosterLimit.MaxSize, rosterLimit.Parent = Vector2.new(420, 320), roster
-pingButton.Parent = roster
-pingButton.Position = UDim2.new(1, -142, 0, 7)
-local closeFriends = button(roster, "Close", "Close", UDim2.fromOffset(64, 44), UDim2.new(1, -75, 0, 3))
-local rosterStop = button(roster, "StopDrive", "Stop Drive", UDim2.fromOffset(82, 34), UDim2.new(1, -230, 0, 5))
-rosterStop.Visible = false
-rounded(roster, 13, P.mint)
-friendsShade.Visible = false
-label(roster, "RosterTitle", "Sync", UDim2.new(1, -152, 0, 33), UDim2.fromOffset(11, 6), 19, P.white, true)
-local rosterInfo = label(roster, "RosterHint", "Optional help from players in your chamber", UDim2.new(1, -16, 0, 18), UDim2.fromOffset(11, 31), 11, P.muted)
-local scrolling = Instance.new("ScrollingFrame")
-scrolling.Name = "PlayerRows"
-scrolling.Size = UDim2.new(1, -18, 1, -60)
-scrolling.Position = UDim2.fromOffset(9, 53)
-scrolling.BackgroundTransparency = 1
-scrolling.BorderSizePixel = 0
-scrolling.ScrollBarThickness = 3
-scrolling.CanvasSize = UDim2.fromOffset(0, 0)
-scrolling.AutomaticCanvasSize = Enum.AutomaticSize.Y
-scrolling.Parent = roster
-local layout = Instance.new("UIListLayout")
-layout.FillDirection = Enum.FillDirection.Vertical
-layout.Padding = UDim.new(0, 5)
-layout.SortOrder = Enum.SortOrder.LayoutOrder
-layout.Parent = scrolling
-
-local invite = frame(dialogs, "Invitation", UDim2.new(1, -24, 0, 160), UDim2.fromScale(0.5, 0.5), P.navy, 0)
-invite.ZIndex, invite.AnchorPoint = 24, Vector2.new(0.5, 0.5)
-local inviteLimit = Instance.new("UISizeConstraint")
-inviteLimit.MaxSize, inviteLimit.Parent = Vector2.new(310, 160), invite
-rounded(invite, 15, P.mint)
-invite.Visible = false
-label(invite, "Title", "DRIVE REQUEST", UDim2.new(1, -24, 0, 28), UDim2.fromOffset(12, 11), 16, P.white, true)
-local inviteText = label(invite, "Body", "", UDim2.new(1, -24, 0, 59), UDim2.fromOffset(12, 43), 13, P.muted)
-inviteText.TextWrapped = true
-inviteText.TextTruncate = Enum.TextTruncate.None
-local decline = button(invite, "Decline", "Decline", UDim2.new(0.5, -16, 0, 44), UDim2.fromOffset(12, 106), Color3.fromRGB(111, 53, 73))
-local accept = button(invite, "Accept", "Allow Drive", UDim2.new(0.5, -16, 0, 44), UDim2.new(0.5, 4, 0, 106), Color3.fromRGB(33, 115, 102))
-local incomingOwnerId = nil
+local MenuKit = require(ReplicatedStorage.ParallaxMenuKit)
+local syncHUD = require(ReplicatedStorage.ParallaxSyncHUD).new(safeRoot, currency, presentation, controlRemote,
+    { rotation, seamPill, hintArea, arrival.root, completionBanner.root })
 local refreshNavigation, refreshRoster
 
 local function closeOtherModals(keep)
-    if keep ~= invite and invite.Visible and incomingOwnerId then
-        controlRemote:FireServer("Decline", incomingOwnerId)
-        incomingOwnerId = nil
-    end
-    for _, panel in { shade, settingsShade, friendsShade, ops.overlay, invite, completionPanel } do
+    for _, panel in { shade, completionPanel } do
         if panel ~= keep then panel.Visible = false end
     end
+    if keep ~= ops.overlay then ops:close(true) end
 end
-ops.onOpening = function()
-    closeOtherModals(ops.overlay)
-    completionPanel.Visible = false
-end
+ops.onOpening = function() closeOtherModals(ops.overlay) end
 
 local currentStage, currentView = if emptyContent then 0 else registry[1].id, 0
 completionBanner.onFinished = function()
@@ -850,8 +760,7 @@ function dialInteraction.update()
 end
 
 local function updateControls()
-    local modal = shade.Visible or settingsShade.Visible
-        or friendsShade.Visible or ops.overlay.Visible or invite.Visible or completionPanel.Visible
+    local modal = shade.Visible or ops.overlay.Visible or completionPanel.Visible
     local wasModal = scrim.Enabled
     scrim.Enabled = modal
     hud.Visible = not modal and not GuiService.MenuIsOpen
@@ -859,31 +768,29 @@ local function updateControls()
     if modal then shortcutTooltip.Visible = false end
     placeToast()
     if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad and not GuiService.MenuIsOpen then
-        local target = (shade.Visible and closeLevels)
-            or (settingsShade.Visible and closeSettings) or (friendsShade.Visible and closeFriends)
-            or (ops.overlay.Visible and ops.closeButton) or (invite.Visible and decline)
+        local activeModal = (shade.Visible and shade) or (ops.overlay.Visible and ops.overlay)
+            or (completionPanel.Visible and completionPanel)
+        local target = (shade.Visible and closeLevels) or (ops.overlay.Visible and ops.closeButton)
             or (completionPanel.Visible and completionLevels) or (wasModal and levelsButton)
-        if target then GuiService.SelectedObject = target end
+        local selected = GuiService.SelectedObject
+        if target and (not activeModal or not selected or not selected:IsDescendantOf(activeModal)) then
+            GuiService.SelectedObject = target
+        end
     end
-    -- A consenting driver's own root is anchored by the server. Keep native
-    -- touch controls available to collect intent for the controlled avatar.
     setControlsEnabled((role == nil or role == "Driver") and watchingId == nil and not modal)
     gravity.refresh()
     dialInteraction.update()
-    controlBanner.Visible = role ~= nil or watchingId ~= nil or watchedBy ~= ""
+    local otherId = partnerId or watchingId
+    local other = otherId and Players:GetPlayerByUserId(otherId)
+    local mode = role or (watchingId and "Watch") or (watchedBy ~= "" and "Audience") or nil
+    syncHUD:session(mode, (other and other.DisplayName) or (mode == "Audience" and watchedBy) or "Player",
+        role and syncExpiresAt or nil)
+    ops.modal.reserved = mode and 52 or 0
+    ops.modal:resize()
+    selector.Size = UDim2.new(1, -24, 1, mode and -76 or -24)
+    selector.Position = UDim2.new(0.5, 0, 0.5, mode and -26 or 0)
+    syncHUD:update(modal or GuiService.MenuIsOpen or (tutorial and tutorial.active ~= nil and tutorial.active ~= false), modal)
     seamPill.Visible = levelsById[currentStage].mechanic == "Seam" and watchingId == nil
-    stopButton.Text = (watchingId or watchedBy ~= "") and "STOP" or "Stop Drive"
-    rosterStop.Visible, rosterStop.Text = controlBanner.Visible, stopButton.Text
-    if role == "Driver" then
-        bannerText.Text = "DRIVING " .. (Players:GetPlayerByUserId(partnerId) and Players:GetPlayerByUserId(partnerId).DisplayName or "FRIEND")
-    elseif role == "Owner" then
-        bannerText.Text = "FRIEND IS DRIVING"
-    elseif watchingId then
-        local target = Players:GetPlayerByUserId(watchingId)
-        bannerText.Text = "WATCHING " .. (target and string.upper(target.DisplayName) or "PLAYER")
-    elseif watchedBy ~= "" then
-        bannerText.Text = "WATCHED BY " .. watchedBy
-    end
     if refreshNavigation then refreshNavigation() end
 end
 ops.onModal = updateControls
@@ -954,68 +861,33 @@ local function revealPanel(panel, scale)
     presentation:animate(scale, 0.18, { Scale = 1 })
 end
 
-local function setSettingsOpen(open)
-    if open then
-        closeOtherModals(settingsShade)
-        hideCompletion()
-        revealPanel(settingsShade, settingsScale)
-    else
-        settingsShade.Visible = false
-    end
-    updateControls()
-end
-
 settingsButton.Activated:Connect(function()
-        if interactionGate and interactionGate:intercept(settingsButton) then return end
-        setSettingsOpen(true)
-    end)
-closeSettings.Activated:Connect(function()
-        if interactionGate and interactionGate:intercept(closeSettings) then return end
-        setSettingsOpen(false)
-    end)
-local qualities = { "Low", "Medium", "High" }
-local cameraChoices = { { 1, "Standard" }, { 0.7, "Slow" }, { 1.5, "Fast" } }
-local cameraChoice = 1
-option("Effects quality", 1, function() return qualities[presentation.quality] end, function()
-    presentation.quality = presentation.quality % #qualities + 1
-    presentation:applyQuality()
+    if interactionGate and interactionGate:intercept(settingsButton) then return end
+    ops:show("Settings")
 end)
-option("Reduce motion", 2, function() return presentation.reduceMotion and "On" or "Off" end, function()
-    presentation.reduceMotion = not presentation.reduceMotion
-    arrival:applyMotionPreference()
-    completionBanner:applyMotionPreference()
-    presentation:applyQuality()
-end)
-local volumePercent = 60
-option("Sound effects", 3, function() return volumePercent .. "%" end, function()
-    volumePercent = (volumePercent + 20) % 120
-    presentation.volume = volumePercent / 100
+
+ops.onPreferences = function(preferences)
+    local updatedQuality = presentation.quality ~= preferences.quality
+    local updatedMotion = presentation.reduceMotion ~= preferences.reduceMotion
+    local updatedHints = presentation.hints ~= preferences.hints
+    presentation.quality, presentation.reduceMotion = preferences.quality, preferences.reduceMotion
+    presentation.volume, presentation.cameraSpeed = preferences.volume / 100, preferences.cameraSpeed
     presentation.soundGroup.Volume = presentation.volume
-end)
-option("Camera speed", 4, function() return cameraChoices[cameraChoice][2] end, function()
-    cameraChoice = cameraChoice % #cameraChoices + 1
-    presentation.cameraSpeed = cameraChoices[cameraChoice][1]
-end)
-option("Tutorial hints", 5, function() return presentation.hints and "On" or "Off" end, function()
-    presentation.hints = not presentation.hints
-    if not presentation.hints then
-        showedHint = false
-        presentation:clearHintOutlines()
-        if tutorial then tutorial:finish(false) end
+    presentation.hints = preferences.hints
+    if updatedMotion then
+        arrival:applyMotionPreference()
+        completionBanner:applyMotionPreference()
     end
-    updateHint()
-end)
-local refreshSocialPreference = option("Plaza effects", 6, function() return ops.state.optIn and "On" or "Off" end, function()
-    operationsRemote:FireServer("OptIn", not ops.state.optIn)
-end)
-local creatorControls = button(options, "CreatorControls", "Creator controls",
-    UDim2.new(1, -7, 0, 40), UDim2.fromOffset(0, 0))
-creatorControls.LayoutOrder, creatorControls.Visible = 7, false
-creatorControls.Activated:Connect(function()
-    if interactionGate and interactionGate:intercept(creatorControls) then return end
-    ops:show("Admin")
-    operationsRemote:FireServer("Admin", "Inspect")
-end)
+    if updatedMotion or updatedQuality then presentation:applyQuality() end
+    if updatedHints then
+        if not presentation.hints then
+            showedHint = false
+            presentation:clearHintOutlines()
+            if tutorial then tutorial:finish(false) end
+        end
+        updateHint()
+    end
+end
 
 local function refreshLevels(resetScroll)
     for _, child in ipairs(levelRows:GetChildren()) do
@@ -1065,71 +937,74 @@ local function refreshLevels(resetScroll)
     if resetScroll then levelRows.CanvasPosition = Vector2.zero end
 end
 
-function cameraRig.watch(other)
-    if role then
-        announce("End Control Sync before watching a teammate.")
-        return
-    end
-    controlRemote:FireServer("Watch",other.UserId)
+local function stopAssistance()
+    controlRemote:FireServer("Stop")
 end
-
+syncHUD.onStop = stopAssistance
 refreshRoster = function()
-    for _, obj in ipairs(scrolling:GetChildren()) do
-        if obj:IsA("GuiObject") then obj:Destroy() end
+    if ops.open and ops.page == "Sync" then ops:render(false) end
+end
+syncHUD.onChanged = refreshRoster
+
+ops.onSync = function(panel)
+    local C = MenuKit.colors
+    panel:copy("WatchGuide", "Watch follows a teammate’s view. They keep control of their character.", 34)
+    panel:copy("DriveGuide", "Drive asks someone in your chamber to steer your character temporarily.", 36)
+    local busy = role ~= nil or watchingId ~= nil
+    if busy then panel:button("End", watchingId and "Exit Watch" or "STOP Drive", stopAssistance, "danger") end
+    local outgoing = syncHUD.outgoing
+    if outgoing then
+        panel:copy("Outgoing", "Waiting for " .. outgoing.driverName, 30, true)
+        panel:button("CancelRequest", "Cancel request", function() syncHUD:cancel() end)
     end
+    local incoming = syncHUD:first()
+    if incoming and not role then
+        panel:copy("Incoming", incoming.ownerName .. " is asking you to steer their character.", 35, true)
+        panel:button("Accept", "Start driving", function() syncHUD:respond("Accept", incoming) end, "primary")
+        panel:button("Decline", "Decline", function() syncHUD:respond("Decline", incoming) end)
+    end
+    panel:button("Ping", "Ping teammates", function() controlRemote:FireServer("Ping") end)
     local count = 0
-    for _, other in ipairs(Players:GetPlayers()) do
-        if other ~= player then
-            local stats = other:FindFirstChild("leaderstats")
-            local levelStat = stats and stats:FindFirstChild("Level")
-            if levelStat and levelStat.Value == currentStage then
-                count += 1
-                local entry = frame(scrolling, "Member" .. other.UserId,
-                    UDim2.new(1, -4, 0, 68), UDim2.fromOffset(0, 0), P.navyLight, 0.08)
-                rounded(entry, 8)
-                entry.LayoutOrder = count
-                label(entry, "Name", other.DisplayName, UDim2.new(1, -12, 0, 20), UDim2.fromOffset(8, 2), 12, P.white, true)
-                local confetti = ops.state.social and (ops.state.pranks or 0) > 0
-                    and other:GetAttribute("ParallaxSocialEffects") == true
-                local share = confetti and 1 / 3 or 1 / 2
-                local controlButton = button(entry, "Drive", "Request Drive",
-                    UDim2.new(share, -9, 0, 36), UDim2.fromOffset(6, 25))
-                local watchButton = button(entry, "Watch", "Watch",
-                    UDim2.new(share, -9, 0, 36), UDim2.new(share, 4, 0, 25))
-                if confetti then
-                    local confettiButton = button(entry, "Confetti", "Confetti",
-                        UDim2.new(share, -9, 0, 36), UDim2.new(share * 2, 4, 0, 25))
-                    confettiButton.Activated:Connect(function()
-    if interactionGate and interactionGate:intercept(confettiButton) then return end
-                        operationsRemote:FireServer("Prank", other.UserId)
-                    end)
-                end
-                controlButton.TextSize = 11
-                watchButton.TextSize = 11
-                controlButton.Activated:Connect(function()
-    if interactionGate and interactionGate:intercept(controlButton) then return end
-                    if role or watchingId then
-                        announce("Exit your current mode before requesting control.")
-                    else
-                        controlRemote:FireServer("Request", other.UserId)
-                        friendsShade.Visible = false
-                        updateControls()
-                    end
-                end)
-                watchButton.Activated:Connect(function()
-    if interactionGate and interactionGate:intercept(watchButton) then return end
-                    cameraRig.watch(other)
-                end)
-            end
+    for _, other in Players:GetPlayers() do
+        if other == player then continue end
+        count += 1
+        local stats = other:FindFirstChild("leaderstats")
+        local level = stats and stats:FindFirstChild("Level")
+        local same = level and level.Value == currentStage
+        local humanoid = other.Character and other.Character:FindFirstChildOfClass("Humanoid")
+        local activity = other:GetAttribute("ParallaxSyncBusy")
+        local sameChamber = same and humanoid and humanoid.Health > 0 and not other:GetAttribute("ParallaxTutorialActive")
+        local driveReady = sameChamber and activity ~= "Drive" and not other:GetAttribute("ParallaxSyncPaused")
+        local watchReady = sameChamber and activity == nil
+        local status = not level and "Loading" or not same and "Different chamber"
+            or activity == "Watch" and "Watching" or activity == "Drive" and "In Drive"
+            or (driveReady or watchReady) and "Available" or "Unavailable"
+        local card = panel:row("Member" .. other.UserId, 99)
+        MenuKit.avatar(card, other.UserId, 40, UDim2.fromOffset(8, 6))
+        MenuKit.text(card, "Name", other.DisplayName, UDim2.new(1, -70, 0, 22), UDim2.fromOffset(57, 4), 15, C.text, true)
+        MenuKit.text(card, "Availability", (level and ("Level " .. level.Value .. "  ·  ") or "") .. status,
+            UDim2.new(1, -70, 0, 20), UDim2.fromOffset(57, 26), 12, (driveReady or watchReady) and C.cyan or C.muted)
+        local confetti = same and ops.state.social and (ops.state.pranks or 0) > 0
+            and other:GetAttribute("ParallaxSocialEffects") == true
+        local width = confetti and 1 / 3 or 1 / 2
+        local actions = {
+            { "Watch", "Watch", watchReady and not role and watchingId ~= other.UserId
+                and function() controlRemote:FireServer("Watch", other.UserId) end },
+            { "Drive", "Request Drive", driveReady and not busy and not outgoing and function()
+                controlRemote:FireServer("Request", other.UserId)
+            end },
+        }
+        if confetti then
+            table.insert(actions, { "Gift", "Confetti", function() operationsRemote:FireServer("Prank", other.UserId) end })
+        end
+        for index, action in actions do
+            local control = MenuKit.action(card, action[1], "    " .. action[2], UDim2.new(width, -8, 0, 40),
+                UDim2.new((index - 1) * width, 5, 0, 52), action[3] or nil, index == 2 and "primary" or "inset")
+            control.TextSize = 12
+            MenuKit.art(control, action[1], 18, UDim2.fromOffset(6, 11))
         end
     end
-    if count == 0 then
-        local noPlayers = label(scrolling, "Empty", "No one else in this chamber yet.",
-            UDim2.new(1, -4, 0, 45), UDim2.fromOffset(0, 0), 12, P.muted)
-        noPlayers.TextWrapped = true
-    end
-    rosterInfo.Text = "Optional help  /  " .. count .. (count == 1 and " player here" or " players here")
-        .. (ops.state.social and (" · " .. (ops.state.pranks or 0) .. " confetti") or "")
+    if count == 0 then panel:copy("Empty", "You’re the only player in this server.", 44, true) end
 end
 
 local function setSelectorOpen(open)
@@ -1209,8 +1084,7 @@ shopButton.Activated:Connect(function()
 end)
 currency.Activated:Connect(function()
     if interactionGate and interactionGate:intercept(currency) then return end
-    ops.category = "Cosmetics"
-    ops:show("Shop")
+    ops:show("Gleams")
     operationsRemote:FireServer("Open")
 end)
 local function formatGleams(amount)
@@ -1224,19 +1098,31 @@ local function formatGleams(amount)
     end
 end
 
-ops.onState = function(state)
+ops.onState = function(state, before)
     if state.save == false then
         currencyText.Text = "Unavailable"
-        currency.Interactable, currency.Selectable = false, false
     elseif type(state.gleams) == "number" then
         currencyText.Text = formatGleams(state.gleams)
-        currency.Interactable, currency.Selectable = true, true
+        if before.gleams and state.gleams > before.gleams then
+            currencyText.TextColor3 = P.peach
+            presentation:animate(currencyText, 0.55, { TextColor3 = P.white })
+            if not presentation.reduceMotion then
+                local counter = Instance.new("NumberValue")
+                counter.Value = before.gleams
+                local connection = counter.Changed:Connect(function(value)
+                    if ops.state == state then currencyText.Text = formatGleams(math.round(value)) end
+                end)
+                local tween = game:GetService("TweenService"):Create(counter, TweenInfo.new(0.44), { Value = state.gleams })
+                tween.Completed:Once(function() connection:Disconnect(); counter:Destroy() end)
+                tween:Play()
+            end
+        end
     end
+    currency.Interactable, currency.Selectable = true, true
+    if gravity.continuousSphere then gravity.continuousSphere:setSkin(state.equippedSphere, state.ownedSpheres) end
     updateHint()
     refreshNavigation()
-    refreshSocialPreference()
-    creatorControls.Visible = state.owner == true
-    if friendsShade.Visible then refreshRoster() end
+    refreshRoster()
 end
 
 levelsButton.Activated:Connect(function()
@@ -1268,42 +1154,8 @@ end)
 
 syncButton.Activated:Connect(function()
     if interactionGate and interactionGate:intercept(syncButton) then return end
-    closeOtherModals(friendsShade)
-    hideCompletion()
-    friendsShade.Visible = true
-    refreshRoster()
+    ops:show("Sync")
     operationsRemote:FireServer("Open")
-    updateControls()
-end)
-closeFriends.Activated:Connect(function()
-    if interactionGate and interactionGate:intercept(closeFriends) then return end
-    friendsShade.Visible = false
-    updateControls()
-end)
-local function stopAssistance()
-    friendsShade.Visible = false
-    controlRemote:FireServer("Stop")
-    updateControls()
-end
-stopButton.Activated:Connect(stopAssistance)
-rosterStop.Activated:Connect(stopAssistance)
-pingButton.Activated:Connect(function()
-    if interactionGate and interactionGate:intercept(pingButton) then return end
-    controlRemote:FireServer("Ping")
-end)
-accept.Activated:Connect(function()
-    if interactionGate and interactionGate:intercept(accept) then return end
-    if incomingOwnerId then controlRemote:FireServer("Accept", incomingOwnerId) end
-    incomingOwnerId = nil
-    invite.Visible = false
-    updateControls()
-end)
-decline.Activated:Connect(function()
-    if interactionGate and interactionGate:intercept(decline) then return end
-    if incomingOwnerId then controlRemote:FireServer("Decline", incomingOwnerId) end
-    incomingOwnerId = nil
-    invite.Visible = false
-    updateControls()
 end)
 
 local LegacySphere=require(ReplicatedStorage:WaitForChild("ParallaxGravityNavigator"))
@@ -1385,7 +1237,6 @@ interactionGate=require(ReplicatedStorage:WaitForChild("ParallaxTutorialGate")).
     function()
         closeOtherModals(nil)
         arrival:cancel();completionBanner:cancel();pendingArrival=nil;toast.Visible=false
-        if incomingOwnerId then controlRemote:FireServer("Decline",incomingOwnerId);incomingOwnerId=nil end
         if role or watchingId then controlRemote:FireServer("Stop") end
     end,updateControls)
 tutorial.onMode=function(t) interactionGate:sync(t) end
@@ -1447,17 +1298,21 @@ end)
 
 dialInteraction.driveButton.Activated:Connect(dialInteraction.request)
 gui.Destroying:Once(dialInteraction.clear)
-local function dismissModal()
+local function dismissModal(immediate)
     if not scrim.Enabled then return end
-    closeOtherModals(nil)
-    ops:close()
-    updateControls()
+    if ops.overlay.Visible then
+        ops:close(immediate)
+        if immediate then updateControls() end
+    else
+        closeOtherModals(nil)
+        updateControls()
+    end
 end
 GuiService.MenuOpened:Connect(function()
     arrival:suppress(true)
     completionBanner:suppress(true)
     gravity.sphere:cancel()
-    dismissModal()
+    dismissModal(true)
     hud.Visible = false
     topGui.Enabled = false
 end)
@@ -1468,6 +1323,10 @@ GuiService.MenuClosed:Connect(function()
     topGui.Enabled = hud.Visible
 end)
 UserInputService.InputBegan:Connect(function(input, processed)
+    if input.KeyCode == Enum.KeyCode.ButtonR3
+        or (input.KeyCode == Enum.KeyCode.K and not UserInputService:GetFocusedTextBox() and not (chatInput and chatInput.IsFocused)) then
+        if syncHUD.active then stopAssistance(); return end
+    end
     if UserInputService:GetFocusedTextBox() or (chatInput and chatInput.IsFocused) then return end
     if gravity.sphere.pad then return end
     if input.KeyCode == Enum.KeyCode.Space
@@ -1497,37 +1356,13 @@ end)
 
 controlRemote.OnClientEvent:Connect(function(event, payload)
     if type(event) ~= "string" or typeof(payload) ~= "table" then return end
-    if interactionGate and interactionGate.key and (event=="Invite" or event=="Notice" or event=="Ping") then
-        if event=="Invite" then controlRemote:FireServer("Decline",payload.ownerId) end
-        return
-    end
+    if interactionGate and interactionGate.key and (event == "Notice" or event == "Ping") then return end
     if event == "Notice" then
         announce(payload.message or "")
-    elseif event == "Invite" then
-        if role then
-            controlRemote:FireServer("Decline", payload.ownerId)
-            return
-        end
-        incomingOwnerId = payload.ownerId
-        closeOtherModals(invite)
-        hideCompletion()
-        presentation:cue("Invite")
-        inviteText.Text = (payload.ownerName or "A player") .. " wants you to temporarily control their character. You can stop at any time."
-        invite.Visible = true
-        updateControls()
-        task.delay(payload.seconds or 20, function()
-            if invite.Visible and incomingOwnerId == payload.ownerId then
-                incomingOwnerId = nil
-                invite.Visible = false
-                updateControls()
-            end
-        end)
-    elseif event == "InviteCancelled" then
-        if incomingOwnerId==payload.ownerId then
-            incomingOwnerId=nil
-            invite.Visible=false
-            updateControls()
-        end
+    elseif event == "Invite" or event == "InviteCancelled" or event == "InviteSent" or event == "InviteResolved" then
+        syncHUD:receive(event, payload)
+        if payload.message and not (interactionGate and interactionGate.key) then announce(payload.message) end
+        refreshRoster()
     elseif event == "CameraAudience" then
         cameraBroadcast=payload.enabled==true
     elseif event == "WatchAudience" then
@@ -1539,7 +1374,7 @@ controlRemote.OnClientEvent:Connect(function(event, payload)
         sharedCamera:clear()
         watchingId=payload.partnerId
         cameraRig.reset()
-        friendsShade.Visible=false
+        if ops.page == "Sync" then ops:close(true) end
         updateControls()
     elseif event == "WatchStopped" then
         cameraRig.clearWatch()
@@ -1547,15 +1382,11 @@ controlRemote.OnClientEvent:Connect(function(event, payload)
         updateControls()
         announce(payload.message or "Watch ended.")
     elseif event == "Started" then
-        ops:close()
+        ops:close(true)
         presentation:cue("Accept")
-        setSettingsOpen(false)
         setSelectorOpen(false)
         cameraRig.clearWatch()
         syncExpiresAt = os.clock() + (tonumber(payload.seconds) or 90)
-        invite.Visible = false
-        incomingOwnerId = nil
-        friendsShade.Visible = false
         gravity.sphere:reset()
         sharedCamera:clear()
         ContinuousHold:clear()
@@ -1563,7 +1394,6 @@ controlRemote.OnClientEvent:Connect(function(event, payload)
         partnerId = payload.partnerId
         actionRemote:FireServer("Sync")
         updateControls()
-        announce("Drive active — Stop Drive to release.")
     elseif event == "Stopped" then
         gravity.sphere:reset()
         sharedCamera:clear()
@@ -1677,7 +1507,7 @@ stateRemote.OnClientEvent:Connect(function(data)
         paidHintText = nil
         presentation:clearHintOutlines()
         hintSerial += 1
-        friendsShade.Visible = false
+        if ops.open and ops.page == "Sync" then ops:close(true) end
         if watchingId then
             cameraRig.clearWatch()
             updateControls()
@@ -1748,7 +1578,7 @@ stateRemote.OnClientEvent:Connect(function(data)
         announce(allCompletedMessage)
     end
     if changed or firstState or data.entered then updateControls() else refreshNavigation() end
-    if friendsShade.Visible then refreshRoster() end
+    refreshRoster()
     if (firstState or changed or data.entered) and presentation.hints then
         tutorial:arrive(currentStage,completedLevels,tutorialStatuses)
     end
@@ -2008,7 +1838,6 @@ end)
 
 -- Drivers send input intent, never world positions; the server computes direction
 -- from the authorized shared camera view and moves the target Humanoid.
-local displayedSeconds = -1
 local lastContextRefresh = 0
 RunService.Heartbeat:Connect(function()
     local now = os.clock()
@@ -2026,19 +1855,7 @@ RunService.Heartbeat:Connect(function()
         gravity.refresh()
         dialInteraction.update()
     end
-    if role then
-        local remaining = math.max(0, math.ceil(syncExpiresAt - os.clock()))
-        if remaining ~= displayedSeconds then
-            displayedSeconds = remaining
-            if role == "Driver" then
-                bannerText.Text = "DRIVING • " .. remaining .. "S LEFT"
-            elseif role == "Owner" then
-                bannerText.Text = "FRIEND DRIVING • " .. remaining .. "S"
-            end
-        end
-    else
-        displayedSeconds = -1
-    end
+    syncHUD:update(scrim.Enabled or GuiService.MenuIsOpen or (tutorial and tutorial.active and true), scrim.Enabled)
     local physical=gravity.continuous and gravity.continuous.physical
     local mode = not watchingId and (role == "Driver" and "Drive" or (not role and (gravity.orientation or physical) and "GravityMove" or nil))
     if gravity.moveMode ~= mode then
@@ -2109,23 +1926,25 @@ RunService.Heartbeat:Connect(function()
 end)
 
 local function connectLevelWatcher(other)
-    other:GetAttributeChangedSignal("ParallaxSocialEffects"):Connect(function()
-        if friendsShade.Visible then refreshRoster() end
-    end)
+    for _, attribute in { "ParallaxSocialEffects", "ParallaxTutorialActive", "ParallaxSyncBusy", "ParallaxSyncPaused" } do
+        other:GetAttributeChangedSignal(attribute):Connect(refreshRoster)
+    end
+    other.CharacterAdded:Connect(refreshRoster)
+    other.CharacterRemoving:Connect(function() task.defer(refreshRoster) end)
     task.spawn(function()
         local stats = other:WaitForChild("leaderstats", 12)
         local levelStat = stats and stats:WaitForChild("Level", 12)
         if levelStat then
             levelStat.Changed:Connect(function()
-                if friendsShade.Visible then refreshRoster() end
+                refreshRoster()
             end)
         end
-        if friendsShade.Visible then refreshRoster() end
+        refreshRoster()
     end)
 end
 Players.PlayerAdded:Connect(connectLevelWatcher)
 Players.PlayerRemoving:Connect(function()
-    if friendsShade.Visible then task.defer(refreshRoster) end
+    task.defer(refreshRoster)
 end)
 for _, other in ipairs(Players:GetPlayers()) do connectLevelWatcher(other) end
 
@@ -2147,7 +1966,7 @@ local function updateSizes()
     local levelWidth = target * 2 + 72
     local balanceWidth = game:GetService("TextService"):GetTextSize(currencyText.Text,
         currencyText.TextSize, currencyText.Font, Vector2.new(1000, 100)).X
-    local currencyWidth = math.max(72, math.ceil(balanceWidth) + 48)
+    local currencyWidth = math.max(84, math.ceil(balanceWidth) + 64)
     local gap = 6
     local usable = available.X - barPadding * 2
     local canUseBar = available.Y >= height and usable >= levelWidth

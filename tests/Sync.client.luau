@@ -6,9 +6,7 @@ do
         test.OnClientInvoke=function(action,p)
             if action=="control" then
                 controlRemote:FireServer(p.action,p.id)
-                if p.action=="Accept" or p.action=="Decline" then
-                    incomingOwnerId=nil;invite.Visible=false;updateControls()
-                end
+
             elseif action=="begin" then return gravity.sphere:begin(Vector2.new(p.x,p.y))
             elseif action=="drag" then gravity.sphere:drag(Vector2.new(p.x,p.y))
             elseif action=="finish" then gravity.sphere:finish(p)
@@ -26,7 +24,7 @@ do
             elseif action=="dismissCompletion" then hideCompletion();updateControls()
             elseif action=="dismissModal" then dismissModal()
             elseif action=="showCompletion" then completionPanel.Visible=true;updateControls()
-            elseif action=="settings" then setSettingsOpen(p)
+            elseif action=="settings" then if p then ops:show("Settings") else ops:close() end
             elseif action=="wallTurn" then
                 if not gravity.sphere:begin(Vector2.zero) then return false end
                 gravity.sphere:drag(Vector2.new(0,-math.pi/(0.7*presentation.cameraSpeed)))

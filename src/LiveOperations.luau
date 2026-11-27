@@ -34,12 +34,14 @@ function Operations.new(context, remote)
         self.receipts = DataStore:GetDataStore("ParallaxPaths_ReceiptLedger_v1")
         self.auditStore = DataStore:GetDataStore("ParallaxPaths_AdminAudit_v1")
     end
-    for _, product in Config.products do
-        if validId(product.id) then
-            assert(not self.products[product.id], "Duplicate Parallax developer product ID")
-            self.products[product.id] = product
+    for _, group in { Config.products, Config.gleamPacks } do
+        for _, product in group do
+            if validId(product.id) and validId(product.amount) then
+                assert(not self.products[product.id], "Duplicate Parallax developer product ID")
+                self.products[product.id] = product
+            end
+            self.options[product.key] = product
         end
-        self.options[product.key] = product
     end
     for _, pass in Config.passes do
         self.passes[pass.key] = pass
@@ -210,29 +212,32 @@ function Operations:public(data)
     local wallet = data.wallet
     local now = os.time()
     local day = Rules.day(now)
-    local reward = Rules.nextReward(wallet)
+    local schedule, claimNumber, claimProgress = Rules.calendar(wallet, day)
     local hint = Hints[data.stage]
     return {
         tickets = wallet.tickets, skips = wallet.skips, pranks = wallet.pranks, title = wallet.title,
         optIn = wallet.optIn, trial = wallet.trials, stage = data.stage,
         gleams = wallet.gleams, gleamTitle = wallet.gleamTitle, gleamTitleCost = Rules.gleamTitleCost,
-        schedule = Rules.schedule, dailyGleams = Rules.dailyGleams, challengeGleams = Rules.challengeGleams,
+        schedule = schedule, challengeGleams = Rules.challengeGleams, claimProgress = claimProgress,
+        introductory = schedule == Rules.intro, claimedToday = wallet.lastDay == day,
+        ownedSpheres = wallet.ownedSpheres, equippedSphere = wallet.equippedSphere, preferences = wallet.preferences,
         streak = Rules.streak(wallet, day),
         hintCount = hint and #hint.text or 0, hintTier = wallet.hints[tostring(data.stage)] or 0,
         hintCost = Rules.hintCost, canSkip = self:canSkip(data), save = data.canSave,
         nextStage = self.context.successor[data.stage],
         claimable = self.flags.Rewards and wallet.lastDay < day, resetAt = (day + 1) * Rules.daySeconds,
-        claimNumber = wallet.claims % #Rules.schedule + 1, claimDays = #Rules.schedule,
-        reward = reward, challenge = Rules.challengeMode(day), challengeDone = wallet.challengeDay >= day,
+        claimNumber = claimNumber, claimDays = #schedule,
+        reward = schedule[claimNumber], challenge = Rules.challengeMode(day), challengeDone = wallet.challengeDay >= day,
         shop = self.flags.Shop and Config.purchasesEnabled and not Run:IsStudio(),
     }
 end
 
-function Operations:send(player, message, tier, stageId)
+function Operations:send(player, message, tier, stageId, claimed, preferenceAck)
     local data = self.context.state(player)
     if not data or player.Parent ~= Players then return end
     local view = self:public(data)
     view.owner = self:owner(player)
+    view.preferenceAck = preferenceAck
     view.canSkip = view.canSkip and self.context.eligible(player)
     view.social = self:inSocial(player, data)
     view.catalogue = {}
@@ -241,6 +246,12 @@ function Operations:send(player, message, tier, stageId)
             table.insert(view.catalogue, { key = entry.key, name = entry.label, ready = view.shop and validId(entry.id),
                 id = view.shop and entry.id or nil })
         end
+    end
+    view.gleamPacks = {}
+    for _, entry in Config.gleamPacks do
+        local ready = view.shop and view.save and self.products[entry.id] == entry
+        table.insert(view.gleamPacks, { key = entry.key, name = entry.label, ready = ready,
+            id = ready and entry.id or nil, amount = ready and entry.amount or nil })
     end
     for _, entry in Config.passes do
         local cached = data.entitlements and data.entitlements[entry.key]
@@ -253,10 +264,12 @@ function Operations:send(player, message, tier, stageId)
         view.hint = { tier = tier, text = hint.text[tier], clues = tier == #hint.text and hint.clues or nil }
     end
     self.remote:FireClient(player, "State", view, message)
+    if claimed then self.remote:FireClient(player, "Claimed", claimed) end
 end
 
 function Operations:join(player, data, profile)
     data.wallet = Rules.read(profile and profile.rewards)
+    player:SetAttribute("ParallaxSyncPaused", self.flagged[player.UserId] or nil)
     if self.receiptViews[player] then
         self:refresh(data, self.receiptViews[player])
         self.receiptViews[player] = nil
@@ -315,7 +328,7 @@ function Operations:clear(player, data, replay, id)
     task.spawn(function()
         local function recordClear(_, wallet, now, awarded)
             local challenged = self.flags.Rewards and Rules.onClear(wallet, now, replay)
-            return not replay or challenged, challenged and "Daily challenge complete. +1 ticket and +5 Gleams."
+            return not replay or challenged, challenged and ("Daily challenge complete. +" .. Rules.challengeGleams .. " Gleams.")
                 or (awarded > 0 and ("+" .. awarded * Rules.clearGleams .. " Gleams for first solves.") or nil)
         end
         local _, message, _payload, retry = self:change(player, data, recordClear)
@@ -341,14 +354,18 @@ function Operations:prompt(player, data, key, expectedStage)
             or not self.context.eligible(player) or data.wallet.skips ~= 0)) then
         return "This item is unavailable."
     end
-    local ok = pcall(function()
+    local ok, prompted = pcall(function()
+        local info = Market:GetProductInfoAsync(item.id, item.balance and Enum.InfoType.Product or Enum.InfoType.GamePass)
+        if info.IsForSale ~= true or not validId(info.PriceInRobux) then return false end
         if item.balance then
+            if self.products[item.id] ~= item or info.ProductId ~= item.id then return false end
             Market:PromptProductPurchase(player, item.id)
         elseif not self:checkPass(player, data, key, true) then
             Market:PromptGamePassPurchase(player, item.id)
         end
+        return true
     end)
-    if not ok then return "Roblox purchase prompt unavailable." end
+    if not ok or not prompted then return "Roblox purchase prompt unavailable." end
 end
 
 function Operations:prank(player, data, userId)
@@ -430,6 +447,8 @@ function Operations:admin(player, action, argument)
         if argument == "Events" and not self.flags.Events then self.event = nil end
     elseif isPause then
         self.flagged[argument] = not self.flagged[argument]
+        local target = Players:GetPlayerByUserId(argument)
+        if target then target:SetAttribute("ParallaxSyncPaused", self.flagged[argument] or nil) end
     elseif action == "Announce" then
         for _, other in Players:GetPlayers() do self:send(other, presets.Announce) end
     elseif self.flags.Events and (action == "Lanterns" or action == "Celebrate") then
@@ -511,7 +530,7 @@ function Operations:receive(player, action, first, second)
     if action == "Admin" and type(first) == "string" and #first <= 16 then self:admin(player, first, second); return end
     if data.opsBusy then return end
     data.opsBusy = true
-    local message, shownTier, expected
+    local message, shownTier, expected, claimed, preferenceAck
     if action == "Claim" and first == nil and second == nil and self.flags.Rewards then
         if data.wallet.lastDay >= Rules.day(os.time()) then
             message = "Already claimed today."
@@ -520,8 +539,8 @@ function Operations:receive(player, action, first, second)
         else
             data.nextClaimWrite = stamp + 3
             local ok
-            ok, message = self:change(player, data, function(_, wallet, now) return Rules.claim(wallet, now) end)
-            if ok then self:metric(player, "DailyClaim") end
+            ok, message, claimed = self:change(player, data, function(_, wallet, now) return Rules.claim(wallet, now) end)
+            if ok then self:metric(player, "DailyClaim") else claimed = nil end
         end
     elseif action == "Hint" and first == data.stage and type(second) == "number"
         and second >= 1 and second % 1 == 0 and Hints[first] and second <= #Hints[first].text then
@@ -556,6 +575,26 @@ function Operations:receive(player, action, first, second)
     elseif action == "Purchase" and type(first) == "string" and #first <= 12
         and ((first == "Skip" and type(second) == "number") or (first ~= "Skip" and second == nil)) then
         message = self:prompt(player, data, first, second)
+    elseif action == "EquipSphere" and type(first) == "string" and #first <= 32 and second == nil then
+        local _
+        _, message = self:change(player, data, function(_, wallet) return Rules.equip(wallet, first) end)
+    elseif action == "Preferences" and type(first) == "table" and validId(second) then
+        local values = {}
+        for key in Rules.preferences do
+            if Rules.validPreference(key, first[key]) then values[key] = first[key] end
+        end
+        if next(values) then
+            preferenceAck = second
+            local _
+            _, message = self:change(player, data, function(_, wallet)
+                local changed = false
+                for key, value in values do
+                    if wallet.preferences[key] ~= value then changed = true end
+                    wallet.preferences[key] = value
+                end
+                return changed
+            end)
+        end
     elseif action == "BuyTitle" and first == nil and second == nil then
         if data.wallet.gleams >= Rules.gleamTitleCost and not data.wallet.gleamTitle then
             local _
@@ -577,7 +616,7 @@ function Operations:receive(player, action, first, second)
         message = self:prank(player, data, first)
     end
     data.opsBusy = false
-    self:send(player, message, shownTier, expected)
+    self:send(player, message, shownTier, expected, claimed, preferenceAck)
 end
 
 return Operations

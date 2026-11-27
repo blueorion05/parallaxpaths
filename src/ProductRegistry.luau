@@ -8,6 +8,12 @@ return {
         { key = "Skip", label = "1 skip credit", id = 0, balance = "skips", amount = 1 },
         { key = "Pranks", label = "3 confetti charges", id = 0, balance = "pranks", amount = 3 },
     },
+    gleamPacks = {
+        { key = "GleamsSmall", label = "Small pack", id = 0, balance = "gleams" },
+        { key = "GleamsMedium", label = "Medium pack", id = 0, balance = "gleams" },
+        { key = "GleamsLarge", label = "Large pack", id = 0, balance = "gleams" },
+        { key = "GleamsPremium", label = "Premium pack", id = 0, balance = "gleams" },
+    },
     passes = {
         { key = "Speed", label = "Speed Coil", id = 0 },
         { key = "Jump", label = "Jump Coil", id = 0 },

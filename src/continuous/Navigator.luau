@@ -13,11 +13,20 @@ function Navigator.new(parent,label,getState,send,suspend,Legacy)
     local gradient=self.grip:FindFirstChildOfClass("UIGradient")
     if gradient then gradient:Destroy() end
     self.grip.BackgroundTransparency=1
-    self.renderer=Renderer.new(self.grip,Skins.defaultId)
+    self.skinId = Skins.defaultId
+    self.renderer=Renderer.new(self.grip,self.skinId)
     self.marker.Visible=false
     self.frame,self.target=CFrame.identity,CFrame.identity
     self.sequence=0
     return self
+end
+
+function Navigator:setSkin(id, owned)
+    id = Skins.equip(owned, id)
+    if id == self.skinId then return end
+    self.renderer:destroy()
+    self.renderer = Renderer.new(self.grip, id)
+    self.skinId = id
 end
 
 function Navigator:sync(snapshot)

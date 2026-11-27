@@ -1,59 +1,93 @@
 local Players = game:GetService("Players")
 local Market = game:GetService("MarketplaceService")
-local Interface = require(script.Parent.ParallaxInterface)
+local GuiService = game:GetService("GuiService")
+local Tween = game:GetService("TweenService")
+local Input = game:GetService("UserInputService")
+local Kit = require(script.Parent.ParallaxMenuKit)
+local Skins = require(script.Parent.Continuous.Skins)
+local C = Kit.colors
 local categories = { "Featured", "Passes", "VIP", "Hints & Skips", "Cosmetics", "Social" }
-local shopGroups = { Speed = "Passes", Jump = "Passes", Dual = "Passes", VIP = "VIP",
-    Hints = "Hints & Skips", Skip = "Hints & Skips", Pranks = "Social" }
-
+local products = {
+    Speed = { "Passes", "Coil", "Run faster in the solved Plaza replay." },
+    Jump = { "Passes", "Coil", "Jump higher in the solved Plaza replay." },
+    Dual = { "Passes", "Coil", "Combine both coils in the solved Plaza replay." },
+    VIP = { "VIP", "VIP", "Display the gold VIP Explorer nameplate." },
+    Hints = { "Hints & Skips", "Ticket", "Unlock optional clues in Levels 9 and later." },
+    Skip = { "Hints & Skips", "Credit", "Unlock the immediate next eligible level." },
+    Pranks = { "Social", "Gift", "Send confetti to opted-in players in the Plaza replay." },
+}
+local pages = {
+    Rewards = { "Daily Rewards", "Gift", 590 }, Shop = { "Shop", "Shop", 650 },
+    Gleams = { "Get Gleams", "Gem", 590 }, Settings = { "Settings", "Settings", 520 },
+    Skip = { "Skip Level", "Skip", 420 }, Sync = { "Sync", "Friends", 570 },
+    Aurora = { "Aurora Sphere unlocked", "Completion", 468 }, Confirm = { "Confirm", "Hint", 430 },
+    Admin = { "Creator controls", "Settings", 550 },
+}
 local Panel = {}
 Panel.__index = Panel
 
-function Panel.new(gui, remote, theme)
-    local self = setmetatable({ remote = remote, theme = theme, state = {}, page = "Rewards",
-        category = "Featured", prices = {} }, Panel)
-    local frame, button, label, palette = theme.frame, theme.button, theme.label, theme.palette
-    self.overlay = frame(gui, "OperationsPanel", UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), palette.navy, 1)
-    self.overlay.Visible, self.overlay.Active, self.overlay.ZIndex = false, true, 23
-    local card = frame(self.overlay, "Card", UDim2.new(1, -22, 1, -20), UDim2.fromScale(0.5, 0.5))
-    card.AnchorPoint = Vector2.new(0.5, 0.5)
-    theme.rounded(card, 14, palette.mint)
-    local limit = Instance.new("UISizeConstraint")
-    limit.MaxSize, limit.Parent = Vector2.new(440, 535), card
-    self.limit = limit
-    self.title = label(card, "Title", "Rewards", UDim2.new(1, -100, 0, 38), UDim2.fromOffset(15, 6), 21, palette.white, true)
-    local close = button(card, "Close", "Close", UDim2.fromOffset(66, 44), UDim2.new(1, -78, 0, 5))
-    self.closeButton = close
-    local list = Instance.new("ScrollingFrame")
-    list.Name, list.BackgroundTransparency, list.BorderSizePixel = "Content", 1, 0
-    list.Size, list.Position = UDim2.new(1, -24, 1, -65), UDim2.fromOffset(12, 53)
-    list.ScrollBarThickness = 4
-    list.CanvasSize, list.AutomaticCanvasSize = UDim2.fromOffset(0, 0), Enum.AutomaticSize.Y
-    list.Parent = card
-    local layout = Instance.new("UIListLayout")
-    layout.Padding, layout.SortOrder, layout.Parent = UDim.new(0, 6), Enum.SortOrder.LayoutOrder, list
-    self.list = list
-    close.Activated:Connect(function() self:close() end)
+function Panel.new(gui, remote, presentation)
+    local self = setmetatable({ remote = remote, presentation = presentation, state = {}, page = "Rewards",
+        category = "Featured", prices = {}, preferences = {
+            quality = 2, reduceMotion = false, volume = 60, cameraSpeed = 1, hints = true,
+        }, pendingPreferences = {} }, Panel)
+    self.modal = Kit.modal(gui, function() return presentation.reduceMotion end, function() self:close() end)
+    self.overlay, self.list, self.closeButton = self.modal.overlay, self.modal.list, self.modal.closeButton
+    self.list:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+        if self.resizeGrid then self.resizeGrid() end
+    end)
     remote.OnClientEvent:Connect(function(event, payload, message)
         if event == "State" then
+            local before = self.state
             self.state = payload
-            if self.overlay.Visible then self:render(false) end
-            if self.onState then self.onState(payload) end
+            local updatedSettings = false
+            if payload.preferences then
+                for key, value in payload.preferences do
+                    if payload.preferenceAck == self.preferenceSequence and self.pendingPreferences[key] == value then
+                        self.pendingPreferences[key] = nil
+                    end
+                    if self.pendingPreferences[key] == nil and self.preferences[key] ~= value then updatedSettings = true end
+                    local pending = self.pendingPreferences[key]
+                    self.preferences[key] = if pending == nil then value else pending
+                end
+                if self.onPreferences then self.onPreferences(self.preferences) end
+            end
+            if self.onState then self.onState(payload, before) end
+            if self.open and self.page ~= "Sync" and (self.page ~= "Settings"
+                or updatedSettings or payload.optIn ~= before.optIn
+                or payload.owner ~= before.owner or payload.save ~= before.save) then
+                self:render(false)
+                if before.gleams and payload.gleams > before.gleams then self:animateBalance(before.gleams, payload.gleams) end
+            end
             if message and self.onMessage then self.onMessage(message) end
             if payload.hint and self.onHint then self.onHint(payload.stage, payload.hint) end
+        elseif event == "Claimed" then
+            self.presentation:cue("Complete")
+            if payload.sphere == Skins.auroraId then
+                self.auroraCelebration = true
+                if self.open and self.page == "Rewards" then self:show("Aurora") end
+            elseif self.open and self.page == "Rewards" and self.today then
+                self.today.BackgroundColor3 = C.reward
+                Tween:Create(self.today, TweenInfo.new(0.58), { BackgroundColor3 = C.surface }):Play()
+            end
         elseif event == "Admin" and self.state.owner then
             self.admin = payload
-            if self.overlay.Visible and self.page == "Admin" then self:render(false) end
+            if self.open and self.page == "Admin" then self:render(false) end
         elseif self.onEffect and (event == "Confetti" or event == "Event") then
             self.onEffect(event, payload)
         end
     end)
     task.spawn(function()
         while gui.Parent do
-            task.wait(15)
-            if not gui.Parent then break end
-            if self.overlay.Visible and self.page == "Rewards"
-                and self.state.resetAt and self.state.resetAt <= os.time() then
-                self.remote:FireServer("Open")
+            task.wait(0.25)
+            if self.open and self.page == "Rewards" and self.resetLabel then
+                local remaining = math.max(0, math.ceil(self.state.resetAt - workspace:GetServerTimeNow()))
+                self.resetLabel.Text = string.format("Resets in %02d:%02d:%02d UTC",
+                    math.floor(remaining / 3600), math.floor(remaining / 60) % 60, remaining % 60)
+                if remaining == 0 and os.clock() > (self.nextResetPoll or 0) then
+                    self.nextResetPoll = os.clock() + 4
+                    self.remote:FireServer("Open")
+                end
             end
         end
     end)
@@ -61,40 +95,29 @@ function Panel.new(gui, remote, theme)
 end
 
 function Panel:show(page)
+    if page == "Rewards" and self.auroraCelebration then page = "Aurora" end
     if self.onOpening then self.onOpening() end
-    self.page, self.overlay.Visible = page, true
+    self.page, self.open = page, true
     self:render(true)
+    self.modal:showContent()
+    self.modal:open()
     if self.onModal then self.onModal() end
+end
+
+function Panel:close(immediate)
+    if not self.overlay.Visible or (not immediate and not self.open) then return end
+    self.open, self.confirm = false, nil
+    if self.page == "Aurora" then self.auroraCelebration = nil end
+    self.modal:showContent()
+    self.modal:close(immediate, function()
+        if self.onModal then self.onModal() end
+    end)
 end
 
 function Panel:skip(stage)
-    if self.state.stage ~= stage or not self.state.canSkip or not self.state.nextStage then return end
+    if self.state.stage ~= stage or not self.state.nextStage then return end
     self.skipStage = stage
     self:show("Skip")
-end
-
-function Panel:price(item)
-    if not item.ready then return "Coming Soon" end
-    local cached = self.prices[item.id]
-    if cached == nil then
-        self.prices[item.id] = false
-        task.spawn(function()
-            local ok, info = pcall(function()
-                return Market:GetProductInfoAsync(item.id, item.pass and Enum.InfoType.GamePass or Enum.InfoType.Product)
-            end)
-            if ok and type(info) == "table" and type(info.PriceInRobux) == "number" then
-                self.prices[item.id] = info.PriceInRobux .. " Robux"
-            end
-            if self.overlay.Parent and self.overlay.Visible and self.page == "Shop" then self:render(false) end
-        end)
-    end
-    return cached or "Roblox checkout"
-end
-
-function Panel:close()
-    self.overlay.Visible = false
-    self.confirm = nil
-    if self.onModal then self.onModal() end
 end
 
 function Panel:ask(title, message, callback, cancelPage)
@@ -103,181 +126,480 @@ function Panel:ask(title, message, callback, cancelPage)
 end
 
 function Panel:hint(stage, tier)
-    local state = self.state
-    if state.stage ~= stage or not state.hintCount or tier > state.hintCount then
+    local s = self.state
+    if s.stage ~= stage or not s.hintCount or tier > s.hintCount then
         self.remote:FireServer("Open")
-        return
-    end
-    if tier <= state.hintTier then
+    elseif tier <= s.hintTier then
         self.remote:FireServer("Hint", stage, tier)
-        return
-    end
-    if state.tickets < state.hintCost then
+    elseif s.tickets < s.hintCost then
         self:show("Rewards")
-        if self.onMessage then
-            self.onMessage(string.format("This hint costs %d ticket(s). Balance: %d.", state.hintCost, state.tickets))
-        end
-        return
+        if self.onMessage then self.onMessage("Earn a Hint Ticket in Daily Rewards to unlock this clue.") end
+    else
+        self:ask("Unlock hint " .. tier, "Spend 1 Hint Ticket. You have " .. s.tickets .. ". Reread unlocked clues anytime.",
+            self:call("Hint", stage, tier))
     end
-    self:ask("Unlock hint " .. tier, string.format("Spend %d ticket? Balance: %d. Unlocked hints can be reread for free.",
-        state.hintCost, state.tickets),
-        function() self.remote:FireServer("Hint", stage, tier) end)
 end
 
-local descriptions = {
-    Hints = "Unlock optional clues in Levels 9 and later.",
-    Skip = "Advance one eligible level. A skip does not count as a solve.",
-    Pranks = "Send brief confetti to opted-in players in the Plaza replay.",
-    Speed = "Run faster in the Plaza replay after solving it.",
-    Jump = "Jump higher in the Plaza replay after solving it.",
-    Dual = "Combine Speed and Jump in the Plaza replay after solving it.",
-    VIP = "Display the gold VIP Explorer nameplate.",
-}
+function Panel:price(item)
+    if not item.ready then return nil, "Unavailable" end
+    local key = item.key .. ":" .. item.id
+    local quote = self.prices[key]
+    if not quote or (quote.expires and quote.expires <= os.clock()) then
+        quote = {}
+        self.prices[key] = quote
+        task.spawn(function()
+            local ok, info = pcall(Market.GetProductInfoAsync, Market, item.id,
+                item.pass and Enum.InfoType.GamePass or Enum.InfoType.Product)
+            if ok and type(info) == "table" and info.IsForSale == true and type(info.PriceInRobux) == "number"
+                and info.PriceInRobux > 0 and (item.pass or info.ProductId == item.id) then quote.price = info.PriceInRobux end
+            quote.expires = os.clock() + (quote.price and 60 or 12)
+            if self.open and (self.page == "Shop" or self.page == "Gleams" or self.page == "Skip") then self:render(false) end
+        end)
+    end
+    return quote.price, quote.price and (quote.price .. " Robux") or (quote.expires and "Unavailable" or "Checking price…")
+end
+
+function Panel:row(name, height, color)
+    local row = Kit.surface(self.list, name, UDim2.new(1, -7, 0, height), nil, color)
+    self.order += 1
+    row.LayoutOrder = self.order
+    Kit.round(row)
+    return row
+end
+
+function Panel:copy(name, value, height, strong)
+    local row = self:row(name, height or 36)
+    row.BackgroundTransparency = 1
+    return Kit.text(row, "Text", value, UDim2.new(1, -12, 1, 0), UDim2.fromOffset(6, 0),
+        strong and 16 or 14, strong and C.cyan or C.muted, strong)
+end
+
+function Panel:button(name, caption, callback, style)
+    local row = self:row(name, 44)
+    row.BackgroundTransparency = 1
+    return Kit.action(row, "Action", caption, UDim2.fromScale(1, 1), nil, callback, style)
+end
+
+function Panel:call(action, first, second)
+    return function() self.remote:FireServer(action, first, second) end
+end
+
+function Panel:balance(icon, name, value)
+    local bar = self:row(name, 42, C.inset)
+    Kit.art(bar, icon, 32, UDim2.fromOffset(10, 5))
+    local balance = Kit.text(bar, "Balance", value, UDim2.new(1, -59, 1, 0), UDim2.fromOffset(52, 0), 14, C.gold, true)
+    if name == "Wallet" then self.walletLabel = balance end
+end
+
+function Panel:animateBalance(from, to)
+    local label = self.walletLabel
+    if not label then return end
+    label.TextColor3 = C.text
+    Tween:Create(label, TweenInfo.new(0.52), { TextColor3 = C.gold }):Play()
+    if self.presentation.reduceMotion then return end
+    local prefix = label.Text:match("^%d+(.*)$")
+    if not prefix then return end
+    local counter = Instance.new("NumberValue")
+    counter.Value = from
+    counter.Changed:Connect(function(value)
+        if label.Parent then label.Text = math.round(value) .. prefix end
+    end)
+    local tween = Tween:Create(counter, TweenInfo.new(0.42), { Value = to })
+    tween.Completed:Once(function() counter:Destroy() end)
+    tween:Play()
+end
+
+local function rewardDetails(reward)
+    if reward.sphere then return "Aurora", "Aurora Sphere", "Sphere" end
+    if reward.tickets then return "Ticket", reward.tickets .. (reward.tickets == 1 and " Hint Ticket" or " Hint Tickets"), tostring(reward.tickets) end
+    return "Gem", reward.gleams .. " Gleams", tostring(reward.gleams)
+end
+
+function Panel:showRewards()
+    local s = self.state
+    if not s.reward then self:copy("Loading", "Loading daily rewards…"); return end
+    self:balance("Gem", "Wallet", string.format("%d Gleams  ·  %d Hint Tickets", s.gleams, s.tickets))
+    local icon, title = rewardDetails(s.reward)
+    local today = self:row("Today", 82)
+    self.today = today
+    Kit.art(today, icon, 66, UDim2.fromOffset(8, 8))
+    Kit.text(today, "Day", "TODAY  ·  DAY " .. s.claimNumber, UDim2.new(1, -98, 0, 25),
+        UDim2.fromOffset(84, 8), 12, C.cyan, true)
+    Kit.text(today, "Reward", title, UDim2.new(1, -98, 0, 38), UDim2.fromOffset(84, 31), 21, C.gold, true)
+    self:button("Claim", s.claimedToday and "Claimed today" or (s.claimable and s.save and "Claim reward" or "Claim unavailable"),
+        s.claimable and s.save and self:call("Claim") or nil, s.claimable and s.save and "reward" or "inset")
+    local streak = self:row("Streak", 45, C.inset)
+    Kit.text(streak, "Progress", s.claimProgress .. (s.introductory and " / 7 consecutive days" or " / 7 weekly rewards"),
+        UDim2.new(0.55, -8, 0, 35), UDim2.fromOffset(10, 0), 12, C.text, true)
+    self.resetLabel = Kit.text(streak, "Reset", "", UDim2.new(0.45, -12, 0, 35), UDim2.new(0.55, 2, 0, 0), 11, C.muted)
+    self.resetLabel.TextXAlignment = Enum.TextXAlignment.Right
+    local fill = Kit.surface(streak, "Track", UDim2.new(1, -20, 0, 3), UDim2.fromOffset(10, 35), C.surface)
+    Kit.surface(fill, "Progress", UDim2.fromScale(s.claimProgress / 7, 1), nil, C.gold)
+    if s.introductory then
+        local hero = self:row("Milestone", 120)
+        Kit.wash(hero, Color3.fromRGB(235, 253, 255), Color3.fromRGB(180, 162, 249))
+        Kit.art(hero, "Aurora", 116, UDim2.fromOffset(0, 2))
+        Kit.text(hero, "Milestone", "DAY 7  ·  STREAK REWARD", UDim2.new(1, -129, 0, 22),
+            UDim2.fromOffset(116, 8), 11, C.gold, true)
+        Kit.text(hero, "Featured", "Aurora Sphere", UDim2.new(1, -129, 0, 30),
+            UDim2.fromOffset(116, 29), 20, C.text, true)
+        Kit.text(hero, "Requirement", "Claim on seven consecutive UTC days. A missed day restarts the streak.",
+            UDim2.new(1, -129, 0, 53), UDim2.fromOffset(116, 59), 13, C.muted)
+    end
+    local schedule = self:row("Calendar", 81)
+    schedule.BackgroundTransparency = 1
+    for day, reward in s.schedule do
+        local art, _, quantity = rewardDetails(reward)
+        local done, current = day <= s.claimProgress, day == s.claimNumber
+        local claimable = current and not done and s.claimable and s.save
+        local cell = Kit.surface(schedule, "Day" .. day, UDim2.new(1 / 7, -4, 1, 0),
+            UDim2.new((day - 1) / 7, 2, 0, 0), claimable and C.primary or (done and C.surface or C.inset))
+        Kit.round(cell, 8)
+        cell:SetAttribute("RewardState", done and "Claimed" or (claimable and "Claimable" or "Locked"))
+        Kit.text(cell, "Day", done and ("✓ " .. day) or ("Day " .. day), UDim2.new(1, 0, 0, 20),
+            nil, 10, current and C.text or C.muted, true).TextXAlignment = Enum.TextXAlignment.Center
+        local view = Kit.art(cell, art, 32, UDim2.new(0.5, 0, 0, 22))
+        view.AnchorPoint = Vector2.new(0.5, 0)
+        Kit.text(cell, "Quantity", quantity, UDim2.new(1, 0, 0, 20), UDim2.fromOffset(0, 55),
+            11, reward.sphere and C.gold or C.text, true).TextXAlignment = Enum.TextXAlignment.Center
+    end
+    self:copy("Challenges", "Daily Challenges", 27, true)
+    local challenge = self:row("Challenge", 51, C.inset)
+    Kit.art(challenge, "Chest", 36, UDim2.fromOffset(5, 8))
+    Kit.text(challenge, "Goal", s.challenge .. "  ·  +" .. s.challengeGleams .. " Gleams"
+        .. (s.challengeDone and "  ·  Complete" or ""), UDim2.new(1, -58, 1, 0),
+        UDim2.fromOffset(49, 0), 13, s.challengeDone and C.gold or C.text, true)
+end
+function Panel:grid(entries, maxColumns)
+    if #entries == 0 then self:copy("Empty", "No offers are available here."); return end
+    local height, gap = 208, 8
+    local grid = self:row("Collectibles", height)
+    grid.BackgroundTransparency = 1
+    local layout = Instance.new("UIGridLayout")
+    layout.CellPadding, layout.SortOrder, layout.Parent = UDim2.fromOffset(gap, gap), Enum.SortOrder.LayoutOrder, grid
+    local function resize()
+        local width = math.max(1, self.list.AbsoluteSize.X - 7)
+        local columns = math.clamp(math.floor((width + gap) / 162), 1, maxColumns or 3)
+        layout.FillDirectionMaxCells = columns
+        layout.CellSize = UDim2.fromOffset(math.max(1, math.floor((width - gap * (columns - 1)) / columns)), height)
+        grid.Size = UDim2.new(1, -7, 0, math.ceil(#entries / columns) * (height + gap) - gap)
+    end
+    self.resizeGrid = resize
+    resize()
+    for index, item in entries do
+        local card = Kit.surface(grid, item.key, UDim2.fromScale(1, 1))
+        card.LayoutOrder = index
+        Kit.round(card)
+        local well = Kit.surface(card, "Artwork", UDim2.new(1, -12, 0, 76), UDim2.fromOffset(6, 6), C.inset)
+        Kit.round(well, 9)
+        local art = Kit.art(well, item.icon, item.size or 68, UDim2.fromScale(0.5, 0.5))
+        art.AnchorPoint = Vector2.one / 2
+        local name = Kit.text(card, "Name", item.name, UDim2.new(1, -12, 0, 29), UDim2.fromOffset(6, 82), 14, C.text, true)
+        name.TextXAlignment = Enum.TextXAlignment.Center
+        if item.detail then
+            Kit.text(card, "Description", item.detail, UDim2.new(1, -16, 0, 28),
+                UDim2.fromOffset(8, 109), 11, C.muted).TextXAlignment = Enum.TextXAlignment.Center
+        end
+        if item.status ~= item.caption then
+            Kit.text(card, "Status", item.status, UDim2.new(1, -16, 0, 20),
+                UDim2.fromOffset(8, 138), 11, item.available and C.gold or C.muted, true).TextXAlignment =
+                Enum.TextXAlignment.Center
+        end
+        local button = Kit.action(card, "Action", item.caption or item.status, UDim2.new(1, -12, 0, 40),
+            UDim2.fromOffset(6, 162), item.callback, item.callback and "primary" or "inset")
+        button.TextSize = 12
+    end
+end
+
+function Panel:purchase(item, label)
+    self:ask("Review " .. item.name, "Current price is " .. label .. ". Review the transaction in Roblox checkout.",
+        function()
+            self:close()
+            self.remote:FireServer("Purchase", item.key)
+        end, self.page)
+end
+
+function Panel:showShop()
+    local s = self.state
+    self:balance("Gem", "Wallet", s.save == false and "Balance unavailable" or ((s.gleams or 0) .. " Gleams"))
+    local tabs = self:row("Categories", 86)
+    tabs.BackgroundTransparency = 1
+    for index, category in categories do
+        Kit.action(tabs, category, category, UDim2.new(1 / 3, -4, 0, 40),
+            UDim2.new((index - 1) % 3 / 3, 2, 0, math.floor((index - 1) / 3) * 44), function()
+                if category == self.category then return end
+                self.modal:fadeContent(function()
+                    if not self.open or self.page ~= "Shop" then return end
+                    self.category = category
+                    self:render(true)
+                end)
+            end, category == self.category and "primary" or "inset").TextSize = 12
+    end
+    local entries = {}
+    if self.category == "Cosmetics" or self.category == "Featured" then
+        for _, sphere in {
+            { key = Skins.defaultId, name = "Starter Blue Sphere", icon = "StarterSphere", detail = "Your original perspective sphere." },
+            { key = Skins.auroraId, name = "Aurora Sphere", icon = "Aurora", detail = "Earned with a seven-day streak." },
+        } do
+            local owned = Skins.owns(s.ownedSpheres, sphere.key)
+            local equipped = (s.equippedSphere or Skins.defaultId) == sphere.key
+            sphere.available = owned
+            sphere.status = equipped and "Equipped" or (owned and "Owned" or "Locked")
+            sphere.caption = equipped and "Equipped" or (owned and "Equip sphere" or "View Daily Rewards")
+            sphere.callback = if equipped then nil
+                elseif owned and s.save then self:call("EquipSphere", sphere.key)
+                elseif not owned then function() self:show("Rewards") end else nil
+            table.insert(entries, sphere)
+        end
+        if s.gleamTitleCost then
+            table.insert(entries, { key = "Gleamkeeper", name = "Gleamkeeper", icon = "Gem",
+                detail = "A gold nameplate for puzzle explorers.", available = true,
+                status = s.gleamTitle and "Owned" or (s.gleamTitleCost .. " Gleams"),
+                caption = s.gleamTitle and "Owned" or (s.gleams < s.gleamTitleCost and "More Gleams needed" or "Unlock title"),
+                callback = not s.gleamTitle and s.save and s.gleams >= s.gleamTitleCost and function()
+                    self:ask("Unlock Gleamkeeper?", "Spend " .. s.gleamTitleCost .. " Gleams on this title.",
+                        self:call("BuyTitle"), "Shop")
+                end or nil })
+        end
+    end
+    for _, offer in s.catalogue or {} do
+        local product = products[offer.key]
+        if not product or (self.category ~= product[1] and (self.category ~= "Featured" or offer.key ~= "VIP")) then continue end
+        local price, status = self:price(offer)
+        local caption = price and "Review purchase" or "Coming Soon"
+        if offer.owned then
+            status, caption = "Owned", "Owned"
+        elseif s.trial and (s.trial[offer.key] or 0) > workspace:GetServerTimeNow() then
+            status = "Trial active  ·  " .. status
+        end
+        table.insert(entries, { key = offer.key, name = offer.name, detail = product[3], icon = product[2],
+            available = offer.owned or price ~= nil, status = status, caption = caption,
+            callback = price and not offer.owned and function()
+                if offer.key == "Skip" then self:skip(s.stage) else self:purchase(offer, price .. " Robux") end
+            end or nil })
+    end
+    local ordered = {}
+    for _, available in { true, false } do
+        for _, item in entries do if (item.available == true) == available then table.insert(ordered, item) end end
+    end
+    self:grid(ordered)
+end
+
+function Panel:showGleams()
+    local s = self.state
+    self:balance("Gem", "Wallet", s.save == false and "Balance unavailable" or ((s.gleams or 0) .. " Gleams"))
+    self:copy("Earn", "Earn Gleams by solving puzzles, claiming daily rewards, and completing Daily Challenges.", 49)
+    local entries = {}
+    for index, offer in s.gleamPacks or {} do
+        local price, status = self:price(offer)
+        table.insert(entries, { key = offer.key, name = offer.name, icon = "Gem", size = 34 + index * 9,
+            detail = offer.amount and (offer.amount .. " Gleams") or nil,
+            available = price ~= nil, status = status, caption = price and "Review purchase" or "Unavailable",
+            callback = price and function() self:purchase(offer, status) end or nil })
+    end
+    self:grid(entries, 2)
+end
+
+function Panel:showSkip()
+    local s = self.state
+    if s.stage ~= self.skipStage or not s.nextStage then
+        self:copy("Unavailable", "This skip offer is no longer available.", 52)
+        return
+    end
+    local route = self:row("Route", 59, C.inset)
+    for index, level in { s.stage, s.nextStage } do
+        local chip = Kit.surface(route, "Level" .. level, UDim2.new(0.5, -37, 1, -16),
+            UDim2.new(index - 1, index == 1 and 8 or -8, 0, 8), index == 1 and C.surface or C.primary)
+        if index == 2 then chip.AnchorPoint = Vector2.new(1, 0) end
+        Kit.round(chip, 9)
+        Kit.text(chip, "Level", "Level " .. level, UDim2.fromScale(1, 1), nil, 17, C.text, true).TextXAlignment =
+            Enum.TextXAlignment.Center
+    end
+    local arrow = Kit.art(route, "Right", 36, UDim2.fromScale(0.5, 0.5))
+    arrow.AnchorPoint = Vector2.one / 2
+    local credits = s.skips or 0
+    self:balance("Credit", "Credits", credits .. (credits == 1 and " Skip Credit available" or " Skip Credits available"))
+    self:copy("Explanation", "Unlock the next level. This level stays unsolved and available to replay.", 42)
+    local skipOffer
+    for _, item in s.catalogue or {} do if item.key == "Skip" then skipOffer = item; break end end
+    local price = skipOffer and self:price(skipOffer)
+    if s.canSkip and s.skips > 0 then
+        self:button("ConfirmSkip", "Spend 1 Skip Credit", function()
+            self:close()
+            self.remote:FireServer("Skip", s.stage)
+        end, "primary")
+    elseif s.canSkip and price then
+        self:button("BuySkip", "Buy 1 Skip Credit · " .. price .. " Robux", self:call("Purchase", "Skip", s.stage), "primary")
+    else
+        self:button("Unavailable", s.canSkip and "No Skip Credits available" or "Skip unavailable", nil, "inset")
+    end
+end
+
+function Panel:preference(key, value)
+    if self.preferences[key] == value then return end
+    self.preferences[key], self.pendingPreferences[key] = value, value
+    if self.onPreferences then self.onPreferences(self.preferences) end
+    local sequence = (self.preferenceSequence or 0) + 1
+    self.preferenceSequence = sequence
+    task.delay(0.35, function()
+        for attempt = 1, 4 do
+            if sequence ~= self.preferenceSequence or not next(self.pendingPreferences) or self.state.save == false then return end
+            self.remote:FireServer("Preferences", table.clone(self.pendingPreferences), sequence)
+            task.wait(attempt)
+        end
+        if sequence == self.preferenceSequence and next(self.pendingPreferences) and self.onMessage then
+            self.onMessage("Settings changed for this session. The save could not be confirmed.")
+        end
+    end)
+end
+
+function Panel:showSettings()
+    local settings, state = self.preferences, self.state
+    local function segmented(key, name, items)
+        local row = self:row(key, 50)
+        Kit.text(row, "Label", name, UDim2.new(0.41, -16, 1, 0), UDim2.fromOffset(12, 0), 14, C.text, true)
+        for index, item in items do
+            local width = 0.59 / #items
+            Kit.action(row, item[2], item[2], UDim2.new(width, -5, 0, 40),
+                UDim2.new(0.41 + (index - 1) * width, 1, 0, 5), function()
+                    self:preference(key, item[1])
+                    self:render(false)
+                end, settings[key] == item[1] and "primary" or "inset").TextSize = 12
+        end
+    end
+    local function toggle(key, name, enabled, callback, description)
+        local row = self:row(key, 60)
+        Kit.text(row, "Label", name, UDim2.new(1, -118, 0, 30), UDim2.fromOffset(12, 2), 14, C.text, true)
+        Kit.text(row, "Description", description, UDim2.new(1, -118, 0, 24),
+            UDim2.fromOffset(12, 30), 11, C.muted)
+        Kit.action(row, "Toggle", enabled and "On" or "Off", UDim2.fromOffset(88, 42), UDim2.new(1, -98, 0.5, -21),
+            callback, enabled and "primary" or "inset")
+    end
+    self:copy("Graphics", "Graphics and performance", 27, true)
+    segmented("quality", "Effects quality", { { 1, "Low" }, { 2, "Medium" }, { 3, "High" } })
+    self:copy("Audio", "Audio", 27, true)
+    local audio = self:row("Sound", 86)
+    local level = Kit.text(audio, "Volume", "", UDim2.new(1, -24, 0, 27), UDim2.fromOffset(12, 5), 14, C.text, true)
+    local track = Kit.surface(audio, "Track", UDim2.new(1, -142, 0, 6), UDim2.fromOffset(71, 53), C.inset)
+    Kit.round(track, 3)
+    local fill = Kit.surface(track, "Fill", UDim2.fromScale(0, 1), nil, C.cyan)
+    Kit.round(fill, 3)
+    local knob = Kit.surface(track, "Knob", UDim2.fromOffset(16, 16), nil, C.text)
+    knob.AnchorPoint = Vector2.one / 2
+    Kit.round(knob, 8)
+    local function refresh()
+        level.Text = "Sound effects volume  ·  " .. settings.volume .. "%"
+        fill.Size = UDim2.fromScale(settings.volume / 100, 1)
+        knob.Position = UDim2.fromScale(settings.volume / 100, 0.5)
+    end
+    local function setVolume(value)
+        self:preference("volume", math.clamp(value, 0, 100))
+        refresh()
+    end
+    Kit.action(audio, "Quieter", "−", UDim2.fromOffset(44, 42), UDim2.fromOffset(8, 35),
+        function() setVolume(settings.volume - 20) end, "inset")
+    Kit.action(audio, "Louder", "+", UDim2.fromOffset(44, 42), UDim2.new(1, -52, 0, 35),
+        function() setVolume(settings.volume + 20) end, "inset")
+    local hit = Kit.surface(audio, "Slider", UDim2.new(1, -128, 0, 42), UDim2.fromOffset(64, 35), nil, "TextButton")
+    hit.Text, hit.BackgroundTransparency, hit.Selectable = "", 1, false
+    local drag
+    local function update(x)
+        if track.AbsoluteSize.X <= 0 then return end
+        setVolume(math.round(math.clamp((x - track.AbsolutePosition.X) / track.AbsoluteSize.X, 0, 1) * 5) * 20)
+    end
+    hit.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            drag = input
+            update(input.Position.X)
+        end
+    end)
+    local movement = Input.InputChanged:Connect(function(input)
+        if drag and self.open and (input == drag or (drag.UserInputType == Enum.UserInputType.MouseButton1
+            and input.UserInputType == Enum.UserInputType.MouseMovement)) then update(input.Position.X) end
+    end)
+    local release = Input.InputEnded:Connect(function(input) if input == drag then drag = nil end end)
+    hit.Destroying:Once(function() movement:Disconnect(); release:Disconnect() end)
+    refresh()
+    self:copy("Gameplay", "Gameplay and accessibility", 27, true)
+    toggle("reduceMotion", "Reduce motion", settings.reduceMotion, function()
+        self:preference("reduceMotion", not settings.reduceMotion); self:render(false)
+    end, "Use simpler camera and UI transitions.")
+    toggle("hints", "Tutorial hints", settings.hints, function()
+        self:preference("hints", not settings.hints); self:render(false)
+    end, "Show tutorial prompts and puzzle hints.")
+    segmented("cameraSpeed", "Camera speed", { { 0.7, "Slow" }, { 1, "Standard" }, { 1.5, "Fast" } })
+    toggle("plazaEffects", "Plaza effects", state.optIn, state.save and self:call("OptIn", not state.optIn) or nil,
+        "Allow social effects in the solved Plaza replay.")
+    if state.owner then
+        self:button("Creator", "Creator controls", function()
+            self:show("Admin")
+            self.remote:FireServer("Admin", "Inspect")
+        end)
+    end
+end
+local function selectionPath(list, selected)
+    if not selected or not selected:IsDescendantOf(list) then return nil end
+    local names = {}
+    while selected ~= list do
+        table.insert(names, 1, selected.Name)
+        selected = selected.Parent
+    end
+    return names
+end
 
 function Panel:render(resetScroll)
-    local state, t = self.state, self.theme
     local position = self.list.CanvasPosition
+    local path = selectionPath(self.list, GuiService.SelectedObject)
+    self.order, self.resizeGrid, self.resetLabel, self.today, self.walletLabel = 0, nil, nil, nil, nil
     for _, node in self.list:GetChildren() do
         if node:IsA("GuiObject") then node:Destroy() end
     end
-    local order = 0
-    local function text(name, value, height, strong)
-        order += 1
-        local row = t.label(self.list, name, value, UDim2.new(1, -8, 0, height or 36),
-            UDim2.fromOffset(0, 0), 13, strong and t.palette.peach or t.palette.muted, strong)
-        row.TextWrapped, row.TextTruncate, row.LayoutOrder = true, Enum.TextTruncate.None, order
-    end
-    local function button(name, caption, callback)
-        order += 1
-        local row = t.button(self.list, name, caption, UDim2.new(1, -8, 0, 39), UDim2.fromOffset(0, 0))
-        row.LayoutOrder, row.Interactable = order, callback ~= nil
-        row.TextWrapped = true
-        if callback then row.Activated:Connect(callback) else row.TextColor3 = t.palette.muted end
-        if callback and name == "Claim" then row.BackgroundColor3 = Color3.fromRGB(117, 83, 44) end
-    end
-    local function call(action, first, second)
-        return function() self.remote:FireServer(action, first, second) end
-    end
-    local page = self.page
-    self.limit.MaxSize = Vector2.new(470, ({ Rewards = 390, Skip = 255, Confirm = 235, Hints = 260 })[page] or 530)
-    self.title.Text = ({ Rewards = "Daily Rewards", Skip = "Skip Level" })[page] or page
-    if page == "Confirm" and self.confirm then
-        local confirm = self.confirm
-        self.title.Text = confirm.title
-        text("Confirmation", confirm.message, 62)
-        button("Confirm", "Confirm", function()
-            if confirm.back then self:show(confirm.back) else self:close() end
-            self.confirm = nil
-            confirm.callback()
-        end)
-        button("Cancel", "Cancel", function()
-            self.confirm = nil
-            if confirm.back then self:show(confirm.back) else self:close() end
-        end)
-    elseif page == "Rewards" then
-        local reward = state.reward
-        if reward then
-            local description = string.format("Day %d of %d · %d tickets + %d Gleams",
-                state.claimNumber, state.claimDays, reward.tickets, state.dailyGleams)
-            if reward.trial then description ..= " + " .. reward.trial .. " trial" end
-            if reward.pranks then description ..= " + 1 confetti" end
-            if reward.title then description ..= " + Trailblazer title" end
-            text("Daily", description, 39, true)
-            order += 1
-            local calendar = t.frame(self.list, "Schedule", UDim2.new(1, -8, 0, 52), UDim2.fromOffset(0, 0), t.palette.navyLight, 1)
-            calendar.LayoutOrder = order
-            for day, entry in state.schedule do
-                local cell = t.frame(calendar, "Day" .. day, UDim2.new(1 / #state.schedule, -3, 1, 0),
-                    UDim2.new((day - 1) / #state.schedule, 0, 0, 0), t.palette.navyLight)
-                t.rounded(cell, 6, day == state.claimNumber and t.palette.peach or nil)
-                local dayText = t.label(cell, "Reward", day .. "\n" .. entry.tickets .. " T" ..
-                    (entry.trial and " +" or entry.pranks and " +" or ""), UDim2.fromScale(1, 1),
-                    UDim2.fromOffset(0, 0), 11, day == state.claimNumber and t.palette.peach or t.palette.white, true)
-                dayText.TextXAlignment = Enum.TextXAlignment.Center
-            end
-            text("ScheduleKey", "T = ticket · + = bonus  |  " .. state.streak ..
-                (state.streak == 7 and "+ day streak" or "-day streak"), 24)
-            button("Claim", state.claimable and "Claim daily reward" or "Daily reward claimed",
-                state.claimable and state.save and call("Claim") or nil)
-            text("DailyReset", "Resets " .. os.date("!%b %d, %H:%M UTC", state.resetAt), 31)
-            text("Challenge", state.challengeDone and "Daily challenge complete" or
-                ("Daily challenge · " .. state.challenge .. " · +1 ticket + " .. state.challengeGleams .. " Gleams"), 45)
-        end
-        if state.save == false then text("Save", "Saved rewards are unavailable this session.", 38) end
-    elseif page == "Skip" then
-        if self.skipStage ~= state.stage or not state.canSkip or not state.nextStage then
-            text("Unavailable", "This skip offer is no longer available.", 46)
-        else
-            local stage = state.stage
-            text("Destination", "Level " .. stage .. " → Level " .. state.nextStage, 28, true)
-            text("Explanation", "Unlock the next level. This puzzle remains unsolved and can be replayed.", 49)
-            text("Balance", "Skip credits: " .. state.skips, 28)
-            local offer
-            for _, item in state.catalogue do if item.key == "Skip" then offer = item break end end
-            if state.skips > 0 then
-                button("ConfirmSkip", "Confirm · spend 1 credit", function() self:close(); self.remote:FireServer("Skip", stage) end)
-            elseif offer and offer.ready then
-                button("BuyCredit", "Confirm · buy 1 credit", function()
-                    self:close(); self.remote:FireServer("Purchase", "Skip", stage)
-                end)
-            else
-                text("ComingSoon", "Credit purchases · Coming Soon", 28)
-            end
-        end
+    local page, state = self.page, self.state
+    local heading = pages[page]
+    if not heading then return end
+    self.modal:heading(self.confirm and page == "Confirm" and self.confirm.title or heading[1], heading[2], heading[3])
+    if page == "Rewards" then
+        self:showRewards()
     elseif page == "Shop" then
-        order += 1
-        local tabs = t.frame(self.list, "Categories", UDim2.new(1, -8, 0, 78), UDim2.fromOffset(0, 0), t.palette.navy, 1)
-        tabs.LayoutOrder = order
-        for index, category in categories do
-            local tab = t.button(tabs, category, category, UDim2.new(1 / 3, -4, 0, 36),
-                UDim2.new((index - 1) % 3 / 3, 0, 0, math.floor((index - 1) / 3) * 40),
-                category == self.category and Color3.fromRGB(29, 93, 103) or nil)
-            tab.TextSize = 12
-            tab.Activated:Connect(function() self.category = category; self:render(true) end)
-        end
-        local function productCard(key, name, detail, status, icon, action)
-            order += 1
-            local card = t.frame(self.list, key, UDim2.new(1, -8, 0, action and 113 or 82),
-                UDim2.fromOffset(0, 0), t.palette.navyLight)
-            card.LayoutOrder = order
-            t.rounded(card, 10, t.palette.mint)
-            Interface.icon(card, icon, t.palette.peach, 24, UDim2.fromOffset(11, 11))
-            t.label(card, "Name", name, UDim2.new(1, -53, 0, 26), UDim2.fromOffset(45, 5), 15, t.palette.white, true)
-            local copy = t.label(card, "Description", detail, UDim2.new(1, -55, 0, 30), UDim2.fromOffset(45, 29), 12, t.palette.muted)
-            copy.TextWrapped, copy.TextTruncate = true, Enum.TextTruncate.None
-            t.label(card, "Status", status, UDim2.new(1, -55, 0, 20), UDim2.fromOffset(45, 59), 12, t.palette.peach, true)
-            if action then
-                local buy = t.button(card, "Action", key == "Gleamkeeper" and "Unlock" or "Review purchase",
-                    UDim2.fromOffset(139, 28), UDim2.new(1, -149, 1, -33))
-                buy.Activated:Connect(action)
-            end
-        end
-        if self.category == "Cosmetics" or self.category == "Featured" then
-            productCard("StarterSphere", "Starter Blue Sphere", "Your original perspective sphere.",
-                "Included", "StarterSphere", nil)
-        end
-        if (self.category == "Cosmetics" or self.category == "Featured") and state.gleamTitleCost then
-            productCard("Gleamkeeper", "Gleamkeeper", "A gold nameplate for puzzle explorers.",
-                state.gleamTitle and "Owned" or (state.gleamTitleCost .. " Gleams · Balance " .. state.gleams), "Gem",
-                not state.gleamTitle and state.save and state.gleams >= state.gleamTitleCost and function()
-                    self:ask("Unlock Gleamkeeper?", "Spend " .. state.gleamTitleCost .. " Gleams on this title.", call("BuyTitle"), "Shop")
-                end or nil)
-        end
-        for _, item in state.catalogue or {} do
-            if item.key == "Skip" and not state.nextStage then continue end
-            if self.category ~= shopGroups[item.key] and (self.category ~= "Featured" or item.key ~= "VIP") then continue end
-            local trial = state.trial and state.trial[item.key] or 0
-            local status = item.owned and "Owned" or self:price(item)
-            if not item.owned and trial > os.time() then status = "Trial in Backpack · " .. status end
-            local icons = { Hints = "Hint", Skip = "Skip", VIP = "Gem", Pranks = "Gift" }
-            productCard(item.key, item.name, descriptions[item.key], status, icons[item.key] or "Coil",
-                item.ready and not item.owned and function()
-                    if item.key == "Skip" then self:skip(state.stage); return end
-                    self:ask("Review " .. item.name, "Open Roblox checkout to review the current price.",
-                        function() self:close(); self.remote:FireServer("Purchase", item.key) end, "Shop")
-                end or nil)
-        end
+        self:showShop()
+    elseif page == "Gleams" then
+        self:showGleams()
+    elseif page == "Settings" then
+        self:showSettings()
+    elseif page == "Skip" then
+        self:showSkip()
+    elseif page == "Sync" and self.onSync then
+        self.onSync(self)
+    elseif page == "Aurora" then
+        local hero = self:row("Unlocked", 170, C.inset)
+        local preview = Kit.art(hero, "Aurora", 164, UDim2.fromScale(0.5, 0.5))
+        preview.AnchorPoint = Vector2.one / 2
+        self:copy("UnlockedDescription", "Seven consecutive days! Aurora Sphere is now in your collection.", 48, true)
+        self:button("Cosmetics", "View in Cosmetics", function()
+            self.auroraCelebration = nil
+            self.category = "Cosmetics"
+            self:show("Shop")
+        end, "reward")
+        self:button("Return", "Back to Daily Rewards", function()
+            self.auroraCelebration = nil
+            self:show("Rewards")
+        end)
+    elseif page == "Confirm" and self.confirm then
+        local confirm = self.confirm
+        self:copy("Confirmation", confirm.message, 65)
+        self:button("Confirm", "Confirm", function()
+            self.confirm = nil
+            if confirm.back then self:show(confirm.back) else self:close() end
+            confirm.callback()
+        end, "primary")
+        self:button("Cancel", "Cancel", function()
+            self.confirm = nil
+            if confirm.back then self:show(confirm.back) else self:close() end
+        end)
     elseif page == "Admin" and state.owner then
+        local function text(name, value, height, strong) self:copy(name, value, height, strong) end
+        local function button(name, value, callback) self:button(name, value, callback) end
+        local function call(...) return self:call(...) end
         button("Refresh", "Refresh server status", call("Admin", "Inspect"))
         button("Stop", "End active event", call("Admin", "Stop"))
         for _, offer in { { "Announce", "Preset announcement" }, { "Lanterns", "Lantern festival" },
@@ -310,8 +632,14 @@ function Panel:render(resetScroll)
             for index, line in admin.alerts do text("Alert" .. index, line, 42) end
             for index, line in admin.audit do text("Audit" .. index, line, 32) end
         end
+
     end
     self.list.CanvasPosition = resetScroll and Vector2.zero or position
+    if path and Input.PreferredInput == Enum.PreferredInput.Gamepad then
+        local object = self.list
+        for _, name in path do object = object and object:FindFirstChild(name) end
+        GuiService.SelectedObject = object and object.Selectable and object or self.closeButton
+    end
 end
 
 return Panel

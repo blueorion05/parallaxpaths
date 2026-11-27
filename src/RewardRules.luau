@@ -1,16 +1,29 @@
 local Rewards = {}
 
-Rewards.schedule = {
-    { tickets = 2 }, { tickets = 1 },
-    { tickets = 2, trial = "Speed", duration = 900 },
-    { tickets = 1 }, { tickets = 2, trial = "Jump", duration = 900 },
-    { tickets = 1, pranks = 1 }, { tickets = 3, trial = "Dual", duration = 900, title = true },
+Rewards.starterSphere = "sphere.blue.v1"
+Rewards.auroraSphere = "sphere.aurora.v1"
+Rewards.intro = {
+    { tickets = 1 }, { gleams = 15 }, { tickets = 1 }, { gleams = 25 },
+    { tickets = 2 }, { gleams = 50 }, { sphere = Rewards.auroraSphere },
 }
+Rewards.weekly = {
+    { gleams = 15 }, { gleams = 20 }, { tickets = 1 }, { gleams = 25 },
+    { gleams = 30 }, { tickets = 1 }, { gleams = 75 },
+}
+Rewards.preferences = table.freeze({ quality = 2, reduceMotion = false, volume = 60, cameraSpeed = 1, hints = true })
+
+function Rewards.validPreference(key, value)
+    if key == "quality" then return value == 1 or value == 2 or value == 3 end
+    if key == "cameraSpeed" then return value == 0.7 or value == 1 or value == 1.5 end
+    if key == "volume" then
+        return type(value) == "number" and value >= 0 and value <= 100 and value % 20 == 0
+    end
+    return (key == "hints" or key == "reduceMotion") and type(value) == "boolean"
+end
 Rewards.hintCost = 1
 Rewards.daySeconds = 86400
 Rewards.gleamTitleCost = 35
 Rewards.clearGleams = 10
-Rewards.dailyGleams = 5
 Rewards.challengeGleams = 5
 
 local function integer(value, fallback)
@@ -37,6 +50,25 @@ function Rewards.read(raw)
     data.gleamTitle = raw.gleamTitle == true
     data.gleamClears = table.clone(type(raw.gleamClears) == "table" and raw.gleamClears or {})
     data.optIn = raw.optIn == true
+    local spheres = type(raw.ownedSpheres) == "table" and raw.ownedSpheres or {}
+    data.ownedSpheres = table.clone(spheres)
+    data.ownedSpheres[Rewards.starterSphere] = true
+    data.equippedSphere = (raw.equippedSphere == Rewards.auroraSphere and spheres[Rewards.auroraSphere] == true)
+        and Rewards.auroraSphere or Rewards.starterSphere
+    data.weeklyClaims = integer(raw.weeklyClaims, 0)
+    data.introHistory = {}
+    if type(raw.introHistory) == "table" then
+        for index = math.max(1, #raw.introHistory - 6), #raw.introHistory do
+            local day = integer(raw.introHistory[index])
+            if day then table.insert(data.introHistory, day) end
+        end
+    end
+    data.preferences = table.clone(Rewards.preferences)
+    if type(raw.preferences) == "table" then
+        for key in Rewards.preferences do
+            if Rewards.validPreference(key, raw.preferences[key]) then data.preferences[key] = raw.preferences[key] end
+        end
+    end
     data.claimHistory = {}
     if type(raw.claimHistory) == "table" then
         for index = math.max(1, #raw.claimHistory - 6), #raw.claimHistory do
@@ -55,36 +87,60 @@ function Rewards.day(now)
     return math.floor(now / Rewards.daySeconds)
 end
 
-function Rewards.nextReward(data)
-    return Rewards.schedule[data.claims % #Rewards.schedule + 1]
-end
-
-function Rewards.streak(data, day)
+function Rewards.streak(data, day, history)
+    history = history or data.claimHistory
     local expected = data.lastDay
     if expected < day - 1 or expected > day then return 0 end
     local streak = 0
-    for index = #data.claimHistory, 1, -1 do
-        if data.claimHistory[index] ~= expected then break end
+    for index = #history, 1, -1 do
+        if history[index] ~= expected then break end
         streak += 1
         expected -= 1
     end
     return streak
 end
 
+function Rewards.calendar(data, day)
+    if data.ownedSpheres[Rewards.auroraSphere] == true then
+        local completed = data.weeklyClaims % #Rewards.weekly
+        local index = if data.lastDay == day then (data.weeklyClaims - 1) % #Rewards.weekly + 1 else completed + 1
+        -- Show the introductory milestone for the rest of the day it was earned.
+        if data.weeklyClaims > 0 or data.lastDay ~= day then
+            return Rewards.weekly, index, if data.lastDay == day then index else completed
+        end
+    end
+    local streak = Rewards.streak(data, day, data.introHistory)
+    return Rewards.intro, math.clamp(streak + (data.lastDay < day and 1 or 0), 1, 7), streak
+end
+
 function Rewards.claim(data, now)
     local day = Rewards.day(now)
     if data.lastDay >= day then return false, "Already claimed today." end
-    local reward = Rewards.nextReward(data)
+    local schedule, index, streak = Rewards.calendar(data, day)
+    local reward = schedule[index]
+    if schedule == Rewards.intro then
+        if streak == 0 then table.clear(data.introHistory) end
+        table.insert(data.introHistory, day)
+    else
+        data.weeklyClaims += 1
+    end
     data.claims += 1
     data.lastDay = day
     table.insert(data.claimHistory, day)
     if #data.claimHistory > 7 then table.remove(data.claimHistory, 1) end
-    data.tickets += reward.tickets
-    data.gleams += Rewards.dailyGleams
-    data.pranks += reward.pranks or 0
-    if reward.trial then data.trials[reward.trial] = now + reward.duration end
-    if reward.title then data.title = true end
-    return true, "Daily reward claimed."
+    data.tickets += reward.tickets or 0
+    data.gleams += reward.gleams or 0
+    if reward.sphere then data.ownedSpheres[reward.sphere] = true end
+    return true, "Daily reward claimed.", reward
+end
+
+function Rewards.equip(data, id)
+    if (id ~= Rewards.starterSphere and id ~= Rewards.auroraSphere) or data.ownedSpheres[id] ~= true then
+        return false, "This sphere is locked."
+    end
+    if data.equippedSphere == id then return false end
+    data.equippedSphere = id
+    return true, "Sphere equipped."
 end
 
 function Rewards.challengeMode(day)
@@ -95,7 +151,6 @@ function Rewards.onClear(data, now, replay)
     local day = Rewards.day(now)
     if data.challengeDay >= day or (day % 2 == 0 and not replay) then return false end
     data.challengeDay = day
-    data.tickets += 1
     data.gleams += Rewards.challengeGleams
     return true
 end

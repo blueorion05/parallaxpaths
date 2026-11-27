@@ -27,6 +27,20 @@ function Renderer.new(parent, id)
     -- The official artwork's blue body, pearl highlights and cyan tilted orbit.
     -- All visual geometry remains noninteractive; input still uses the same grip.
     part(Vector3.one*0.065,CFrame.new(0,0,1.01),Color3.new(0.85,0.95,1),true)
+    if skin.bands then
+        for index, color in skin.bands do
+            local tilt = CFrame.Angles(0, 0, math.rad(-32))
+            local y = (index - 3) * 0.12
+            local r = math.sqrt(1 - y * y) + 0.005
+            for step = 1, 32 do
+                local a, b = (step - 1) * math.pi / 16, step * math.pi / 16
+                local from = tilt * Vector3.new(math.cos(a)*r, y, math.sin(a)*r)
+                local to = tilt * Vector3.new(math.cos(b)*r, y, math.sin(b)*r)
+                part(Vector3.new(0.027, 0.09, (to - from).Magnitude + 0.008),
+                    CFrame.lookAt((from + to) / 2, to), color, false)
+            end
+        end
+    end
     if skin.ringColor then
         local tilt = CFrame.Angles(0, 0, skin.ringTilt or 0) * CFrame.Angles(math.rad(68), 0, 0)
         local radius = skin.ringRadius or 1.12

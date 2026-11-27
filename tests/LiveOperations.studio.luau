@@ -14,29 +14,49 @@ assert(not Config.purchasesEnabled and #Config.ownerUserIds == 0)
 for _, item in Config.products do assert(item.id == 0) end
 for _, pass in Config.passes do assert(pass.id == 0) end
 
-local wallet = Rules.read(nil)
+local wallet = Rules.read({
+    tickets = 8, skips = 2, pranks = 3, gleams = 10, title = true, gleamTitle = true,
+    lastDay = 99, claimHistory = { 96, 97, 98, 99 }, claims = 23, trials = { Speed = 10000000 },
+    preferences = { quality = 3, volume = 40, hints = false, cameraSpeed = 3 },
+})
 local today = 100 * Rules.daySeconds
-assert(not Rules.hint(wallet, 9, 1, 3) and wallet.tickets == 0)
-assert(Rules.claim(wallet, today) and wallet.tickets == 2)
-assert(not Rules.claim(wallet, today + 600) and wallet.tickets == 2)
+assert(wallet.tickets == 8 and wallet.title and wallet.gleamTitle and wallet.trials.Speed == 10000000)
+assert(wallet.preferences.quality == 3 and wallet.preferences.hints == false and wallet.preferences.cameraSpeed == 1)
+assert(wallet.equippedSphere == Rules.starterSphere and not Rules.equip(wallet, Rules.auroraSphere))
+assert(Rules.calendar(wallet, 100) == Rules.intro)
+assert(Rules.claim(wallet, today) and wallet.tickets == 9)
+assert(not Rules.claim(wallet, today + 600) and wallet.tickets == 9)
 assert(not Rules.hint(wallet, 9, 2, 3))
-assert(Rules.hint(wallet, 9, 1, 3) and wallet.tickets == 1)
-assert(not Rules.hint(wallet, 9, 1, 3) and wallet.tickets == 1)
-assert(Rules.claim(wallet, today + Rules.daySeconds * 2))
-local trialStart = today + Rules.daySeconds * 3
-assert(Rules.claim(wallet, trialStart))
-assert(Rules.hasTrial(wallet, "Speed", trialStart + 899))
-assert(not Rules.hasTrial(wallet, "Speed", trialStart + 900))
-assert(not Rules.claim(wallet, trialStart + 60) and wallet.trials.Speed == trialStart + 900)
-assert(Rules.onClear(wallet, trialStart, false))
-assert(not Rules.onClear(wallet, trialStart + 100, true))
-assert(wallet.gleams == 20 and Rules.streak(wallet, Rules.day(trialStart)) == 2)
-assert(Rules.applyClears(wallet, { [9] = true }) == 1 and wallet.gleams == 30)
-assert(Rules.applyClears(wallet, { [9] = true }) == 0 and wallet.gleams == 30)
-assert(not Rules.buyTitle(wallet) and wallet.gleams == 30)
-assert(Rules.applyClears(wallet, { [9] = true, [12] = true }) == 1)
-assert(Rules.buyTitle(wallet) and wallet.gleamTitle and wallet.gleams == 5)
-assert(not Rules.buyTitle(wallet) and Rules.read(wallet).gleams == 5)
+assert(Rules.hint(wallet, 9, 1, 3) and wallet.tickets == 8)
+assert(not Rules.hint(wallet, 9, 1, 3) and wallet.tickets == 8)
+local _, restarted = Rules.calendar(wallet, 102)
+assert(restarted == 1)
+for day = 102, 108 do
+    local ok, _, reward = Rules.claim(wallet, day * Rules.daySeconds)
+    assert(ok and not Rules.claim(wallet, day * Rules.daySeconds + 60))
+    assert((reward.sphere == Rules.auroraSphere) == (day == 108))
+    wallet = Rules.read(wallet)
+end
+assert(wallet.gleams == 100 and wallet.tickets == 12 and Rules.streak(wallet, 108) == 7)
+assert(wallet.ownedSpheres[Rules.auroraSphere] and Rules.equip(wallet, Rules.auroraSphere))
+wallet = Rules.read(wallet)
+assert(wallet.equippedSphere == Rules.auroraSphere)
+assert(Rules.calendar(wallet, 108) == Rules.intro)
+assert(Rules.calendar(wallet, 109) == Rules.weekly)
+for day = 109, 115 do
+    local ok, _, reward = Rules.claim(wallet, day * Rules.daySeconds)
+    assert(ok and reward.sphere == nil)
+end
+local _, weeklyIndex, inCycle = Rules.calendar(wallet, 116)
+assert(weeklyIndex == 1 and inCycle == 0 and wallet.gleams == 265 and wallet.tickets == 14)
+assert(Rules.onClear(wallet, 115 * Rules.daySeconds, false))
+assert(not Rules.onClear(wallet, 115 * Rules.daySeconds + 100, true))
+assert(wallet.gleams == 270 and wallet.tickets == 14)
+assert(Rules.applyClears(wallet, { [9] = true }) == 1 and wallet.gleams == 280)
+assert(Rules.applyClears(wallet, { [9] = true }) == 0 and wallet.gleams == 280)
+local titleWallet = Rules.read({ gleams = 36 })
+assert(Rules.buyTitle(titleWallet) and titleWallet.gleamTitle and titleWallet.gleams == 1)
+assert(not Rules.buyTitle(titleWallet) and Rules.read(titleWallet).gleams == 1)
 
 local levels = { { id = 1 }, { id = 9 }, { id = 12 } }
 local profile = { version = 2, highestUnlocked = 9, completed = { ["1"] = true } }
@@ -90,4 +110,9 @@ assert(Journal.process(profiles, receipts, Rules, second, product))
 local final = profiles:GetAsync("user_123")
 assert(final.rewards.skips == 2 and final.pendingReceipt == nil)
 assert(receipts:GetAsync(first.PurchaseId).done and receipts:GetAsync(second.PurchaseId).done)
-return "Daily, hints, trials, skips, migration, and receipt retry checks passed"
+local gleams = { id = 43, balance = "gleams", amount = 25 }
+local currencyReceipt = { PurchaseId = "simulated-gleams", PlayerId = 123, ProductId = 43 }
+assert(Journal.process(profiles, receipts, Rules, currencyReceipt, gleams))
+assert(Journal.process(profiles, receipts, Rules, currencyReceipt, gleams))
+assert(profiles:GetAsync("user_123").rewards.gleams == 25)
+return "Daily streak and reset, Aurora ownership and equip, hints, skips, legacy settings and rewards, and receipt retry checks passed"

@@ -31,6 +31,7 @@ function Relay:stop(watcher,message)
     if not self.watching[watcher] then return end
     self.watching[watcher]=nil
     self.watchStarted[watcher]=nil
+    watcher:SetAttribute("ParallaxSyncBusy",nil)
     if watcher.Parent==Players then self.control:FireClient(watcher,"WatchStopped",{message=message}) end
 end
 function Relay:clear(p)
@@ -52,6 +53,7 @@ function Relay:watch(watcher,target)
         or self.controlledBy[target] or self.watching[target] then return end
     self:clear(watcher)
     self.watching[watcher]=target
+    watcher:SetAttribute("ParallaxSyncBusy","Watch")
     self.watchStarted[watcher]=os.clock()
     self.control:FireClient(watcher,"WatchStarted",{partnerId=target.UserId})
     self:audience()

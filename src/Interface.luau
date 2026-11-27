@@ -20,6 +20,14 @@ local marks = {
     TiltBack = { {19,14,19,10,16,6,11,5,7,7,5,11,5,15}, {9,12,5,16,2,12} },
     Interact = { {12,4,20,12,12,20,4,12,12,4}, {12,9,12,15}, {9,12,15,12} },
     Lock = { {5,10,19,10,19,20,5,20,5,10}, {8,10,8,7,10,4,14,4,16,7,16,10} },
+    Ticket = { {3,6,21,6,21,9,18,12,21,15,21,18,3,18,3,15,6,12,3,9,3,6}, {12,9,12,11}, {12,13,12,15} },
+    Credit = { {3,6,21,6,21,18,3,18,3,6}, {7,9,7,15,13,12,7,9}, {16,9,16,15} },
+    VIP = { {4,8,8,11,12,5,16,11,20,8,18,17,6,17,4,8}, {7,20,17,20} },
+    Chest = { {3,10,5,6,19,6,21,10,21,19,3,19,3,10,21,10}, {10,10,10,14,14,14,14,10} },
+    Completion = { {12,3,20,7,20,16,12,21,4,16,4,7,12,3}, {8,12,11,15,16,9} },
+    Watch = { {3,12,7,8,12,6,17,8,21,12,17,16,12,18,7,16,3,12}, {12,9,15,12,12,15,9,12,12,9} },
+    Drive = { {4,15,5,8,8,6,16,6,19,8,20,15,18,18,14,15,10,15,6,18,4,15}, {7,11,11,11}, {9,9,9,13}, {15,11,17,11} },
+    Stop = { {6,6,18,6,18,18,6,18,6,6} },
 }
 
 function Interface.icon(parent, kind, color, size, position)
@@ -46,7 +54,7 @@ function Interface.icon(parent, kind, color, size, position)
     icon.Size, icon.Position = UDim2.fromOffset(size, size), position
     icon.Parent = parent
     local weight = math.clamp(size * 0.10, 1.3, 2.1)
-    for _, path in marks[kind] do
+    for _, path in marks[kind] or {} do
         for index = 1, #path - 2, 2 do
             local a = Vector2.new(path[index], path[index + 1]) * size / 24
             local b = Vector2.new(path[index + 2], path[index + 3]) * size / 24
@@ -123,7 +131,7 @@ function Interface.scrim(gui)
     screen.ClipToDeviceSafeArea = false
     local dim = Instance.new("Frame")
     dim.Name, dim.Size = "Dim", UDim2.fromScale(1, 1)
-    dim.BackgroundColor3, dim.BackgroundTransparency = Color3.fromRGB(5, 12, 27), 0.24
+    dim.BackgroundColor3, dim.BackgroundTransparency = Color3.fromRGB(5, 12, 27), 0.53
     dim.BorderSizePixel, dim.Active = 0, false
     dim.Parent = screen
     local old = gui.Parent:FindFirstChild(screen.Name)
