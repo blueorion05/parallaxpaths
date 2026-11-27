@@ -1,0 +1,365 @@
+{
+  "prompt": "PP-CAMERA-002",
+  "multiplayerCharacter": {
+  "ok": true,
+  "checks": {
+    "1": "Native navigator Begin",
+    "2": "Independent client has no proxy",
+    "3": "Independent avatars untouched",
+    "4": "Held full orientation",
+    "5": "Release restores visible character",
+    "6": "Zoom accepted",
+    "7": "Other POV remains independent",
+    "8": "Watcher input blocked",
+    "9": "Watch target Begin",
+    "10": "Watch holds shared target pose",
+    "11": "Watch has one proxy and leaves watcher avatar intact",
+    "12": "Watch cancellation cleans both proxies",
+    "13": "Watch leaves no models",
+    "14": "Guide owner cannot manipulate sphere",
+    "15": "Guide helper Begin",
+    "16": "Guide hold shared only with owner",
+    "17": "Guide preserves helper avatar",
+    "18": "Guide release restores both views",
+    "19": "Guide leaves no models",
+    "20": "Stop restores independent control"
+  }
+},
+  "cloudSave": {"status": "Saved", "version": 243, "published": false, "reopened": false},
+  "multiplayerCamera": {
+  "ok": true,
+  "observations": {
+    "1": {
+      "fovDelta": 0.0000400543212890625,
+      "phase": "independence",
+      "positionDelta": 0,
+      "target": 1.17,
+      "context": "Optical",
+      "beforeTarget": 1.17
+    },
+    "2": {
+      "fovDelta": 0.0000629425048828125,
+      "phase": "independence",
+      "positionDelta": 0,
+      "target": 1.17,
+      "context": "Follow",
+      "beforeTarget": 1.17
+    }
+  },
+  "checks": {
+    "1": "Optical: correct subject context",
+    "2": "Optical: zoom accepted",
+    "3": "Optical: independent POV and preference",
+    "4": "Optical: Watch shares pose and FOV",
+    "5": "Optical: watcher zoom blocked",
+    "6": "Optical: Watch receives changed zoom",
+    "7": "Optical: Watch STOP restores preference and lens",
+    "8": "Optical: consent Guide shares pose and lens",
+    "9": "Optical: owner zoom blocked",
+    "10": "Optical: Guide zoom accepted",
+    "11": "Optical: Guide owner receives changed zoom",
+    "12": "Optical: Guide STOP restores roles and owner preference",
+    "13": "Optical: gravity preserved",
+    "14": "Follow: correct subject context",
+    "15": "Follow: zoom accepted",
+    "16": "Follow: independent POV and preference",
+    "17": "Follow: Watch shares pose and FOV",
+    "18": "Follow: watcher zoom blocked",
+    "19": "Follow: Watch receives changed zoom",
+    "20": "Follow: Watch STOP restores preference and lens",
+    "21": "Follow: consent Guide shares pose and lens",
+    "22": "Follow: owner zoom blocked",
+    "23": "Follow: Guide zoom accepted",
+    "24": "Follow: Guide owner receives changed zoom",
+    "25": "Follow: Guide STOP restores roles and owner preference",
+    "26": "Follow: gravity preserved"
+  }
+},
+  "place": 127176765363804,
+  "date": "2026-11-27",
+  "level1": {
+    "ok": true,
+    "result": {
+      "1": "protocol-driven yaw-only alignment; stationary hold drift 0.322",
+      "2": "full-speed supported traversal without jumping; server-confirmed clear; tutorial dismissed; geometry stationary",
+      "3": "replay resets optical and gravity state",
+      "4": "arbitrary pitch/yaw/roll gravity release; cancellation; misalignment removes support",
+      "5": "unaligned crossing falls; death/respawn resets gravity and optics; completed-level tutorial stays dismissed",
+      "6": "private bridge collision mask and noncolliding avatar groups"
+    }
+  },
+  "gameplay": {
+    "nativeW": {
+      "agreement": 0.9999997615814209,
+      "distance": 4.539585590362549
+    },
+    "level5": {
+      "ok": true,
+      "result": {
+        "1": "Horizontal alignment activates both private spans; floor gravity retained; no tutorial",
+        "2": "Crossed both required optical spans and reached wall apron",
+        "3": "Wall gravity ascent entered elevated recess; no jump or teleport",
+        "4": "Traversed perpendicular passage and protected chamber; server-confirmed clear",
+        "5": "All permanent geometry stationary",
+        "6": "Teleported to safe unnumbered waiting platform; Level5 saved in memory, no level-zero progression"
+      }
+    },
+    "gravity": {
+      "ok": true,
+      "samples": {
+        "1": {
+          "errors": {
+            "1": "SharedStage1 is not a valid member of Folder \"Workspace.ParallaxRooms\""
+          },
+          "heightFraction": 0.09977133995092895,
+          "onScreen": true,
+          "fadeRange": {
+            "1": 0,
+            "2": 0
+          },
+          "requested": 32.58063432103015,
+          "target": 1,
+          "level": 5,
+          "proxy": false,
+          "up": "-0.13402286171913147, 0.9397043585777283, -0.314632385969162",
+          "distance": 32.673805236816406,
+          "label": "diagonal",
+          "bodyFraction": 0.09773685553575447,
+          "holding": false,
+          "fov": 75,
+          "value": 1.0000000000000002,
+          "frame": {
+            "Rotation": "0.868897557258606, -0.13402287662029266, 0.47650277614593506, -0.04123328626155853, 0.9397043585777283, 0.3394930362701416, -0.4932715892791748, -0.31463247537612915, 0.8109806180000305",
+            "Position": "0, 0, 0"
+          },
+          "health": 100,
+          "mode": "Dolly"
+        },
+        "2": {
+          "errors": {
+            "1": "SharedStage1 is not a valid member of Folder \"Workspace.ParallaxRooms\""
+          },
+          "heightFraction": 0.12552051936787403,
+          "onScreen": true,
+          "fadeRange": {
+            "1": 0,
+            "2": 0
+          },
+          "requested": 32.58063432103015,
+          "target": 1,
+          "level": 5,
+          "proxy": false,
+          "up": "-0.39196041226387024, 0.000020381199647090398, -0.9199821949005127",
+          "distance": 25.977031707763672,
+          "label": "wall",
+          "bodyFraction": 0.12493325579207717,
+          "holding": false,
+          "fov": 75,
+          "value": 1.0000000000000002,
+          "frame": {
+            "Rotation": "0.9132765531539917, -0.3919603228569031, 0.1108739823102951, -0.12050884962081909, 0.000020503997802734375, 0.9927122592926025, -0.3891060948371887, -0.9199821949005127, -0.047215938568115234",
+            "Position": "0, 0, 0"
+          },
+          "health": 100,
+          "mode": "Dolly"
+        },
+        "3": {
+          "errors": {
+            "1": "SharedStage1 is not a valid member of Folder \"Workspace.ParallaxRooms\""
+          },
+          "heightFraction": 0.09882680217199269,
+          "onScreen": true,
+          "fadeRange": {
+            "1": 0,
+            "2": 0
+          },
+          "requested": 32.58063432103015,
+          "target": 1,
+          "level": 5,
+          "proxy": false,
+          "up": "-2.308497721464521e-18, -1, -5.417961874689652e-18",
+          "distance": 32.9835090637207,
+          "label": "ceiling",
+          "bodyFraction": 0.09819877690621821,
+          "holding": false,
+          "fov": 75,
+          "value": 1.0000000000000002,
+          "frame": {
+            "Rotation": "0.9605013728141785, 0, -0.2782752215862274, 0, -1, -0, -0.2782752215862274, 0, -0.9605014324188232",
+            "Position": "0, 0, 0"
+          },
+          "health": 100,
+          "mode": "Dolly"
+        },
+        "4": {
+          "errors": {
+            "1": "SharedStage1 is not a valid member of Folder \"Workspace.ParallaxRooms\""
+          },
+          "heightFraction": 0.09948155508388411,
+          "onScreen": true,
+          "fadeRange": {
+            "1": 0,
+            "2": 0
+          },
+          "requested": 32.58063432103015,
+          "target": 1,
+          "level": 5,
+          "proxy": false,
+          "up": "-2.350958763463246e-18, 1, -5.517136694231697e-18",
+          "distance": 32.768455505371094,
+          "label": "floor",
+          "bodyFraction": 0.09872976820257601,
+          "holding": false,
+          "fov": 75,
+          "value": 1.0000000000000002,
+          "frame": {
+            "Rotation": "0.8660072684288025, 0, 0.5000314116477966, 0, 1, 0, -0.5000314116477966, 0, 0.8660072684288025",
+            "Position": "0, 0, 0"
+          },
+          "health": 100,
+          "mode": "Dolly"
+        }
+      }
+    },
+    "dome": {
+      "1": {
+        "errors": {
+          "1": "SharedStage1 is not a valid member of Folder \"Workspace.ParallaxRooms\""
+        },
+        "heightFraction": 0.12663208987959726,
+        "onScreen": true,
+        "fadeRange": {
+          "1": 0,
+          "2": 0
+        },
+        "requested": 32.58063432103014,
+        "target": 1,
+        "level": 5,
+        "proxy": false,
+        "up": "0, 1, 0",
+        "distance": 25.75160026550293,
+        "label": "dome-default",
+        "bodyFraction": 0.1257960321952127,
+        "holding": false,
+        "fov": 75,
+        "value": 1,
+        "frame": {
+          "Rotation": "0.8660072684288025, 0, 0.5000314116477966, 0, 1, 0, -0.5000314116477966, 0, 0.8660072684288025",
+          "Position": "0, 0, 0"
+        },
+        "health": 100,
+        "mode": "Dolly"
+      },
+      "2": {
+        "errors": {
+          "1": "SharedStage1 is not a valid member of Folder \"Workspace.ParallaxRooms\""
+        },
+        "heightFraction": 0.13253117448389365,
+        "onScreen": true,
+        "fadeRange": {
+          "1": 0,
+          "2": 0
+        },
+        "requested": 24.43547664780884,
+        "target": 0.75,
+        "level": 5,
+        "proxy": false,
+        "up": "0, 1, 0",
+        "distance": 24.607505798339844,
+        "label": "dome-min",
+        "bodyFraction": 0.13180833797177643,
+        "holding": false,
+        "fov": 75,
+        "value": 0.7500000278397353,
+        "frame": {
+          "Rotation": "0.8660072684288025, 0, 0.5000314116477966, 0, 1, 0, -0.5000314116477966, 0, 0.8660072684288025",
+          "Position": "0, 0, 0"
+        },
+        "health": 100,
+        "mode": "Dolly"
+      },
+      "3": {
+        "errors": {
+          "1": "SharedStage1 is not a valid member of Folder \"Workspace.ParallaxRooms\""
+        },
+        "heightFraction": 0.11211176556041229,
+        "onScreen": true,
+        "fadeRange": {
+          "1": 0,
+          "2": 0
+        },
+        "requested": 40,
+        "target": 1.25,
+        "level": 5,
+        "proxy": false,
+        "up": "0, 1, 0",
+        "distance": 29.081283569335938,
+        "label": "dome-max",
+        "bodyFraction": 0.11119234233321224,
+        "holding": false,
+        "fov": 75,
+        "value": 1.2499999571851519,
+        "frame": {
+          "Rotation": "0.8660072684288025, 0, 0.5000314116477966, 0, 1, 0, -0.5000314116477966, 0, 0.8660072684288025",
+          "Position": "0, 0, 0"
+        },
+        "health": 100,
+        "mode": "Dolly"
+      }
+    },
+    "broad": {
+      "1": {
+        "ok": true,
+        "level": 2,
+        "result": {
+          "1": "Vertical 90-degree rotation, hold drift 0.320 studs; wall landing alive",
+          "2": "Spawn to wall to correctly oriented portal: server-confirmed clear, no jumps, teleports or moving geometry"
+        }
+      },
+      "2": {
+        "ok": true,
+        "level": 3,
+        "result": {
+          "1": "Circular 90-degree roll, hold drift 0.313 studs; wall landing alive",
+          "2": "Spawn to right interior to correctly oriented portal: server-confirmed clear, no jumps, teleports or moving geometry"
+        }
+      },
+      "3": {
+        "ok": true,
+        "level": 4,
+        "result": {
+          "1": "Horizontal alignment activates all three private spans; floor gravity retained; no tutorial",
+          "2": "Crossed three optical spans and two intermediate walkways alive, no jumps",
+          "3": "Safe terrace view adjustment removes optical support; vertical gravity reorientation, supported tower ascent and server-confirmed Level4 completion",
+          "4": "All permanent geometry stationary"
+        }
+      }
+    }
+  },
+  "preferenceAfterRespawn": {
+    "errors": [],
+    "heightFraction": 0.08775277248570755,
+    "onScreen": true,
+    "fadeRange": {
+      "1": 0,
+      "2": 0
+    },
+    "target": 1.13,
+    "level": 1,
+    "proxy": false,
+    "up": "0, 1, 0",
+    "distance": 93.04730987548828,
+    "bodyFraction": 0.08593779964732241,
+    "value": 1.1299999999999997,
+    "holding": false,
+    "fov": 34.04899978637695,
+    "mode": "OpticalLens",
+    "frame": {
+      "Rotation": "1, 0, 0, 0, 1, 0, 0, 0, 1",
+      "Position": "0, 0, 0"
+    },
+    "referenceDepth": 92.2604751586914,
+    "health": 100
+  },
+  "note": "Gravity and dome diagnostic arrays include the explicitly documented wrong-context test invocations. The successful full measurement run has no errors. Clean route results are recorded separately from interrupted measurement routes."
+}

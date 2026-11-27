@@ -62,7 +62,7 @@ return {
         camera = { lockOrigin = true, weight = 0, zones = {
             { name = "ObservatoryInterior", mode = "Follow", reference = "StartTerrace",
                 frame = CFrame.new(0,30,116), size = Vector3.new(76,34,76),
-                arm = Vector3.new(0,8,-10), enterInset = 1, exitPadding = 3, dwell = .18 },
+                enterInset = 1, exitPadding = 3, dwell = .18 },
         } },
         hint = "Matching golden edges lead to an azure wall and a recessed passage.", optionalHint = true,
         opticalBridges = {

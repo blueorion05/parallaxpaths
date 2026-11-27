@@ -62,7 +62,10 @@ function Visibility:update(camera,root,room,dt,visual)
     -- A fixed optical origin cannot be slid out of a wall without changing the
     -- puzzle rays. Fade camera-containing geometry locally as well as blockers.
     self.overlap.FilterDescendantsInstances={room}
-    for _,p in workspace:GetPartBoundsInBox(camera.CFrame,Vector3.one*1.5,self.overlap) do table.insert(blockers,p) end
+    local containing={}
+    for _,p in workspace:GetPartBoundsInBox(camera.CFrame,Vector3.one*2,self.overlap) do
+        table.insert(blockers,p);containing[p]=true
+    end
     self.obscured=false
     for _,p in blockers do
         if p:IsA("BasePart") and p:IsDescendantOf(room) and p.Transparency<1
@@ -70,7 +73,11 @@ function Visibility:update(camera,root,room,dt,visual)
             active[p]=true
             self.obscured=true
             if self.faded[p]==nil then self.faded[p]=p.LocalTransparencyModifier end
-            p.LocalTransparencyModifier+=(math.max(self.faded[p],0.85)-p.LocalTransparencyModifier)*(1-math.exp(-dt*15))
+            -- Remove camera-containing architecture immediately, including the
+            -- near plane during a zone blend. Other sightline blockers ease out.
+            local alpha=if containing[p] then 1 else math.max(self.faded[p],.94)
+            p.LocalTransparencyModifier=if containing[p] then alpha else
+                p.LocalTransparencyModifier+(alpha-p.LocalTransparencyModifier)*(1-math.exp(-dt*15))
         end
     end
     for p,original in self.faded do

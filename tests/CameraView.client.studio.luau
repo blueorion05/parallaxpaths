@@ -1,8 +1,9 @@
--- PP-CAMERA-001 presentation contracts against the installed live character.
+-- PP-CAMERA-002 presentation contracts. Run in the Level5 exterior.
 -- Native wheel/rim/D-pad and full route checks are documented separately.
 assert(game:GetService("RunService"):IsStudio())
 local View=require(game.ReplicatedStorage.Continuous.CameraView)
 local Camera=require(game.ReplicatedStorage.Continuous.Camera)
+local Framing=require(game.ReplicatedStorage.Continuous.Framing)
 local levels=require(game.ReplicatedStorage.ParallaxLevelRegistry)
 local p=game.Players.LocalPlayer
 local root=p.Character.HumanoidRootPart
@@ -18,23 +19,30 @@ for _,steps in {20,-20,20,-20} do
     for i=1,90 do
         local pose,_,fov=v:pose(optical,canonical,aim,root,room,frame,1/60)
         assert(pose.Position==canonical.Position,"Zoom moved optical origin")
-        assert(fov>=19.999 and fov<=85.001,"Lens bounds")
+        assert(fov>=Framing.minFov-.001 and fov<=optical.fov+.001,"Lens bounds")
         assert(math.abs(v.value-previous)<=.3,"Zoom discontinuity")
         previous=v.value
     end
 end
 v.target=1
 v:pinch(1,Enum.UserInputState.Begin,optical)
-v:pinch(2,Enum.UserInputState.Change,optical)
-assert(v.target==.5,"Pinch uses cumulative scale")
-v:pinch(2,Enum.UserInputState.End,optical)
+v:pinch(1.2,Enum.UserInputState.Change,optical)
+assert(math.abs(v.target-1/1.2)<1e-6,"Pinch uses cumulative scale")
+v:pinch(1.2,Enum.UserInputState.End,optical)
 assert(v.pinchFrom==nil)
 v:pinch(.5,Enum.UserInputState.Change,optical)
-assert(v.target==.5,"Ended pinch resumed")
+assert(math.abs(v.target-1/1.2)<1e-6,"Ended pinch resumed")
 v:adjust(20,levels[3])
-assert(math.abs(v.target*20-8)<.001)
+assert(v.target==Framing.minZoom)
 v:adjust(-20,levels[3]);v:adjust(-20,levels[3])
-assert(math.abs(v.target*20-40)<.001)
+assert(v.target==Framing.maxZoom)
+local preferred=v.target
+v:resetFraming()
+assert(v.target==preferred,"Respawn lost zoom preference")
+for _,level in levels do
+    local low,high=v:limits(level)
+    assert(low==Framing.minZoom and high==Framing.maxZoom,"Per-level zoom scale")
+end
 assert(root:GetAttribute("ParallaxContinuousUp")==up,"Presentation changed gravity")
 local c=workspace.CurrentCamera
 local existing=c.CFrame

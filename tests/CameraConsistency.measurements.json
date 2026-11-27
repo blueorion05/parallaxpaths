@@ -1,0 +1,586 @@
+{
+  "prompt": "PP-CAMERA-002",
+  "place": 127176765363804,
+  "date": "2026-11-27",
+  "method": "Actual Studio gameplay; five-stud vertical screen reference = 5/(2*camera-space root depth*tan(FOV/2)); actual body bounds exclude accessories. Each input settles for .8 seconds. No rig teleports or progression injection.",
+  "before": {
+    "1": {
+      "label": "default",
+      "distance": 93.04730987548828,
+      "heightFraction": 0.06035052472564069,
+      "level": 1,
+      "up": "0, 1, 0",
+      "fov": 47.99994659423828,
+      "target": 1,
+      "depth": 93.04142761230469,
+      "mode": "OpticalLens",
+      "pos": "-23.879270553588867, 2.6499428749084473, 9.407858848571777"
+    },
+    "2": {
+      "label": "min",
+      "distance": 93.04730987548828,
+      "heightFraction": 0.15238530785051133,
+      "level": 1,
+      "up": "0, 1, 0",
+      "fov": 20.000080108642578,
+      "target": 0.39603688290271155,
+      "depth": 93.04142761230469,
+      "mode": "OpticalLens",
+      "pos": "-23.879270553588867, 2.6499428749084473, 9.407858848571777"
+    },
+    "3": {
+      "label": "max",
+      "distance": 93.04730987548828,
+      "heightFraction": 0.029323238728378238,
+      "level": 1,
+      "up": "0, 1, 0",
+      "fov": 84.9999008178711,
+      "target": 2.0581135139179563,
+      "depth": 93.04142761230469,
+      "mode": "OpticalLens",
+      "pos": "-23.879270553588867, 2.6499428749084473, 9.407858848571777"
+    },
+    "4": {
+      "label": "default",
+      "distance": 20.389877319335938,
+      "heightFraction": 0.2517140068408358,
+      "level": 2,
+      "up": "0, 1, 0",
+      "mode": "Dolly",
+      "fov": 52,
+      "target": 1,
+      "depth": 20.363426208496094,
+      "requested": 20.00004218920766,
+      "pos": "358.2007751464844, 2.6484780311584473, -25.000381469726562"
+    },
+    "5": {
+      "label": "min",
+      "distance": 8.427618026733398,
+      "heightFraction": 0.6128785203644409,
+      "level": 2,
+      "up": "0, 1, 0",
+      "mode": "Dolly",
+      "fov": 52,
+      "target": 0.4,
+      "depth": 8.363418579101562,
+      "requested": 8.000033110313222,
+      "pos": "358.2007751464844, 2.6484780311584473, -25.000381469726562"
+    },
+    "6": {
+      "label": "max",
+      "distance": 40.37041473388672,
+      "heightFraction": 0.12701023489201355,
+      "level": 2,
+      "up": "0, 1, 0",
+      "mode": "Dolly",
+      "fov": 52,
+      "target": 2,
+      "depth": 40.357059478759766,
+      "requested": 39.99993143505074,
+      "pos": "358.2007751464844, 2.6484780311584473, -25.000381469726562"
+    },
+    "7": {
+      "label": "default",
+      "distance": 20.14693832397461,
+      "heightFraction": 0.266501300280926,
+      "level": 3,
+      "up": "0, 1, 0",
+      "mode": "Dolly",
+      "fov": 50,
+      "target": 1,
+      "depth": 20.11722755432129,
+      "requested": 20.000042801404526,
+      "pos": "706.1983032226562, 2.6562905311584473, 0"
+    },
+    "8": {
+      "label": "min",
+      "distance": 8.190567016601562,
+      "heightFraction": 0.6604813458217395,
+      "level": 3,
+      "up": "0, 1, 0",
+      "mode": "Dolly",
+      "fov": 50,
+      "target": 0.4,
+      "depth": 8.117212295532227,
+      "requested": 8.00002524934026,
+      "pos": "706.1983032226562, 2.6562905311584473, 0"
+    },
+    "9": {
+      "label": "max",
+      "distance": 40.124481201171875,
+      "heightFraction": 0.13366554070467795,
+      "level": 3,
+      "up": "0, 1, 0",
+      "mode": "Dolly",
+      "fov": 50,
+      "target": 2,
+      "depth": 40.10956954956055,
+      "requested": 39.999911892496556,
+      "pos": "706.1983032226562, 2.6562905311584473, 0"
+    },
+    "10": {
+      "label": "default",
+      "distance": 163.57730102539062,
+      "heightFraction": 0.027572353138158978,
+      "level": 4,
+      "up": "0, 1, 0",
+      "fov": 58.00007247924805,
+      "target": 1,
+      "depth": 163.57373046875,
+      "mode": "OpticalLens",
+      "pos": "1030.36181640625, 2.6503918170928955, 20.383798599243164"
+    },
+    "11": {
+      "label": "min",
+      "distance": 163.57730102539062,
+      "heightFraction": 0.08667725379423999,
+      "level": 4,
+      "up": "0, 1, 0",
+      "fov": 20.00011444091797,
+      "target": 0.3181022937408939,
+      "depth": 163.57373046875,
+      "mode": "OpticalLens",
+      "pos": "1030.36181640625, 2.6503918170928955, 20.383798599243164"
+    },
+    "12": {
+      "label": "max",
+      "distance": 163.57730102539062,
+      "heightFraction": 0.01667919075028469,
+      "level": 4,
+      "up": "0, 1, 0",
+      "fov": 84.99987030029297,
+      "target": 1.6531051975713609,
+      "depth": 163.57373046875,
+      "mode": "OpticalLens",
+      "pos": "1030.36181640625, 2.6503918170928955, 20.383798599243164"
+    },
+    "13": {
+      "label": "default",
+      "distance": 160.41964721679688,
+      "heightFraction": 0.02593688915984822,
+      "level": 5,
+      "up": "0, 1, 0",
+      "fov": 62.000057220458984,
+      "target": 1,
+      "depth": 160.41607666015625,
+      "mode": "OpticalLens",
+      "pos": "1366.4420166015625, 2.6503918170928955, 30.575210571289062"
+    },
+    "14": {
+      "label": "min",
+      "distance": 160.41964721679688,
+      "heightFraction": 0.08838348191121544,
+      "level": 5,
+      "up": "0, 1, 0",
+      "fov": 20.00010108947754,
+      "target": 0.29345737617791384,
+      "depth": 160.41607666015625,
+      "mode": "OpticalLens",
+      "pos": "1366.4420166015625, 2.6503918170928955, 30.575210571289062"
+    },
+    "15": {
+      "label": "max",
+      "distance": 160.41964721679688,
+      "heightFraction": 0.01700749731764494,
+      "level": 5,
+      "up": "0, 1, 0",
+      "fov": 84.9999008178711,
+      "target": 1.5250311719553598,
+      "depth": 160.41607666015625,
+      "mode": "OpticalLens",
+      "pos": "1366.4420166015625, 2.6503918170928955, 30.575210571289062"
+    }
+  },
+  "after": {
+    "1": {
+      "errors": [],
+      "heightFraction": 0.09918086096617906,
+      "onScreen": true,
+      "fadeRange": {
+        "1": 0,
+        "2": 0
+      },
+      "target": 1,
+      "level": 1,
+      "proxy": false,
+      "up": "0, 1, 0",
+      "distance": 93.04730987548828,
+      "label": "default",
+      "bodyFraction": 0.09705275663843063,
+      "referenceDepth": 92.27928924560547,
+      "holding": false,
+      "fov": 30.317035675048828,
+      "value": 1,
+      "frame": {
+        "Rotation": "1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "Position": "0, 0, 0"
+      },
+      "health": 100,
+      "mode": "OpticalLens"
+    },
+    "2": {
+      "errors": [],
+      "heightFraction": 0.13224105663723149,
+      "onScreen": true,
+      "fadeRange": {
+        "1": 0,
+        "2": 0
+      },
+      "target": 0.75,
+      "level": 1,
+      "proxy": false,
+      "up": "0, 1, 0",
+      "distance": 93.04730987548828,
+      "label": "min",
+      "bodyFraction": 0.12944410922922847,
+      "referenceDepth": 92.27928924560547,
+      "holding": false,
+      "fov": 22.97087860107422,
+      "value": 0.750000529451684,
+      "frame": {
+        "Rotation": "1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "Position": "0, 0, 0"
+      },
+      "health": 100,
+      "mode": "OpticalLens"
+    },
+    "3": {
+      "errors": [],
+      "heightFraction": 0.07934475910785901,
+      "onScreen": true,
+      "fadeRange": {
+        "1": 0,
+        "2": 0
+      },
+      "target": 1.25,
+      "level": 1,
+      "proxy": false,
+      "up": "0, 1, 0",
+      "distance": 93.04730987548828,
+      "label": "max",
+      "bodyFraction": 0.07768183866325527,
+      "referenceDepth": 92.27928924560547,
+      "holding": false,
+      "fov": 37.41688537597656,
+      "value": 1.2499989388319002,
+      "frame": {
+        "Rotation": "1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "Position": "0, 0, 0"
+      },
+      "health": 100,
+      "mode": "OpticalLens"
+    },
+    "4": {
+      "errors": [],
+      "heightFraction": 0.09841992155107074,
+      "onScreen": true,
+      "fadeRange": {
+        "1": 0,
+        "2": 0
+      },
+      "requested": 32.580651859275,
+      "target": 1,
+      "level": 2,
+      "proxy": false,
+      "up": "0, 1, 0",
+      "distance": 33.11783981323242,
+      "label": "default",
+      "bodyFraction": 0.08841080442816701,
+      "holding": false,
+      "fov": 75,
+      "value": 1.0000005383027442,
+      "frame": {
+        "Rotation": "1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "Position": "0, 0, 0"
+      },
+      "health": 100,
+      "mode": "Dolly"
+    },
+    "5": {
+      "errors": [],
+      "heightFraction": 0.13053902339492499,
+      "onScreen": true,
+      "fadeRange": {
+        "1": 0,
+        "2": 0
+      },
+      "requested": 24.435492955748394,
+      "target": 0.75,
+      "level": 2,
+      "proxy": false,
+      "up": "0, 1, 0",
+      "distance": 24.977294921875,
+      "label": "min",
+      "bodyFraction": 0.11666882347774613,
+      "holding": false,
+      "fov": 75,
+      "value": 0.7500005283806208,
+      "frame": {
+        "Rotation": "1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "Position": "0, 0, 0"
+      },
+      "health": 100,
+      "mode": "Dolly"
+    },
+    "6": {
+      "errors": [],
+      "heightFraction": 0.080469067161232,
+      "onScreen": true,
+      "fadeRange": {
+        "1": 0,
+        "2": 0
+      },
+      "requested": 40,
+      "target": 1.25,
+      "level": 2,
+      "proxy": false,
+      "up": "0, 1, 0",
+      "distance": 40.49995422363281,
+      "label": "max",
+      "bodyFraction": 0.07244182716719236,
+      "holding": false,
+      "fov": 75,
+      "value": 1.2499989655602373,
+      "frame": {
+        "Rotation": "1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "Position": "0, 0, 0"
+      },
+      "health": 100,
+      "mode": "Dolly"
+    },
+    "7": {
+      "errors": [],
+      "heightFraction": 0.09908090728367658,
+      "onScreen": true,
+      "fadeRange": {
+        "1": 0,
+        "2": 0
+      },
+      "requested": 32.58065118305225,
+      "target": 1,
+      "level": 3,
+      "proxy": false,
+      "up": "0, 1, 0",
+      "distance": 32.89986038208008,
+      "label": "default",
+      "bodyFraction": 0.09303188910145171,
+      "holding": false,
+      "fov": 75,
+      "value": 1.0000005175473852,
+      "frame": {
+        "Rotation": "1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "Position": "0, 0, 0"
+      },
+      "health": 100,
+      "mode": "Dolly"
+    },
+    "8": {
+      "errors": [],
+      "heightFraction": 0.1317043720963374,
+      "onScreen": true,
+      "fadeRange": {
+        "1": 0,
+        "2": 0
+      },
+      "requested": 24.435493165073765,
+      "target": 0.75,
+      "level": 3,
+      "proxy": false,
+      "up": "0, 1, 0",
+      "distance": 24.760303497314453,
+      "label": "min",
+      "bodyFraction": 0.12331928547707362,
+      "holding": false,
+      "fov": 75,
+      "value": 0.750000534805461,
+      "frame": {
+        "Rotation": "1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "Position": "0, 0, 0"
+      },
+      "health": 100,
+      "mode": "Dolly"
+    },
+    "9": {
+      "errors": [],
+      "heightFraction": 0.08091112170777857,
+      "onScreen": true,
+      "fadeRange": {
+        "1": 0,
+        "2": 0
+      },
+      "requested": 40,
+      "target": 1.25,
+      "level": 3,
+      "proxy": false,
+      "up": "0, 1, 0",
+      "distance": 40.28108215332031,
+      "label": "max",
+      "bodyFraction": 0.07619358704707617,
+      "holding": false,
+      "fov": 75,
+      "value": 1.2499989451172948,
+      "frame": {
+        "Rotation": "1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "Position": "0, 0, 0"
+      },
+      "health": 100,
+      "mode": "Dolly"
+    },
+    "10": {
+      "errors": [],
+      "heightFraction": 0.09966958898904933,
+      "onScreen": true,
+      "fadeRange": {
+        "1": 0,
+        "2": 0
+      },
+      "target": 1,
+      "level": 4,
+      "proxy": false,
+      "up": "0, 1, 0",
+      "distance": 163.57730102539062,
+      "label": "default",
+      "bodyFraction": 0.09947290655499062,
+      "referenceDepth": 163.03335571289062,
+      "holding": false,
+      "fov": 17.435989379882812,
+      "value": 1.000000689863096,
+      "frame": {
+        "Rotation": "1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "Position": "0, 0, 0"
+      },
+      "health": 100,
+      "mode": "OpticalLens"
+    },
+    "11": {
+      "errors": [],
+      "heightFraction": 0.1328927693128538,
+      "onScreen": true,
+      "fadeRange": {
+        "1": 0,
+        "2": 0
+      },
+      "target": 0.75,
+      "level": 4,
+      "proxy": false,
+      "up": "0, 1, 0",
+      "distance": 163.57730102539062,
+      "label": "min",
+      "bodyFraction": 0.132597730826859,
+      "referenceDepth": 163.03335571289062,
+      "holding": false,
+      "fov": 13.121209144592285,
+      "value": 0.7500005295174954,
+      "frame": {
+        "Rotation": "1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "Position": "0, 0, 0"
+      },
+      "health": 100,
+      "mode": "OpticalLens"
+    },
+    "12": {
+      "errors": [],
+      "heightFraction": 0.07973577978822029,
+      "onScreen": true,
+      "fadeRange": {
+        "1": 0,
+        "2": 0
+      },
+      "target": 1.25,
+      "level": 4,
+      "proxy": false,
+      "up": "0, 1, 0",
+      "distance": 163.57730102539062,
+      "label": "max",
+      "bodyFraction": 0.0796091442553207,
+      "referenceDepth": 163.03335571289062,
+      "holding": false,
+      "fov": 21.701507568359375,
+      "value": 1.2499989397941216,
+      "frame": {
+        "Rotation": "1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "Position": "0, 0, 0"
+      },
+      "health": 100,
+      "mode": "OpticalLens"
+    },
+    "13": {
+      "errors": [],
+      "heightFraction": 0.09969417180313446,
+      "onScreen": true,
+      "fadeRange": {
+        "1": 0,
+        "2": 0
+      },
+      "target": 1,
+      "level": 5,
+      "proxy": false,
+      "up": "0, 1, 0",
+      "distance": 160.41964721679688,
+      "label": "default",
+      "bodyFraction": 0.09897018767374673,
+      "referenceDepth": 159.92556762695312,
+      "holding": false,
+      "fov": 17.76946258544922,
+      "value": 1.0000005295364234,
+      "frame": {
+        "Rotation": "1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "Position": "0, 0, 0"
+      },
+      "health": 100,
+      "mode": "OpticalLens"
+    },
+    "14": {
+      "errors": [],
+      "heightFraction": 0.13292554732929937,
+      "onScreen": true,
+      "fadeRange": {
+        "1": 0,
+        "2": 0
+      },
+      "target": 0.75,
+      "level": 5,
+      "proxy": false,
+      "up": "0, 1, 0",
+      "distance": 160.41964721679688,
+      "label": "min",
+      "bodyFraction": 0.1319294831916854,
+      "referenceDepth": 159.92556762695312,
+      "holding": false,
+      "fov": 13.373902320861816,
+      "value": 0.7500005232310751,
+      "frame": {
+        "Rotation": "1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "Position": "0, 0, 0"
+      },
+      "health": 100,
+      "mode": "OpticalLens"
+    },
+    "15": {
+      "errors": [],
+      "heightFraction": 0.07975546725134551,
+      "onScreen": true,
+      "fadeRange": {
+        "1": 0,
+        "2": 0
+      },
+      "target": 1.25,
+      "level": 5,
+      "proxy": false,
+      "up": "0, 1, 0",
+      "distance": 160.41964721679688,
+      "label": "max",
+      "bodyFraction": 0.07921109567561978,
+      "referenceDepth": 159.92556762695312,
+      "holding": false,
+      "fov": 22.112924575805664,
+      "value": 1.2499986162074292,
+      "frame": {
+        "Rotation": "1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "Position": "0, 0, 0"
+      },
+      "health": 100,
+      "mode": "OpticalLens"
+    }
+  }
+}

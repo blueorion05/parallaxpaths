@@ -1,10 +1,11 @@
 -- Presentation packets never authorize movement, optical support or progress.
 local O=require(script.Parent.Continuous.Orientation)
+local Framing=require(script.Parent.Continuous.Framing)
 local Stream={}
 local function finite(n) return type(n)=="number" and n==n and math.abs(n)<1e6 end
 function Stream.valid(p,root)
     if type(p)~="table" or typeof(p.pose)~="CFrame" or typeof(p.focus)~="CFrame"
-        or not O.valid(p.frame) or not finite(p.fov) or p.fov<20 or p.fov>100
+        or not O.valid(p.frame) or not finite(p.fov) or p.fov<Framing.minFov or p.fov>100
         or type(p.sequence)~="number" or p.sequence%1~=0 or p.sequence<1 or p.sequence>2^52 then return false end
     for _,cf in {p.pose,p.focus} do
         for _,n in {cf:GetComponents()} do if not finite(n) then return false end end

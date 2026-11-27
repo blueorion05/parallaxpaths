@@ -153,6 +153,7 @@
         "Orientation": { "$path": "src/continuous/Orientation.luau" },
         "Camera": { "$path": "src/continuous/Camera.luau" },
         "CameraView": { "$path": "src/continuous/CameraView.luau" },
+        "Framing": { "$path": "src/continuous/Framing.luau" },
         "Optics": { "$path": "src/continuous/Optics.luau" },
         "OpticalCatalogue": { "$path": "src/continuous/OpticalCatalogue.luau" },
         "Renderer": { "$path": "src/continuous/Renderer.luau" },

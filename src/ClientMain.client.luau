@@ -1787,7 +1787,8 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
             camera:SetAttribute("ParallaxZoomMode",CameraView.last.optical and "OpticalLens" or "Dolly")
             camera:SetAttribute("ParallaxZoomTarget",CameraView.last.target)
             camera:SetAttribute("ParallaxZoomValue",CameraView.last.value)
-            camera:SetAttribute("ParallaxZoomRequestedDistance",if CameraView.last.optical then nil else 20*CameraView.last.value)
+            camera:SetAttribute("ParallaxZoomRequestedDistance",CameraView.last.requestedDistance)
+            camera:SetAttribute("ParallaxZoomReferenceDepth",CameraView.last.referenceDepth)
             camera:SetAttribute("ParallaxZoomActualDistance",(camera.CFrame.Position-root.Position).Magnitude)
             camera:SetAttribute("ParallaxOpticalOrigin",opticalPose.Position)
         end

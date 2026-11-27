@@ -1,5 +1,8 @@
 # PROMPT ID: PP-CAMERA-001
 
+Zoom/framing behavior is superseded by [PP-CAMERA-002](CAMERA_CONSISTENCY.md).
+The following records historical verification of the earlier implementation.
+
 Implemented 27 November 2026 in main place **127176765363804**. No level geometry,
 live player records, sphere controls, gravity, physics, save schemas or server
 optical rules were changed. No temporary RBXL copies were created or published.

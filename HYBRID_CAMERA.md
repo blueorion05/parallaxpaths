@@ -1,5 +1,9 @@
 # PP-CAMERA-002 — Hybrid optical/follow camera
 
+Zoom scales and independent interior arm below are superseded by
+[the universal camera correction](CAMERA_CONSISTENCY.md). Historical verification
+below describes version224.
+
 Continues PP-CAMERA-001 / development version 220 in place 127176765363804.
 Saved as development **version 224**, not published. Final save reported no
 unsaved changes after fixtures were removed.

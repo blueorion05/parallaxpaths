@@ -1,6 +1,20 @@
 
 # Parallax Paths — Development Instructions
 
+## Active universal camera correction — PP-CAMERA-002, 27 November 2026
+
+The user authorized shared apparent-size zoom and enclosed-camera repairs in main
+place 127176765363804. Use continuous/Framing's single local preference, retained
+across levels, respawn, gravity and optical/follow contexts. Calibrate optical
+depth on context entry only; preserve authored origins and never widen beyond the
+authored optical lens. Follow framing uses the same canonical sphere ray/roll;
+zones must not introduce an independent arm or automatic clearance steering.
+Prefer local environment fading and camera-endpoint clearance, with temporary
+retraction separate from requested zoom. Keep coherent avatar fade and hold
+capture/restoration. See CAMERA_CONSISTENCY.md and measured Studio evidence.
+Preserve geometry, server optics, private collision, physics and progression.
+Do not publish.
+
 ## Active gravity correction — PP-GRAVITY-FIX-001, 27 November 2026
 
 The user authorized demonstrated stuck-state, sphere refusal feedback and deliberate
