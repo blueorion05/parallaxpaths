@@ -271,3 +271,38 @@ repository/Studio source equality was verified. Rojo plugin transport was not us
 
 Git checkpoint subject: `Add gameplay tutorials and temporary menu welcome`.
 The pre-existing modified recovery `.rbxl` is excluded from the task checkpoint.
+
+## PP-SYNC-UI-001 — Guide terminology, 27 November 2026
+
+Player-facing Drive terminology was renamed to Guide in ClientMain's Sync menu,
+SyncHUD invitation/acceptance/session cards, ServerMain's cancellation/expiry/
+decline/unavailable/end notices, and the Level 4 Friends / Sync walkthrough.
+The request still asks the selected friend to guide the requester: the invitation
+says they are asking you to guide them, preserving the actual consent direction.
+
+Only display strings changed. Internal Driver roles, Drive actions/activity values,
+remote names, icon keys, UI object names and metrics are retained. No mechanics,
+camera, gravity, progression, rewards, geometry or Watch behavior changed.
+
+Rojo build and whitespace checks passed. Sources were installed in main place
+127176765363804 / universe 10772215833 through targeted Source writes using the
+existing Rojo mappings. Final test hooks and Stage4 memory fixture were removed.
+No publish or live profile writes occurred; Team Create autosave is the cloud
+save mechanism, with no new numbered cloud version independently verified.
+
+Actual Studio checks:
+- Existing four-client Sync suite ran: 14 failed assertions while its old setup
+  left the new tutorials active. This scenario predates tutorial social gating;
+  it is not reported as a passing full mechanics regression.
+- Tutorial-aware two-client check passed Guide acceptance with unchanged Driver
+  protocol, both guiding indicators, no old displayed terminology in active
+  labels, helper STOP restoration, Watch start/camera stream and target STOP.
+  First invitation-card sampling was too early; a later wait verified the Guide
+  invitation. The scripted tour check still failed to sample the tour correctly.
+- Separate clean Play on Level 4: three native mouse Next clicks reached the
+  actual Friends / Sync card, step 4 of 6. Its rendered Instruction text contains
+  Guide and Watch and no Drive terminology. No change to tour logic was needed.
+
+Evidence: tests/GuideUI.results.json. Remaining Drive references under src are
+internal identifiers/protocols/icon keys/object names/comments. Physical devices
+and a full tutorial-aware mechanics regression remain outside this copy-only pass.

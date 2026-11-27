@@ -665,11 +665,11 @@ local function stopControl(owner, message)
     owner:SetAttribute("ParallaxSyncBusy", nil)
     driver:SetAttribute("ParallaxSyncBusy", nil)
     if owner.Parent == Players then
-        controlRemote:FireClient(owner, "Stopped", { message = message or "Drive ended." })
+        controlRemote:FireClient(owner, "Stopped", { message = message or "Guide ended." })
         sendState(owner)
     end
     if driver.Parent == Players then
-        controlRemote:FireClient(driver, "Stopped", { message = message or "Drive ended." })
+        controlRemote:FireClient(driver, "Stopped", { message = message or "Guide ended." })
         sendState(driver)
     end
     cameraRelay.packets[driver]=nil
@@ -694,7 +694,7 @@ local function clearConnections(player)
     if controlling[player] then stopControl(controlling[player], "Sync ended: player changed or left.") end
     for owner, invite in pending do
         if owner == player or invite.driver == player then
-            resolveInvite(owner, invite, "Drive request ended.", "Drive request ended.")
+            resolveInvite(owner, invite, "Guide request ended.", "Guide request ended.")
         end
     end
 end
@@ -923,7 +923,7 @@ local function beginControl(owner, driver)
         return
     end
     if ownerData.advance or driverData.advance then
-        notify(driver, "Wait for the level change before starting Drive.")
+        notify(driver, "Wait for the level change before starting Guide.")
         return
     end
     cameraRelay:clear(owner)
@@ -955,7 +955,7 @@ local function beginControl(owner, driver)
     driver:SetAttribute("ParallaxSyncBusy", "Drive")
     for requester, invite in pending do
         if requester == owner or requester == driver or invite.driver == owner or invite.driver == driver then
-            resolveInvite(requester, invite, "Drive request ended.", "Drive request ended.")
+            resolveInvite(requester, invite, "Guide request ended.", "Guide request ended.")
         end
     end
     driverRoot.AssemblyLinearVelocity = Vector3.zero
@@ -1006,7 +1006,7 @@ controlRemote.OnServerEvent:Connect(function(player, action, arg1, arg2, arg3, .
             local owner = Players:GetPlayerByUserId(arg1)
             local invite = owner and pending[owner]
             if invite and invite.driver == player and (arg2 == nil or invite.token == arg2) then
-                resolveInvite(owner, invite, "Drive request ended: tutorial in progress.")
+                resolveInvite(owner, invite, "Guide request ended: tutorial in progress.")
             end
         end
         notify(player,"Assistance is unavailable while a tutorial is active.")
@@ -1044,7 +1044,7 @@ controlRemote.OnServerEvent:Connect(function(player, action, arg1, arg2, arg3, .
             return
         end
         lastInvitation[player] = now
-        if existing then resolveInvite(player, existing, "Drive request expired.", "Drive request expired.") end
+        if existing then resolveInvite(player, existing, "Guide request expired.", "Guide request expired.") end
         inviteSequence += 1
         local expiresAt = workspace:GetServerTimeNow() + INVITE_LIFETIME
         local invite = { driver = driver, expires = now + INVITE_LIFETIME, token = inviteSequence }
@@ -1056,23 +1056,23 @@ controlRemote.OnServerEvent:Connect(function(player, action, arg1, arg2, arg3, .
         controlRemote:FireClient(player, "InviteSent", { driverId = driver.UserId, driverName = driver.DisplayName,
             token = invite.token, expiresAt = expiresAt })
         task.delay(INVITE_LIFETIME, function()
-            resolveInvite(player, invite, "Drive request expired.", "Drive request expired.")
+            resolveInvite(player, invite, "Guide request expired.", "Guide request expired.")
         end)
     elseif action == "Cancel" then
         local invite = pending[player]
         if invite and invite.driver.UserId == arg1 and invite.token == arg2 then
-            resolveInvite(player, invite, "Drive request cancelled.", "Drive request cancelled.")
+            resolveInvite(player, invite, "Guide request cancelled.", "Guide request cancelled.")
         end
     elseif action == "Accept" or action == "Decline" then
         local owner = Players:GetPlayerByUserId(arg1)
         local invite = owner and pending[owner]
         if not invite or invite.driver ~= player or (arg2 ~= nil and invite.token ~= arg2) then return end
         if invite.expires <= os.clock() then
-            resolveInvite(owner, invite, "Drive request expired.", "Drive request expired.")
+            resolveInvite(owner, invite, "Guide request expired.", "Guide request expired.")
         elseif action == "Decline" then
-            resolveInvite(owner, invite, player.DisplayName .. " declined the request.", "Drive request declined.")
+            resolveInvite(owner, invite, player.DisplayName .. " declined the request.", "Guide request declined.")
         elseif operations.flagged[player.UserId] or operations.flagged[arg1] then
-            resolveInvite(owner, invite, "Drive is unavailable.", "Drive is unavailable.")
+            resolveInvite(owner, invite, "Guide is unavailable.", "Guide is unavailable.")
         else
             resolveInvite(owner, invite)
             beginControl(owner, player)
@@ -1192,7 +1192,7 @@ RunService.PreSimulation:Connect(function()
     cameraRelay:step(now)
     for owner, invite in pending do
         if operations.flagged[owner.UserId] or operations.flagged[invite.driver.UserId] then
-            resolveInvite(owner, invite, "Drive is unavailable.", "Drive is unavailable.")
+            resolveInvite(owner, invite, "Guide is unavailable.", "Guide is unavailable.")
         end
     end
     for player,data in playerStates do

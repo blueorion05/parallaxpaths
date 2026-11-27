@@ -28,7 +28,7 @@ local steps = {
         { target = "levels", title = "Levels", text = "Choose an unlocked level or revisit a puzzle you have solved." },
         { target = "hint", title = "Hint", text = "Hint helps with puzzles in Levels 1-3. Level 4 hints are coming later." },
         { target = "inventory", title = "Equipment / Inventory", text = "Owned coils appear in your Roblox Backpack. Buying equipment is optional." },
-        { target = "friends", title = "Friends / Sync", text = "Play on your own, or agree to Sync with a friend. Either person can stop." },
+        { target = "friends", title = "Friends / Sync", text = "Play on your own, or use Sync with a friend. Guide lets a friend control your character and sphere. Watch shows their view. Either person can stop." },
         { target = "gleams", title = "Gleams", text = "This is your Gleams balance. This island gives no puzzle rewards." },
         { target = "settings", title = "Settings", text = "Change sound, motion, camera speed and hints. Take your time." },
     },

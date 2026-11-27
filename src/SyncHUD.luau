@@ -94,13 +94,13 @@ function HUD:showIncoming(item, position)
     card.AnchorPoint, card.Active = Vector2.new(1, 0), false
     Kit.round(card)
     Kit.avatar(card, item.ownerId, 37, UDim2.fromOffset(9, 9))
-    Kit.text(card, "Type", "DRIVE REQUEST", UDim2.new(1, -91, 0, 16), UDim2.fromOffset(54, 6), 10, C.cyan, true)
+    Kit.text(card, "Type", "GUIDE REQUEST", UDim2.new(1, -91, 0, 16), UDim2.fromOffset(54, 6), 10, C.cyan, true)
     Kit.text(card, "Requester", item.ownerName, UDim2.new(1, -91, 0, 21), UDim2.fromOffset(54, 22), 14, C.text, true)
     Kit.art(card, "Drive", 26, UDim2.new(1, -32, 0, 8))
-    Kit.text(card, "Explanation", "They’re asking you to steer their character.",
+    Kit.text(card, "Explanation", "They’re asking you to guide their character.",
         UDim2.new(1, -18, 0, 20), UDim2.fromOffset(9, 46), 11, C.muted)
     for index, action in { "Decline", "Accept" } do
-        Kit.action(card, action, index == 1 and "Decline" or "Start driving", UDim2.new(0.5, -13, 0, 42),
+        Kit.action(card, action, index == 1 and "Decline" or "Start guiding", UDim2.new(0.5, -13, 0, 42),
             UDim2.new((index - 1) / 2, index == 1 and 8 or 5, 0, 65),
             function() self:respond(action, item) end, index == 1 and "surface" or "primary")
     end
@@ -123,7 +123,7 @@ function HUD:session(mode, name, expires)
     card.AnchorPoint = Vector2.new(1, 0)
     Kit.round(card, 11)
     Kit.art(card, (mode == "Watch" or mode == "Audience") and "Watch" or "Drive", 27, UDim2.fromOffset(7, 10))
-    local title = mode == "Driver" and ("Driving " .. name) or mode == "Owner" and (name .. " is driving")
+    local title = mode == "Driver" and ("Guiding " .. name) or mode == "Owner" and (name .. " is guiding you")
         or mode == "Watch" and ("Watching " .. name) or ("Watched by " .. name)
     Kit.text(card, "Session", title, UDim2.new(1, -126, 0, 27), UDim2.fromOffset(38, 3), 13, C.text, true)
     local time = Kit.text(card, "Time", "", UDim2.new(1, -127, 0, 15), UDim2.fromOffset(38, 28), 11, C.cyan)

@@ -1,0 +1,227 @@
+{
+  "prompt": "PP-SYNC-UI-001",
+  "legacy": {
+    "ok": true,
+    "result": {
+      "players": {
+        "1": -1,
+        "2": -2,
+        "3": -3,
+        "4": -4
+      },
+      "errorCount": 0,
+      "failures": {
+        "1": "Drive consent roles",
+        "2": "Delegated sphere epoch stays stable",
+        "3": "Drive movement",
+        "4": "Drive jump",
+        "5": "Remote upright presentation",
+        "6": "Drive camera stationary match",
+        "7": "Helper restores original sphere",
+        "8": "Watch begins",
+        "9": "Watch has no controls",
+        "10": "Drive consent roles",
+        "11": "Simultaneous independent sessions",
+        "12": "Watch receives rendered camera",
+        "13": "Drive consent roles",
+        "14": "Death ends Drive and releases hold"
+      },
+      "checks": {
+        "1": {
+          "name": "Drive consent roles",
+          "passed": false
+        },
+        "2": {
+          "name": "Delegated sphere epoch stays stable",
+          "passed": false
+        },
+        "3": {
+          "name": "Drive movement",
+          "passed": false
+        },
+        "4": {
+          "name": "Drive jump",
+          "passed": false
+        },
+        "5": {
+          "name": "Drive center begins",
+          "passed": true
+        },
+        "6": {
+          "name": "Continuous center rotation",
+          "passed": true
+        },
+        "7": {
+          "name": "Remote suspension",
+          "passed": true
+        },
+        "8": {
+          "name": "Remote upright presentation",
+          "passed": false
+        },
+        "9": {
+          "name": "Owner cannot conflict",
+          "passed": true
+        },
+        "10": {
+          "name": "Gravity release at arbitrary angle",
+          "passed": true
+        },
+        "11": {
+          "name": "No sphere snapping",
+          "passed": true
+        },
+        "12": {
+          "name": "Unrelated viewpoint stays independent",
+          "passed": true
+        },
+        "13": {
+          "name": "Drive camera stationary match",
+          "passed": false
+        },
+        "14": {
+          "name": "Avatar collision isolation",
+          "passed": true
+        },
+        "15": {
+          "name": "Helper has no bridge support",
+          "passed": true
+        },
+        "16": {
+          "name": "Owner STOP restores both",
+          "passed": true
+        },
+        "17": {
+          "name": "Helper restores original sphere",
+          "passed": false
+        },
+        "18": {
+          "name": "Watch begins",
+          "passed": false
+        },
+        "19": {
+          "name": "Watch has no controls",
+          "passed": false
+        },
+        "20": {
+          "name": "Drive consent roles",
+          "passed": false
+        },
+        "21": {
+          "name": "Simultaneous independent sessions",
+          "passed": false
+        },
+        "22": {
+          "name": "Helper STOP restores pair",
+          "passed": true
+        },
+        "23": {
+          "name": "Watch center begins",
+          "passed": true
+        },
+        "24": {
+          "name": "Watch receives rendered camera",
+          "passed": false
+        },
+        "25": {
+          "name": "Watch interpolated camera matches",
+          "passed": true
+        },
+        "26": {
+          "name": "Cancelled hold releases suspension",
+          "passed": true
+        },
+        "27": {
+          "name": "Watched target STOP",
+          "passed": true
+        },
+        "28": {
+          "name": "Watcher STOP",
+          "passed": true
+        },
+        "29": {
+          "name": "Drive consent roles",
+          "passed": false
+        },
+        "30": {
+          "name": "Drive rim begins",
+          "passed": true
+        },
+        "31": {
+          "name": "Drive rim rotates",
+          "passed": true
+        },
+        "32": {
+          "name": "Death ends Drive and releases hold",
+          "passed": false
+        },
+        "33": {
+          "name": "Respawn restores independent sphere",
+          "passed": true
+        },
+        "34": {
+          "name": "Death ends Watch",
+          "passed": true
+        },
+        "35": {
+          "name": "Disconnect ends Watch",
+          "passed": true,
+          "detail": {
+            "connected": false
+          }
+        }
+      }
+    }
+  },
+  "focused": {
+    "ok": true,
+    "result": {
+      "failures": {
+        "1": "Level 4 rendered Guide and Watch walkthrough"
+      },
+      "checks": {
+        "1": {
+          "name": "Guide invitation rendered",
+          "passed": true
+        },
+        "2": {
+          "name": "Guide acceptance retains Driver protocol",
+          "passed": true
+        },
+        "3": {
+          "name": "Guiding status rendered",
+          "passed": true
+        },
+        "4": {
+          "name": "No old displayed terminology",
+          "passed": true
+        },
+        "5": {
+          "name": "Guide STOP restores participants",
+          "passed": true
+        },
+        "6": {
+          "name": "Watch begins",
+          "passed": true
+        },
+        "7": {
+          "name": "Watch camera stream",
+          "passed": true
+        },
+        "8": {
+          "name": "Watch target STOP",
+          "passed": true
+        },
+        "9": {
+          "name": "Level 4 rendered Guide and Watch walkthrough",
+          "passed": false
+        }
+      }
+    }
+  },
+  "nativeLevel4Tour": {
+    "passed": true,
+    "step": "4 OF 6",
+    "text": "Play on your own, or use Sync with a friend. Guide lets a friend control your character and sphere. Watch shows their view. Either person can stop."
+  }
+}

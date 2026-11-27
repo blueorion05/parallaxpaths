@@ -948,10 +948,10 @@ syncHUD.onChanged = refreshRoster
 
 ops.onSync = function(panel)
     local C = MenuKit.colors
-    panel:copy("WatchGuide", "Watch follows a teammate’s view. They keep control of their character.", 34)
-    panel:copy("DriveGuide", "Drive asks someone in your chamber to steer your character temporarily.", 36)
+    panel:copy("WatchGuide", "Watch — See what your friend sees.", 34)
+    panel:copy("DriveGuide", "Guide asks a friend to control your character and sphere to help you.", 36)
     local busy = role ~= nil or watchingId ~= nil
-    if busy then panel:button("End", watchingId and "Exit Watch" or "STOP Drive", stopAssistance, "danger") end
+    if busy then panel:button("End", watchingId and "Exit Watch" or "STOP", stopAssistance, "danger") end
     local outgoing = syncHUD.outgoing
     if outgoing then
         panel:copy("Outgoing", "Waiting for " .. outgoing.driverName, 30, true)
@@ -959,8 +959,8 @@ ops.onSync = function(panel)
     end
     local incoming = syncHUD:first()
     if incoming and not role then
-        panel:copy("Incoming", incoming.ownerName .. " is asking you to steer their character.", 35, true)
-        panel:button("Accept", "Start driving", function() syncHUD:respond("Accept", incoming) end, "primary")
+        panel:copy("Incoming", incoming.ownerName .. " is asking you to guide them.", 35, true)
+        panel:button("Accept", "Start guiding", function() syncHUD:respond("Accept", incoming) end, "primary")
         panel:button("Decline", "Decline", function() syncHUD:respond("Decline", incoming) end)
     end
     panel:button("Ping", "Ping teammates", function() controlRemote:FireServer("Ping") end)
@@ -977,7 +977,7 @@ ops.onSync = function(panel)
         local driveReady = sameChamber and activity ~= "Drive" and not other:GetAttribute("ParallaxSyncPaused")
         local watchReady = sameChamber and activity == nil
         local status = not level and "Loading" or not same and "Different chamber"
-            or activity == "Watch" and "Watching" or activity == "Drive" and "In Drive"
+            or activity == "Watch" and "Watching" or activity == "Drive" and "Guiding"
             or (driveReady or watchReady) and "Available" or "Unavailable"
         local card = panel:row("Member" .. other.UserId, 99)
         MenuKit.avatar(card, other.UserId, 40, UDim2.fromOffset(8, 6))
@@ -990,7 +990,7 @@ ops.onSync = function(panel)
         local actions = {
             { "Watch", "Watch", watchReady and not role and watchingId ~= other.UserId
                 and function() controlRemote:FireServer("Watch", other.UserId) end },
-            { "Drive", "Request Drive", driveReady and not busy and not outgoing and function()
+            { "Drive", "Request Guide", driveReady and not busy and not outgoing and function()
                 controlRemote:FireServer("Request", other.UserId)
             end },
         }
@@ -1403,7 +1403,7 @@ controlRemote.OnClientEvent:Connect(function(event, payload)
         cameraRig.reset()
         syncExpiresAt = 0
         updateControls()
-        announce(payload.message or "Drive ended.")
+        announce(payload.message or "Guide ended.")
     elseif event == "Ping" then
         if typeof(payload.position) ~= "Vector3" or type(payload.senderName) ~= "string" then return end
         local marker = Instance.new("Part")
