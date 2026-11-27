@@ -96,6 +96,7 @@
         "Action": { "$className": "RemoteEvent" },
         "State": { "$className": "RemoteEvent" }
       },
+      "ParallaxTutorialGate": { "$path": "src/TutorialGate.luau" },
       "ParallaxTutorial": { "$path": "src/Tutorial.luau" },
       "ParallaxSyncCamera": { "$path": "src/SyncCamera.luau" },
       "ParallaxPresentation": {

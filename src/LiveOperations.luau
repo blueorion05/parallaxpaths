@@ -188,7 +188,7 @@ function Operations:movement(player, data, humanoid)
     local now = os.time()
     data.coilTools = data.coilTools or {}
     data.coilEligibility = data.coilEligibility or {}
-    local usable = self:inSocial(player, data)
+    local usable = not data.tutorialMode and self:inSocial(player, data)
     for _, key in Coils.keys do
         local cached = data.entitlements and data.entitlements[key]
         data.coilEligibility[key] = Rules.hasTrial(data.wallet, key, now)
@@ -503,6 +503,7 @@ end
 function Operations:receive(player, action, first, second)
     local data = self.context.state(player)
     if not data or not data.wallet or type(action) ~= "string" or #action > 18 then return end
+    if data.tutorialMode then return end
     local stamp = os.clock()
     if stamp < (data.nextOps or 0) then return end
     data.nextOps = stamp + 0.25

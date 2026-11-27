@@ -6,6 +6,7 @@ local DataStoreService = game:GetService("DataStoreService")
 local PhysicsService = game:GetService("PhysicsService")
 local RunService = game:GetService("RunService")
 
+local TutorialGate=require(ReplicatedStorage:WaitForChild("ParallaxTutorialGate"))
 local registry = require(ReplicatedStorage:WaitForChild("ParallaxLevelRegistry"))
 local Camera = require(ReplicatedStorage:WaitForChild("ParallaxCameraProfile"))
 local Progress = require(script.Parent:WaitForChild("ParallaxProgression"))
@@ -704,6 +705,8 @@ end
 local function enterLevel(player, id, resetView)
     local data = playerStates[player]
     data.advance = nil
+    data.tutorialMode=nil
+    player:SetAttribute("ParallaxTutorialActive",false)
     local previous = data.stage
     if previous == id then
         if data.finished then
@@ -974,6 +977,15 @@ controlRemote.OnServerEvent:Connect(function(player, action, arg1, arg2, arg3, .
         end
         if action ~= "Stop" and now < (sender.nextSocial or 0) then return end
         sender.nextSocial = now + 0.15
+    end
+    local targetData=type(arg1)=="number" and playerStates[Players:GetPlayerByUserId(arg1)]
+    if action~="Stop" and action~="Decline" and TutorialGate.socialBlocked(sender,targetData) then
+        if action=="Accept" then
+            local owner=Players:GetPlayerByUserId(arg1)
+            if owner and pending[owner] and pending[owner].driver==player then pending[owner]=nil end
+        end
+        notify(player,"Assistance is unavailable while a tutorial is active.")
+        return
     end
     if action == "Watch" then
         local target=Players:GetPlayerByUserId(arg1)
@@ -1251,6 +1263,22 @@ end)
 actionRemote.OnServerEvent:Connect(function(player, action, direction, ...)
     local requester = playerStates[player]
     if not requester or type(action) ~= "string" or #action > 16 or select("#", ...) ~= 0 then return end
+    if action=="TutorialMode" then
+        if direction~=false and (type(direction)~="number" or direction~=requester.stage or direction<1 or direction>4) then return end
+        local active=direction~=false
+        if active and not requester.tutorialMode then
+            -- Resolve both active assistance and pending invitations before enabling the gate.
+            for owner,invite in pending do
+                if owner==player or invite.driver==player then notify(owner,"Sync request ended: tutorial in progress.") end
+            end
+            clearConnections(player)
+        end
+        requester.tutorialMode=active and direction or nil
+        player:SetAttribute("ParallaxTutorialActive",active)
+        return
+    end
+    if TutorialGate.blocks(requester) and action~="Sphere" and action~="GravityMove" and action~="MoveJump"
+        and action~="StopMotion" and action~="Sync" and action~="TutorialDone" then return end
     if cameraRelay.watching[player] and action ~= "Sync" then return end
     if action == "TutorialDone" then
         -- Presentation status only. No attempt, currency, reward or completion mutations.

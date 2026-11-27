@@ -1,3 +1,86 @@
+# PP-TUTORIAL-FIX-003 ? 27 November 2026
+
+Main development place 127176765363804 saved to Roblox as **version 190**. Not
+published or reopened. Existing Level 1-4 templates, continuous sphere modules,
+universal physics, progression keys and reward rules remain unchanged.
+
+## Implementation
+
+- Level 2 now has five steps: approach, upward rotation, horizontal exploration,
+  jump, portal. Exploration displays ?Rotate left or right to explore your new
+  floor.? with a horizontal white demo. The existing Navigator reports accepted
+  released horizontal manipulation; either sign advances. Horizontal yaw uses the
+  current navigation up and retains gravity. No automatic rotation or snapping.
+- Arrow failures had multiple causes: the one-time room cache could retain a
+  partially replicated route, no rebuild was keyed to orientation/step/activation,
+  and Level 3 only marked its right wall (edge-on from spawn), omitting the starting
+  floor entirely. Refresh now follows room/attempt/step/gravity/optical state, with
+  periodic retry for late descendants. Support raycasts use the player's collision
+  group and lift arrows 0.32 studs above the actual hit surface. Inactive bridge
+  arrows remain hidden; unsupported locations generate no arrows. Level 3 now marks
+  the starting floor as well as its right inner wall. Arrows remain local, animated,
+  anchored, nonqueryable, noncollidable and removable at dismissal/level exit.
+- `src/TutorialGate.luau` centralizes the interaction policy, saved HUD access,
+  handler interception and per-step target whitelist. `Tutorial` reports start,
+  step and exit immediately; the existing client render loop reconciles dynamic
+  buttons. Existing custom menus, pending banners and invitations close on entry.
+  Optional notices, pings and effects are suppressed during guidance. Native chat,
+  Roblox system menus, movement and jump controls are not disabled by this gate.
+- Gameplay guidance blocks optional custom menus. The Level 4 walkthrough enables
+  only its current real entry, which runs a **read-only rehearsal in the tutorial
+  card**, rather than opening transactional menus. Next closes any prior custom UI
+  and moves the whitelist/spotlight. Hint is temporarily enabled for its rehearsal;
+  it does not replay the tour and returns to disabled afterward.
+- `ServerMain` validates the session-only TutorialMode message against the player's
+  actual stage. Starting it resolves active assistance and cancels pending requests.
+  Request/Accept/Watch check both participants; blocked senders receive feedback.
+  Stale client invites are declined before showing UI. Server action handlers reject
+  optional level/puzzle actions during guidance; sphere/movement/jump/Stop/Sync and
+  tutorial status remain permitted. Level transitions clear the mode.
+- `LiveOperations` rejects optional operations during the mode and disables coil
+  usage through the existing reconciliation path. No claims, checkout, skips or
+  optional transactions are launched by menu rehearsal. Mode changes cause no new
+  durable writes. Dismissal restores HUD state immediately and uses existing tutorial
+  status persistence. Disconnect removes the existing player state normally.
+
+## Actual verification
+
+- Native Level 2 upward manipulation followed by leftward exploration advanced to
+  jumping; a separate native rightward exploration also passed. Both retained
+  gravity exactly (before/after up-vector dot product 1.0). Real jump input advanced
+  to the portal/walking step. No injected tutorial-step advancement was used.
+- Native Level 3 roll screenshot visibly showed the added starting-floor arrows.
+  Level 1 ground and activated private bridge screenshots verified arrows in game;
+  inactive bridge locations were hidden/omitted. Level 2 arrows were visible during
+  ground approach and are supported on its wall; some exploratory views can still
+  occlude that surface. Arrows deliberately do not draw through structure.
+- Skip restored Shop/Hint and the server gate; Level 4 restoration kept its Hint
+  disabled. Death/respawn restarted active Level 1 guidance, and Hint replay
+  reacquired restrictions. The full Level 1 production-client regression passed
+  supported completion, level re-entry/replay, unrestricted arbitrary gravity,
+  cancellation, fall recovery and private collision masks.
+- Server rejected optional level selection during guidance. Outgoing Sync returned
+  tutorial-unavailable feedback. A runtime-only stale Invite fixture did not display
+  or steal focus. No real second player was connected.
+- Level 4 arrival fixture enabled Levels only, then Hint only; native clicks produced
+  read-only rehearsal without menus or replay. Shop rehearsal did not open commerce.
+  Walkthrough completion restored normal HUD access and removed the mode.
+- Installed TutorialGate policy/restoration contracts, tutorial eligibility/recovery
+  (including both exploration signs), continuous SO(3)/protocol, optics and
+  LiveOperations suites passed. Two mock participant states verified that either
+  participant's tutorial blocks assistance without gating an uninvolved player.
+- Rojo build and Git whitespace checks passed. Targeted Studio MCP source writes
+  followed the Rojo mapping. Studio left in Edit with no fixture/trace attributes.
+  Existing plugin/Animation Spoofer/asset warnings remain. Test-command assertions
+  during iteration were corrected; final successful runs had no game-script error.
+
+Remaining: live two-player invitations/Watch/Drive handoffs and independence,
+physical devices/gamepad, full Level 2-3 traversal repetition, native-menu/chat
+interaction review and reopening version 190. The pre-existing modified recovery
+file is excluded from this task checkpoint. No publish is authorized.
+
+---
+
 # Guided Focus Cards and Completion Banner — 27 November 2026
 
 Main development place saved as cloud version **187**, not published. The new

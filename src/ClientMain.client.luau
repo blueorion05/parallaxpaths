@@ -35,6 +35,7 @@ local cameraBroadcast=false
 local cameraSequence=0
 local watchedBy=""
 
+local interactionGate
 local P = {
     navy = Color3.fromRGB(19, 32, 57),
     navyLight = Color3.fromRGB(31, 51, 80),
@@ -112,7 +113,10 @@ local function button(parent, name, text, size, pos, color)
         local icon = Interface.icon(b, text, P.white, 19, UDim2.fromScale(0.5, 0.5))
         icon.AnchorPoint = Vector2.new(0.5, 0.5)
     end
-    b.Activated:Connect(function() presentation:cue("Button") end)
+    b.Activated:Connect(function()
+        if interactionGate and interactionGate:intercept(b) then return end
+        presentation:cue("Button")
+    end)
     return b
 end
 
@@ -342,6 +346,7 @@ local function option(name, order, getValue, change)
     row.LayoutOrder = order
     local function refresh() row.Text = name .. "  ·  " .. getValue() end
     row.Activated:Connect(function()
+    if interactionGate and interactionGate:intercept(row) then return end
         change()
         refresh()
     end)
@@ -420,6 +425,7 @@ end
 toast:GetPropertyChangedSignal("Visible"):Connect(placeToast)
 local completionToastUntil = 0
 local function announce(message, duration, accent)
+    if interactionGate and interactionGate.key then return end
     if not duration and os.clock() < completionToastUntil then return end
     arrival:cancel()
     completionBanner:cancel()
@@ -504,7 +510,7 @@ completionBanner.onFinished = function()
     completionToastUntil = 0
     local level = pendingArrival
     pendingArrival = nil
-    if level and level.id == currentStage then arrival:show(level) end
+    if level and level.id == currentStage and not (interactionGate and interactionGate.key) then arrival:show(level) end
 end
 local focus
 local cameraRig = { obstacles = RaycastParams.new() }
@@ -744,7 +750,10 @@ local function showHint()
         displayHint()
     end
 end
-hintButton.Activated:Connect(showHint)
+hintButton.Activated:Connect(function()
+    if interactionGate and interactionGate:intercept(hintButton) then return end
+    showHint()
+end)
 ops.onHint = function(stage, payload)
     if stage ~= currentStage or not presentation.hints or puzzleFinished or routeActive then return end
     hintTier, paidHintText = payload.tier, payload.text
@@ -880,6 +889,7 @@ end
 ops.onModal = updateControls
 local eventDecor
 ops.onEffect = function(kind, visual)
+    if interactionGate and interactionGate.key then return end
     if kind == "Confetti" then
         local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
         presentation:celebrate(root, P.peach)
@@ -916,6 +926,7 @@ local page, pageSize = 1, 20
 local lastSelection = -math.huge
 
 local function requestLevel(id)
+    if interactionGate and interactionGate.key then return end
     if id and os.clock() - lastSelection >= 0.55 then
         lastSelection = os.clock()
         requestedArrival = {id = id, character = player.Character, expires = os.clock() + 3}
@@ -928,10 +939,14 @@ local function hideCompletion()
     completionPanel.Visible = false
 end
 dismissCompletion.Activated:Connect(function()
+    if interactionGate and interactionGate:intercept(dismissCompletion) then return end
     hideCompletion()
     updateControls()
 end)
-replay.Activated:Connect(function() requestLevel(completionId) end)
+replay.Activated:Connect(function()
+        if interactionGate and interactionGate:intercept(replay) then return end
+        requestLevel(completionId)
+    end)
 
 local function revealPanel(panel, scale)
     panel.Visible = true
@@ -950,8 +965,14 @@ local function setSettingsOpen(open)
     updateControls()
 end
 
-settingsButton.Activated:Connect(function() setSettingsOpen(true) end)
-closeSettings.Activated:Connect(function() setSettingsOpen(false) end)
+settingsButton.Activated:Connect(function()
+        if interactionGate and interactionGate:intercept(settingsButton) then return end
+        setSettingsOpen(true)
+    end)
+closeSettings.Activated:Connect(function()
+        if interactionGate and interactionGate:intercept(closeSettings) then return end
+        setSettingsOpen(false)
+    end)
 local qualities = { "Low", "Medium", "High" }
 local cameraChoices = { { 1, "Standard" }, { 0.7, "Slow" }, { 1.5, "Fast" } }
 local cameraChoice = 1
@@ -991,6 +1012,7 @@ local creatorControls = button(options, "CreatorControls", "Creator controls",
     UDim2.new(1, -7, 0, 40), UDim2.fromOffset(0, 0))
 creatorControls.LayoutOrder, creatorControls.Visible = 7, false
 creatorControls.Activated:Connect(function()
+    if interactionGate and interactionGate:intercept(creatorControls) then return end
     ops:show("Admin")
     operationsRemote:FireServer("Admin", "Inspect")
 end)
@@ -1078,12 +1100,14 @@ refreshRoster = function()
                     local confettiButton = button(entry, "Confetti", "Confetti",
                         UDim2.new(share, -9, 0, 36), UDim2.new(share * 2, 4, 0, 25))
                     confettiButton.Activated:Connect(function()
+    if interactionGate and interactionGate:intercept(confettiButton) then return end
                         operationsRemote:FireServer("Prank", other.UserId)
                     end)
                 end
                 controlButton.TextSize = 11
                 watchButton.TextSize = 11
                 controlButton.Activated:Connect(function()
+    if interactionGate and interactionGate:intercept(controlButton) then return end
                     if role or watchingId then
                         announce("Exit your current mode before requesting control.")
                     else
@@ -1093,6 +1117,7 @@ refreshRoster = function()
                     end
                 end)
                 watchButton.Activated:Connect(function()
+    if interactionGate and interactionGate:intercept(watchButton) then return end
                     cameraRig.watch(other)
                 end)
             end
@@ -1155,27 +1180,35 @@ refreshNavigation = function()
     levelsButton.Text = if currentStage == 0 then "Mechanics" else "Level " .. currentStage
 end
 prevStage.Activated:Connect(function()
+    if interactionGate and interactionGate:intercept(prevStage) then return end
     local previous = neighbors()
     if accessible(previous) then requestLevel(previous) end
 end)
 nextStage.Activated:Connect(function()
+    if interactionGate and interactionGate:intercept(nextStage) then return end
     local _, successor = neighbors()
     if accessible(successor) then requestLevel(successor)
     elseif offerSkip(successor) then ops:skip(currentStage)
     elseif not successor then announce("More levels coming soon.")
     else announce("Solve earlier levels to continue.") end
 end)
-skipButton.Activated:Connect(function() ops:skip(currentStage) end)
+skipButton.Activated:Connect(function()
+        if interactionGate and interactionGate:intercept(skipButton) then return end
+        ops:skip(currentStage)
+    end)
 rewardsButton.Activated:Connect(function()
+    if interactionGate and interactionGate:intercept(rewardsButton) then return end
     ops:show("Rewards")
     operationsRemote:FireServer("Open")
 end)
 shopButton.Activated:Connect(function()
+    if interactionGate and interactionGate:intercept(shopButton) then return end
     ops.category = "Featured"
     ops:show("Shop")
     operationsRemote:FireServer("Open")
 end)
 currency.Activated:Connect(function()
+    if interactionGate and interactionGate:intercept(currency) then return end
     ops.category = "Cosmetics"
     ops:show("Shop")
     operationsRemote:FireServer("Open")
@@ -1206,20 +1239,35 @@ ops.onState = function(state)
     if friendsShade.Visible then refreshRoster() end
 end
 
-levelsButton.Activated:Connect(function() setSelectorOpen(true) end)
-completionLevels.Activated:Connect(function() setSelectorOpen(true) end)
-closeLevels.Activated:Connect(function() setSelectorOpen(false) end)
-continueLevel.Activated:Connect(function() requestLevel(furthestLevel) end)
+levelsButton.Activated:Connect(function()
+        if interactionGate and interactionGate:intercept(levelsButton) then return end
+        setSelectorOpen(true)
+    end)
+completionLevels.Activated:Connect(function()
+        if interactionGate and interactionGate:intercept(completionLevels) then return end
+        setSelectorOpen(true)
+    end)
+closeLevels.Activated:Connect(function()
+        if interactionGate and interactionGate:intercept(closeLevels) then return end
+        setSelectorOpen(false)
+    end)
+continueLevel.Activated:Connect(function()
+        if interactionGate and interactionGate:intercept(continueLevel) then return end
+        requestLevel(furthestLevel)
+    end)
 previousPage.Activated:Connect(function()
+    if interactionGate and interactionGate:intercept(previousPage) then return end
     page -= 1
     refreshLevels(true)
 end)
 nextPage.Activated:Connect(function()
+    if interactionGate and interactionGate:intercept(nextPage) then return end
     page += 1
     refreshLevels(true)
 end)
 
 syncButton.Activated:Connect(function()
+    if interactionGate and interactionGate:intercept(syncButton) then return end
     closeOtherModals(friendsShade)
     hideCompletion()
     friendsShade.Visible = true
@@ -1228,6 +1276,7 @@ syncButton.Activated:Connect(function()
     updateControls()
 end)
 closeFriends.Activated:Connect(function()
+    if interactionGate and interactionGate:intercept(closeFriends) then return end
     friendsShade.Visible = false
     updateControls()
 end)
@@ -1239,15 +1288,18 @@ end
 stopButton.Activated:Connect(stopAssistance)
 rosterStop.Activated:Connect(stopAssistance)
 pingButton.Activated:Connect(function()
+    if interactionGate and interactionGate:intercept(pingButton) then return end
     controlRemote:FireServer("Ping")
 end)
 accept.Activated:Connect(function()
+    if interactionGate and interactionGate:intercept(accept) then return end
     if incomingOwnerId then controlRemote:FireServer("Accept", incomingOwnerId) end
     incomingOwnerId = nil
     invite.Visible = false
     updateControls()
 end)
 decline.Activated:Connect(function()
+    if interactionGate and interactionGate:intercept(decline) then return end
     if incomingOwnerId then controlRemote:FireServer("Decline", incomingOwnerId) end
     incomingOwnerId = nil
     invite.Visible = false
@@ -1269,7 +1321,7 @@ local function sphereState(continuous)
         sensitivity=presentation.cameraSpeed,
         tutorialGesture=tutorial and tutorial:gestureMode(),
         onGesture=function(kind,angle,directed) if tutorial then tutorial:gesture(kind,angle,directed) end end,
-        visible = visible, enabled = visible and humanoid ~= nil and humanoid.Health > 0
+        visible = visible, enabled = visible and not (tutorial and tutorial.active==4) and humanoid ~= nil and humanoid.Health > 0
             and focus ~= nil and hud.Visible
             and gravity.continuous~=nil and not scrim.Enabled and not GuiService.MenuIsOpen
             and not UserInputService:GetFocusedTextBox() and not (chatInput and chatInput.IsFocused),
@@ -1328,6 +1380,16 @@ tutorial=require(ReplicatedStorage:WaitForChild("ParallaxTutorial")).new(safeRoo
         updateControls()
     end,
     function() gravity.sphere:cancel() end)
+interactionGate=require(ReplicatedStorage:WaitForChild("ParallaxTutorialGate")).new(
+    {gui,topGui},actionRemote,function() return currentStage end,
+    function()
+        closeOtherModals(nil)
+        arrival:cancel();completionBanner:cancel();pendingArrival=nil;toast.Visible=false
+        if incomingOwnerId then controlRemote:FireServer("Decline",incomingOwnerId);incomingOwnerId=nil end
+        if role or watchingId then controlRemote:FireServer("Stop") end
+    end,updateControls)
+tutorial.onMode=function(t) interactionGate:sync(t) end
+gui.Destroying:Once(function() interactionGate:destroy() end)
 gravity.refresh()
 remoteFolder:WaitForChild("SphereState").OnClientEvent:Connect(function(snapshot)
     if type(snapshot)~="table" or snapshot.stage~=currentStage or snapshot.subjectId~=controlledSubjectId() then return end
@@ -1435,6 +1497,10 @@ end)
 
 controlRemote.OnClientEvent:Connect(function(event, payload)
     if type(event) ~= "string" or typeof(payload) ~= "table" then return end
+    if interactionGate and interactionGate.key and (event=="Invite" or event=="Notice" or event=="Ping") then
+        if event=="Invite" then controlRemote:FireServer("Decline",payload.ownerId) end
+        return
+    end
     if event == "Notice" then
         announce(payload.message or "")
     elseif event == "Invite" then
@@ -1769,7 +1835,10 @@ RunService:BindToRenderStep("ParallaxCameraBroadcast",Enum.RenderPriority.Camera
 end)
 
 RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value + 1, function(dt)
-    if tutorial then tutorial:tick() end
+    if tutorial then
+        tutorial:tick();interactionGate:sync(tutorial)
+        if interactionGate.key then arrival:cancel();completionBanner:cancel();toast.Visible=false end
+    end
     if suppressMovement and not controls and role ~= "Owner" then
         local character = player.Character
         local humanoid = character and character:FindFirstChildOfClass("Humanoid")

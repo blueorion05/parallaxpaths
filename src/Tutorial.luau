@@ -14,6 +14,7 @@ local steps = {
         { kind = "walk", title = "Approach the wall", text = "Walk along the blue path toward the wall.", cue = "↕" },
         { kind = "vertical", title = "Change your gravity", text = "Drag the sphere upward, then let go. Make the wall your floor.",
             gamepad = "Press Y to focus the sphere. Move the right stick up, then let go. Turn the wall into your floor.", cue = "↑" },
+        { kind = "explore", title = "Explore your new floor", text = "Rotate left or right to explore your new floor.", gamepad = "Move the right stick left or right, then let go.", cue = "<>" },
         { kind = "jump", title = "Take a leap", text = "Try a jump from your new floor using your usual jump control.", gamepad = "Press A to jump from your new floor.", cue = "↕" },
         { kind = "goal", title = "Reach the portal", text = "Walk up your new floor toward the golden portal.", cue = "↕" },
     },
@@ -202,6 +203,7 @@ function Tutorial:finish(remember)
     self.root:SetAttribute("Spotlight", false)
     self.dimKey=nil
     self:clearArrows()
+    if self.onMode then self.onMode(self) end
     if id then
         self.dismissed[id] = true
         -- Release a held sphere through the existing Cancel path, immediately.
@@ -226,7 +228,9 @@ function Tutorial:start(id, manual)
     self.focusNext = true
     self.jumpUntil, self.lastPosition = nil, nil
     self.gestureReleased = nil
+    self.previewed=nil
     self.cancelGesture()
+    if self.onMode then self.onMode(self) end
 end
 
 function Tutorial:advance()
@@ -235,16 +239,30 @@ function Tutorial:advance()
     self.index += 1
     self.distance, self.lastPosition, self.jumpUntil = 0, nil, nil
     self.gestureReleased = nil
+    self.previewed=nil
+    self:clearArrows()
+    if self.onMode then self.onMode(self) end
+end
+
+function Tutorial:targetKey()
+    return self.active and steps[self.active][self.index].target
+end
+
+function Tutorial:preview()
+    self.previewed=true
+    self.copy.Text="You found it! This is a safe preview. Choose Next to continue."
 end
 
 function Tutorial:gestureMode()
     if not self.active or self.paused or self.active == 4 then return nil end
+    if self.active==2 and self.index>=3 then return "horizontal" end
     return ({ "horizontal", "vertical", "rim" })[self.active]
 end
 
 function Tutorial:gesture(kind, angle, directed)
     if not self.active or self.paused then return end
     local step = steps[self.active][self.index]
+    if step.kind=="explore" and kind=="horizontal" and angle>=.035 then self:advance();return end
     if (kind == "horizontal" or (directed or 0) >= .16) and step.kind == kind and angle >= (kind == "horizontal" and .035 or .16) then
         if kind == "horizontal" then self:advance() else self.gestureReleased = kind end
     end
@@ -259,12 +277,20 @@ end
 function Tutorial:makeArrows(room)
     self:clearArrows()
     self.arrowRoom = room
-    if not room or not self.active or self.active == 4 then return end
+    if not room or not room:FindFirstChild("StartPad") or not self.active or self.active == 4 then return end
     local folder = Instance.new("Folder")
     folder.Name, folder.Parent = "ParallaxTutorialArrows", workspace
     self.arrows = folder
     local function arrow(position, up, forward, route)
-        local cf = CFrame.lookAt(position, position + forward, up)
+        -- Confirm a real authored collision surface beneath every chevron.
+        local params=RaycastParams.new()
+        params.FilterType=Enum.RaycastFilterType.Include
+        params.FilterDescendantsInstances={room}
+        local c=self.context()
+        if c.root then params.CollisionGroup=c.root.CollisionGroup end
+        local hit=workspace:Raycast(position+up*1.5,-up*3,params)
+        if not hit or not hit.Instance.CanCollide then return end
+        local cf = CFrame.lookAt(hit.Position+up*.32, hit.Position+up*.32+forward, up)
         for _, sign in {-1,1} do
             local p = Instance.new("Part")
             p.Name, p.Size = "GuideArrow", Vector3.new(.42,.06,2.1)
@@ -283,6 +309,7 @@ function Tutorial:makeArrows(room)
     end
     local start = room.StartPad.Position
     if self.active == 1 then
+        if not room:FindFirstChild("NearFragment") then return end
         local basis = room.NearFragment.CFrame * CFrame.new(0,1,11.5)
         for _, z in {-20,-15,-10,10,15,20,24} do
             arrow(basis * Vector3.new(0,.17,z), basis.UpVector, basis.ZVector)
@@ -298,12 +325,18 @@ function Tutorial:makeArrows(room)
         end
     elseif self.active == 2 then
         for _, z in {-20,-14,-8} do arrow(Vector3.new(start.X,.17,z), Vector3.yAxis, Vector3.zAxis) end
-        local wall = room.RisingWall
+        local wall = room:FindFirstChild("RisingWall")
+        if not wall then return end
         for _, y in {6,12,18,24,30} do
             arrow(Vector3.new(wall.Position.X,y,wall.Position.Z-wall.Size.Z/2-.17), -Vector3.zAxis, Vector3.yAxis)
         end
     else
-        local wall = room.RightSurface
+        local bottom=room:FindFirstChild("BottomSurface")
+        if bottom then
+            for x=-8,20,7 do arrow(Vector3.new(bottom.Position.X+x,bottom.Position.Y+bottom.Size.Y/2+.32,bottom.Position.Z),Vector3.yAxis,Vector3.xAxis) end
+        end
+        local wall = room:FindFirstChild("RightSurface")
+        if not wall then return end
         for _, y in {7,13,19,25,30} do
             arrow(Vector3.new(wall.Position.X-wall.Size.X/2-.17,y,wall.Position.Z), -Vector3.xAxis, Vector3.yAxis)
         end
@@ -371,7 +404,7 @@ function Tutorial:tick()
     self.copy.Size = UDim2.new(1,-32,0,compact and (menu and 30 or 36) or 50)
     self.copyLimit.MinTextSize = compact and 10 or 11
     self.copyLimit.MaxTextSize = compact and 12 or 14
-    self.copy.Text = c.gamepad and step.gamepad or step.text
+    self.copy.Text = self.previewed and "You found it! This is a safe preview. Choose Next to continue." or (c.gamepad and step.gamepad or step.text)
     for i, bar in self.progress do
         bar.Visible = i <= #steps[self.active]
         bar.Position = UDim2.fromOffset(16+(i-1)*(compact and 21 or 28),height-12)
@@ -394,7 +427,7 @@ function Tutorial:tick()
         self.outline.Size = UDim2.fromOffset(target.AbsoluteSize.X+10,target.AbsoluteSize.Y+10)
     end
     local pulse = c.motion == false and .3 or (.3 + .16*(1+math.sin(os.clock()*3))/2)
-    local lesson=not menu and (step.kind=="horizontal" or step.kind=="vertical" or step.kind=="rim")
+    local lesson=not menu and (step.kind=="horizontal" or step.kind=="vertical" or step.kind=="rim" or step.kind=="explore")
     self:updateSpotlight(target,not menu,menu or lesson)
     self.outline.Visible=self.outline.Visible and (menu or lesson)
     local corner=self.outline:FindFirstChildOfClass("UICorner")
@@ -405,7 +438,7 @@ function Tutorial:tick()
     if lesson and target then
         local t=c.motion==false and .65 or (os.clock()%2)/2
         local point=Vector2.new(.25+.5*t,.5)
-        if self.active==2 then point=Vector2.new(.5,.75-.5*t)
+        if self.active==2 and step.kind~="explore" then point=Vector2.new(.5,.75-.5*t)
         elseif self.active==3 then local a=-math.pi/2+t*math.pi*2;point=Vector2.new(.5+.4*math.cos(a),.5+.4*math.sin(a)) end
         local pos=target.AbsolutePosition-self.root.AbsolutePosition+point*target.AbsoluteSize
         self.demo.Position=UDim2.fromOffset(pos.X,pos.Y)
@@ -423,7 +456,12 @@ function Tutorial:tick()
         self.cue.Position = menu and UDim2.new(.5,0,1,3) or UDim2.new(.5,0,0,-44)
     end
     if not menu then
-        if not self.arrows or self.arrowRoom ~= c.room then self:makeArrows(c.room) end
+        local arrowKey=tostring(c.room)..":"..self.index..":"..tostring(c.epoch)..":"..string.format("%.2f,%.2f,%.2f",c.up.X,c.up.Y,c.up.Z)..":"..tostring(c.routeActive)
+        if not self.arrows or not self.arrows.Parent or self.arrowKey~=arrowKey or os.clock()>(self.arrowRefresh or 0) then
+            self:makeArrows(c.room)
+            self.arrowKey=arrowKey
+            self.arrowRefresh=os.clock()+2
+        end
         if self.arrows then
             for _, p in self.arrows:GetChildren() do
                 p.Transparency = p:GetAttribute("PrivateRoute") and not c.routeActive and 1 or (.08 + (c.motion == false and 0 or .1*(1+math.sin(os.clock()*3))/2))
