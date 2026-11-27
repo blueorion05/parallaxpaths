@@ -1937,48 +1937,70 @@ end)
 for _, other in ipairs(Players:GetPlayers()) do connectLevelWatcher(other) end
 
 local barPadding = 6
+local toolbarTarget = 44
 local function isChatOpen()
     local known, active = pcall(StarterGui.GetCore, StarterGui, "ChatActive")
     return (known and active == true) or (chatInput and chatInput.IsFocused)
         or (not known and chatWindow and chatWindow.AbsoluteSize.X > 0) or false
 end
 local chatOpen = isChatOpen()
+local function updateSphereLayout()
+    local short = safeRoot.AbsoluteSize.Y < 280
+    local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
+    local diameter = short and 64 or (touch and 84 or 94)
+    local sphereHeight = if short then 0.36 elseif touch then 0.39 else 0.46
+    local rest = UDim2.new(1, -12, sphereHeight, 0)
+    rotation.Size = UDim2.fromOffset(diameter, diameter)
+    if syncHUD.sphereRest ~= rest then
+        syncHUD.sphereRest, rotation.Position = rest, rest
+    end
+end
+
 local function updateSizes()
     shortcutTooltip.Visible = false
-    local available = topArea.AbsoluteSize
     local safeWidth = safeRoot.AbsoluteSize.X
     if safeWidth <= 0 then return end
-    local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
-    local target = touch and 44 or 40
-    local height = touch and 44 or math.clamp(available.Y - 8, 32, 40)
+    -- During device/input changes the ScreenGui bounds can disagree with the live
+    -- native inset. Only use the area covered by both rectangles.
+    local inset = GuiService.TopbarInset
+    local origin = GuiService:GetGuiInset()
+    local areaMin = topArea.AbsolutePosition
+    local areaMax = areaMin + topArea.AbsoluteSize
+    local insetMin, insetMax = inset.Min - origin, inset.Max - origin
+    local barMin = Vector2.new(math.max(areaMin.X, insetMin.X), math.max(areaMin.Y, insetMin.Y))
+    local barMax = Vector2.new(math.min(areaMax.X, insetMax.X), math.min(areaMax.Y, insetMax.Y))
+    local available = barMax - barMin
+    local target = toolbarTarget
     local levelWidth = target * 2 + 72
     local balanceWidth = game:GetService("TextService"):GetTextSize(currencyText.Text,
         currencyText.TextSize, currencyText.Font, Vector2.new(1000, 100)).X
     local currencyWidth = math.max(84, math.ceil(balanceWidth) + 64)
-    local gap = 6
     local usable = available.X - barPadding * 2
-    local canUseBar = available.Y >= height and usable >= levelWidth
+    local canUseBar = available.Y >= target and usable >= levelWidth
     local width = canUseBar and usable or safeWidth - barPadding * 2
-    local labeledWidth = target
-    local function rowWidth(itemWidth, spacing)
-        return itemWidth * 6 + spacing * 4 + levelWidth + spacing * 2
+    local navWidth = #shortcuts * target + levelWidth
+    local navGaps = #shortcuts -- Two gaps per shortcut group and one on each side of levels.
+    local allGaps = navGaps + 1
+    local function fitGap(fixedWidth, count)
+        return math.clamp(math.floor((width - fixedWidth) / count), 3, barPadding)
     end
-    local compact = rowWidth(labeledWidth, gap) > width
-    if compact then gap = 4 end
-    local itemWidth = compact and target or labeledWidth
-    local below = rowWidth(itemWidth, gap) > width
-    local currencyInRow = canUseBar and not below and rowWidth(itemWidth, gap) + currencyWidth + gap <= width
+    -- Fit the entire row first, including the measured balance and its gap.
+    local gap = fitGap(navWidth + currencyWidth, allGaps)
+    local currencyInRow = navWidth + currencyWidth + allGaps * gap <= width
+    if not currencyInRow then gap = fitGap(navWidth, navGaps) end
+    local below = navWidth + navGaps * gap > width
     local navigationWidth = width - (currencyInRow and currencyWidth + gap or 0)
-    if below then itemWidth = labeledWidth end
-    local groupWidth = itemWidth * 3 + gap * 2
-    local groupHeight = below and (touch and 44 or 38) or height
+    local groupWidth = target * 3 + gap * 2
 
+    local chatRight, chatBottom = chatClearance()
+    chatOpen = isChatOpen()
+    local fallbackY = chatOpen and math.max(barPadding, chatBottom) or barPadding
     dock.Parent = canUseBar and topArea or hud
-    dock.Size = UDim2.new(1, -barPadding * 2, 0, height)
-    dock.AnchorPoint = Vector2.new(0.5, canUseBar and 0.5 or 0)
-    -- Roblox's 44 px controls sit against the bottom of the available top bar.
-    local centerFromBottom = math.clamp(22, height / 2, math.max(height / 2, available.Y - height / 2))
-    dock.Position = UDim2.new(0.5, 0, canUseBar and 1 or 0, canUseBar and -centerFromBottom or barPadding)
+    dock.Size = UDim2.fromOffset(width, target)
+    -- Align with the native controls at the bottom of the usable topbar.
+    local offset = barMin - areaMin
+    dock.Position = if canUseBar then UDim2.fromOffset(offset.X + barPadding, offset.Y + available.Y - target)
+        else UDim2.fromOffset(barPadding, fallbackY)
 
     overflow.Visible = below
     overflow.CanvasSize = UDim2.fromOffset(groupWidth * 2 + gap, 0)
@@ -1986,70 +2008,51 @@ local function updateSizes()
 
     beforeLevel.Parent = below and overflow or dock
     afterLevel.Parent = beforeLevel.Parent
-    beforeLevel.Size = UDim2.fromOffset(groupWidth, groupHeight)
+    beforeLevel.Size = UDim2.fromOffset(groupWidth, target)
     afterLevel.Size = beforeLevel.Size
     beforeLayout.Padding, afterLayout.Padding = UDim.new(0, gap), UDim.new(0, gap)
     for _, entry in shortcuts do
-        entry.button.Size = UDim2.fromOffset(itemWidth, groupHeight)
-        local iconSize = math.min(itemWidth, groupHeight) - 4
-        entry.icon.Size = UDim2.fromOffset(iconSize, iconSize)
+        entry.button.Size = UDim2.fromOffset(target, target)
+        entry.icon.Size = UDim2.fromOffset(target - 4, target - 4)
         entry.icon.Position = UDim2.fromScale(0.5, 0.5)
     end
 
-    local screenCenter = canUseBar and (GuiService.TopbarInset.Min.X + GuiService.TopbarInset.Max.X) / 2
-        or safeWidth / 2
+    local screenCenter = width / 2
     if canUseBar then
         local camera = workspace.CurrentCamera
-        if camera then screenCenter = camera.ViewportSize.X / 2 end
-        screenCenter -= GuiService.TopbarInset.Min.X
+        if camera then screenCenter = camera.ViewportSize.X / 2 - barMin.X - barPadding end
     end
     local side = below and 0 or groupWidth + gap
     local minCenter = side + levelWidth / 2
     local maxCenter = navigationWidth - side - levelWidth / 2
-    local center = math.clamp(screenCenter - barPadding, minCenter, math.max(minCenter, maxCenter))
-    levelNav.Size = UDim2.fromOffset(levelWidth, height)
+    local center = math.clamp(screenCenter, minCenter, math.max(minCenter, maxCenter))
+    levelNav.Size = UDim2.fromOffset(levelWidth, target)
     levelNav.Position = UDim2.new(0, center, 0.5, 0)
-    beforeLevel.Position = below and UDim2.fromOffset(0, groupHeight / 2)
+    beforeLevel.Position = below and UDim2.fromOffset(0, target / 2)
         or UDim2.new(0, center - levelWidth / 2 - groupWidth - gap, 0.5, 0)
-    afterLevel.Position = below and UDim2.fromOffset(groupWidth + gap, groupHeight / 2)
+    afterLevel.Position = below and UDim2.fromOffset(groupWidth + gap, target / 2)
         or UDim2.new(0, center + levelWidth / 2 + gap, 0.5, 0)
 
     prevStage.Size, nextStage.Size = UDim2.new(0, target, 1, 0), UDim2.new(0, target, 1, 0)
     nextStage.Position = UDim2.new(1, -target, 0, 0)
     levelsButton.Position, levelsButton.Size = UDim2.fromOffset(target, 0), UDim2.new(1, -target * 2, 1, 0)
-    local currencyHeight = currencyInRow and height or (touch and 44 or 40)
-    currency.Size = UDim2.fromOffset(currencyWidth, currencyHeight)
-    local short = safeRoot.AbsoluteSize.Y < 280
-    local diameter = short and 64 or (touch and 84 or 94)
-    rotation.Size = UDim2.fromOffset(diameter, diameter)
-    local sphereHeight = if short then 0.36 elseif touch then 0.39 else 0.46
-    rotation.Position = UDim2.new(1, -12, sphereHeight, 0)
-    syncHUD.sphereRest=rotation.Position
+    currency.Size = UDim2.fromOffset(currencyWidth, target)
 
-    local contentTop = (canUseBar and 0 or height + barPadding) + (below and groupHeight + barPadding or 0) + barPadding
-    local chatRight, chatBottom = chatClearance()
-    chatOpen = isChatOpen()
     local overflowX = barPadding
-    local overflowY = canUseBar and barPadding or height + barPadding * 2
-    if chatOpen and not canUseBar then
-        local fallbackY = math.max(barPadding, chatBottom)
-        dock.Position = UDim2.new(0.5, 0, 0, fallbackY)
-        overflowY = fallbackY + height + barPadding
-        contentTop += fallbackY - barPadding
-    elseif below and chatOpen then
+    local currencyY = canUseBar and barPadding or fallbackY + target + barPadding
+    local overflowY = currencyY
+    if canUseBar and below and chatOpen then
         if safeWidth - chatRight >= groupWidth + gap then
             overflowX = chatRight
         else
             overflowY = math.max(overflowY, chatBottom)
         end
-        contentTop = overflowY + groupHeight + barPadding
     end
-    overflow.Position = UDim2.fromOffset(overflowX, overflowY)
-    local currencyY = canUseBar and barPadding or overflowY
     local currencyRight = barPadding
     -- Keep the balance beside the native leaderboard when both fit on the same row.
     local playerListClearance = 250 + gap
-    if not touch and StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.PlayerList)
+    if not currencyInRow and UserInputService.PreferredInput ~= Enum.PreferredInput.Touch
+        and StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.PlayerList)
         and safeWidth >= playerListClearance + currencyWidth + 126 + barPadding * 2 then
         currencyRight += playerListClearance
     end
@@ -2057,8 +2060,14 @@ local function updateSizes()
     currency.AnchorPoint = Vector2.new(1, currencyInRow and 0.5 or 0)
     currency.Position = currencyInRow and UDim2.fromScale(1, 0.5) or UDim2.new(1, -currencyRight, 0, currencyY)
     currency:SetAttribute("Layout", currencyInRow and "PrimaryRow" or "SecondaryRight")
-    local overflowRight = not currencyInRow and overflowY == currencyY and currencyWidth + gap + currencyRight - barPadding or 0
-    overflow.Size = UDim2.new(1, -overflowX - barPadding - overflowRight, 0, groupHeight + 4)
+    local overflowRight = below and overflowY == currencyY and currencyWidth + gap + currencyRight - barPadding or 0
+    if below and safeWidth - overflowX - barPadding - overflowRight < target then
+        overflowX, overflowY, overflowRight = barPadding, math.max(overflowY, currencyY + target + barPadding), 0
+    end
+    overflow.Position = UDim2.fromOffset(overflowX, overflowY)
+    overflow.Size = UDim2.new(1, -overflowX - barPadding - overflowRight, 0, target + 4)
+    local contentTop = if below then overflowY + target + barPadding
+        elseif canUseBar then barPadding else fallbackY + target + barPadding
     local hintX = chatOpen and chatRight or barPadding
     local hintY = contentTop
     local hintWidth = 218
@@ -2073,11 +2082,12 @@ local function updateSizes()
     end
     hintArea.Size = UDim2.fromOffset(math.min(hintWidth, safeWidth - barPadding * 2), 0)
     hintArea.Position = UDim2.fromOffset(hintX, hintY)
-    rail.Position = UDim2.new(1, -diameter - 24, 0,
-        math.max(contentTop, currencyInRow and 0 or currencyY + currencyHeight + gap))
+    rail.Position = UDim2.new(1, -rotation.Size.X.Offset - 24, 0,
+        math.max(contentTop, currencyInRow and 0 or currencyY + target + gap))
     placeToast()
 end
 topArea:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateSizes)
+topArea:GetPropertyChangedSignal("AbsolutePosition"):Connect(updateSizes)
 currencyText:GetPropertyChangedSignal("Text"):Connect(updateSizes)
 GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(updateSizes)
 task.spawn(function()
@@ -2086,7 +2096,10 @@ task.spawn(function()
         if gui.Parent and chatOpen ~= isChatOpen() then updateSizes() end
     end
 end)
-safeRoot:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateSizes)
+safeRoot:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+    updateSphereLayout()
+    updateSizes()
+end)
 safeRoot:GetPropertyChangedSignal("AbsolutePosition"):Connect(updateSizes)
 for _, config in pairs({ chatWindow, chatInput }) do
     for _, property in { "AbsoluteSize", "AbsolutePosition", "Enabled" } do
@@ -2094,9 +2107,11 @@ for _, config in pairs({ chatWindow, chatInput }) do
     end
 end
 UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(function()
+    updateSphereLayout()
     updateSizes()
     updateHint()
 end)
+updateSphereLayout()
 updateSizes()
 player.CharacterAdded:Connect(function()
     actionRemote:FireServer("Sync")
