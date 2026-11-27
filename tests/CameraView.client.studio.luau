@@ -32,9 +32,9 @@ assert(v.pinchFrom==nil)
 v:pinch(.5,Enum.UserInputState.Change,optical)
 assert(v.target==.5,"Ended pinch resumed")
 v:adjust(20,levels[3])
-assert(math.abs(v.target*36-8)<.001)
+assert(math.abs(v.target*20-8)<.001)
 v:adjust(-20,levels[3]);v:adjust(-20,levels[3])
-assert(math.abs(v.target*36-80)<.001)
+assert(math.abs(v.target*20-40)<.001)
 assert(root:GetAttribute("ParallaxContinuousUp")==up,"Presentation changed gravity")
 local c=workspace.CurrentCamera
 local existing=c.CFrame

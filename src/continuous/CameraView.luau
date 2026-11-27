@@ -4,7 +4,7 @@
 local Camera=require(script.Parent.Camera)
 local View={}
 View.__index=View
-local MIN_DISTANCE,MAX_DISTANCE=8,80
+local MIN_DISTANCE,MAX_DISTANCE=8,40
 local MIN_FOV,MAX_FOV=20,85
 function View.optical(level)
     return level.puzzle~=nil or (level.opticalBridges~=nil and #level.opticalBridges>0)
@@ -45,8 +45,7 @@ function View:limits(level)
         local base=math.tan(math.rad(level.fov/2))
         return math.tan(math.rad(MIN_FOV/2))/base,math.tan(math.rad(MAX_FOV/2))/base
     end
-    if self.zone and self.zone.mode=="Follow" then return .3,2 end
-    return MIN_DISTANCE/36,MAX_DISTANCE/36
+    return MIN_DISTANCE/20,MAX_DISTANCE/20
 end
 function View:adjust(steps,level)
     if type(steps)~="number" or steps~=steps then return end
@@ -64,6 +63,7 @@ end
 function View:resetFraming()
     self.root,self.room,self.aim,self.distance=nil,nil,nil,nil
     self.pinchFrom=nil
+    self.boomDirection=nil
     self.zone,self.candidate,self.candidateAt,self.displayed,self.transitionFrom=nil,nil,nil,nil,nil
 end
 function View:zoom(steps,processed)
@@ -136,6 +136,32 @@ function View:destroy()
     for _,link in self.links or {} do link:Disconnect() end
     game:GetService("ContextActionService"):UnbindAction("ParallaxCameraZoom")
     if self.marker then self.marker:Destroy() end
+    self:clearNearAvatar()
+end
+function View:clearNearAvatar()
+    for p,value in self.nearAvatar or {} do if p.Parent then p.LocalTransparencyModifier=value end end
+    self.nearAvatar=nil
+end
+function View:avatarClearance(camera,character)
+    local hold=workspace:FindFirstChild("SphereHoldPresentation")
+    local visual=hold and hold:FindFirstChild("HeldAvatar") or character
+    if self.nearCharacter~=visual then self:clearNearAvatar();self.nearCharacter=visual end
+    self.nearAvatar=self.nearAvatar or {}
+    local active={}
+    local root=visual and visual:FindFirstChild("HumanoidRootPart")
+    if visual then for _,p in visual:GetDescendants() do
+        local closeAccessory=root and p:FindFirstAncestorOfClass("Accessory")
+            and (camera.CFrame.Position-root.Position).Magnitude<10
+        if p:IsA("BasePart") and (closeAccessory or (camera.CFrame.Position-p.Position).Magnitude<p.Size.Magnitude/2+3) then
+            active[p]=true
+            if self.nearAvatar[p]==nil then self.nearAvatar[p]=p.LocalTransparencyModifier end
+            p.LocalTransparencyModifier=1
+        end
+    end end
+    for p,value in self.nearAvatar do
+        if not p.Parent then self.nearAvatar[p]=nil
+        elseif not active[p] then p.LocalTransparencyModifier=value;self.nearAvatar[p]=nil end
+    end
 end
 function View:pose(level,canonical,authoredAim,root,room,frame,dt)
     if self.root~=root or self.room~=room then self:resetFraming() end
@@ -165,7 +191,23 @@ function View:pose(level,canonical,authoredAim,root,room,frame,dt)
         local arm=self.zone and self.zone.arm
         local anchor=self.zone and room:FindFirstChild(self.zone.reference)
         local direction=frame:VectorToWorldSpace(arm and anchor.CFrame:VectorToWorldSpace(arm) or Camera.base(level).Position).Unit
-        local desired=(arm and arm.Magnitude or 36)*self.value
+        local desired=20*self.value
+        local function clearance(d)
+            local hit=workspace:Spherecast(target,.9,d*desired,self.query)
+            return hit and math.max(.5,hit.Distance-.45) or desired
+        end
+        -- Prefer the selected orbit. When it is buried against a wall, find
+        -- clearance away from the support plane without touching sphere/gravity.
+        local best=clearance(direction)
+        if best<6 then
+            for _,lift in {.6,1.2,2.4} do
+                local candidate=(direction+frame.UpVector*lift).Unit
+                local distance=clearance(candidate)
+                if distance>best+1 then direction,best=candidate,distance end
+            end
+        end
+        self.boomDirection=(self.boomDirection or direction):Lerp(direction,1-math.exp(-dt*10)).Unit
+        direction=self.boomDirection
         local hit=workspace:Spherecast(target,.75,direction*desired,self.query)
         local safe=hit and math.max(.5,hit.Distance-.3) or desired
         -- Retract immediately to stay in front of a wall; ease out without jitter.

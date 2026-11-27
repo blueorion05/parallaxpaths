@@ -1691,6 +1691,7 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
         if sample and target and sample.character==target.Character then
             camera.CFrame,camera.Focus,camera.FieldOfView=sample.pose,sample.focus,sample.fov
             ContinuousHold:update(target.Character,camera,sample.holding,-sample.frame.UpVector,dt)
+            CameraView:avatarClearance(camera,target.Character)
             local room=roomsFolder:FindFirstChild("SharedStage"..currentStage)
             local targetRoot=target.Character and target.Character:FindFirstChild("HumanoidRootPart")
             if room and targetRoot then
@@ -1731,6 +1732,7 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
         camera.CFrame,camera.Focus=pose,CFrame.new(aim)
         camera.FieldOfView=viewFov
         ContinuousHold:update(character,camera,held,proposedDown,dt)
+        CameraView:avatarClearance(camera,character)
         if not snapshot.physical and not role and not watchingId and not getControls() and not suppressMovement then
             local function down(code) return UserInputService:IsKeyDown(code) end
             local move=Vector2.new((down(Enum.KeyCode.D) and 1 or 0)-(down(Enum.KeyCode.A) and 1 or 0),
@@ -1746,6 +1748,8 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
             camera:SetAttribute("ParallaxZoomMode",CameraView.last.optical and "OpticalLens" or "Dolly")
             camera:SetAttribute("ParallaxZoomTarget",CameraView.last.target)
             camera:SetAttribute("ParallaxZoomValue",CameraView.last.value)
+            camera:SetAttribute("ParallaxZoomRequestedDistance",if CameraView.last.optical then nil else 20*CameraView.last.value)
+            camera:SetAttribute("ParallaxZoomActualDistance",(camera.CFrame.Position-root.Position).Magnitude)
             camera:SetAttribute("ParallaxOpticalOrigin",opticalPose.Position)
         end
         cameraRig.paintRoutes(room,level,opticalPose,{presentationOptical=CameraView.last.optical and not CameraView.last.transitioning,active=snapshot.active,routeActive=routeActive,dialTurned=dialTurned},dt)
@@ -1905,6 +1909,22 @@ RunService.Heartbeat:Connect(function()
     end
     local desired = Vector2.new(math.round(math.clamp(x, -1, 1) * 32),
         math.round(math.clamp(forward, -1, 1) * 32)) / 32
+    if physical and workspace.CurrentCamera then
+        local subject=role=="Driver" and Players:GetPlayerByUserId(partnerId) or player
+        local root=subject and subject.Character and subject.Character:FindFirstChild("HumanoidRootPart")
+        local snapshot=gravity.continuous
+        if root and snapshot then
+            local up=root:GetAttribute("ParallaxContinuousUp") or snapshot.up or Vector3.yAxis
+            local screenForward,screenRight=ContinuousCamera.screenBasis(workspace.CurrentCamera.CFrame,up,gravity.lastScreenForward)
+            gravity.lastScreenForward=screenForward
+            local world=screenRight*desired.X+screenForward*desired.Y
+            world/=math.max(1,world.Magnitude)
+            local canonicalForward=ContinuousCamera.direction(snapshot.frame,levelsById[currentStage],Vector2.yAxis,up)
+            local canonicalRight=canonicalForward:Cross(up)
+            -- Existing bounded intent protocol and server motor remain unchanged.
+            desired=Vector2.new(world:Dot(canonicalRight),world:Dot(canonicalForward))
+        end
+    end
     if desired ~= gravity.desiredMove then
         gravity.desiredMove = desired
         if InputTrace.enabled then InputTrace.mark("move.capture", tostring(desired)) end

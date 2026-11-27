@@ -144,7 +144,9 @@ for index, level in ipairs(levels) do
     nextLevel[level.id] = levelIds[index + 1]
 end
 local isStudio = RunService:IsStudio()
-local studioFixture = isStudio and ServerStorage:GetAttribute("ParallaxTestStage")
+local studioExplore = isStudio and ServerStorage:GetAttribute("ParallaxStudioProfile") == "Explore"
+local studioFixture = isStudio and (ServerStorage:GetAttribute("ParallaxTestStage")
+    or (studioExplore and levelIds[#levelIds]))
 local useMemoryStore = isStudio -- Never access live player records in Studio, including the main place.
 if useMemoryStore then
     -- Unpublished local play and seeded fixtures exercise the same transactions in memory.
@@ -158,6 +160,7 @@ if useMemoryStore then
                     for _, id in levelIds do
                         if id >= studioFixture then break end
                         progress.completed[id] = true
+                        if studioExplore and id<=3 then progress.tutorials[id]=true end
                     end
                 end
                 records[key] = Progress.merge(nil, progress, levels)

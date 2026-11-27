@@ -1,6 +1,16 @@
 
 # Parallax Paths — Development Instructions
 
+## Active core correction ? PP-CORE-FIX-001, 27 November 2026
+
+The user authorized camera clearance/zoom, screen-relative arbitrary-gravity
+movement intent and a safe Studio testing workflow. Explore is an opt-in, repeatable
+memory-only baseline, selected by ServerStorage.ParallaxStudioProfile="Explore".
+It is not live progression or automatic persistence of new clears. See CORE_FIX.md
+and STUDIO_TEST_PROFILE.luau for enable/reset instructions and actual tests.
+Keep server optical authorization, existing physics/controller, level geometry,
+progress schemas and commerce intact. Do not publish.
+
 ## Active hybrid camera direction ? PP-CAMERA-002, 27 November 2026
 
 The user authorized reusable optical/follow camera zones and Level5 interior

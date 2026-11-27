@@ -52,4 +52,20 @@ function Camera.direction(frame,level,input,up)
     local direction=forward*input.Y+forward:Cross(up)*input.X
     return direction/math.max(1,direction.Magnitude)
 end
+-- Screen axes projected onto the gravity tangent plane. Near a horizon or
+-- pole, use the remaining screen axis instead of normalizing a tiny vector.
+function Camera.screenBasis(pose,up,lastForward)
+    local function project(v) return v-up*v:Dot(up) end
+    local forward=project(pose.UpVector)
+    if forward.Magnitude<.12 then forward=project(pose.LookVector) end
+    if forward.Magnitude<.01 and lastForward then forward=project(lastForward) end
+    if forward.Magnitude<.01 then forward=up:Cross(pose.RightVector) end
+    forward=forward.Unit
+    local right=project(pose.RightVector)
+    right-=forward*right:Dot(forward)
+    if right.Magnitude<.01 then right=forward:Cross(up) end
+    right=right.Unit
+    if right:Dot(pose.RightVector)<0 then right=-right end
+    return forward,right
+end
 return Camera
