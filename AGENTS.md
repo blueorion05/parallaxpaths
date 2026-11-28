@@ -1,6 +1,15 @@
 
 # Parallax Paths — Development Instructions
 
+## Native Backpack and compact HUD — PP-HUD-FIX-002, 28 November 2026
+
+HUDDock is the sole feedback position writer; transitions fade without sliding.
+Reserve upper slots and a conservative native inventory exclusion corridor. Keep
+the default Backpack enabled, including custom panels; this supersedes the older
+ModalBackpack suppression instruction. Preserve IQ, timing and scoring. See
+HUD_FIX_002.md for actual device/Guide/Watch/native-tool tests and limitations.
+Development version 286 is saved, not published. Test hooks and attributes removed.
+
 ## IQ HUD — PP-HUD-TIMER-001, 28 November 2026
 
 Player-facing score identity is IQ, with a shared code-drawn brain icon. Keep

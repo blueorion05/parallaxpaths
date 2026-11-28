@@ -1,0 +1,101 @@
+{
+  "fixTraceBefore": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"1\":{\"p\":\"564, 14\",\"time\":15448.4904336,\"parent\":\"Players.blueorion05.PlayerGui.ParallaxHUD.SafeArea\",\"property\":\"Position\",\"name\":\"ContextNotification\"},\"3\":{\"p\":\"564, 14\",\"time\":15448.5400262,\"parent\":\"Players.blueorion05.PlayerGui.ParallaxHUD.SafeArea\",\"property\":\"Position\",\"name\":\"ContextNotification\"},\"2\":{\"p\":\"311, 243\",\"time\":15448.5097772,\"parent\":\"Players.blueorion05.PlayerGui.ParallaxHUD.SafeArea\",\"property\":\"Position\",\"name\":\"ContextNotification\"},\"5\":{\"p\":\"564, 14\",\"time\":15448.5911325,\"parent\":\"Players.blueorion05.PlayerGui.ParallaxHUD.SafeArea\",\"property\":\"Position\",\"name\":\"ContextNotification\"},\"4\":{\"p\":\"131, 407\",\"time\":15448.5762777,\"parent\":\"Players.blueorion05.PlayerGui.ParallaxHUD.SafeArea\",\"property\":\"Position\",\"name\":\"ContextNotification\"},\"7\":{\"p\":\"564, 14\",\"time\":15448.6559806,\"parent\":\"Players.blueorion05.PlayerGui.ParallaxHUD.SafeArea\",\"property\":\"Position\",\"name\":\"ContextNotification\"},\"6\":{\"p\":\"35, 494\",\"time\":15448.641878,\"parent\":\"Players.blueorion05.PlayerGui.ParallaxHUD.SafeArea\",\"property\":\"Position\",\"name\":\"ContextNotification\"},\"9\":{\"p\":\"564, 14\",\"time\":15448.7732678,\"parent\":\"Players.blueorion05.PlayerGui.ParallaxHUD.SafeArea\",\"property\":\"Position\",\"name\":\"ContextNotification\"},\"8\":{\"p\":\"12, 515\",\"time\":15448.7085302,\"parent\":\"Players.blueorion05.PlayerGui.ParallaxHUD.SafeArea\",\"property\":\"Position\",\"name\":\"ContextNotification\"}}"
+      }
+    ],
+    "isError": false
+  },
+  "fixTraceAfter": {
+    "content": [
+      {
+        "type": "text",
+        "text": "[]"
+      }
+    ],
+    "isError": false
+  },
+  "fixPhone": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"inventoryY\":66,\"noticeVisible\":true,\"noticeOverHotbar\":false,\"entryOverInventory\":false,\"noticeOverInventory\":false,\"entryVisible\":true,\"expanded\":true,\"entryOverHotbar\":false}"
+      }
+    ],
+    "isError": false
+  },
+  "fixTablet": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"hotbarY\":903,\"entryBottom\":54,\"enabled\":true,\"entryId\":2,\"entryVisible\":true,\"expanded\":true,\"inventoryY\":723}"
+      }
+    ],
+    "isError": false
+  },
+  "fixPhysical": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"clear\":{\"ok\":true,\"seconds\":7.3,\"gleams\":100,\"coil\":\"None\",\"realPhysics\":true,\"cleared\":true,\"maxHoldDrift\":0.0214841365814209,\"record\":{\"bestMs\":6231,\"gleams\":100,\"maximum\":100},\"level\":1,\"maxPlanarSpeed\":16.002490997314454},\"afterAdvance\":{\"visible\":true,\"title\":\"Level complete\",\"entry\":2,\"iq\":100,\"stage\":2,\"detail\":\"6.23s · +100 IQ · Personal best\"}}"
+      }
+    ],
+    "isError": false
+  },
+  "fixMultiplayer": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"result\":{\"failures\":[],\"final\":{\"a\":{\"iq\":0,\"arrival\":{\"parent\":\"SafeArea\",\"p\":\"8, 6\",\"s\":\"316, 48\",\"visible\":false},\"stage\":3,\"modal\":false,\"timer\":{\"parent\":\"SafeArea\",\"p\":\"419, 6\",\"s\":\"112, 28\",\"visible\":true},\"notice\":{\"parent\":\"SafeArea\",\"p\":\"8, 6\",\"s\":\"316, 80\",\"visible\":true},\"queued\":1,\"backpack\":true},\"b\":{\"iq\":0,\"arrival\":{\"parent\":\"SafeArea\",\"p\":\"8, 6\",\"s\":\"316, 48\",\"visible\":true},\"stage\":3,\"modal\":false,\"timer\":{\"parent\":\"SafeArea\",\"p\":\"419, 6\",\"s\":\"112, 28\",\"visible\":true},\"notice\":{\"parent\":\"SafeArea\",\"p\":\"626, 14\",\"s\":\"316, 52\",\"visible\":true},\"queued\":1,\"backpack\":true}},\"checks\":{\"1\":{\"name\":\"independent timed HUD\",\"passed\":true},\"3\":{\"name\":\"panel close restores own HUD\",\"passed\":true},\"2\":{\"name\":\"panel queues feedback without disabling Backpack\",\"passed\":true},\"5\":{\"name\":\"Guide helper hides own timed feedback\",\"passed\":true},\"4\":{\"name\":\"Guide owner retains timer\",\"passed\":true},\"7\":{\"name\":\"Guide stop restores independent timer\",\"passed\":true},\"6\":{\"name\":\"Guide preserves native Backpack setting\",\"passed\":true},\"9\":{\"name\":\"Watch leaves target timer independent\",\"passed\":true},\"8\":{\"name\":\"Watch suppresses watcher timed entry\",\"passed\":true},\"10\":{\"name\":\"Watch stop restores own timer\",\"passed\":true}}}}"
+      }
+    ],
+    "isError": false
+  },
+  "fixTestHUDFix.client.studio.luau": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"suite\":\"HUDFix.client.studio.luau\",\"result\":{\"passed\":7,\"cases\":{\"1\":\"stationary notice exit across layout calls\",\"3\":\"compact entry\",\"2\":\"duplicate entry suppression\",\"5\":\"stationary entry fade and latest entry\",\"4\":\"paused entry lifetime\",\"7\":\"timer priority in constrained space\",\"6\":\"three native inventory exclusion fixtures\"}}}"
+      }
+    ],
+    "isError": false
+  },
+  "fixTestHUDFeedback.client.studio.luau": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"suite\":\"HUDFeedback.client.studio.luau\",\"result\":{\"passed\":5,\"cases\":{\"1\":\"queued completion survives entry\",\"3\":\"active completion survives entry\",\"2\":\"docked IQ copy\",\"5\":\"brain legacy alias at small sizes\",\"4\":\"immediate close callback\"}}}"
+      }
+    ],
+    "isError": false
+  },
+  "fixTestHUDDock.studio.luau": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"suite\":\"HUDDock.studio.luau\",\"result\":{\"passed\":5,\"cases\":\"desktop, small phone, phone, tablet, occupied-region queue\"}}"
+      }
+    ],
+    "isError": false
+  },
+  "fixTestGleams2.studio.luau": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"suite\":\"Gleams2.studio.luau\",\"result\":{\"nativePurchases\":false,\"cases\":{\"18\":\"new Gleams checkout is blocked before any marketplace request\",\"9\":\"legacy daily/challenge/spending paths cannot grant or deduct score\",\"1\":\"example interpolation, boundaries, half-up rounding and invalid times\",\"15\":\"out-of-order performance saves and retried transforms are monotonic\",\"3\":\"old currency is retained separately and never becomes skill score\",\"2\":\"metadata/defaults and invalid reward configurations\",\"5\":\"faster PB without whole-Gleam gain survives serialization\",\"4\":\"first clear, equal/slower replay, positive difference and cap\",\"7\":\"coil/Guide taint is sticky; restart and character/epoch guards\",\"6\":\"aggregate drift and invalid per-level rewards are recomputed\",\"14\":\"pending pre-redesign gleams receipt retains slot mapping and journal\",\"8\":\"Skip advances progression without a clear or performance award\",\"16\":\"future 30-level fixture grants and permanently retains chapter mastery\",\"17\":\"Operations retry after a lost response cannot duplicate score or unlocks\",\"13\":\"concurrent receipts retain exact historical credits\",\"12\":\"receipt crash/retry at every durable boundary preserves entitlements\",\"11\":\"historical packs deliver exact retained credit, never competitive Gleams\",\"10\":\"collection progress, all ten requirements, equip and reconnect\"},\"passed\":18,\"productionDataAccess\":false}}"
+      }
+    ],
+    "isError": false
+  },
+  "fixTestGleamsFix.studio.luau": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"suite\":\"GleamsFix.studio.luau\",\"result\":{\"passed\":4,\"cases\":{\"1\":\"499/500 and 999/1000 automatic permanent unlocks and exact UI progress\",\"4\":\"free levels cannot prompt paid hints; VIP score multiplier is neutral\",\"3\":\"Hint receipt configured once; pending and duplicate receipts preserve tickets\",\"2\":\"existing ownership and equipped appearance survive reconnect below new threshold\"}}}"
+      }
+    ],
+    "isError": false
+  }
+}

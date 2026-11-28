@@ -370,7 +370,7 @@ local function placeToast()
     completionBanner:suppress(scrim.Enabled or GuiService.MenuIsOpen)
     local gutter = 0
     dialogs.Position = UDim2.fromOffset(0, gutter)
-    dialogs.Size = UDim2.new(1, 0, 1, -2 * gutter)
+    dialogs.Size = UDim2.new(1, 0, 1, -math.min(136,area.Y*.30))
 end
 local completionToastUntil = 0
 local function announce(message, duration, accent)
@@ -752,11 +752,8 @@ function dialInteraction.update()
     end
 end
 
-local modalBackpack = require(ReplicatedStorage.ParallaxModalBackpack).new(StarterGui)
-gui.Destroying:Once(function() modalBackpack:destroy() end)
 local function updateControls()
     local modal = shade.Visible or ops.overlay.Visible or completionPanel.Visible
-    modalBackpack:setBlocked(modal)
     local wasModal = scrim.Enabled
     scrim.Enabled = modal
     hud.Visible = not modal and not GuiService.MenuIsOpen
@@ -791,13 +788,7 @@ local function updateControls()
     if refreshNavigation then refreshNavigation() end
 end
 ops.onModal = updateControls
-for _, panel in {shade, ops.overlay, completionPanel} do
-    panel:GetPropertyChangedSignal("Visible"):Connect(function()
-        task.defer(function()
-            modalBackpack:setBlocked(shade.Visible or ops.overlay.Visible or completionPanel.Visible)
-        end)
-    end)
-end
+
 local eventDecor
 ops.onEffect = function(kind, visual)
     if interactionGate and interactionGate.key then return end
@@ -2231,7 +2222,7 @@ actionRemote:FireServer("Sync")
 operationsRemote:FireServer("Open")
 
 local attemptTimer=require(ReplicatedStorage.ParallaxHUDDock).new(safeRoot,player,function()
-    return {reserved={dock,overflow,currency,hintCard,rail,rotation,chatWindow,chatInput,tutorial and tutorial.card,tutorial and tutorial.skip},
-        notices=notifications,panel=scrim.Enabled,bar=topArea,hidden=GuiService.MenuIsOpen or watchingId~=nil or role=="Driver",top=math.clamp(topArea.AbsolutePosition.Y+topArea.AbsoluteSize.Y-safeRoot.AbsolutePosition.Y+6,6,54),
+    return {reserved={dock,overflow,currency,hintCard,rail,rotation,chatOpen and chatWindow,chatOpen and chatInput,tutorial and tutorial.card,tutorial and tutorial.skip},
+        notices=notifications,announcement=arrival,panel=scrim.Enabled,bar=topArea,hidden=GuiService.MenuIsOpen or watchingId~=nil or role=="Driver",top=math.clamp(topArea.AbsolutePosition.Y+topArea.AbsoluteSize.Y-safeRoot.AbsolutePosition.Y+6,6,54),
         blocked=scrim.Enabled or GuiService.MenuIsOpen or watchingId~=nil or role=="Driver",tutorial=tutorial and tutorial.active}
 end)

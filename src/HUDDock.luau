@@ -22,11 +22,19 @@ local function visible(v)
     end
     return true
 end
+function Dock.inventory(area,phone)
+    local width=phone and area.X*.4 or math.min(760,math.max(0,area.X-16))
+    return {X=(area.X-width)/2,Y=math.min(120,area.Y*.20),W=width,H=area.Y}
+end
 function Dock.new(parent,player,read)
     local Kit=require(script.Parent.ParallaxMenuKit)
-    local root=Kit.surface(parent,'AttemptTimer',UDim2.fromOffset(132,32),nil,Kit.colors.base)
-    Kit.round(root,16)
-    local text=Kit.text(root,'Time','00:00.00',UDim2.fromScale(1,1),nil,16,Kit.colors.text,true)
+    local root=Kit.surface(parent,'AttemptTimer',UDim2.fromOffset(112,28),nil,Kit.colors.surface)
+    root.BackgroundTransparency=.48
+    Kit.round(root,8)
+    Kit.wash(root,Color3.fromRGB(53,81,110),Color3.fromRGB(28,47,76))
+    local stroke=Instance.new("UIStroke")
+    stroke.Color,stroke.Transparency,stroke.Thickness,stroke.Parent=Kit.colors.cyan,.76,1,root
+    local text=Kit.text(root,'Time','00:00.00',UDim2.fromScale(1,1),nil,14,Kit.colors.text,true)
     text.TextXAlignment=Enum.TextXAlignment.Center
     root.Active=false
     local elapsed=0
@@ -42,7 +50,24 @@ function Dock.new(parent,player,read)
                 table.insert(reserved,{X=p.X,Y=p.Y,W=v.AbsoluteSize.X,H=v.AbsoluteSize.Y})
             end
         end
-        local r=Dock.find(area,132,32,reserved,context.panel and 6 or context.top or 6)
+        local feedbackArea=parent.AbsoluteSize
+        local phone=game:GetService("UserInputService").TouchEnabled and feedbackArea.X<800
+        local inventory=Dock.inventory(feedbackArea,phone)
+        table.insert(reserved,inventory)
+        table.insert(reserved,{X=0,Y=math.max(120,feedbackArea.Y*.55),W=feedbackArea.X,H=feedbackArea.Y})
+        local notice=context.notices
+        local completion=notice.current and tostring(notice.current.key):sub(1,11)=="completion:"
+        for _,item in notice.queue do if tostring(item.key):sub(1,11)=="completion:" then completion=true end end
+        local a=context.announcement
+        local entryWidth=math.min(phone and 240 or 316,area.X-16)
+        local entrySlot=a and a.active and not completion and not context.blocked and not context.tutorial
+            and Dock.find(area,entryWidth,48,reserved,context.top or 6)
+        if entrySlot then table.insert(reserved,entrySlot)end
+        local r=Dock.find(area,112,28,reserved,context.panel and 6 or context.top or 6)
+        if not r and entrySlot then
+            table.remove(reserved,#reserved);entrySlot=nil
+            r=Dock.find(area,112,28,reserved,context.panel and 6 or context.top or 6)
+        end
         local start=player:GetAttribute('ParallaxAttemptStartedAt')
         local human=player.Character and player.Character:FindFirstChildOfClass('Humanoid')
         root.Visible=start~=nil and human~=nil and human.Health>0 and not context.hidden and r~=nil
@@ -53,9 +78,24 @@ function Dock.new(parent,player,read)
             text.Text=string.format('%02d:%05.2f',math.floor(centiseconds/6000),(centiseconds%6000)/100)
             table.insert(reserved,r)
         end
-        local toast=Dock.find(area,math.min(316,area.X-16),context.notices.cardHeight or 80,reserved,context.top or 6)
-        context.notices:suppress(context.blocked or context.tutorial or not toast)
-        if toast then context.notices:dock(toast.X,toast.Y,toast.W)end
+        -- Conservative native inventory corridor, including the hotbar. Never move CoreGui.
+        local function entry()
+            local a=context.announcement
+            if not a then return end
+            local slot=entrySlot or a.active and not context.blocked and not context.tutorial and Dock.find(area,entryWidth,48,reserved,context.top or 6)
+            a:setDockAvailable(slot~=nil and slot~=false)
+            if slot then a:dock(slot.X,slot.Y,slot.W);if not entrySlot then table.insert(reserved,slot)end end
+        end
+        local function toast()
+            local slot=Dock.find(area,math.min(316,area.X-16),notice.cardHeight or 80,reserved,context.top or 6)
+            if not slot and phone then
+                local width=math.max(140,math.min(240,inventory.X-16))
+                slot=Dock.find(area,width,notice.cardHeight or 80,reserved,context.top or 6)
+            end
+            notice:suppress(context.blocked or context.tutorial or not slot)
+            if slot then notice:dock(slot.X,slot.Y,slot.W);if notice.current then table.insert(reserved,slot)end end
+        end
+        if completion then toast();entry()else entry();toast()end
     end)
     root.Destroying:Once(function()connection:Disconnect()end)
     return root

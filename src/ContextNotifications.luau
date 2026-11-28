@@ -11,7 +11,7 @@ local styles={
 }
 function Notice.new(parent,reduced)
     local card=Kit.surface(parent,"ContextNotification",UDim2.fromOffset(316,76),nil,Kit.colors.base,"CanvasGroup")
-    card.AnchorPoint=Vector2.new(0,1)
+    card.AnchorPoint=Vector2.zero
     card.BackgroundTransparency,card.Visible,card.Active,card.ZIndex=.12,false,false,25
     Kit.round(card,12)
     local accent=Kit.surface(card,"Accent",UDim2.new(0,3,1,-22),UDim2.fromOffset(0,10))
@@ -20,24 +20,13 @@ function Notice.new(parent,reduced)
     local track=Kit.surface(card,"Lifetime",UDim2.new(1,-24,0,2),UDim2.new(0,12,1,-7),Kit.colors.inset)
     local fill=Kit.surface(track,"Remaining",UDim2.fromScale(1,1))
     local self=setmetatable({root=card,title=title,copy=copy,accent=accent,fill=fill,
-        queue={},seen={},reduced=reduced,motion=Kit.motion(card,reduced),position=UDim2.fromOffset(12,-12)},Notice)
+        queue={},seen={},suppressed=true,reduced=reduced,motion=Kit.motion(card,reduced),position=UDim2.fromOffset(12,-12)},Notice)
     self.connection=Run.Heartbeat:Connect(function() self:tick() end)
     card.Destroying:Once(function() self.connection:Disconnect() end)
     return self
 end
-function Notice:layout(area,touch,chatBottom)
-    local width=math.max(180,math.min(328,area.X-24))
-    -- Mobile reserves the lower-left interaction quadrant for the native stick.
-    local bottom=touch and math.min(area.Y-92,math.max(160,area.Y*.42)) or 14
-    local y=area.Y-bottom
-    if touch and chatBottom then y=math.max(math.min(y,area.Y-80),math.min(chatBottom+84,area.Y-80)) end
-    local changed=self.position~=UDim2.fromOffset(12,y)
-    self.position=UDim2.fromOffset(12,y)
-    self.root.Size=UDim2.fromOffset(width,self.cardHeight or 52)
-    if changed and not self.exiting then
-        if self.current then self.motion:play(.12,0,self.position) else self.root.Position=self.position end
-    end
-end
+-- Compatibility hook: HUDDock is the sole owner of notice position and size.
+function Notice:layout() end
 function Notice:push(title,detail,kind,key,duration)
     kind=styles[kind] and kind or "information"
     key=key or title
@@ -64,12 +53,17 @@ function Notice:clear(keepHistory)
         self.queue=waiting;return
     end
     self.generation=(self.generation or 0)+1
-    self.motion:play(0,1,self.position)
+    self.motion:play(0,1,nil)
     self.current,self.exiting=nil,nil
     self.queue=waiting;if not keepHistory then table.clear(self.seen) end
     self.root.Visible=false
 end
 function Notice:dock(x,y,width)
+    if self.current and self.current.detail~="" and self.root.Size.X.Offset~=width then
+        local measured=game:GetService("TextService"):GetTextSize(self.current.detail,13,Enum.Font.Gotham,Vector2.new(math.max(80,width-62),1000)).Y
+        self.cardHeight=math.max(80,measured+48)
+        self.copy.Size=UDim2.new(1,-62,0,math.max(29,measured+2))
+    end
     self.root.AnchorPoint=Vector2.zero
     self.position=UDim2.fromOffset(x,y)
     self.root.Position=self.position
@@ -97,7 +91,7 @@ function Notice:tick()
         self.root.Size=UDim2.fromOffset(self.root.Size.X.Offset,self.cardHeight)
         self.root.GroupTransparency,self.root.Visible=1,true
         self.root.Position=self.position
-        self.motion:play(.25,0,self.position)
+        self.motion:play(.18,0,nil)
     end
     if not self.current or self.exiting then return end
     local fraction=math.clamp(1-(now-self.started)/self.current.duration,0,1)
@@ -105,7 +99,7 @@ function Notice:tick()
     if fraction>0 then return end
     self.exiting=true
     local generation=self.generation
-    self.motion:play(.2,1,self.reduced() and self.position or self.position,nil,function()
+    self.motion:play(.18,1,nil,nil,function()
         if self.generation~=generation then return end
         self.current,self.exiting=nil,nil;self.root.Visible=false
     end)
