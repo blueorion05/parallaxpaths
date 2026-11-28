@@ -9,7 +9,7 @@ return {
         vipGleamsMultiplier = 2,
         vipDailyGleams = 25, -- Flat additional daily grant, after the base multiplier.
         speedMultiplier = 1.5,
-        jumpMultiplier = 1.35, -- Launch speed; height scales by its square.
+        jumpMultiplier = 1.2, -- Launch speed; height scales by its square.
     },
     products = {
         { key = "Hints", label = "5 hint tickets", id = 0, balance = "tickets", amount = 5, legacy = true },

@@ -1,4 +1,5 @@
 local Rewards = {}
+local Catalogue = require(game:GetService("ReplicatedStorage"):WaitForChild("ParallaxGleamCatalogue"))
 
 Rewards.starterSphere = "sphere.blue.v1"
 Rewards.auroraSphere = "sphere.aurora.v1"
@@ -54,8 +55,22 @@ function Rewards.read(raw)
     local spheres = type(raw.ownedSpheres) == "table" and raw.ownedSpheres or {}
     data.ownedSpheres = table.clone(spheres)
     data.ownedSpheres[Rewards.starterSphere] = true
-    data.equippedSphere = (raw.equippedSphere == Rewards.auroraSphere and spheres[Rewards.auroraSphere] == true)
-        and Rewards.auroraSphere or Rewards.starterSphere
+    local sphereItem = Catalogue.byKey[raw.equippedSphere]
+    local validSphere = raw.equippedSphere == Rewards.auroraSphere or (sphereItem and sphereItem.kind == "Sphere")
+    data.equippedSphere = validSphere and spheres[raw.equippedSphere] == true and raw.equippedSphere or Rewards.starterSphere
+    data.ownedCosmetics = table.clone(type(raw.ownedCosmetics) == "table" and raw.ownedCosmetics or {})
+    if data.title then data.ownedCosmetics["title.trailblazer"] = true end
+    if data.gleamTitle then data.ownedCosmetics["title.gleamkeeper"] = true end
+    data.equippedCosmetics = {}
+    local equipped = type(raw.equippedCosmetics) == "table" and raw.equippedCosmetics or {}
+    for _, kind in {"Title", "Trail", "Completion"} do
+        local key = equipped[kind]
+        if kind == "Title" and key == nil then
+            key = data.gleamTitle and "title.gleamkeeper" or (data.title and "title.trailblazer") or ""
+        end
+        local item = Catalogue.byKey[key]
+        data.equippedCosmetics[kind] = item and item.kind == kind and data.ownedCosmetics[key] == true and key or ""
+    end
     data.weeklyClaims = integer(raw.weeklyClaims, 0)
     data.introHistory = {}
     if type(raw.introHistory) == "table" then
@@ -147,7 +162,8 @@ function Rewards.claim(data, now, multiplier, bonus)
 end
 
 function Rewards.equip(data, id)
-    if (id ~= Rewards.starterSphere and id ~= Rewards.auroraSphere) or data.ownedSpheres[id] ~= true then
+    local item = Catalogue.byKey[id]
+    if (id ~= Rewards.starterSphere and id ~= Rewards.auroraSphere and not (item and item.kind == "Sphere")) or data.ownedSpheres[id] ~= true then
         return false, "This sphere is locked."
     end
     if data.equippedSphere == id then return false end
@@ -188,7 +204,39 @@ function Rewards.buyTitle(data)
     if data.gleams < Rewards.gleamTitleCost then return false, "Keep exploring to earn more Gleams." end
     data.gleams -= Rewards.gleamTitleCost
     data.gleamTitle = true
+    data.ownedCosmetics["title.gleamkeeper"] = true
+    data.equippedCosmetics.Title = "title.gleamkeeper"
     return true, "Gleamkeeper title unlocked."
+end
+
+function Rewards.buyGleams(data, key, now, ownedPasses)
+    local item = Catalogue.byKey[key]
+    if not item or not item.cost then return false, "Item unavailable." end
+    if item.kind == "Trial" then
+        local blocked, reason = Catalogue.trialCovered(data, ownedPasses, item.coil, now)
+        if blocked then return false, reason end
+    elseif (item.kind == "Sphere" and data.ownedSpheres[key] == true) or data.ownedCosmetics[key] == true then
+        return false, "Already owned."
+    end
+    if data.gleams < item.cost then return false, "Not enough Gleams." end
+    data.gleams -= item.cost
+    if item.kind == "Trial" then
+        data.trials[item.coil] = now + item.seconds -- Absolute expiry; never refreshed by lifecycle events.
+        return true, item.name .. " started. Equip it in your Backpack."
+    elseif item.kind == "Sphere" then data.ownedSpheres[key] = true
+    else data.ownedCosmetics[key] = true end
+    return true, item.name .. " unlocked permanently."
+end
+
+function Rewards.equipCosmetic(data, key, kind)
+    if kind ~= "Title" and kind ~= "Trail" and kind ~= "Completion" then return false, "Invalid cosmetic type." end
+    if key ~= "" then
+        local item = Catalogue.byKey[key]
+        if not item or item.kind ~= kind or data.ownedCosmetics[key] ~= true then return false, "This cosmetic is locked." end
+    end
+    if data.equippedCosmetics[kind] == key then return false end
+    data.equippedCosmetics[kind] = key
+    return true, key == "" and "Cosmetic unequipped." or "Cosmetic equipped."
 end
 
 function Rewards.hint(data, id, tier, count)

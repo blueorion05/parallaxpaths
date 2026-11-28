@@ -1,6 +1,20 @@
 
 # Parallax Paths — Development Instructions
 
+## Active monetization balancing — PP-MON-002, 28 November 2026
+
+The user authorized 1.5x speed/1.2x launch coils, Gleams cosmetics and ten-minute
+real-time trials, an attempt-bound post-receipt Skip flow, and gameplay validation
+in main place 127176765363804. Keep IDs 0 and purchases disabled; do not create
+products, change live prices or publish. GleamCatalogue owns the new prices/keys;
+preserve earned items, absolute expiry, atomic spending and the single receipt
+handler. All 15 level/coil combinations cleared in real Studio physics. Dual
+physically jumped all inactive optical gaps in Levels 1, 4 and 5 and reached the
+goals, but unchanged server evidence rejected completion. Report these routes
+before changing geometry. See MONETIZATION_BALANCE.md for tests, two-client
+verification, screenshots, economy observations and remaining device/checkout
+checks. Keep all Studio testing memory-only and remove temporary seed attributes.
+
 ## Active monetization direction — PP-MON-001, 28 November 2026
 
 The user authorized the existing shop/economy/inventory monetization extension in

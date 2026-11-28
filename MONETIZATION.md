@@ -1,5 +1,10 @@
 # Parallax Paths monetization
 
+Historical PP-MON-001 report. Current balances, Gleams catalogue, automatic Skip
+intent and gameplay results are in [MONETIZATION_BALANCE.md](MONETIZATION_BALANCE.md).
+The Dashboard copy and balance row below are updated to the PP-MON-002 1.2x jump value;
+the original verification/architecture observations otherwise record PP-MON-001.
+
 PP-MON-001, 28 November 2026. Implemented and synchronized to development place
 127176765363804, universe 10772215833. Nothing was published. Authenticated
 Creator catalogue GET requests returned **zero gamepasses and zero developer
@@ -26,7 +31,7 @@ Defaults under `benefits`:
 | `vipGleamsMultiplier` | 2 | Eligible first-solve, daily challenge, and base daily Gleams |
 | `vipDailyGleams` | 25 | Flat extra daily Gleams, once with the existing daily claim |
 | `speedMultiplier` | 1.5 | Equipped Speed or Dual: 16 to 24 studs/second target speed |
-| `jumpMultiplier` | 1.35 | Equipped Jump or Dual: launch speed/impulse multiplier |
+| `jumpMultiplier` | 1.2 | Equipped Jump or Dual: launch speed/impulse multiplier |
 
 Purchased Gleams and creator grants keep their exact amount. Hint tickets,
 Skip Credits, sphere unlocks and cosmetics are not doubled. The flat VIP daily
@@ -75,8 +80,8 @@ Prices are suggested base Robux prices, subject to approval and regional pricing
 | --- | --- | ---: | --- | --- |
 | Gamepass | VIP | 299 | Permanent VIP chat tag and nameplate, 2x eligible gameplay-earned Gleams, 25 extra daily Gleams, and an optional gold aura. Purchased Gleams and creator grants are excluded from the multiplier. | `passes / VIP` |
 | Gamepass | Speed Coil | 99 | Permanently unlock the Speed Coil in your Backpack. Equip it for 1.5x movement speed across gravity orientations. Coil effects do not stack. | `passes / Speed` |
-| Gamepass | Jump Coil | 99 | Permanently unlock the Jump Coil in your Backpack. Equip it for 1.35x jump strength along your current gravity axis. Coil effects do not stack. | `passes / Jump` |
-| Gamepass | Dual Coil | 149 | Permanently unlock the Dual Coil in your Backpack. Equip it for 1.5x movement speed and 1.35x jump strength. Coil effects do not stack. | `passes / Dual` |
+| Gamepass | Jump Coil | 99 | Permanently unlock the Jump Coil in your Backpack. Equip it for 1.2x jump strength along your current gravity axis. Coil effects do not stack. | `passes / Jump` |
+| Gamepass | Dual Coil | 149 | Permanently unlock the Dual Coil in your Backpack. Equip it for 1.5x movement speed and 1.2x jump strength. Coil effects do not stack. | `passes / Dual` |
 | Developer product | Pocket of Gleams | 19 | Adds 100 Gleams. Repeatable purchase. VIP does not multiply purchased Gleams. | `gleamPacks / GleamsSmall` |
 | Developer product | Pouch of Gleams | 49 | Adds 300 Gleams. Repeatable purchase. VIP does not multiply purchased Gleams. | `gleamPacks / GleamsMedium` |
 | Developer product | Bag of Gleams | 99 | Adds 750 Gleams. Repeatable purchase. VIP does not multiply purchased Gleams. | `gleamPacks / GleamsLarge` |

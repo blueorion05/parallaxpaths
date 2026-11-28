@@ -68,6 +68,7 @@
       "ParallaxCoilTools": {
         "$path": "src/CoilTools.luau"
       },
+      "ParallaxCosmeticPresentation": { "$path": "src/CosmeticPresentation.luau" },
       "Continuous": {
         "$className": "Folder",
         "$ignoreUnknownInstances": true,
@@ -105,6 +106,7 @@
         "State": { "$className": "RemoteEvent" }
       },
       "ParallaxCompletionWaiting": { "$path": "src/CompletionWaiting.luau" },
+      "ParallaxGleamCatalogue": { "$path": "src/GleamCatalogue.luau" },
       "ParallaxTutorialGate": { "$path": "src/TutorialGate.luau" },
       "ParallaxTutorial": { "$path": "src/Tutorial.luau" },
       "ParallaxSyncCamera": { "$path": "src/SyncCamera.luau" },

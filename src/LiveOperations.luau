@@ -12,6 +12,8 @@ local Journal = require(script.Parent.ParallaxReceiptJournal)
 local Progress = require(script.Parent.ParallaxProgression)
 local Rules = require(script.Parent.ParallaxRewardRules)
 local Coils = require(script.Parent.ParallaxCoilTools)
+local Cosmetics = require(script.Parent.ParallaxCosmeticPresentation)
+local GleamCatalogue = require(game:GetService("ReplicatedStorage").ParallaxGleamCatalogue)
 
 local Operations = {}
 Operations.__index = Operations
@@ -68,6 +70,16 @@ function Operations.new(context, remote)
                 self:send(player, self:owns(data, pass.key) and "Permanent benefit unlocked." or "Ownership verification pending. Please reopen the shop shortly.")
                 break
             end
+        end
+    end)
+    Market.PromptProductPurchaseFinished:Connect(function(userId, productId, purchased)
+        -- Cancellation only. This event never grants or consumes a product.
+        if purchased or not validId(self.options.Skip.id) or productId ~= self.options.Skip.id then return end
+        local player = Players:GetPlayerByUserId(userId)
+        local data = player and context.state(player)
+        if data and data.skipIntent and not data.skipIntent.consuming then
+            self:cancelSkip(data)
+            self:send(player, "Skip cancelled. Any credited purchase stays in your wallet.")
         end
     end)
     return self
@@ -153,6 +165,7 @@ function Operations:receipt(info)
     if data and record then
         self:refresh(data, record)
         self:send(player, "Purchase credited.")
+        if product.key == "Skip" then self:skipCredited(player, data) end
         if finalized then self:metric(player, "PurchaseCredited") end
     elseif player and record then
         self.receiptViews[player] = record
@@ -161,6 +174,74 @@ function Operations:receipt(info)
         end)
     end
     return Enum.ProductPurchaseDecision.PurchaseGranted
+end
+
+function Operations:skipValid(player, data, intent)
+    return self.context.state(player) == data and data.skipIntent == intent
+        and data.stage == intent.stage and (data.commerceAttempt or 0) == intent.attempt
+        and self:canSkip(data) and self.context.eligible(player)
+end
+
+function Operations:cancelSkip(data)
+    if not data.skipIntent or data.skipIntent.consuming then return false end
+    data.skipIntent = nil
+    return true
+end
+
+function Operations:consumeSkip(player, data, intent)
+    if intent.consuming or not self:skipValid(player, data, intent) then
+        if data.skipIntent == intent then data.skipIntent = nil end
+        return false, "Skip no longer eligible. Your credit is saved."
+    end
+    intent.consuming, data.skipPending = true, true
+    local accepted, message, reason = self:change(player, data, function(record, wallet)
+        -- Recheck after storage yields, before touching credit or progression.
+        if not self:skipValid(player, data, intent) then return false, "Skip no longer eligible. Your credit is saved." end
+        if wallet.skips < 1 then return false, "No Skip Credit available.", "Purchase" end
+        return Progress.spendSkip(record, wallet, self.context.levels, intent.stage)
+    end)
+    intent.consuming, data.skipPending = false, false
+    if accepted then
+        data.skipIntent = nil -- Take ownership before level entry or another receipt can yield.
+        if self.context.state(player) == data then
+            self:metric(player, "LevelSkipped", intent.stage)
+            self.context.enter(player, self.context.successor[intent.stage])
+        end
+    elseif reason ~= "Purchase" and data.skipIntent == intent then data.skipIntent = nil end
+    return accepted, message, reason
+end
+
+function Operations:requestSkip(player, data, stage)
+    if stage ~= data.stage or not self:canSkip(data) or not self.context.eligible(player) then
+        return "Skip is unavailable here. Your credits are saved."
+    end
+    if data.skipIntent or data.skipPending then return "A skip request is already pending." end
+    local intent = {stage=stage,attempt=data.commerceAttempt or 0}
+    data.skipIntent = intent
+    local accepted, message, reason = self:consumeSkip(player, data, intent)
+    if accepted or reason ~= "Purchase" then return message end
+    if not self:skipValid(player, data, intent) then data.skipIntent = nil; return "Skip cancelled. Your credit is saved." end
+    intent.awaitingReceipt = true
+    message = self:prompt(player, data, "Skip", stage)
+    if message and data.skipIntent == intent then data.skipIntent = nil end
+    return message
+end
+
+function Operations:skipCredited(player, data)
+    local intent = data.skipIntent
+    if not intent or not intent.awaitingReceipt or intent.queued then return end
+    intent.queued = true -- Duplicate/concurrent receipts share this single request.
+    task.defer(function()
+        while data.opsBusy and self:skipValid(player, data, intent) do task.wait(0.05) end
+        if not self:skipValid(player, data, intent) then
+            if data.skipIntent == intent then data.skipIntent = nil end
+            return
+        end
+        data.opsBusy = true
+        local _, message = self:consumeSkip(player, data, intent)
+        data.opsBusy = false
+        self:send(player, message)
+    end)
 end
 
 function Operations:canSkip(data)
@@ -184,6 +265,12 @@ end
 
 function Operations:dailyBonus(data)
     return self:owns(data, "VIP") and Config.benefits.vipDailyGleams or 0
+end
+
+function Operations:ownedPasses(data)
+    local owned = {}
+    for _, key in Coils.keys do owned[key] = self:owns(data, key) end
+    return owned
 end
 
 function Operations:inSocial(player, data)
@@ -218,7 +305,7 @@ function Operations:checkPass(player, data, key, force)
         cached.owned = ownership
         cached.verified = true
     else ok = false end
-    cached.expires, cached.checking = now + (ok and 90 or 15), false
+    cached.expires, cached.checking, cached.lookupOK = now + (ok and 90 or 15), false, ok
     if self.context.state(player) ~= data then return false end
     if key == "VIP" and player.Parent == Players then player:SetAttribute("ParallaxVIP", cached.owned) end
     return cached.owned
@@ -271,6 +358,7 @@ function Operations:public(data)
         speedMultiplier = Config.benefits.speedMultiplier, jumpMultiplier = Config.benefits.jumpMultiplier,
         introductory = schedule == Rules.intro, claimedToday = wallet.lastDay == day,
         ownedSpheres = wallet.ownedSpheres, equippedSphere = wallet.equippedSphere, preferences = wallet.preferences,
+        ownedCosmetics = wallet.ownedCosmetics, equippedCosmetics = wallet.equippedCosmetics,
         streak = Rules.streak(wallet, day),
         hintCount = hint and #hint.text or 0, hintTier = wallet.hints[tostring(data.stage)] or 0,
         hintCost = Rules.hintCost, canSkip = self:canSkip(data), save = data.canSave,
@@ -290,6 +378,21 @@ function Operations:send(player, message, tier, stageId, claimed, preferenceAck)
     view.preferenceAck = preferenceAck
     view.canSkip = view.canSkip and self.context.eligible(player)
     view.social = self:inSocial(player, data)
+    view.gleamCatalogue = {}
+    local ownedPasses = self:ownedPasses(data)
+    for _, item in GleamCatalogue.items do
+        local owned = item.kind == "Sphere" and data.wallet.ownedSpheres[item.key] == true
+            or data.wallet.ownedCosmetics[item.key] == true
+        local equipped = item.kind == "Sphere" and data.wallet.equippedSphere == item.key
+            or data.wallet.equippedCosmetics[item.kind] == item.key
+        local blocked = item.kind == "Trial" and GleamCatalogue.trialCovered(data.wallet, ownedPasses, item.coil, os.time())
+        table.insert(view.gleamCatalogue, {key=item.key,name=item.name,kind=item.kind,cost=item.cost,
+            icon=item.icon,detail=item.detail,owned=owned,equipped=equipped,blocked=blocked,
+            permanent=item.kind == "Trial" and GleamCatalogue.permanentCovers(ownedPasses,item.coil),
+            permanentCoil=item.kind == "Trial" and (ownedPasses[item.coil] and item.coil or "Dual"),
+            expires=item.kind == "Trial" and data.wallet.trials[item.coil],coil=item.coil,
+            ready=self.flags.Shop and data.canSave})
+    end
     view.catalogue = {}
     for _, entry in Config.products do
         if entry.legacy and entry.id == 0 then continue end
@@ -411,6 +514,13 @@ function Operations:prompt(player, data, key, expectedStage)
         if info.IsForSale ~= true or not validId(info.PriceInRobux) then return false end
         if item.balance then
             if self.products[item.id] ~= item or info.ProductId ~= item.id then return false end
+            if key == "Skip" and (not data.skipIntent or not self:skipValid(player,data,data.skipIntent)) then return false end
+            if key == "Skip" and data.wallet.skips > 0 then
+                -- A receipt may have credited the wallet while pricing yielded.
+                -- Fulfil the requested skip instead of opening another checkout.
+                self:skipCredited(player,data)
+                return true
+            end
             Market:PromptProductPurchase(player, item.id)
         elseif not self:checkPass(player, data, key, true) then
             Market:PromptGamePassPurchase(player, item.id)
@@ -528,6 +638,8 @@ end
 
 function Operations:tick(player, data, humanoid)
     self:movement(player, data, humanoid)
+    Cosmetics.apply(data, humanoid)
+    if data.skipIntent and not self:skipValid(player, data, data.skipIntent) and not data.skipIntent.consuming then data.skipIntent = nil end
     local root = humanoid.RootPart
     local showAura = self:owns(data, "VIP") and data.wallet.vipAura and humanoid.Health > 0
     if data.vipEffect and (data.vipEffect.Parent ~= root or not showAura) then
@@ -546,8 +658,8 @@ function Operations:tick(player, data, humanoid)
     local head = humanoid.Parent:FindFirstChild("Head")
     local label = head and head:FindFirstChild("ParallaxTitle")
     local vip = player:GetAttribute("ParallaxVIP")
-    local title = data.wallet.gleamTitle and (vip and "VIP · GLEAMKEEPER" or "GLEAMKEEPER")
-        or (vip and "VIP EXPLORER") or (data.wallet.title and "TRAILBLAZER")
+    local chosenTitle = Cosmetics.title(data.wallet)
+    local title = chosenTitle and (vip and ("VIP · " .. chosenTitle) or chosenTitle) or (vip and "VIP EXPLORER")
     if head and title and not label then
         label = Instance.new("BillboardGui")
         label.Name, label.Size = "ParallaxTitle", UDim2.fromOffset(110, 18)
@@ -625,22 +737,33 @@ function Operations:receive(player, action, first, second)
             if (data.wallet.hints[tostring(first)] or 0) >= second then shownTier, expected = second, first end
             if ok then self:metric(player, "HintUnlocked", first) end
         end
-    elseif action == "Skip" and first == data.stage and second == nil and data.wallet.skips > 0
-        and self:canSkip(data) and self.context.eligible(player) then
-        data.skipPending = true
-        local nextId = self.context.successor[first]
-        local ok
-        ok, message = self:change(player, data, function(record, wallet)
-            return Progress.spendSkip(record, wallet, self.context.levels, first)
-        end)
-        data.skipPending = false
-        if ok and self.context.state(player) == data then
-            self:metric(player, "LevelSkipped", first)
-            self.context.enter(player, nextId)
-        end
+    elseif action == "Skip" and type(first) == "number" and second == nil then
+        message = self:requestSkip(player, data, first)
     elseif action == "Purchase" and type(first) == "string" and #first <= 32
         and ((first == "Skip" and type(second) == "number") or (first ~= "Skip" and second == nil)) then
-        message = self:prompt(player, data, first, second)
+        if first == "Skip" then message = self:requestSkip(player, data, second)
+        else message = self:prompt(player, data, first, second) end
+    elseif action == "BuyGleamsItem" and type(first) == "string" and #first <= 40 and second == nil and self.flags.Shop then
+        local item = GleamCatalogue.byKey[first]
+        local verified = true
+        if item and item.kind == "Trial" then
+            for _, key in {item.coil, "Dual"} do
+                if validId(self.passes[key].id) then
+                    self:checkPass(player, data, key, true)
+                    local entitlement = data.entitlements[key]
+                    if not entitlement or not entitlement.lookupOK or entitlement.checking then verified = false end
+                end
+            end
+        end
+        if verified then
+            local _
+            _, message = self:change(player, data, function(_, wallet, now)
+                return Rules.buyGleams(wallet, first, now, self:ownedPasses(data))
+            end)
+        else message = "Coil ownership could not be verified. No Gleams spent." end
+    elseif action == "EquipCosmetic" and type(first) == "string" and #first <= 40 and type(second) == "string" and #second <= 12 then
+        local _
+        _, message = self:change(player, data, function(_, wallet) return Rules.equipCosmetic(wallet, first, second) end)
     elseif action == "EquipCoil" and type(first) == "string" and second == nil then
         local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
         if humanoid and self.context.canUseCoils(player) and (first == "None" or table.find(Coils.keys, first)) then

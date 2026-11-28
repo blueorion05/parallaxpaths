@@ -85,10 +85,10 @@ end
 
 function Kit.art(parent, kind, size, position)
     local slot=Assets.slot(kind)
-    if (kind == "Aurora" or kind=="AuroraSphere") and (not slot or slot.image=="") then
+    if ((kind == "Aurora" or kind=="AuroraSphere") and (not slot or slot.image=="")) or Skins.definitions[kind] then
         local slot = Kit.surface(parent, "AuroraPreview", UDim2.fromOffset(size, size), position)
         slot.BackgroundTransparency = 1
-        local render = Renderer.new(slot, Skins.auroraId)
+        local render = Renderer.new(slot, Skins.definitions[kind] and kind or Skins.auroraId)
         render.model:PivotTo(CFrame.Angles(0.12, 0.1, 0.12))
         render.rim.Visible = false
         return slot

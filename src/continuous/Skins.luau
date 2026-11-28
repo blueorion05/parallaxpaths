@@ -4,6 +4,12 @@ local Assets = require(script.Parent.Parent.ParallaxUIAssets)
 Skins.defaultId = "sphere.blue.v1"
 Skins.auroraId = "sphere.aurora.v1"
 Skins.definitions = table.freeze({
+    ["sphere.amber.v1"] = table.freeze({color=Color3.fromRGB(179,106,32),guides=Color3.fromRGB(255,218,133),
+        material=Enum.Material.SmoothPlastic,ringColor=Color3.fromRGB(255,190,67),ringTilt=math.rad(-22),ringRadius=1.22}),
+    ["sphere.verdant.v1"] = table.freeze({color=Color3.fromRGB(26,132,104),guides=Color3.fromRGB(170,255,215),
+        material=Enum.Material.SmoothPlastic,ringColor=Color3.fromRGB(117,235,173),ringTilt=math.rad(-22),ringRadius=1.22}),
+    ["sphere.starlight.v1"] = table.freeze({color=Color3.fromRGB(98,66,170),guides=Color3.fromRGB(231,222,255),
+        material=Enum.Material.SmoothPlastic,ringColor=Color3.fromRGB(255,225,158),ringTilt=math.rad(-22),ringRadius=1.22}),
     [Skins.defaultId] = table.freeze({color=Color3.fromRGB(12, 103, 231),
         guides=Color3.fromRGB(106, 232, 255), material=Enum.Material.SmoothPlastic,
         icon=Assets.icons.StarterSphere, ringColor=Color3.fromRGB(82, 218, 255),

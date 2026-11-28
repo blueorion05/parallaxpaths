@@ -168,7 +168,9 @@ if useMemoryStore then
                     local credits = ServerStorage:GetAttribute("ParallaxTestSkips")
                     local claims = ServerStorage:GetAttribute("ParallaxTestClaims")
                     local trial = ServerStorage:GetAttribute("ParallaxTestTrialSeconds")
+                    local gleams = ServerStorage:GetAttribute("ParallaxTestGleams")
                     records[key].rewards = { skips = credits, claims = claims,
+                        gleams = type(gleams) == "number" and math.clamp(math.floor(gleams),0,100000) or nil,
                         trials = { Speed = type(trial) == "number" and os.time() + math.clamp(math.floor(trial), 0, 900) or 0 },
                     }
                 end
@@ -513,6 +515,8 @@ end
 local function teleportToStart(player, entered)
     local data = playerStates[player]
     if not data then return end
+    data.commerceAttempt = (data.commerceAttempt or 0) + 1
+    data.skipIntent = nil
     local stage = stages[data.stage]
     local spawn = stage and stage.room:FindFirstChild("StartPad")
     local char = player.Character

@@ -4,6 +4,7 @@ local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
 
 local Presentation = {}
+local GleamCatalogue = require(game:GetService("ReplicatedStorage").ParallaxGleamCatalogue)
 Presentation.__index = Presentation
 
 -- Add approved, experience-accessible rbxassetid:// values here. Empty cues are silent.
@@ -197,6 +198,9 @@ end
 
 function Presentation:celebrate(goal, color, confirmed)
     if not goal then return end
+    local selected = confirmed and GleamCatalogue.byKey[self.completionCosmetic]
+    local cosmetic = selected and selected.kind == "Completion" and selected or nil
+    if cosmetic then color = cosmetic.color end
     local still = self.reduceMotion or self.quality == 1
     if not confirmed and self.quality < 3 then
         self:glow(goal, color, 0.75)
@@ -218,11 +222,19 @@ function Presentation:celebrate(goal, color, confirmed)
     if confirmed then self.goalCelebration = attachment end
     if not still then
         self:animate(halo, 0.7, { FillTransparency = 1, OutlineTransparency = 1 })
-        burst(attachment, ColorSequence.new(color, Color3.fromRGB(252, 237, 190)),
+        burst(attachment, ColorSequence.new(color, cosmetic and cosmetic.color2 or Color3.fromRGB(252, 237, 190)),
             self.quality == 3 and 13 or 8, NumberRange.new(4, 8), 0.38, 0.24, 57)
-        if self.quality == 3 then
+        if self.quality == 3 and not cosmetic then
             burst(attachment, ColorSequence.new(Color3.fromRGB(221, 199, 158), color),
                 6, NumberRange.new(2, 5), 0.24, 0.03, 73)
+        end
+        if cosmetic and cosmetic.key ~= "completion.sunburst" then
+            burst(attachment, ColorSequence.new(cosmetic.color2, color),
+                6, NumberRange.new(2, 4), 0.3, 0.25, 85)
+            if cosmetic.key == "completion.constellation" and self.quality == 3 then
+                burst(attachment, ColorSequence.new(color, cosmetic.color2),
+                    5, NumberRange.new(6, 9), 0.2, 0.4, 120)
+            end
         end
     end
     Debris:AddItem(attachment, 0.95)

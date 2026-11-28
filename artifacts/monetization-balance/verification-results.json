@@ -1,0 +1,40 @@
+{
+  "suites": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"Legacy\":{\"ok\":true,\"result\":\"Daily streak and reset, Aurora ownership and equip, hints, skips, legacy settings and rewards, and receipt retry checks passed\"},\"Balance\":{\"ok\":true,\"result\":{\"realDataStores\":false,\"realPurchases\":false,\"passed\":11,\"cases\":{\"1\":\"every permanent purchase is atomic, persistent and duplicate-protected\",\"3\":\"insufficient funds, failed saves and forged item types spend nothing\",\"2\":\"earned cosmetics and old titles migrate without any charge\",\"5\":\"trials use absolute expiry, refuse redundancy and honor permanent priority\",\"4\":\"concurrent sessions cannot overspend or buy the same item twice\",\"7\":\"existing Skip Credit spends immediately and only once\",\"6\":\"in-flight ownership verification cannot charge a redundant trial\",\"9\":\"cancelled, disconnected, changed, finished and ineligible intents retain credits\",\"8\":\"durable receipt attempts original skip once despite duplicate callbacks\",\"11\":\"ineligibility during storage and unavailable checkout cannot consume\",\"10\":\"a credit arriving during price lookup avoids a redundant checkout\"}}},\"Monetization\":{\"ok\":true,\"result\":{\"realDataStores\":false,\"realPurchases\":false,\"passed\":10,\"cases\":{\"1\":\"11 configured offerings with disabled unconfigured IDs\",\"3\":\"receipt outages at every write boundary recover exactly once\",\"2\":\"all six pack amounts, exact rewards and duplicate delivery\",\"5\":\"receipt identifiers and reward validation fail closed\",\"4\":\"concurrent duplicate and distinct receipts across sessions\",\"7\":\"skip unlock and consumption are one transaction; latest and waiting refuse\",\"6\":\"VIP gameplay rewards, flat daily extra and exclusions\",\"9\":\"coil switching, no stacking, expiry, respawn and per-owner independence\",\"8\":\"verified ownership survives API failures; failed lookups grant nothing\",\"10\":\"jump impulse and movement follow all signed axes and arbitrary gravity\"}}}}"
+      }
+    ],
+    "isError": false
+  },
+  "liveSkip": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"progression\":{\"completed\":{\"1\":1,\"3\":3,\"2\":2},\"tutorials\":{\"1\":true,\"3\":true,\"2\":true},\"levels\":{\"1\":1,\"3\":3,\"2\":2,\"5\":5,\"4\":4},\"skipped\":{\"1\":4},\"furthest\":5,\"saveAvailable\":true,\"allCompleted\":false},\"canSkip\":false,\"noCompletion\":true,\"level\":5,\"lastMessage\":\"Skip is unavailable here. Your credits are saved.\",\"credits\":0}"
+      }
+    ],
+    "isError": false
+  },
+  "completion": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"seconds\":8.4,\"coil\":\"Speed\",\"realPhysics\":true,\"cleared\":true,\"maxHoldDrift\":0.32227224111557009,\"maxPlanarSpeed\":24.007383346557618,\"highQualityBursts\":3,\"level\":1,\"effectPresent\":true,\"floorJump\":5.577}"
+      }
+    ],
+    "isError": false
+  },
+  "source": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"profile\":\"Explore\",\"purchasesEnabled\":false,\"idsUnconfigured\":true,\"mode\":\"Edit\",\"fixtures\":[],\"matchedScripts\":13}"
+      }
+    ],
+    "isError": false
+  },
+  "memoryOnly": true,
+  "published": false
+}

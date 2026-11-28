@@ -1095,6 +1095,7 @@ local function formatGleams(amount)
 end
 
 ops.onState = function(state, before)
+    presentation.completionCosmetic = state.equippedCosmetics and state.equippedCosmetics.Completion
     if state.save == false then
         currencyText.Text = "Unavailable"
     elseif type(state.gleams) == "number" then

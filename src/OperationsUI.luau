@@ -6,7 +6,7 @@ local Input = game:GetService("UserInputService")
 local Kit = require(script.Parent.ParallaxMenuKit)
 local Skins = require(script.Parent.Continuous.Skins)
 local C = Kit.colors
-local categories = { "Featured", "Gamepasses", "VIP", "Skip Level", "Cosmetics", "Social" }
+local categories = { "Gamepasses", "Gleams", "Cosmetics", "Trials" }
 local products = {
     Speed = { "Gamepasses", "SpeedCoil", "Permanent movement boost while equipped." },
     Jump = { "Gamepasses", "JumpCoil", "Permanent jump boost while equipped." },
@@ -28,7 +28,7 @@ Panel.__index = Panel
 
 function Panel.new(gui, remote, presentation)
     local self = setmetatable({ remote = remote, presentation = presentation, state = {}, page = "Rewards",
-        category = "Featured", prices = {}, preferences = {
+        category = "Gamepasses", prices = {}, preferences = {
             quality = 2, reduceMotion = false, volume = 60, cameraSpeed = 1, hints = true,
         }, pendingPreferences = {} }, Panel)
     self.modal = Kit.modal(gui, function() return presentation.reduceMotion end, function() self:close() end)
@@ -80,6 +80,18 @@ function Panel.new(gui, remote, presentation)
     task.spawn(function()
         while gui.Parent do
             task.wait(0.25)
+            if self.open and self.page == "Shop" and self.category == "Trials" then
+                for _,timer in self.trialTimers or {} do
+                    if timer.label.Parent then
+                        local seconds=math.max(0,math.ceil(timer.expires-workspace:GetServerTimeNow()))
+                        timer.label.Text=seconds>0 and string.format("Temporary · %d:%02d left",math.floor(seconds/60),seconds%60) or "Trial expired"
+                        if seconds==0 and os.clock()>(self.nextTrialPoll or 0) then
+                            self.nextTrialPoll=os.clock()+4
+                            self.remote:FireServer("Open")
+                        end
+                    end
+                end
+            end
             if self.open and self.page == "Rewards" and self.resetLabel then
                 local remaining = math.max(0, math.ceil(self.state.resetAt - workspace:GetServerTimeNow()))
                 self.resetLabel.Text = string.format("Resets in %02d:%02d:%02d UTC",
@@ -323,9 +335,10 @@ function Panel:grid(entries, maxColumns)
                 UDim2.fromOffset(8, 125), 12, C.muted).TextXAlignment = Enum.TextXAlignment.Center
         end
         if item.status ~= item.caption then
-            Kit.text(card, "Status", item.status, UDim2.new(1, -16, 0, 20),
-                UDim2.fromOffset(8, 161), 12, item.available and C.gold or C.muted, true).TextXAlignment =
-                Enum.TextXAlignment.Center
+            local status=Kit.text(card, "Status", item.status, UDim2.new(1, -16, 0, 20),
+                UDim2.fromOffset(8, 161), 12, item.available and C.gold or C.muted, true)
+            status.TextXAlignment=Enum.TextXAlignment.Center
+            if item.expires then table.insert(self.trialTimers,{label=status,expires=item.expires}) end
         end
         local button = Kit.action(card, "Action", item.caption or item.status, UDim2.new(1, -16, 0, 44),
             UDim2.new(0, 8, 1, -50), item.callback, item.callback and "primary" or "inset")
@@ -344,12 +357,11 @@ end
 function Panel:showShop()
     local s = self.state
     self:balance("Gem", "Wallet", s.save == false and "Balance unavailable" or ((s.gleams or 0) .. " Gleams"))
-    self:button("GetGleams", "Get Gleams", function() self:show("Gleams") end, "inset")
-    local tabs = self:row("Categories", 86)
+    local tabs = self:row("Categories", 44)
     tabs.BackgroundTransparency = 1
     for index, category in categories do
-        Kit.action(tabs, category, category, UDim2.new(1 / 3, -4, 0, 40),
-            UDim2.new((index - 1) % 3 / 3, 2, 0, math.floor((index - 1) / 3) * 44), function()
+        Kit.action(tabs, category, category, UDim2.new(0.25, -4, 0, 44),
+            UDim2.new((index - 1) / 4, 2, 0, 0), function()
                 if category == self.category then return end
                 self.modal:fadeContent(function()
                     if not self.open or self.page ~= "Shop" then return end
@@ -358,84 +370,140 @@ function Panel:showShop()
                 end)
             end, category == self.category and "primary" or "inset").TextSize = 12
     end
-    if self.category == "VIP" then
-        self:copy("VIPBenefits", string.format("VIP earns %sx eligible Gleams and +%d daily Gleams. Purchased Gleams and creator grants keep their exact amounts.",
-            tostring(s.vipMultiplier or 2), s.vipDailyGleams or 0), 64)
-        if s.vip then
-            self:button("VIPAura", s.vipAura and "Disable VIP aura" or "Enable VIP aura",
-                self:call("VIPAura", not s.vipAura), "inset")
-        end
-    end
-    if self.category == "Gamepasses" then
-        self:copy("Permanent", string.format("One-time purchases. Coils: %sx speed / %sx jump strength. Equip one in your Backpack; effects do not stack.",
-            tostring(s.speedMultiplier or 1), tostring(s.jumpMultiplier or 1)), 58)
-        for _, offer in s.catalogue or {} do
-            if offer.equipped then
-                self:button("UnequipCoil", "Unequip coil", self:call("EquipCoil", "None"), "inset")
-                break
-            end
-        end
-    end
-    local entries = {}
-    if self.category == "Cosmetics" or self.category == "Featured" then
-        for _, sphere in {
-            { key = Skins.defaultId, name = "Starter Blue Sphere", icon = "StarterSphere", detail = "Your original perspective sphere." },
-            { key = Skins.auroraId, name = "Aurora Sphere", icon = "Aurora", detail = "Earned with a seven-day streak." },
-        } do
-            local owned = Skins.owns(s.ownedSpheres, sphere.key)
-            local equipped = (s.equippedSphere or Skins.defaultId) == sphere.key
-            sphere.available = owned
-            sphere.status = equipped and "Equipped" or (owned and "Owned" or "Locked")
-            sphere.caption = equipped and "Equipped" or (owned and "Equip sphere" or "View Daily Rewards")
-            sphere.callback = if equipped then nil
-                elseif owned and s.save then self:call("EquipSphere", sphere.key)
-                elseif not owned then function() self:show("Rewards") end else nil
-            table.insert(entries, sphere)
-        end
-        if s.gleamTitleCost then
-            table.insert(entries, { key = "Gleamkeeper", name = "Gleamkeeper", icon = "Gem",
-                detail = "A gold nameplate for puzzle explorers.", available = true,
-                status = s.gleamTitle and "Owned" or (s.gleamTitleCost .. " Gleams"),
-                caption = s.gleamTitle and "Owned" or (s.gleams < s.gleamTitleCost and "More Gleams needed" or "Unlock title"),
-                callback = not s.gleamTitle and s.save and s.gleams >= s.gleamTitleCost and function()
-                    self:ask("Unlock Gleamkeeper?", "Spend " .. s.gleamTitleCost .. " Gleams on this title.",
-                        self:call("BuyTitle"), "Shop")
-                end or nil })
-        end
-    end
+    if self.category == "Gleams" then self:showGleams(true); return end
+    if self.category == "Cosmetics" then self:showCosmetics(); return end
+    if self.category == "Trials" then self:showTrials(); return end
+    self:copy("Permanent", string.format("Permanent passes. Coils: %sx speed / %sx jump strength; equip one in Backpack. VIP: %sx earned Gleams, +%d daily, chat tag, nameplate and aura.",
+        tostring(s.speedMultiplier or 1), tostring(s.jumpMultiplier or 1), tostring(s.vipMultiplier or 2), s.vipDailyGleams or 0), 72)
+    if s.vip then self:button("VIPAura", s.vipAura and "Disable VIP aura" or "Enable VIP aura",
+        self:call("VIPAura", not s.vipAura), "inset") end
     for _, offer in s.catalogue or {} do
+        if offer.equipped then self:button("UnequipCoil", "Unequip coil", self:call("EquipCoil", "None"), "inset"); break end
+    end
+    if s.canSkip then self:button("SkipLevel", "Skip Level", function() self:skip(s.stage) end, "inset") end
+    local entries = {}
+    for _, offer in s.catalogue or {} do
+        if not offer.pass then continue end
         local product = products[offer.key]
-        if not product or (self.category ~= product[1] and not (self.category == "Gamepasses" and offer.pass)
-            and (self.category ~= "Featured" or offer.key ~= "VIP")) then continue end
         local price, status = self:price(offer)
         local caption = price and "Buy" or "Unavailable"
-        local callback = price and function()
-            if offer.key == "Skip" then self:skip(s.stage) else self:purchase(offer, price .. " Robux") end
-        end or nil
+        local callback = price and function() self:purchase(offer, price .. " Robux") end or nil
         if offer.owned then
-            status, caption = "Owned · permanent", "Owned"
-            callback = nil
+            status, caption, callback = "Owned · permanent", "Owned", nil
             if offer.key ~= "VIP" then
                 caption = offer.equipped and "Equipped" or "Equip"
                 callback = not offer.equipped and self:call("EquipCoil", offer.key) or nil
             end
         elseif s.trial and (s.trial[offer.key] or 0) > workspace:GetServerTimeNow() then
-            status = "Trial active  ·  " .. status
+            status = "Trial active · " .. status
         end
-        table.insert(entries, { key = offer.key, name = offer.name, detail = product[3], icon = offer.icon or product[2],
-            available = offer.owned or price ~= nil, status = status, caption = caption,
-            callback = callback })
+        table.insert(entries, {key=offer.key,name=offer.name,detail=product[3],icon=offer.icon or product[2],
+            available=offer.owned or price ~= nil,status=status,caption=caption,callback=callback})
     end
-    local ordered = {}
-    for _, available in { true, false } do
-        for _, item in entries do if (item.available == true) == available then table.insert(ordered, item) end end
-    end
-    self:grid(ordered)
+    self:grid(entries)
 end
 
-function Panel:showGleams()
+function Panel:buyGleamsItem(offer)
+    local detail = offer.kind == "Trial" and " The 10-minute timer continues while offline." or " This unlock is permanent; equip it after purchase."
+    self:ask("Unlock " .. offer.name .. "?", "Spend " .. offer.cost .. " Gleams." .. detail,
+        self:call("BuyGleamsItem", offer.key), "Shop")
+end
+
+function Panel:showTrials()
+    local s, entries = self.state, {}
+    self:copy("TrialInfo", "Ten minutes of real time, including offline time. Equip in Backpack. Matching or superior permanent coils need no trial.", 58)
+    local now = workspace:GetServerTimeNow()
+    for _, offer in s.gleamCatalogue or {} do
+        if offer.kind ~= "Trial" then continue end
+        local ownExpiry = (s.trial and s.trial[offer.coil]) or 0
+        local superiorExpiry = offer.coil ~= "Dual" and s.trial and s.trial.Dual or 0
+        local expiry = math.max(ownExpiry, superiorExpiry)
+        local active = expiry > now
+        local equippedKey = offer.permanentCoil or (superiorExpiry > now and "Dual" or offer.coil)
+        local caption, status, callback = "Unavailable", offer.cost .. " Gleams · 10 min", nil
+        if offer.permanent then
+            status, caption = "Owned · permanent", "Equip"
+            callback = self:call("EquipCoil", equippedKey)
+        elseif active then
+            local seconds = math.max(0, math.ceil(expiry-now))
+            status, caption = string.format("Temporary · %d:%02d left", math.floor(seconds/60), seconds%60), "Equip trial"
+            callback = self:call("EquipCoil", equippedKey)
+        elseif offer.ready then
+            caption = s.gleams >= offer.cost and "Buy trial" or "More Gleams needed"
+            callback = s.gleams >= offer.cost and function() self:buyGleamsItem(offer) end or nil
+        end
+        for _, pass in s.catalogue or {} do
+            if pass.key == equippedKey and pass.equipped then caption,callback="Equipped",nil end
+        end
+        local detail=offer.permanent and "Covered by your permanent coil. No trial needed."
+            or (superiorExpiry>now and ownExpiry<=now and "Covered by your active Dual Coil trial.") or offer.detail
+        table.insert(entries,{key=offer.key,name=offer.name,icon=offer.icon,detail=detail,expires=active and not offer.permanent and expiry or nil,
+            available=callback ~= nil or active or offer.permanent,status=status,caption=caption,callback=callback})
+    end
+    self:grid(entries)
+end
+
+function Panel:showCosmetics()
+    local s, entries = self.state, {}
+    local types = {{"Sphere","Spheres"},{"Trail","Trails"},{"Title","Titles"},{"Completion","Effects"}}
+    local filter = self.cosmeticKind or "Sphere"
+    local row = self:row("CosmeticTypes",44)
+    row.BackgroundTransparency=1
+    for index, kind in types do
+        Kit.action(row,kind[1],kind[2],UDim2.new(0.25,-4,0,44),UDim2.new((index-1)/4,2,0,0),function()
+            self.cosmeticKind=kind[1];self:render(true)
+        end,filter==kind[1] and "primary" or "inset").TextSize=12
+    end
+    if filter ~= "Sphere" and s.equippedCosmetics and s.equippedCosmetics[filter] ~= "" then
+        self:button("UnequipCosmetic","Unequip "..filter,self:call("EquipCosmetic","",filter),"inset")
+    end
+    if filter == "Sphere" then
+        for _, sphere in {
+            {key=Skins.defaultId,name="Starter Blue Sphere",icon="StarterSphere",detail="Your original perspective sphere."},
+            {key=Skins.auroraId,name="Aurora Sphere",icon="Aurora",detail="Earned with a seven-day streak."},
+        } do
+            local owned = Skins.owns(s.ownedSpheres,sphere.key)
+            local equipped = (s.equippedSphere or Skins.defaultId)==sphere.key
+            sphere.available, sphere.status = owned, equipped and "Equipped" or (owned and "Owned · earned" or "Earned reward")
+            sphere.caption = equipped and "Equipped" or (owned and "Equip" or "View Daily Rewards")
+            sphere.callback = not owned and function() self:show("Rewards") end
+                or (not equipped and s.save and self:call("EquipSphere",sphere.key) or nil)
+            table.insert(entries,sphere)
+        end
+    elseif filter == "Title" then
+        for _, legacy in {{"title.gleamkeeper","Gleamkeeper",s.gleamTitle},{"title.trailblazer","Trailblazer",s.ownedCosmetics and s.ownedCosmetics["title.trailblazer"]}} do
+            if not legacy[3] and legacy[1] == "title.trailblazer" then continue end
+            local equipped = s.equippedCosmetics and s.equippedCosmetics.Title==legacy[1]
+            local callback
+            if legacy[3] and not equipped then callback=self:call("EquipCosmetic",legacy[1],"Title")
+            elseif not legacy[3] and s.save and s.gleams >= s.gleamTitleCost then
+                callback=function() self:ask("Unlock Gleamkeeper?","Spend "..s.gleamTitleCost.." Gleams.",self:call("BuyTitle"),"Shop") end
+            end
+            table.insert(entries,{key=legacy[1],name=legacy[2],icon="Title",detail="Existing title; prior ownership retained.",
+                available=legacy[3] or callback~=nil,status=legacy[3] and "Owned · permanent" or (s.gleamTitleCost.." Gleams"),
+                caption=equipped and "Equipped" or (legacy[3] and "Equip" or (callback and "Buy" or "More Gleams needed")),callback=callback})
+        end
+    end
+    for _, offer in s.gleamCatalogue or {} do
+        if offer.kind ~= filter then continue end
+        local caption = offer.owned and (offer.equipped and "Equipped" or "Equip")
+            or (offer.ready and s.gleams >= offer.cost and "Buy" or "More Gleams needed")
+        local callback
+        if offer.owned and not offer.equipped and s.save then
+            callback = filter=="Sphere" and self:call("EquipSphere",offer.key) or self:call("EquipCosmetic",offer.key,filter)
+        elseif not offer.owned and offer.ready and s.gleams >= offer.cost then
+            callback=function() self:buyGleamsItem(offer) end
+        end
+        table.insert(entries,{key=offer.key,name=offer.name,icon=offer.icon,detail=offer.detail,
+            available=offer.owned or callback~=nil,status=offer.owned and "Owned · permanent" or (offer.cost.." Gleams"),
+            caption=caption,callback=callback})
+    end
+    self:grid(entries)
+end
+
+function Panel:showGleams(inShop)
     local s = self.state
-    self:balance("Gem", "Wallet", s.save == false and "Balance unavailable" or ((s.gleams or 0) .. " Gleams"))
+    if not inShop then self:balance("Gem", "Wallet", s.save == false and "Balance unavailable" or ((s.gleams or 0) .. " Gleams")) end
     self:copy("Earn", "Earn Gleams through puzzles and daily rewards. Packs are repeatable purchases; VIP does not multiply them.", 49)
     local entries = {}
     for index, offer in s.gleamPacks or {} do
@@ -467,7 +535,7 @@ function Panel:showSkip()
     arrow.AnchorPoint = Vector2.one / 2
     local credits = s.skips or 0
     self:balance("Credit", "Credits", credits .. (credits == 1 and " Skip Credit available" or " Skip Credits available"))
-    self:copy("Explanation", "Unlock the next level. This level stays unsolved and available to replay.", 42)
+    self:copy("Explanation", "Unlock the next level; this level stays unsolved. A purchase will attempt this skip once. If eligibility changes, the credit stays saved.", 64)
     local skipOffer
     for _, item in s.catalogue or {} do if item.key == "Skip" then skipOffer = item; break end end
     local price = skipOffer and self:price(skipOffer)
@@ -477,7 +545,9 @@ function Panel:showSkip()
             self.remote:FireServer("Skip", s.stage)
         end, "primary")
     elseif s.canSkip and price then
-        self:button("BuySkip", "Buy 1 Skip Credit · " .. price .. " Robux", self:call("Purchase", "Skip", s.stage), "primary")
+        self:button("BuySkip", "Buy & skip · " .. price .. " Robux", function()
+            self:close();self.remote:FireServer("Skip",s.stage)
+        end, "primary")
     else
         self:button("Unavailable", s.canSkip and "No Skip Credits available" or "Skip unavailable", nil, "inset")
     end
@@ -599,6 +669,7 @@ function Panel:render(resetScroll)
     local position = self.list.CanvasPosition
     local path = selectionPath(self.list, GuiService.SelectedObject)
     self.order, self.resizeGrid, self.resetLabel, self.today, self.walletLabel = 0, nil, nil, nil, nil
+    self.trialTimers={}
     for _, node in self.list:GetChildren() do
         if node:IsA("GuiObject") then node:Destroy() end
     end

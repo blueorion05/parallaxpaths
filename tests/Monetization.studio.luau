@@ -47,7 +47,7 @@ test("11 configured offerings with disabled unconfigured IDs", function()
     for _, group in {Config.passes, Config.gleamPacks, Config.products} do
         for _, item in group do assert(item.id == 0) end
     end
-    assert(Config.benefits.speedMultiplier == 1.5 and Config.benefits.jumpMultiplier == 1.35)
+    assert(Config.benefits.speedMultiplier == 1.5 and Config.benefits.jumpMultiplier == 1.2)
 end)
 
 test("all six pack amounts, exact rewards and duplicate delivery", function()
@@ -226,7 +226,7 @@ test("coil switching, no stacking, expiry, respawn and per-owner independence", 
             data.coilTools[key].Parent = player.Character
             ops:movement(player,data,human)
             assert(data.allowedSpeed == (key == "Jump" and 16 or 24))
-            assert(data.allowedJump == (key == "Speed" and 1 or 1.35))
+            assert(data.allowedJump == (key == "Speed" and 1 or 1.2))
         end
         data.coilTools.Speed.Parent, data.coilTools.Jump.Parent = player.Character, player.Character
         ops:movement(player,data,human)
@@ -266,12 +266,12 @@ test("jump impulse and movement follow all signed axes and arbitrary gravity", f
         local hit = {Instance={},Normal=up}
         local controller = setmetatable({root=root,up=up,facing=direction,jumpUntil=0,
             query={},motor={},force={},orientation={},probeSupport=function() return hit end}, Gravity)
-        local _, launched = controller:step(direction,true,24,1.35)
-        assert(launched and (impulse-up*10*math.sqrt(2*workspace.Gravity*6)*1.35).Magnitude < 0.001)
+        local _, launched = controller:step(direction,true,24,1.2)
+        assert(launched and (impulse-up*10*math.sqrt(2*workspace.Gravity*6)*1.2).Magnitude < 0.001)
         assert(math.abs(controller.motor.PlaneVelocity.Magnitude-24) < 0.001)
         impulse = nil
         controller.probeSupport = function() return nil end
-        assert(not select(2,controller:step(direction,true,24,1.35)) and impulse == nil)
+        assert(not select(2,controller:step(direction,true,24,1.2)) and impulse == nil)
     end
 end)
 
