@@ -29,7 +29,7 @@ local function settle(profileStore, receiptStore, rewards, userId, slot)
             if old.pendingReceipt.applied then return old end
             local record = table.clone(old)
             local wallet = rewards.read(old.rewards)
-            wallet[slot.balance] += slot.amount
+            rewards.grantReceipt(wallet, slot.balance, slot.amount)
             wallet.revision += 1
             record.rewards = wallet
             record.pendingReceipt = table.clone(old.pendingReceipt)

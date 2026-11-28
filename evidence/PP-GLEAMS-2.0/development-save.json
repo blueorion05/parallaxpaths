@@ -1,0 +1,18 @@
+{
+  "status": "Saved",
+  "location": "TeamCreate",
+  "placeId": 127176765363804,
+  "universeId": 10772215833,
+  "developmentVersion": 276,
+  "published": false,
+  "sourceChecks": 68,
+  "sourceMismatches": 0,
+  "studioAttributes": [],
+  "device": "default",
+  "freshMemoryJoin": {
+    "level": 1,
+    "gleams": 0,
+    "skin": "sphere.blue.v1"
+  },
+  "note": "save_place returned version 276. The already-open Edit DataModel retains its loaded PlaceVersion 258."
+}

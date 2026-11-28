@@ -1,6 +1,22 @@
 
 # Parallax Paths — Development Instructions
 
+## Active Gleams redesign — PP-GLEAMS-2.0, 28 November 2026
+
+Gleams are permanent eligible-performance score, never purchasable/spendable.
+LevelRewards and PerformanceScore own server timing, per-level bests, positive-only
+replay differences and aggregate validation. Keep coil/trial/Guide attempts separate;
+Skip earns no score. SphereCatalogue unlocks milestone/mastery cosmetics without
+deduction. Existing earned inventory, pass ownership, trial expiries and receipt
+IDs/journals remain. Retired pack receipts retain legacyGleams outside ranking;
+their consumer settlement policy and still-on-sale packs are a release blocker.
+Latest pre-existing checkout=true was preserved; Studio native commerce stays
+explicit opt-in and memory-only. No daily/streak grants or Gleams spending.
+See GLEAMS_2.md for provisional times, 47 focused groups, 13 two-client checks,
+actual Level 1–5 clears, limitations and the unexecuted launch-reset procedure.
+Freeze score rules within a release season. No live-data reset/access, publication,
+restart, purchases, product creation or real sale-setting changes are authorized.
+
 ## Monetization release candidate — PP-MON-006, 28 November 2026
 
 Commerce/economy frozen; checkout remains false. ModalBackpack temporarily hides

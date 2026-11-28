@@ -24,6 +24,7 @@ local LiveOperations = require(script.Parent:WaitForChild("ParallaxLiveOperation
 local WelcomeBadge = require(script.Parent:WaitForChild("ParallaxWelcomeBadge"))
 local welcomeBadge = WelcomeBadge.new(require(script.Parent.ParallaxProductRegistry).welcomeBadgeId)
 local RewardRules = require(script.Parent:WaitForChild("ParallaxRewardRules"))
+local Score = require(script.Parent:WaitForChild("ParallaxPerformanceScore"))
 local progressStore
 local templates = ServerStorage:FindFirstChild("ParallaxStages")
 local remoteFolder = ReplicatedStorage:WaitForChild("ParallaxRemotes")
@@ -559,6 +560,9 @@ local function teleportToStart(player, entered)
     end
     setCharacterGroup(player)
     MovementGuard.reset(data, root)
+    Score.begin(data, os.clock(), char)
+    if data.equippedCoil then Score.assist(data,"Coil: "..data.equippedCoil) end
+    if controlledBy[player] then Score.assist(data,"Guide") end
     data.cameraReset = (data.cameraReset or 0) + 1
     sendState(player, true, entered)
 end
@@ -795,9 +799,18 @@ local function completeLevel(player, id)
         if not matchesGoal or not data.gravityTraversed or data.gravitySupport ~= stage.room[gravity.goalSurface] then return end
     end
     local firstClear = not data.progress.completed[id]
-    if firstClear then
-        data.gleamPending = data.gleamPending or {}
-        data.gleamPending[id] = operations:rewardMultiplier(data)
+    -- Freeze server time/category before ending Guide or advancing the attempt.
+    operations:movement(player,data,player.Character:FindFirstChildOfClass("Humanoid"))
+    local run=Score.finish(data,os.clock(),player.Character)
+    local details
+    if run then
+        local view=Score.read(data.wallet.performance)
+        local improved,earned=Score.apply(view,run)
+        details={milliseconds=run.milliseconds,assisted=run.assisted,reason=run.reason,personalBest=improved,gleams=earned or 0}
+        data.gleamPending=data.gleamPending or {}
+        local key=tostring(id)..(run.assisted and ":assisted" or ":eligible")
+        local previous=data.gleamPending[key]
+        if not previous or run.milliseconds<previous.milliseconds then data.gleamPending[key]=run end
     end
     data.finished = true
     data.progress.completed[id] = true
@@ -809,7 +822,7 @@ local function completeLevel(player, id)
     local token = {}
     local waiting = successor == nil and id == levelIds[#levelIds]
     data.advance = (advance or waiting) and token or nil
-    if firstClear and data.canSave then
+    if (firstClear or run) and data.canSave then
         local entry = pendingProgress[data] or { player = player, revision = 0 }
         entry.revision += 1
         pendingProgress[data] = entry
@@ -817,6 +830,7 @@ local function completeLevel(player, id)
     clearConnections(player)
     sendState(player, true, nil, {
         id = id,
+        performance = details,
         successor = advance,
         releaseComplete = successor == nil and allCompleted,
         caughtUp = successor == nil and not allCompleted,
@@ -993,6 +1007,8 @@ local function beginControl(owner, driver)
     Continuous.reticket(ownerData)
     Continuous.reticket(driverData)
     if ownerData.continuous then ownerData.continuous.serverOwned=true end
+    Score.assist(ownerData,"Guide")
+    Score.assist(driverData,"Guide")
     controlledBy[owner] = driver
     controlling[driver] = owner
     owner:SetAttribute("ParallaxSyncBusy", "Drive")
@@ -1635,6 +1651,8 @@ local function onPlayerAdded(player)
     levelStat.Name = "Level"
     levelStat.Value = stage
     levelStat.Parent = stats
+    local gleamsStat=Instance.new("IntValue")
+    gleamsStat.Name,gleamsStat.Parent="Gleams",stats
     stats.Parent = player
     playerStates[player] = {
         stage = stage, levelStat = levelStat, view = 0, progress = progress, canSave = canSave, lastRotate = 0,
@@ -1672,7 +1690,7 @@ local function onPlayerAdded(player)
             recovering = true
             clearConnections(player)
             local data = playerStates[player]
-            if data then removeGravity(data) end
+            if data then data.performanceAttempt=nil;removeGravity(data) end
             task.delay(1.8, function()
                 if player.Parent == Players and player.Character == character then player:LoadCharacter() end
             end)

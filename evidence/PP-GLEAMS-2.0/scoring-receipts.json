@@ -1,0 +1,9 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"nativePurchases\":false,\"cases\":{\"18\":\"new Gleams checkout is blocked before any marketplace request\",\"9\":\"legacy daily/challenge/spending paths cannot grant or deduct score\",\"1\":\"example interpolation, boundaries, half-up rounding and invalid times\",\"15\":\"out-of-order performance saves and retried transforms are monotonic\",\"3\":\"old currency is retained separately and never becomes skill score\",\"2\":\"metadata/defaults and invalid reward configurations\",\"5\":\"faster PB without whole-Gleam gain survives serialization\",\"4\":\"first clear, equal/slower replay, positive difference and cap\",\"7\":\"coil/Guide taint is sticky; restart and character/epoch guards\",\"6\":\"aggregate drift and invalid per-level rewards are recomputed\",\"14\":\"pending pre-redesign gleams receipt retains slot mapping and journal\",\"8\":\"Skip advances progression without a clear or performance award\",\"16\":\"future 30-level fixture grants and permanently retains chapter mastery\",\"17\":\"Operations retry after a lost response cannot duplicate score or unlocks\",\"13\":\"concurrent receipts retain exact historical credits\",\"12\":\"receipt crash/retry at every durable boundary preserves entitlements\",\"11\":\"historical packs deliver exact retained credit, never competitive Gleams\",\"10\":\"collection progress, all ten requirements, equip and reconnect\"},\"passed\":18,\"productionDataAccess\":false}"
+    }
+  ],
+  "isError": false
+}

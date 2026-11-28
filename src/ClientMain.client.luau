@@ -195,7 +195,7 @@ local function shortcut(group, name, caption, iconKind)
     hud:GetPropertyChangedSignal("Visible"):Connect(hideTooltip)
     return action
 end
-local rewardsButton = shortcut(beforeLevel, "DailyRewards", "Daily Rewards", "Gift")
+local rewardsButton = shortcut(beforeLevel, "SphereCollection", "Sphere Collection", "StarterSphere")
 local shopButton = shortcut(beforeLevel, "Shop", "Shop", "Shop")
 local syncButton = shortcut(beforeLevel, "Sync", "Sync", "Friends")
 local settingsButton = shortcut(afterLevel, "Settings", "Settings", "Settings")
@@ -211,8 +211,8 @@ currency:SetAttribute("HUDControl", true)
 currency.AutoButtonColor = false
 local currencyIcon = Interface.icon(currency, "Gem", P.peach, 32, UDim2.new(0, 3, 0.5, 0))
 currencyIcon.AnchorPoint = Vector2.new(0, 0.5)
-local currencyText = label(currency, "Balance", "Loading", UDim2.new(1, -63, 1, 0), UDim2.fromOffset(39, 0), 14, P.white, true)
-local currencyPlus = label(currency, "GetGleams", "+", UDim2.fromOffset(17, 24), UDim2.new(1, -21, 0.5, -12), 16, P.mint, true)
+local currencyText = label(currency, "Score", "Loading", UDim2.new(1, -63, 1, 0), UDim2.fromOffset(39, 0), 14, P.white, true)
+local currencyPlus = label(currency, "ViewScore", "›", UDim2.fromOffset(17, 24), UDim2.new(1, -21, 0.5, -12), 16, P.mint, true)
 currencyPlus.TextXAlignment = Enum.TextXAlignment.Center
 currency.Interactable, currency.Selectable = false, false
 
@@ -611,18 +611,19 @@ end
 local function updateHint()
     local level = levelsById[currentStage]
     local paid = currentStage >= 9
-    local enabled = currentStage >= 1 and currentStage <= 3 or (currentStage ~= 0 and currentStage ~= 4 and presentation.hints and not puzzleFinished and not routeActive)
+    local enabled = currentStage >= 1 and currentStage <= 3 or (currentStage ~= 0 and presentation.hints and not puzzleFinished and not routeActive)
     hintButton.Interactable, hintButton.Selectable = enabled, enabled
-    hintCard.Visible = enabled and showedHint and currentStage > 4
+    hintCard.Visible = enabled and showedHint and currentStage >= 4
     local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
     local tutorial = touch and level.touchTutorial or level.tutorial
     local freeHint = level.hintSteps and level.hintSteps[hintTier] or tutorial or level.hint
     hint.Text = paidHintText or (seamCrossed and "Across the seam! Reach the golden goal." or freeHint)
     local cost = ops.state.stage == currentStage and ops.state.hintCost
-    hintButton:SetAttribute("Tooltip", currentStage == 4 and "Hints coming later" or currentStage <= 3 and "Replay tutorial" or (paid and cost and ("Hint: " .. cost .. " tickets") or "Hint"))
+    hintButton:SetAttribute("Tooltip", currentStage <= 3 and "Replay tutorial" or (paid and cost and ("Hint: " .. cost .. " tickets") or "Hint"))
 end
 
 local function displayHint()
+    operationsRemote:FireServer("HintUsed",currentStage)
     showedHint = true
     hintSerial += 1
     local serial = hintSerial
@@ -637,8 +638,9 @@ local function displayHint()
     end)
 end
 local function showHint()
-    if currentStage == 0 or currentStage == 4 then return end
+    if currentStage == 0 then return end
     if tutorial and currentStage <= 3 and not watchingId and not role then
+        operationsRemote:FireServer("HintUsed",currentStage)
         tutorial:start(currentStage, true)
         return
     end
@@ -925,7 +927,10 @@ local function refreshLevels(resetScroll)
         if level.placeholder then
             status = current and "Current · Welcome" or (unlocked and "Welcome · Visit" or "Locked")
         end
-        local row = button(levelRows, "Level" .. id, "", UDim2.new(1, -9, 0, 51), UDim2.fromOffset(0, 0),
+        local score=ops.state.performance and ops.state.performance.levels[tostring(id)]
+        local scoreText=score and string.format("%d / %d Gleams · %d remaining",score.gleams,score.maximum,score.maximum-score.gleams) or "Performance record unavailable"
+        if score and score.bestMs then scoreText..=string.format(" · PB %.2fs",score.bestMs/1000) end
+        local row = button(levelRows, "Level" .. id, "", UDim2.new(1, -9, 0, 73), UDim2.fromOffset(0, 0),
             current and Color3.fromRGB(33, 79, 85) or P.navyLight)
         row.LayoutOrder = index
         row.AutoButtonColor, row.Interactable = unlocked, unlocked
@@ -933,6 +938,7 @@ local function refreshLevels(resetScroll)
             UDim2.fromOffset(10, 3), 14, unlocked and P.white or P.muted, true)
         label(row, "Status", status .. "  ·  " .. level.chapter, UDim2.new(1, -20, 0, 18),
             UDim2.fromOffset(10, 26), 12, unlocked and P.mint or P.muted)
+        label(row,"Performance",scoreText,UDim2.new(1,-20,0,18),UDim2.fromOffset(10,48),11,P.muted)
         if unlocked then row.Activated:Connect(function()
             if current and not level.placeholder then
                 if interactionGate and interactionGate:intercept(row) then return end
@@ -1084,7 +1090,7 @@ rewardsButton.Activated:Connect(function()
 end)
 shopButton.Activated:Connect(function()
     if interactionGate and interactionGate:intercept(shopButton) then return end
-    ops.category = "Featured"
+    ops.category = "Gamepasses"
     ops:show("Shop")
     operationsRemote:FireServer("Open")
 end)
@@ -1130,6 +1136,7 @@ ops.onState = function(state, before)
     updateHint()
     refreshNavigation()
     refreshRoster()
+    if shade.Visible then refreshLevels(false) end
 end
 
 levelsButton.Activated:Connect(function()
@@ -1590,6 +1597,12 @@ stateRemote.OnClientEvent:Connect(function(data)
     if data.completion and levelsById[data.completion.id] and completionKey ~= lastCompletionKey then
         lastCompletionKey = completionKey
         completionId = data.completion.id
+        local result=data.completion.performance
+        local resultText
+        if result then
+            resultText=string.format("%.2fs · +%d Gleams%s",result.milliseconds/1000,result.gleams,
+                result.assisted and " · Assisted" or (result.personalBest and " · Personal best" or ""))
+        end
         presentation:cue("Complete")
         local room = roomsFolder:FindFirstChild("SharedStage" .. completionId)
         presentation:celebrate(room and room:FindFirstChild("GoalPad"), P.peach, true)
@@ -1599,6 +1612,7 @@ stateRemote.OnClientEvent:Connect(function(data)
             completionName.Text = data.completion.releaseComplete
                 and "You've completed all available levels! More puzzles coming soon."
                 or "You've reached the latest level. Revisit skipped puzzles from Levels."
+            if resultText then completionName.Text..="\n"..resultText end
             revealPanel(completionPanel, completionScale)
             updateControls()
         else
@@ -1606,6 +1620,7 @@ stateRemote.OnClientEvent:Connect(function(data)
             arrival:cancel()
             notifications:clear()
             pendingArrival = nil
+            data.completion.resultText=resultText
             completionBanner:show(levelsById[completionId], data.completion)
         end
     elseif newlyCompletedAll then
@@ -1707,6 +1722,9 @@ RunService:BindToRenderStep("ParallaxCameraBroadcast",Enum.RenderPriority.Camera
 end)
 
 RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value + 1, function(dt)
+    local skinSubject=Players:GetPlayerByUserId(watchingId or controlledSubjectId())
+    local skin=skinSubject and skinSubject:GetAttribute("ParallaxSphereSkin") or ops.state.equippedSphere
+    gravity.continuousSphere:setSkin(skin,skinSubject~=player and {[skin or ""]=true} or ops.state.ownedSpheres)
     -- End the previous frame's near-camera fade before hold captures/restores
     -- appearance. Otherwise either system can save the other's temporary hide.
     CameraView:clearNearAvatar()

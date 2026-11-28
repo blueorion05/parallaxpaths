@@ -7,6 +7,7 @@ local Players = game:GetService("Players")
 local Run = game:GetService("RunService")
 
 local Config = require(script.Parent.ParallaxProductRegistry)
+local BadgeRegistry = require(script.Parent.ParallaxBadgeRegistry)
 local StudioCommerce = require(script.Parent.ParallaxStudioCommerce)
 local Hints = require(script.Parent.ParallaxPuzzleHints)
 local Journal = require(script.Parent.ParallaxReceiptJournal)
@@ -16,6 +17,9 @@ local Coils = require(script.Parent.ParallaxCoilTools)
 local Cosmetics = require(script.Parent.ParallaxCosmeticPresentation)
 local GleamCatalogue = require(game:GetService("ReplicatedStorage").ParallaxGleamCatalogue)
 
+local Score = require(script.Parent.ParallaxPerformanceScore)
+local configuredPasses = table.clone(Config.passes)
+for _,pass in Config.spherePasses or {} do table.insert(configuredPasses,pass) end
 local Operations = {}
 Operations.__index = Operations
 
@@ -31,7 +35,7 @@ function Operations.new(context, remote)
     local self = setmetatable({
         context = context, remote = remote, flagged = {}, alerts = {}, audit = {}, cooldown = {},
         products = {}, options = {}, passes = {}, receiptViews = {}, event = nil,
-        flags = { Rewards = true, Hints = true, Skips = true, Shop = true, Social = true, Events = true },
+        flags = { Rewards = false, Hints = true, Skips = true, Shop = true, Social = true, Events = true },
     }, Operations)
     self.studioCommerce = StudioCommerce.new(context.fixture)
     if self.studioCommerce then
@@ -49,7 +53,7 @@ function Operations.new(context, remote)
             self.options[product.key] = product
         end
     end
-    for _, pass in Config.passes do
+    for _, pass in configuredPasses do
         if validId(pass.id) then
             assert(not self.passIds or not self.passIds[pass.id], "Duplicate Parallax gamepass ID")
             self.passIds = self.passIds or {}
@@ -69,7 +73,7 @@ function Operations.new(context, remote)
         StudioCommerce.record(self.studioCommerce,"passFinished",{id=passId,purchased=purchased})
         local data = context.state(player)
         if not data or not purchased then return end
-        for _, pass in Config.passes do
+        for _, pass in configuredPasses do
             if validId(pass.id) and pass.id == passId then
                 if self.studioCommerce then
                     local owned = self.studioCommerce.ownership[player.UserId] or {}
@@ -115,7 +119,10 @@ function Operations:refresh(data, record)
     local wallet = Rules.read(record.rewards)
     if not data.wallet or wallet.revision >= data.wallet.revision then data.wallet = wallet end
     for id in data.gleamPending or {} do
-        if wallet.gleamClears[tostring(id)] then data.gleamPending[id] = nil end
+        local run=data.gleamPending[id]
+        local r=wallet.performance.levels[tostring(run.stage)]
+        local best=r and (run.assisted and r.assistedMs or r.bestMs)
+        if best and best<=run.milliseconds then data.gleamPending[id]=nil end
     end
     local progress = Progress.read(record)
     data.progress.highest = math.max(data.progress.highest, progress.highest)
@@ -276,11 +283,11 @@ function Operations:owns(data, key)
 end
 
 function Operations:rewardMultiplier(data)
-    return self:owns(data, "VIP") and Config.benefits.vipGleamsMultiplier or 1
+    return 1
 end
 
 function Operations:dailyBonus(data)
-    return self:owns(data, "VIP") and Config.benefits.vipDailyGleams or 0
+    return 0
 end
 
 function Operations:ownedPasses(data)
@@ -329,6 +336,13 @@ function Operations:checkPass(player, data, key, force)
     else ok = false end
     cached.expires, cached.checking, cached.lookupOK = now + (ok and 90 or 15), false, ok
     if self.context.state(player) ~= data then return false end
+    if pass.sphere and cached.owned and not data.wallet.ownedSpheres[pass.sphere] then
+        self:change(player,data,function(_,wallet)
+            if wallet.ownedSpheres[pass.sphere] then return false end
+            wallet.ownedSpheres[pass.sphere]=true
+            return true
+        end)
+    end
     if key == "VIP" and player.Parent == Players then player:SetAttribute("ParallaxVIP", cached.owned) end
     return cached.owned
 end
@@ -348,6 +362,7 @@ function Operations:movement(player, data, humanoid)
     data.equippedCoil = coil
     if data.isDriver then return end
     local enabled = coil and usable
+    if enabled then Score.assist(data, "Coil: "..coil) end
     local fast = enabled and (coil == "Speed" or coil == "Dual")
     local high = enabled and (coil == "Jump" or coil == "Dual")
     data.allowedJump = high and Config.benefits.jumpMultiplier or 1
@@ -361,34 +376,21 @@ function Operations:movement(player, data, humanoid)
 end
 
 function Operations:public(data)
-    local wallet = data.wallet
-    local now = os.time()
-    local day = Rules.day(now)
-    local schedule, claimNumber, claimProgress = Rules.calendar(wallet, day)
-    local effectiveSchedule = {}
-    for index, reward in schedule do
-        effectiveSchedule[index] = Rules.dailyReward(reward, self:rewardMultiplier(data), self:dailyBonus(data))
-    end
-    local hint = Hints[data.stage]
+    local wallet=data.wallet
+    local hint=Hints[data.stage]
+    local collection,nextSphere=Score.collection(wallet,self.context.levels)
     return {
-        tickets = wallet.tickets, skips = wallet.skips, pranks = wallet.pranks, title = wallet.title,
-        optIn = wallet.optIn, trial = wallet.trials, stage = data.stage,
-        gleams = wallet.gleams, gleamTitle = wallet.gleamTitle, gleamTitleCost = Rules.gleamTitleCost,
-        schedule = effectiveSchedule, challengeGleams = Rules.earnedGleams(Rules.challengeGleams, self:rewardMultiplier(data)), claimProgress = claimProgress,
-        vip = self:owns(data, "VIP"), vipAura = wallet.vipAura,
-        vipMultiplier = Config.benefits.vipGleamsMultiplier, vipDailyGleams = Config.benefits.vipDailyGleams,
-        speedMultiplier = Config.benefits.speedMultiplier, jumpMultiplier = Config.benefits.jumpMultiplier,
-        introductory = schedule == Rules.intro, claimedToday = wallet.lastDay == day,
-        ownedSpheres = wallet.ownedSpheres, equippedSphere = wallet.equippedSphere, preferences = wallet.preferences,
-        ownedCosmetics = wallet.ownedCosmetics, equippedCosmetics = wallet.equippedCosmetics,
-        streak = Rules.streak(wallet, day),
-        hintCount = hint and #hint.text or 0, hintTier = wallet.hints[tostring(data.stage)] or 0,
-        hintCost = Rules.hintCost, canSkip = self:canSkip(data), save = data.canSave,
-        nextStage = self.context.successor[data.stage],
-        claimable = self.flags.Rewards and wallet.lastDay < day, resetAt = (day + 1) * Rules.daySeconds,
-        claimNumber = claimNumber, claimDays = #schedule,
-        reward = effectiveSchedule[claimNumber], challenge = Rules.challengeMode(day), challengeDone = wallet.challengeDay >= day,
-        shop = self.flags.Shop and self:checkoutEnabled(),
+        tickets=wallet.tickets,skips=wallet.skips,pranks=wallet.pranks,title=wallet.title,
+        optIn=wallet.optIn,trial=wallet.trials,stage=data.stage,
+        gleams=wallet.gleams,performance=Score.summary(wallet,self.context.levels),collection=collection,nextSphere=nextSphere,
+        vip=self:owns(data,"VIP"),vipAura=wallet.vipAura,
+        speedMultiplier=Config.benefits.speedMultiplier,jumpMultiplier=Config.benefits.jumpMultiplier,
+        ownedSpheres=wallet.ownedSpheres,equippedSphere=wallet.equippedSphere,preferences=wallet.preferences,
+        ownedCosmetics=wallet.ownedCosmetics,equippedCosmetics=wallet.equippedCosmetics,
+        hintCount=hint and #hint.text or 0,hintTier=wallet.hints[tostring(data.stage)] or 0,
+        hintCost=Rules.hintCost,canSkip=self:canSkip(data),save=data.canSave,
+        nextStage=self.context.successor[data.stage],claimable=false,
+        shop=self.flags.Shop and self:checkoutEnabled(),
     }
 end
 
@@ -400,21 +402,7 @@ function Operations:send(player, message, tier, stageId, claimed, preferenceAck)
     view.preferenceAck = preferenceAck
     view.canSkip = view.canSkip and self.context.eligible(player)
     view.social = self:inSocial(player, data)
-    view.gleamCatalogue = {}
-    local ownedPasses = self:ownedPasses(data)
-    for _, item in GleamCatalogue.items do
-        local owned = item.kind == "Sphere" and data.wallet.ownedSpheres[item.key] == true
-            or data.wallet.ownedCosmetics[item.key] == true
-        local equipped = item.kind == "Sphere" and data.wallet.equippedSphere == item.key
-            or data.wallet.equippedCosmetics[item.kind] == item.key
-        local blocked = item.kind == "Trial" and GleamCatalogue.trialCovered(data.wallet, ownedPasses, item.coil, os.time())
-        table.insert(view.gleamCatalogue, {key=item.key,name=item.name,kind=item.kind,cost=item.cost,
-            icon=item.icon,detail=item.detail,owned=owned,equipped=equipped,blocked=blocked,
-            permanent=item.kind == "Trial" and GleamCatalogue.permanentCovers(ownedPasses,item.coil),
-            permanentCoil=item.kind == "Trial" and (ownedPasses[item.coil] and item.coil or "Dual"),
-            expires=item.kind == "Trial" and data.wallet.trials[item.coil],coil=item.coil,
-            ready=self.flags.Shop and data.canSave})
-    end
+    view.gleamCatalogue = {} -- Retired; old clients cannot offer score spending.
     view.catalogue = {}
     for _, entry in Config.products do
         if entry.legacy and entry.id == 0 then continue end
@@ -425,21 +413,23 @@ function Operations:send(player, message, tier, stageId, claimed, preferenceAck)
         end
     end
     view.gleamPacks = {}
-    for _, entry in Config.gleamPacks do
-        local ready = view.shop and view.save and self.products[entry.id] == entry
-        table.insert(view.gleamPacks, { key = entry.key, name = entry.label, ready = ready,
-            id = validId(entry.id) and entry.id or nil, amount = entry.amount, icon = entry.icon, description = entry.description })
-    end
-    for _, entry in Config.passes do
+    for _, entry in configuredPasses do
         table.insert(view.catalogue, { key = entry.key, name = entry.label, pass = true,
             ready = view.shop and view.save and validId(entry.id), id = validId(entry.id) and entry.id or nil,
-            owned = self:owns(data, entry.key), description = entry.description, icon = entry.icon,
+            sphere = entry.sphere, owned = self:owns(data, entry.key), description = entry.description, icon = entry.icon,
             equipped = data.equippedCoil == entry.key, usable = data.coilEligibility and data.coilEligibility[entry.key] })
     end
     if tier and Hints[stageId] and data.stage == stageId and (data.wallet.hints[tostring(stageId)] or 0) >= tier then
         local hint = Hints[stageId]
         view.hint = { tier = tier, text = hint.text[tier], clues = tier == #hint.text and hint.clues or nil }
     end
+    local stats=player:FindFirstChild("leaderstats")
+    local stat=stats and stats:FindFirstChild("Gleams")
+    if stat then stat.Value=data.wallet.gleams end
+    player:SetAttribute("ParallaxSphereSkin",data.wallet.equippedSphere)
+    player:SetAttribute("ParallaxMastery",view.performance.mastery)
+    player:SetAttribute("ParallaxEfficiency",view.performance.efficiency)
+    player:SetAttribute("ParallaxEligibleClears",view.performance.eligibleClears)
     self.remote:FireClient(player, "State", view, message)
     if claimed then self.remote:FireClient(player, "Claimed", claimed) end
 end
@@ -454,7 +444,7 @@ function Operations:join(player, data, profile)
     self:send(player)
     if type(profile) == "table" and profile.lastPlayed then self:metric(player, "ReturningPlayer") end
     task.spawn(function()
-        for _, pass in Config.passes do
+        for _, pass in configuredPasses do
             if player.Parent ~= Players then return end
             self:checkPass(player, data, pass.key, false)
         end
@@ -491,31 +481,24 @@ end
 function Operations:badge(player, data)
     if #self.context.levels == 0 then return end
     if Run:IsStudio() or not validId(Config.currentBadgeId) or data.badgeChecked then return end
-    for id = 1, 12 do
-        if not data.progress.completed[id] then return end
-    end
+    if not BadgeRegistry.hasRequiredSolves("SolveTwelve", data.progress) then return end
     data.badgeChecked = true
     local ok, owned = pcall(function() return Badges:UserHasBadgeAsync(player.UserId, Config.currentBadgeId) end)
     if ok and not owned then pcall(function() Badges:AwardBadgeAsync(player.UserId, Config.currentBadgeId) end) end
 end
 
 function Operations:clear(player, data, replay, id)
-    self:metric(player, replay and "LevelReplayed" or "LevelSolved", id)
-    if replay and (not self.flags.Rewards or data.wallet.challengeDay >= Rules.day(os.time())) then return end
+    self:metric(player,replay and "LevelReplayed" or "LevelSolved",id)
     task.spawn(function()
-        local function recordClear(_, wallet, now, awarded)
-            local challenged = self.flags.Rewards and Rules.onClear(wallet, now, replay, self:rewardMultiplier(data))
-            return not replay or challenged, challenged and ("Daily challenge complete. +" .. Rules.earnedGleams(Rules.challengeGleams, self:rewardMultiplier(data)) .. " Gleams.")
-                or (awarded > 0 and "First-solve Gleams credited." or nil)
-        end
-        local _, message, _payload, retry = self:change(player, data, recordClear)
-        for attempt = 1, 2 do
+        local function recordClear() return false end -- Pending performance and progress commit together.
+        local _,message,_,retry=self:change(player,data,recordClear)
+        for attempt=1,2 do
             if not retry then break end
             task.wait(attempt)
-            _, message, _payload, retry = self:change(player, data, recordClear)
+            _,message,_,retry=self:change(player,data,recordClear)
         end
-        self:send(player, message)
-        self:badge(player, data)
+        self:send(player,message)
+        self:badge(player,data)
     end)
 end
 
@@ -531,6 +514,7 @@ end
 
 function Operations:prompt(player, data, key, expectedStage)
     local item = self.options[key]
+    if item and item.balance=="gleams" then return "Gleams are earned through eligible level performance." end
     if not self.flags.Shop or not self:checkoutEnabled() or not item or not validId(item.id)
         or not data.canSave or (key == "Skip" and (expectedStage ~= data.stage or not self:canSkip(data)
             or not self.context.eligible(player) or data.wallet.skips ~= 0)) then
@@ -609,7 +593,7 @@ end
 function Operations:admin(player, action, argument)
     if not self:owner(player) then return end
     if action == "Inspect" and argument == nil then self:adminView(player); return end
-    local isFlag = action == "Flag" and type(argument) == "string" and self.flags[argument] ~= nil
+    local isFlag = action == "Flag" and argument ~= "Rewards" and type(argument) == "string" and self.flags[argument] ~= nil
     local isPause = action == "PauseSocial" and type(argument) == "number" and argument % 1 == 0
         and Players:GetPlayerByUserId(argument) ~= nil and player.UserId ~= argument
     local presets = { Lanterns = "Lantern festival", Celebrate = "Plaza celebration", Stop = "End event",
@@ -652,10 +636,9 @@ function Operations:admin(player, action, argument)
                         if wallet.lastBonus >= day then return false end
                         wallet.lastBonus = day
                         wallet.tickets += 1
-                        wallet.gleams += 5
                         return true
                     end)
-                    self:send(other, ok and "Plaza bonus. +1 ticket and +5 Gleams." or nil)
+                    self:send(other, ok and "Plaza bonus. +1 Hint Ticket." or nil)
                 end)
             end
         end
@@ -725,6 +708,10 @@ end
 function Operations:receive(player, action, first, second)
     local data = self.context.state(player)
     if not data or not data.wallet or type(action) ~= "string" or #action > 18 then return end
+    if action=="HintUsed" and first==data.stage and second==nil then
+        if data.performanceAttempt then data.performanceAttempt.hinted=true end
+        return
+    end
     if data.tutorialMode then return end
     local stamp = os.clock()
     if stamp < (data.nextOps or 0) then return end
@@ -734,28 +721,18 @@ function Operations:receive(player, action, first, second)
     if data.opsBusy then return end
     data.opsBusy = true
     local message, shownTier, expected, claimed, preferenceAck
-    if action == "Claim" and first == nil and second == nil and self.flags.Rewards then
-        if data.wallet.lastDay >= Rules.day(os.time()) then
-            message = "Already claimed today."
-        elseif stamp < (data.nextClaimWrite or 0) then
-            message = "Try claiming again in a moment."
-        else
-            data.nextClaimWrite = stamp + 3
-            local ok
-            ok, message, claimed = self:change(player, data, function(_, wallet, now)
-                return Rules.claim(wallet, now, self:rewardMultiplier(data), self:dailyBonus(data))
-            end)
-            if ok then self:metric(player, "DailyClaim") else claimed = nil end
-        end
+    if action == "Claim" then
+        message = "Daily rewards are paused."
     elseif action == "Hint" and first == data.stage and type(second) == "number"
         and second >= 1 and second % 1 == 0 and Hints[first] and second <= #Hints[first].text then
+        if data.performanceAttempt then data.performanceAttempt.hinted=true end
         local tier = data.wallet.hints[tostring(first)] or 0
         if tier >= second then
             shownTier, expected = second, first
         elseif second ~= tier + 1 then
             message = "Unlock the earlier hint first."
         elseif data.wallet.tickets < Rules.hintCost then
-            message = "Claim a daily reward to earn more tickets."
+            message = "Later-level hints require Robux Hint Tickets. Checkout is not configured."
         elseif self.flags.Hints and self.context.eligible(player) then
             local ok
             ok, message = self:change(player, data, function(_, wallet)
@@ -770,24 +747,8 @@ function Operations:receive(player, action, first, second)
         and ((first == "Skip" and type(second) == "number") or (first ~= "Skip" and second == nil)) then
         if first == "Skip" then message = self:requestSkip(player, data, second)
         else message = self:prompt(player, data, first, second) end
-    elseif action == "BuyGleamsItem" and type(first) == "string" and #first <= 40 and second == nil and self.flags.Shop then
-        local item = GleamCatalogue.byKey[first]
-        local verified = true
-        if item and item.kind == "Trial" then
-            for _, key in {item.coil, "Dual"} do
-                if validId(self.passes[key].id) then
-                    self:checkPass(player, data, key, true)
-                    local entitlement = data.entitlements[key]
-                    if not entitlement or not entitlement.lookupOK or entitlement.checking then verified = false end
-                end
-            end
-        end
-        if verified then
-            local _
-            _, message = self:change(player, data, function(_, wallet, now)
-                return Rules.buyGleams(wallet, first, now, self:ownedPasses(data))
-            end)
-        else message = "Coil ownership could not be verified. No Gleams spent." end
+    elseif action == "BuyGleamsItem" then
+        message="Gleams cannot be spent."
     elseif action == "EquipCosmetic" and type(first) == "string" and #first <= 40 and type(second) == "string" and #second <= 12 then
         local _
         _, message = self:change(player, data, function(_, wallet) return Rules.equipCosmetic(wallet, first, second) end)
@@ -830,13 +791,8 @@ function Operations:receive(player, action, first, second)
                 return changed
             end)
         end
-    elseif action == "BuyTitle" and first == nil and second == nil then
-        if data.wallet.gleams >= Rules.gleamTitleCost and not data.wallet.gleamTitle then
-            local _
-            _, message = self:change(player, data, function(_, wallet) return Rules.buyTitle(wallet) end)
-        else
-            message = "Gleamkeeper is unavailable."
-        end
+    elseif action == "BuyTitle" then
+        message="Gleams cannot be spent."
     elseif action == "OptIn" and type(first) == "boolean" and second == nil and first ~= data.wallet.optIn
         and (not first or stamp >= (data.nextOptIn or 0)) then
         if first then data.nextOptIn = stamp + 4 end

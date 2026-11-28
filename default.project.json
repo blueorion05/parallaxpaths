@@ -69,6 +69,8 @@
         "$path": "src/CoilTools.luau"
       },
       "ParallaxWelcomeBadge": { "$path": "src/WelcomeBadge.luau" },
+      "ParallaxBadgeRegistry": { "$path": "src/BadgeRegistry.luau" },
+      "ParallaxPerformanceScore": { "$path": "src/PerformanceScore.luau" },
       "ParallaxStudioCommerce": { "$path": "src/StudioCommerce.luau" },
       "ParallaxCosmeticPresentation": { "$path": "src/CosmeticPresentation.luau" },
       "Continuous": {
@@ -109,6 +111,8 @@
       },
       "ParallaxCompletionWaiting": { "$path": "src/CompletionWaiting.luau" },
       "ParallaxGleamCatalogue": { "$path": "src/GleamCatalogue.luau" },
+      "ParallaxLevelRewards": { "$path": "src/LevelRewards.luau" },
+      "ParallaxSphereCatalogue": { "$path": "src/SphereCatalogue.luau" },
       "ParallaxTutorialGate": { "$path": "src/TutorialGate.luau" },
       "ParallaxTutorial": { "$path": "src/Tutorial.luau" },
       "ParallaxSyncCamera": { "$path": "src/SyncCamera.luau" },

@@ -119,6 +119,7 @@ function Arrival:show(level, details)
     details = details or {}
     self.world.Text = self.completion and (details.message or (details.successor
         and string.format("Continue to Level %02d", details.successor) or "Puzzle solved")) or spaced(level.chapter or "")
+    if self.completion and details.resultText then self.world.Text=details.resultText end
     local reward = self.completion and type(details.gleams) == "number" and details.gleams > 0 and details.gleams < math.huge
     self.rewardRow.Visible, self.world.Visible = reward == true, not reward
     if reward then

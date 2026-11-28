@@ -1,0 +1,212 @@
+{
+  "firstMinimumClear": {
+    "ok": true,
+    "seconds": 69.2,
+    "gleams": 20,
+    "coil": "None",
+    "realPhysics": true,
+    "cleared": true,
+    "maxHoldDrift": 0.32178395986557007,
+    "record": {
+      "bestMs": 68160,
+      "gleams": 20,
+      "maximum": 100
+    },
+    "level": 1,
+    "maxPlanarSpeed": 16.004642486572266
+  },
+  "unassistedClears": [
+    {
+      "ok": true,
+      "seconds": 7.2,
+      "gleams": 100,
+      "coil": "None",
+      "realPhysics": true,
+      "cleared": true,
+      "maxHoldDrift": 0.32227224111557007,
+      "record": {
+        "bestMs": 6101,
+        "gleams": 100,
+        "maximum": 100
+      },
+      "level": 1,
+      "maxPlanarSpeed": 16.003538131713867
+    },
+    {
+      "ok": true,
+      "seconds": 8.3,
+      "gleams": 200,
+      "coil": "None",
+      "realPhysics": true,
+      "cleared": true,
+      "maxHoldDrift": 0.32031750679016113,
+      "record": {
+        "bestMs": 7218,
+        "gleams": 100,
+        "maximum": 100
+      },
+      "level": 2,
+      "maxPlanarSpeed": 16.002784729003906
+    },
+    {
+      "ok": true,
+      "seconds": 7.1,
+      "gleams": 300,
+      "coil": "None",
+      "realPhysics": true,
+      "cleared": true,
+      "maxHoldDrift": 0.3125038146972656,
+      "record": {
+        "bestMs": 6010,
+        "gleams": 100,
+        "maximum": 100
+      },
+      "level": 3,
+      "maxPlanarSpeed": 16.00983238220215
+    },
+    {
+      "ok": true,
+      "seconds": 17.8,
+      "gleams": 400,
+      "coil": "None",
+      "realPhysics": true,
+      "cleared": true,
+      "maxHoldDrift": 0.3222690522670746,
+      "record": {
+        "bestMs": 16783,
+        "gleams": 100,
+        "maximum": 100
+      },
+      "level": 4,
+      "maxPlanarSpeed": 16.00467872619629
+    },
+    {
+      "ok": true,
+      "seconds": 26.3,
+      "gleams": 500,
+      "coil": "None",
+      "realPhysics": true,
+      "cleared": true,
+      "maxHoldDrift": 0.32148826122283936,
+      "record": {
+        "bestMs": 25242,
+        "gleams": 100,
+        "maximum": 100
+      },
+      "level": 5,
+      "maxPlanarSpeed": 16.041139602661133
+    }
+  ],
+  "assistedClears": {
+    "1": {
+      "ok": true,
+      "seconds": 7.4,
+      "gleams": 400,
+      "coil": "Speed",
+      "realPhysics": true,
+      "cleared": true,
+      "before": 400,
+      "maxHoldDrift": 0.28223535418510437,
+      "record": {
+        "gleams": 100,
+        "assistedMs": 6312,
+        "bestMs": 6101,
+        "maximum": 100
+      },
+      "level": 1,
+      "primaryUnchanged": true,
+      "maxPlanarSpeed": 24.007383346557617
+    },
+    "2": {
+      "ok": true,
+      "seconds": 7.1,
+      "gleams": 400,
+      "coil": "Jump",
+      "realPhysics": true,
+      "cleared": true,
+      "before": 400,
+      "maxHoldDrift": 0.32178395986557007,
+      "record": {
+        "gleams": 100,
+        "assistedMs": 6015,
+        "bestMs": 6101,
+        "maximum": 100
+      },
+      "level": 1,
+      "primaryUnchanged": true,
+      "maxPlanarSpeed": 16.002487182617188
+    },
+    "3": {
+      "ok": true,
+      "seconds": 5.9,
+      "gleams": 400,
+      "coil": "Dual",
+      "realPhysics": true,
+      "cleared": true,
+      "before": 400,
+      "maxHoldDrift": 0.32178395986557007,
+      "record": {
+        "gleams": 100,
+        "assistedMs": 4849,
+        "bestMs": 6101,
+        "maximum": 100
+      },
+      "level": 1,
+      "primaryUnchanged": true,
+      "maxPlanarSpeed": 24.00819206237793
+    }
+  },
+  "total": 500,
+  "summary": {
+    "clearedMaximum": 500,
+    "remaining": 0,
+    "eligibleClears": 5,
+    "maximum": 500,
+    "mastery": 1,
+    "earned": 500,
+    "levels": {
+      "1": {
+        "gleams": 100,
+        "assistedMs": 4849,
+        "bestMs": 6101,
+        "maximum": 100
+      },
+      "2": {
+        "bestMs": 7218,
+        "gleams": 100,
+        "maximum": 100
+      },
+      "3": {
+        "bestMs": 6010,
+        "gleams": 100,
+        "maximum": 100
+      },
+      "4": {
+        "bestMs": 16783,
+        "gleams": 100,
+        "maximum": 100
+      },
+      "5": {
+        "bestMs": 25242,
+        "gleams": 100,
+        "maximum": 100
+      }
+    },
+    "efficiency": 1
+  },
+  "excludedHarnessRuns": [
+    {
+      "ok": false,
+      "maxHoldDrift": 0.31250476837158203,
+      "seconds": 5.6,
+      "coil": "None",
+      "level": 3,
+      "issue": "ReplicatedStorage.PPTraversalBase:73: Grounded hold drift\nReplicatedStorage.PPTraversalBase:73 function rotate\nReplicatedStorage.PPTraversalBase:149\nReplicatedStorage.PPTraversalBase:132 function run\nReplicatedStorage.PPGleamsTraversal:24 function performance\nAssistantCommand:1\n",
+      "realPhysics": true
+    }
+  ],
+  "notes": [
+    "First Level 3 harness sampled suspension before server Begin acknowledgement. Corrected harness and successful Level 3 rerun are included.",
+    "An overlapping harness sequence contaminated the first Level 5 result. Only the isolated level5 result is counted. No production behavior was changed for these harness corrections."
+  ]
+}
