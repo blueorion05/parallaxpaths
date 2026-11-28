@@ -118,8 +118,8 @@ end
 function Rewards.claim() return false, "Daily rewards are paused." end
 function Rewards.onClear() return false end
 function Rewards.firstClear() return false end
-function Rewards.buyTitle() return false, "Gleams are a permanent performance score." end
-function Rewards.buyGleams() return false, "Gleams cannot be spent." end
+function Rewards.buyTitle() return false, "IQ are a permanent performance score." end
+function Rewards.buyGleams() return false, "IQ cannot be spent." end
 function Rewards.applyClears(data,pending) return Score.applyPending(data,pending) end
 function Rewards.grantReceipt(data,field,amount)
     -- Keep immutable historical receipt slots/mappings. Paid credits never rank.

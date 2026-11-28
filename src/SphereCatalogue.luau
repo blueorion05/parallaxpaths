@@ -23,7 +23,7 @@ table.freeze(Catalogue.items);table.freeze(Catalogue.byKey)
 function Catalogue.progress(item, score, byId, rewardConfig)
     if item.kind=="Default" then return 1,1,"Included" end
     if item.kind=="Milestone" then
-        return math.min(score.total,item.threshold),item.threshold,item.threshold.." lifetime Gleams"
+        return math.min(score.total,item.threshold),item.threshold,item.threshold.." lifetime IQ"
     end
     if item.kind=="Premium" then return 0,1,"Robux exclusive; not configured" end
     local count=0
@@ -32,6 +32,6 @@ function Catalogue.progress(item, score, byId, rewardConfig)
         local record=score.levels[tostring(id)]
         if level and not level.placeholder and record and record.reward>=rewardConfig.config(level).maximum then count+=1 end
     end
-    return count,#item.levels,"Maximum eligible Gleams on Levels "..item.levels[1].."–"..item.levels[#item.levels]
+    return count,#item.levels,"Maximum eligible IQ on Levels "..item.levels[1].."–"..item.levels[#item.levels]
 end
 return table.freeze(Catalogue)

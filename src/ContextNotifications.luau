@@ -58,11 +58,22 @@ function Notice:push(title,detail,kind,key,duration)
     return true
 end
 function Notice:clear(keepHistory)
+    local waiting={}
+    for _,item in self.queue do if tostring(item.key):sub(1,11)=="completion:" then table.insert(waiting,item) end end
+    if self.current and tostring(self.current.key):sub(1,11)=="completion:" then
+        self.queue=waiting;return
+    end
     self.generation=(self.generation or 0)+1
     self.motion:play(0,1,self.position)
     self.current,self.exiting=nil,nil
-    table.clear(self.queue);if not keepHistory then table.clear(self.seen) end
+    self.queue=waiting;if not keepHistory then table.clear(self.seen) end
     self.root.Visible=false
+end
+function Notice:dock(x,y,width)
+    self.root.AnchorPoint=Vector2.zero
+    self.position=UDim2.fromOffset(x,y)
+    self.root.Position=self.position
+    self.root.Size=UDim2.fromOffset(width,self.cardHeight or 80)
 end
 function Notice:suppress(value)
     self.suppressed=value
@@ -85,7 +96,7 @@ function Notice:tick()
         self.copy.Size=UDim2.new(1,-62,0,math.max(29,measured+2))
         self.root.Size=UDim2.fromOffset(self.root.Size.X.Offset,self.cardHeight)
         self.root.GroupTransparency,self.root.Visible=1,true
-        self.root.Position=self.reduced() and self.position or self.position-UDim2.fromOffset(24,0)
+        self.root.Position=self.position
         self.motion:play(.25,0,self.position)
     end
     if not self.current or self.exiting then return end
@@ -94,7 +105,7 @@ function Notice:tick()
     if fraction>0 then return end
     self.exiting=true
     local generation=self.generation
-    self.motion:play(.2,1,self.reduced() and self.position or self.position-UDim2.fromOffset(24,0),nil,function()
+    self.motion:play(.2,1,self.reduced() and self.position or self.position,nil,function()
         if self.generation~=generation then return end
         self.current,self.exiting=nil,nil;self.root.Visible=false
     end)

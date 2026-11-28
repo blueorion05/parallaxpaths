@@ -561,6 +561,7 @@ local function teleportToStart(player, entered)
     setCharacterGroup(player)
     MovementGuard.reset(data, root)
     Score.begin(data, os.clock(), char)
+    player:SetAttribute("ParallaxAttemptStartedAt",data.stage>0 and workspace:GetServerTimeNow() or nil)
     if data.equippedCoil then Score.assist(data,"Coil: "..data.equippedCoil) end
     if controlledBy[player] then Score.assist(data,"Guide") end
     data.cameraReset = (data.cameraReset or 0) + 1
@@ -802,6 +803,7 @@ local function completeLevel(player, id)
     -- Freeze server time/category before ending Guide or advancing the attempt.
     operations:movement(player,data,player.Character:FindFirstChildOfClass("Humanoid"))
     local run=Score.finish(data,os.clock(),player.Character)
+    player:SetAttribute("ParallaxAttemptStartedAt",nil)
     local details
     if run then
         local view=Score.read(data.wallet.performance)
@@ -1652,7 +1654,7 @@ local function onPlayerAdded(player)
     levelStat.Value = stage
     levelStat.Parent = stats
     local gleamsStat=Instance.new("IntValue")
-    gleamsStat.Name,gleamsStat.Parent="Gleams",stats
+    gleamsStat.Name,gleamsStat.Parent="IQ",stats
     stats.Parent = player
     playerStates[player] = {
         stage = stage, levelStat = levelStat, view = 0, progress = progress, canSave = canSave, lastRotate = 0,
@@ -1688,6 +1690,7 @@ local function onPlayerAdded(player)
         local function onDeath()
             if recovering or player.Character ~= character then return end
             recovering = true
+            player:SetAttribute("ParallaxAttemptStartedAt",nil)
             clearConnections(player)
             local data = playerStates[player]
             if data then data.performanceAttempt=nil;removeGravity(data) end

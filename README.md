@@ -1,5 +1,10 @@
 # PARALLAX PATHS — The Impossible Obby
 
+Current development presentation: **Puzzle IQ**, the permanent performance score
+formerly called Gleams. The active destination is main place 127176765363804.
+See [IQ and timed HUD](IQ_HUD.md) and the latest AGENTS.md direction. Earlier
+mechanics, currency and rollout notes below are historical.
+
 ## Active development direction — 26 November 2026
 
 Level work and catalogue migration are frozen. Preserve all 16 levels and the

@@ -19,7 +19,7 @@ local products = {
 }
 local pages = {
     Rewards = { "Sphere Collection", "StarterSphere", 650 }, Shop = { "Shop", "Shop", 650 },
-    Gleams = { "Performance Gleams", "Gem", 650 }, Settings = { "Settings", "Settings", 520 },
+    Gleams = { "Performance IQ", "Gem", 650 }, Settings = { "Settings", "Settings", 520 },
     Skip = { "Skip Level", "Skip", 420 }, Sync = { "Sync", "Friends", 570 },
     Aurora = { "Aurora Sphere unlocked", "Completion", 468 }, Confirm = { "Confirm", "Hint", 430 },
     Admin = { "Creator controls", "Settings", 550 },
@@ -256,7 +256,7 @@ end
 
 function Panel:showShop()
     local s = self.state
-    self:balance("Gem", "Score", s.save == false and "Score unavailable" or ((s.gleams or 0) .. " performance Gleams"))
+    self:balance("Gem", "Score", s.save == false and "Score unavailable" or ((s.gleams or 0) .. " performance IQ"))
     local tabs = self:row("Categories", 44)
     tabs.BackgroundTransparency = 1
     for index, category in categories do
@@ -302,7 +302,7 @@ function Panel:showShop()
 end
 
 function Panel:showOwnedCosmetics()
-    self:copy("Retained","Previously owned trails, titles and effects remain available. Gleams are never required to equip them.",52)
+    self:copy("Retained","Previously owned trails, titles and effects remain available. IQ are never required to equip them.",52)
     local s,entries=self.state,{}
     for _,kind in {"Title","Trail","Completion"} do
         if s.equippedCosmetics and s.equippedCosmetics[kind]~="" then
@@ -324,8 +324,8 @@ end
 function Panel:showCollection()
     local s=self.state
     local summary=s.performance or {}
-    self:copy("SkillScore",string.format("%d permanent Gleams · %.1f%% overall mastery",s.gleams or 0,(summary.mastery or 0)*100),42,true)
-    if s.nextSphere then self:copy("NextSphere",string.format("Next: %s · %d / %d Gleams · %d available to earn",s.nextSphere.name,s.nextSphere.progress,s.nextSphere.total,summary.remaining or 0),40) end
+    self:copy("SkillScore",string.format("%d permanent IQ · %.1f%% overall mastery",s.gleams or 0,(summary.mastery or 0)*100),42,true)
+    if s.nextSphere then self:copy("NextSphere",string.format("Next: %s · %d / %d IQ · %d available to earn",s.nextSphere.name,s.nextSphere.progress,s.nextSphere.total,summary.remaining or 0),40) end
     local entries={}
     for _,item in s.collection or {} do
         local callback=item.owned and not item.equipped and s.save and self:call("EquipSphere",item.key) or nil
@@ -342,8 +342,8 @@ function Panel:showCollection()
             available=item.owned,caption=item.equipped and "Equipped" or (item.owned and "Equip" or (callback and "Robux cosmetic" or "Locked")),callback=callback})
     end
     self:grid(entries,2)
-    self:copy("ReplayProgress",string.format("%d Gleams available through replay and new clears. Eligible-clear efficiency: %.1f%% across %d levels.",summary.remaining or 0,(summary.efficiency or 0)*100,summary.eligibleClears or 0),58)
-    self:copy("Fairness","Only unassisted runs earn Gleams. Coils and Guide use separate times. Hints are allowed. Skips earn no score. Restart without assistance for a competitive run.",68)
+    self:copy("ReplayProgress",string.format("%d IQ available through replay and new clears. Eligible-clear efficiency: %.1f%% across %d levels.",summary.remaining or 0,(summary.efficiency or 0)*100,summary.eligibleClears or 0),58)
+    self:copy("Fairness","Only unassisted runs earn IQ. Coils and Guide use separate times. Hints are allowed. Skips earn no score. Restart without assistance for a competitive run.",68)
 end
 function Panel:showRewards() self:showCollection() end
 function Panel:showGleams() self:showCollection() end

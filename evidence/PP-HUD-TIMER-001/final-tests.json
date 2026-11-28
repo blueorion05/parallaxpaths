@@ -1,0 +1,38 @@
+{
+  "HUDFeedback.client.studio.luau": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"suite\":\"HUDFeedback.client.studio.luau\",\"result\":{\"passed\":5,\"cases\":{\"1\":\"queued completion survives entry\",\"3\":\"active completion survives entry\",\"2\":\"docked IQ copy\",\"5\":\"brain legacy alias at small sizes\",\"4\":\"immediate close callback\"}}}"
+      }
+    ],
+    "isError": false
+  },
+  "HUDDock.studio.luau": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"suite\":\"HUDDock.studio.luau\",\"result\":{\"passed\":5,\"cases\":\"desktop, small phone, phone, tablet, occupied-region queue\"}}"
+      }
+    ],
+    "isError": false
+  },
+  "Gleams2.studio.luau": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"suite\":\"Gleams2.studio.luau\",\"result\":{\"nativePurchases\":false,\"cases\":{\"18\":\"new Gleams checkout is blocked before any marketplace request\",\"9\":\"legacy daily/challenge/spending paths cannot grant or deduct score\",\"1\":\"example interpolation, boundaries, half-up rounding and invalid times\",\"15\":\"out-of-order performance saves and retried transforms are monotonic\",\"3\":\"old currency is retained separately and never becomes skill score\",\"2\":\"metadata/defaults and invalid reward configurations\",\"5\":\"faster PB without whole-Gleam gain survives serialization\",\"4\":\"first clear, equal/slower replay, positive difference and cap\",\"7\":\"coil/Guide taint is sticky; restart and character/epoch guards\",\"6\":\"aggregate drift and invalid per-level rewards are recomputed\",\"14\":\"pending pre-redesign gleams receipt retains slot mapping and journal\",\"8\":\"Skip advances progression without a clear or performance award\",\"16\":\"future 30-level fixture grants and permanently retains chapter mastery\",\"17\":\"Operations retry after a lost response cannot duplicate score or unlocks\",\"13\":\"concurrent receipts retain exact historical credits\",\"12\":\"receipt crash/retry at every durable boundary preserves entitlements\",\"11\":\"historical packs deliver exact retained credit, never competitive Gleams\",\"10\":\"collection progress, all ten requirements, equip and reconnect\"},\"passed\":18,\"productionDataAccess\":false}}"
+      }
+    ],
+    "isError": false
+  },
+  "GleamsFix.studio.luau": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"suite\":\"GleamsFix.studio.luau\",\"result\":{\"passed\":4,\"cases\":{\"1\":\"499/500 and 999/1000 automatic permanent unlocks and exact UI progress\",\"4\":\"free levels cannot prompt paid hints; VIP score multiplier is neutral\",\"3\":\"Hint receipt configured once; pending and duplicate receipts preserve tickets\",\"2\":\"existing ownership and equipped appearance survive reconnect below new threshold\"}}}"
+      }
+    ],
+    "isError": false
+  }
+}

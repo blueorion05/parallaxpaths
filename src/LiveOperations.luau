@@ -424,7 +424,7 @@ function Operations:send(player, message, tier, stageId, claimed, preferenceAck)
         view.hint = { tier = tier, text = hint.text[tier], clues = tier == #hint.text and hint.clues or nil }
     end
     local stats=player:FindFirstChild("leaderstats")
-    local stat=stats and stats:FindFirstChild("Gleams")
+    local stat=stats and stats:FindFirstChild("IQ")
     if stat then stat.Value=data.wallet.gleams end
     player:SetAttribute("ParallaxSphereSkin",data.wallet.equippedSphere)
     player:SetAttribute("ParallaxMastery",view.performance.mastery)
@@ -521,7 +521,7 @@ end
 function Operations:prompt(player, data, key, expectedStage)
     local item = self.options[key]
     if key=="Hints" and not self:canBuyHints(player,data) then return "Hint purchase is unavailable here. Existing tickets are saved." end
-    if item and item.balance=="gleams" then return "Gleams are earned through eligible level performance." end
+    if item and item.balance=="gleams" then return "IQ is earned through eligible level performance." end
     if not self.flags.Shop or not self:checkoutEnabled() or not item or not validId(item.id)
         or not data.canSave or (key == "Skip" and (expectedStage ~= data.stage or not self:canSkip(data)
             or not self.context.eligible(player) or data.wallet.skips ~= 0)) then
@@ -756,7 +756,7 @@ function Operations:receive(player, action, first, second)
         if first == "Skip" then message = self:requestSkip(player, data, second)
         else message = self:prompt(player, data, first, second) end
     elseif action == "BuyGleamsItem" then
-        message="Gleams cannot be spent."
+        message="IQ cannot be spent."
     elseif action == "EquipCosmetic" and type(first) == "string" and #first <= 40 and type(second) == "string" and #second <= 12 then
         local _
         _, message = self:change(player, data, function(_, wallet) return Rules.equipCosmetic(wallet, first, second) end)
@@ -800,7 +800,7 @@ function Operations:receive(player, action, first, second)
             end)
         end
     elseif action == "BuyTitle" then
-        message="Gleams cannot be spent."
+        message="IQ cannot be spent."
     elseif action == "OptIn" and type(first) == "boolean" and second == nil and first ~= data.wallet.optIn
         and (not first or stamp >= (data.nextOptIn or 0)) then
         if first then data.nextOptIn = stamp + 4 end

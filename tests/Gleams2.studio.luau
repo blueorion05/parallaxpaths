@@ -212,6 +212,6 @@ test("new Gleams checkout is blocked before any marketplace request",function()
     local Operations=require(SS.ParallaxLiveOperations)
     local offer=Products.gleamPacks[1]
     local ops=setmetatable({options={[offer.key]=offer}},Operations)
-    assert(ops:prompt({}, {}, offer.key)=="Gleams are earned through eligible level performance.")
+    assert(ops:prompt({}, {}, offer.key)=="IQ is earned through eligible level performance.")
 end)
 return {passed=#passed,cases=passed,productionDataAccess=false,nativePurchases=false}

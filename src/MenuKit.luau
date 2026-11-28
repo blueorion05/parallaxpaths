@@ -225,8 +225,9 @@ end
 function Modal:close(immediate, done)
     self.card.Interactable = false
     if immediate then
-        self.motion:play(0, 1, center, 1)
+        self.motion:play(0, 1, nil, 1)
         self.overlay.Visible = false
+        if done then done() end
         return
     end
     self.motion:play(0.22, 1, UDim2.new(0.5, 0, 0.5, 6 - (self.reserved or 0) / 2), 0.97, function()

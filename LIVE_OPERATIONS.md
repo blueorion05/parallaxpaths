@@ -1,3 +1,6 @@
+Current IQ scoring and HUD policy: see [IQ_HUD.md](IQ_HUD.md). The legacy daily,
+wallet and spending runbook below is historical and is not the active economy.
+
 # Parallax Paths operations
 
 ## v0.9.4 interface and Gleams

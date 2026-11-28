@@ -34,6 +34,25 @@ local marks = {
 }
 
 function Interface.icon(parent, kind, color, size, position)
+    if kind=="Gem" or kind=="IQ" or kind=="Brain" then
+        local root=Instance.new("Frame")
+        root.Name,root.BackgroundTransparency,root.Size,root.Position,root.Parent="Icon",1,UDim2.fromOffset(size,size),position,parent
+        root:SetAttribute("Artwork","PuzzleIQBrain")
+        local function lobe(x,y,w,h,c,outline)
+            local f=Instance.new("Frame");f.BorderSizePixel=0
+            f.Size,f.Position,f.BackgroundColor3,f.Parent=UDim2.fromScale(w,h),UDim2.fromScale(x,y),c,root
+            local corner=Instance.new("UICorner");corner.CornerRadius,corner.Parent=UDim.new(.5,0),f
+            if outline then local stroke=Instance.new("UIStroke");stroke.Color,stroke.Thickness,stroke.Parent=Color3.fromRGB(47,31,64),math.max(1,size*.045),f end
+        end
+        local pink=Color3.fromRGB(242,137,182)
+        for _,p in {{.14,.30,.38,.48},{.25,.16,.32,.46},{.49,.16,.30,.46},{.58,.30,.30,.48},{.32,.48,.38,.35}}do lobe(p[1],p[2],p[3],p[4],pink,true)end
+        lobe(.30,.35,.38,.36,pink,false)
+        lobe(.49,.26,.045,.48,Color3.fromRGB(152,67,124),false)
+        lobe(.23,.40,.19,.045,Color3.fromRGB(152,67,124),false)
+        lobe(.63,.48,.17,.045,Color3.fromRGB(152,67,124),false)
+        lobe(.31,.22,.12,.08,Color3.fromRGB(255,215,230),false)
+        return root
+    end
     local configured=Assets.slot(kind)
     if configured and configured.image=="" then kind=configured.fallback end
     local approved=configured and configured.image~="" and configured.image

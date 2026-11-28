@@ -19,11 +19,11 @@ Catalogue.items = {
     {key="completion.constellation", name="Constellation", kind="Completion", retired=true, icon="Completion", color=Color3.fromRGB(178,202,255), color2=Color3.fromRGB(255,224,151), detail="Three small celestial spark bursts. Permanent."},
 }
 Catalogue.byKey = {
-    ["title.gleamkeeper"] = {key="title.gleamkeeper",kind="Title",name="Gleamkeeper",title="GLEAMKEEPER",earned=true},
+    ["title.gleamkeeper"] = {key="title.gleamkeeper",kind="Title",name="IQ Keeper",title="IQ KEEPER",earned=true},
     ["title.trailblazer"] = {key="title.trailblazer",kind="Title",name="Trailblazer",title="TRAILBLAZER",earned=true},
 }
 for _, item in Catalogue.items do
-    assert(not Catalogue.byKey[item.key], "Duplicate Gleams key")
+    assert(not Catalogue.byKey[item.key], "Duplicate IQ key")
     Catalogue.byKey[item.key] = table.freeze(item)
 end
 table.freeze(Catalogue.items)

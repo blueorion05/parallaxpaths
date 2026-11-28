@@ -760,7 +760,8 @@ local function updateControls()
     local wasModal = scrim.Enabled
     scrim.Enabled = modal
     hud.Visible = not modal and not GuiService.MenuIsOpen
-    topGui.Enabled = hud.Visible
+    topGui.Enabled = not GuiService.MenuIsOpen
+    dock.Visible = not modal
     if modal then shortcutTooltip.Visible = false end
     placeToast()
     if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad and not GuiService.MenuIsOpen then
@@ -928,7 +929,7 @@ local function refreshLevels(resetScroll)
             status = current and "Current · Welcome" or (unlocked and "Welcome · Visit" or "Locked")
         end
         local score=ops.state.performance and ops.state.performance.levels[tostring(id)]
-        local scoreText=score and string.format("%d / %d Gleams · %d remaining",score.gleams,score.maximum,score.maximum-score.gleams) or "Performance record unavailable"
+        local scoreText=score and string.format("%d / %d IQ · %d remaining",score.gleams,score.maximum,score.maximum-score.gleams) or "Performance record unavailable"
         if score and score.bestMs then scoreText..=string.format(" · PB %.2fs",score.bestMs/1000) end
         local row = button(levelRows, "Level" .. id, "", UDim2.new(1, -9, 0, 73), UDim2.fromOffset(0, 0),
             current and Color3.fromRGB(33, 79, 85) or P.navyLight)
@@ -1115,7 +1116,7 @@ ops.onState = function(state, before)
     if state.save == false then
         currencyText.Text = "Unavailable"
     elseif type(state.gleams) == "number" then
-        currencyText.Text = formatGleams(state.gleams)
+        currencyText.Text = "IQ " .. formatGleams(state.gleams)
         if before.gleams and state.gleams > before.gleams then
             currencyText.TextColor3 = P.peach
             presentation:animate(currencyText, 0.55, { TextColor3 = P.white })
@@ -1123,7 +1124,7 @@ ops.onState = function(state, before)
                 local counter = Instance.new("NumberValue")
                 counter.Value = before.gleams
                 local connection = counter.Changed:Connect(function(value)
-                    if ops.state == state then currencyText.Text = formatGleams(math.round(value)) end
+                    if ops.state == state then currencyText.Text = "IQ " .. formatGleams(math.round(value)) end
                 end)
                 local tween = game:GetService("TweenService"):Create(counter, TweenInfo.new(0.44), { Value = state.gleams })
                 tween.Completed:Once(function() connection:Disconnect(); counter:Destroy() end)
@@ -1360,7 +1361,7 @@ GuiService.MenuClosed:Connect(function()
     arrival:suppress(scrim.Enabled)
     completionBanner:suppress(scrim.Enabled)
     hud.Visible = not scrim.Enabled
-    topGui.Enabled = hud.Visible
+    topGui.Enabled = not GuiService.MenuIsOpen
 end)
 UserInputService.InputBegan:Connect(function(input, processed)
     if input.KeyCode == Enum.KeyCode.ButtonR3
@@ -1600,7 +1601,7 @@ stateRemote.OnClientEvent:Connect(function(data)
         local result=data.completion.performance
         local resultText
         if result then
-            resultText=string.format("%.2fs · +%d Gleams%s",result.milliseconds/1000,result.gleams,
+            resultText=string.format("%.2fs · +%d IQ%s",result.milliseconds/1000,result.gleams,
                 result.assisted and " · Assisted" or (result.personalBest and " · Personal best" or ""))
         end
         presentation:cue("Complete")
@@ -1621,7 +1622,7 @@ stateRemote.OnClientEvent:Connect(function(data)
             notifications:clear()
             pendingArrival = nil
             data.completion.resultText=resultText
-            completionBanner:show(levelsById[completionId], data.completion)
+            notifications:push("Level complete",resultText or "Puzzle solved","rewards","completion:"..completionKey,4)
         end
     elseif newlyCompletedAll then
         announce(allCompletedMessage)
@@ -2228,3 +2229,9 @@ player.CharacterAdded:Connect(function()
 end)
 actionRemote:FireServer("Sync")
 operationsRemote:FireServer("Open")
+
+local attemptTimer=require(ReplicatedStorage.ParallaxHUDDock).new(safeRoot,player,function()
+    return {reserved={dock,overflow,currency,hintCard,rail,rotation,chatWindow,chatInput,tutorial and tutorial.card,tutorial and tutorial.skip},
+        notices=notifications,panel=scrim.Enabled,bar=topArea,hidden=GuiService.MenuIsOpen or watchingId~=nil or role=="Driver",top=math.clamp(topArea.AbsolutePosition.Y+topArea.AbsoluteSize.Y-safeRoot.AbsolutePosition.Y+6,6,54),
+        blocked=scrim.Enabled or GuiService.MenuIsOpen or watchingId~=nil or role=="Driver",tutorial=tutorial and tutorial.active}
+end)

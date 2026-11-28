@@ -1,6 +1,16 @@
 
 # Parallax Paths — Development Instructions
 
+## IQ HUD — PP-HUD-TIMER-001, 28 November 2026
+
+Player-facing score identity is IQ, with a shared code-drawn brain icon. Keep
+legacy saved fields/season and receipt keys intact; scoring and sphere requirements
+are unchanged. HUDDock owns safe top slots for the attempt clock and compact queued
+feedback, reserving tutorial/Skip/sphere/chat and navigation. Panels move the clock
+into the vacant native bar and pause notices. See IQ_HUD.md for actual tests and
+limitations. No publishing, production data/reset or product-setting changes.
+
+
 ## Gleams follow-up — PP-GLEAMS-FIX-001, 28 November 2026
 
 Milestones are 500/1000/2000/3000; retain permanent existing ownership. Hint product

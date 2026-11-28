@@ -123,7 +123,7 @@ function Arrival:show(level, details)
     local reward = self.completion and type(details.gleams) == "number" and details.gleams > 0 and details.gleams < math.huge
     self.rewardRow.Visible, self.world.Visible = reward == true, not reward
     if reward then
-        self.rewardValue.Text = string.format("+%d Gleams", details.gleams)
+        self.rewardValue.Text = string.format("+%d IQ", details.gleams)
         local width = game:GetService("TextService"):GetTextSize(self.rewardValue.Text, 13,
             self.rewardValue.Font, Vector2.new(500, 30)).X
         self.rewardRow.Size = UDim2.fromOffset(width + 30, 22)

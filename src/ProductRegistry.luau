@@ -14,7 +14,7 @@ return {
         jumpMultiplier = 1.2, -- Launch speed; height scales by its square.
     },
     products = {
-        { key = "Hints", label = "Hint Ticket", id = 3737296272, balance = "tickets", amount = 1, icon = "Ticket", description = "One saved Hint Ticket for optional clues in Levels 9 and later. No Gleams required." },
+        { key = "Hints", label = "Hint Ticket", id = 3737296272, balance = "tickets", amount = 1, icon = "Ticket", description = "One saved Hint Ticket for optional clues in Levels 9 and later. No IQ required." },
         { key = "Skip", label = "Skip Level", id = 3737168417, balance = "skips", amount = 1, targetPrice = 19,
             icon = "Credit", description = "One saved Skip Credit. Unlock the immediate next released level; the skipped level stays unsolved. No use at the latest level." },
         { key = "Pranks", label = "3 confetti charges", id = 0, balance = "pranks", amount = 3, legacy = true },
@@ -33,7 +33,7 @@ return {
     },
     passes = {
         { key = "VIP", label = "VIP", id = 2100337602, targetPrice = 299, icon = "VIP",
-            description = "Permanent VIP chat tag, nameplate and switchable gold aura. Performance Gleams have no paid multiplier." },
+            description = "Permanent VIP chat tag, nameplate and switchable gold aura. Performance IQ has no paid multiplier." },
         { key = "Speed", label = "Speed Coil", id = 2098807534, targetPrice = 99, icon = "SpeedCoil",
             description = "Permanent Speed Coil in your Backpack. Increases movement speed while equipped." },
         { key = "Jump", label = "Jump Coil", id = 2099725718, targetPrice = 99, icon = "JumpCoil",
