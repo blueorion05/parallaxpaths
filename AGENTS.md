@@ -1,6 +1,16 @@
 
 # Parallax Paths — Development Instructions
 
+## Gleams follow-up — PP-GLEAMS-FIX-001, 28 November 2026
+
+Milestones are 500/1000/2000/3000; retain permanent existing ownership. Hint product
+3737296272 is authenticated to this universe and grants one saved Hint Ticket.
+Levels 1–8 remain free; later-level purchases require authored unread hints and
+insufficient tickets. Keep the single receipt handler and neutral VIP score rules.
+See GLEAMS_FIX_001.md for tests, limitations and development save 277. No publishing,
+progress reset, real purchases or sale-setting changes.
+
+
 ## Active Gleams redesign — PP-GLEAMS-2.0, 28 November 2026
 
 Gleams are permanent eligible-performance score, never purchasable/spendable.

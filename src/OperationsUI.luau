@@ -13,7 +13,7 @@ local products = {
     Jump = { "Gamepasses", "JumpCoil", "Permanent jump boost while equipped." },
     Dual = { "Gamepasses", "DualCoil", "Permanent speed and jump boosts while equipped." },
     VIP = { "VIP", "VIP", "Permanent VIP benefits." },
-    Hints = { "Skip Level", "Ticket", "Unlock optional clues in Levels 9 and later." },
+    Hints = { "Hint Tickets", "Ticket", "Unlock optional clues in Levels 9 and later." },
     Skip = { "Skip Level", "Credit", "Unlock the immediate next eligible level." },
     Pranks = { "Social", "ConfettiCharges", "Send confetti to opted-in players in the Plaza replay." },
 }
@@ -120,8 +120,8 @@ function Panel:hint(stage, tier)
     elseif s.tickets < s.hintCost then
         local offer
         for _,item in s.catalogue or {} do if item.key=="Hints" then offer=item end end
-        if offer and offer.ready then self:purchase(offer,"Roblox checkout")
-        elseif self.onMessage then self.onMessage("Robux hint checkout is not configured. Existing Hint Tickets remain usable.") end
+        if offer and offer.ready then local price=self:price(offer);if price then self:purchase(offer,price.." Robux") elseif self.onMessage then self.onMessage("Checking Roblox price. Please try the hint again shortly.") end
+        elseif self.onMessage then self.onMessage("Hint checkout is unavailable here. Existing Hint Tickets remain usable.") end
     else
         self:ask("Unlock hint " .. tier, "Spend 1 Hint Ticket. You have " .. s.tickets .. ". Reread unlocked clues anytime.",
             self:call("Hint", stage, tier))

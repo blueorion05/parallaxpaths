@@ -60,7 +60,7 @@ test("first clear, equal/slower replay, positive difference and cap",function()
     assert(Score.applyPending(w,{run(1,37.5)})==1 and w.gleams==60)
     assert(Score.applyPending(w,{run(1,1)})==1 and w.gleams==100)
     assert(Score.applyPending(w,{run(1,1)})==0 and w.gleams==100)
-    assert(w.ownedSpheres["sphere.amber.v1"])
+    assert(not w.ownedSpheres["sphere.amber.v1"])
 end)
 test("faster PB without whole-Gleam gain survives serialization",function()
     local w=Rules.read(nil)
@@ -104,9 +104,9 @@ test("collection progress, all ten requirements, equip and reconnect",function()
     local n,total=Spheres.progress(item,score,levels,Config);assert(n==10 and total==10)
     levels[10]=nil;n=Spheres.progress(item,score,levels,Config);assert(n==9)
     local w=Rules.read(nil);for id=1,5 do Score.applyPending(w,{run(id,1)}) end
-    assert(w.gleams==500 and w.ownedSpheres["sphere.verdant.v1"] and not w.ownedSpheres[item.key])
-    assert(Rules.equip(w,"sphere.verdant.v1") and not Rules.equip(w,"sphere.premium1.v2"))
-    w=Rules.read(copy(w));assert(w.equippedSphere=="sphere.verdant.v1" and w.gleams==500)
+    assert(w.gleams==500 and w.ownedSpheres["sphere.amber.v1"] and not w.ownedSpheres[item.key])
+    assert(Rules.equip(w,"sphere.amber.v1") and not Rules.equip(w,"sphere.premium1.v2"))
+    w=Rules.read(copy(w));assert(w.equippedSphere=="sphere.amber.v1" and w.gleams==500)
     local summary=Score.summary(w,Registry)
     assert(summary.mastery==1 and summary.efficiency==1 and summary.eligibleClears==5 and summary.remaining==0)
 end)
@@ -122,7 +122,7 @@ test("historical packs deliver exact retained credit, never competitive Gleams",
     assert(total==19900)
 end)
 test("receipt crash/retry at every durable boundary preserves entitlements",function()
-    for _,balance in {"skips","gleams"} do
+    for _,balance in {"skips","gleams","tickets"} do
         local product={id=77,balance=balance,amount=100}
         for _,target in {"profiles","receipts"} do for _,timing in {"before","after"} do
             for boundary=1,(target=="profiles" and 3 or 2) do

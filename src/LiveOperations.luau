@@ -408,7 +408,7 @@ function Operations:send(player, message, tier, stageId, claimed, preferenceAck)
         if entry.legacy and entry.id == 0 then continue end
         if entry.key ~= "Skip" or self:canSkip(data) then
             table.insert(view.catalogue, { key = entry.key, name = entry.label,
-                ready = view.shop and view.save and self.products[entry.id] == entry,
+                ready = view.shop and view.save and self.products[entry.id] == entry and (entry.key~="Hints" or self:canBuyHints(player,data)),
                 id = validId(entry.id) and entry.id or nil, description = entry.description, icon = entry.icon })
         end
     end
@@ -512,8 +512,15 @@ function Operations:checkoutEnabled()
     return Config.purchasesEnabled
 end
 
+function Operations:canBuyHints(player,data)
+    local hint=Hints[data.stage]
+    return data.stage>=9 and hint~=nil and self.context.byId[data.stage]~=nil
+        and not data.finished and self.flags.Hints and self.context.eligible(player)
+        and (data.wallet.hints[tostring(data.stage)] or 0)<#hint.text and data.wallet.tickets<Rules.hintCost
+end
 function Operations:prompt(player, data, key, expectedStage)
     local item = self.options[key]
+    if key=="Hints" and not self:canBuyHints(player,data) then return "Hint purchase is unavailable here. Existing tickets are saved." end
     if item and item.balance=="gleams" then return "Gleams are earned through eligible level performance." end
     if not self.flags.Shop or not self:checkoutEnabled() or not item or not validId(item.id)
         or not data.canSave or (key == "Skip" and (expectedStage ~= data.stage or not self:canSkip(data)
@@ -525,6 +532,7 @@ function Operations:prompt(player, data, key, expectedStage)
         if info.IsForSale ~= true or not validId(info.PriceInRobux) then return false end
         if item.balance then
             if self.products[item.id] ~= item or info.ProductId ~= item.id then return false end
+            if key=="Hints" and not self:canBuyHints(player,data) then return false end
             if key == "Skip" and (not data.skipIntent or not self:skipValid(player,data,data.skipIntent)) then return false end
             if key == "Skip" and data.wallet.skips > 0 then
                 -- A receipt may have credited the wallet while pricing yielded.
@@ -732,7 +740,7 @@ function Operations:receive(player, action, first, second)
         elseif second ~= tier + 1 then
             message = "Unlock the earlier hint first."
         elseif data.wallet.tickets < Rules.hintCost then
-            message = "Later-level hints require Robux Hint Tickets. Checkout is not configured."
+            message = "Later-level hints require Hint Tickets. Use the hint control to review Robux checkout."
         elseif self.flags.Hints and self.context.eligible(player) then
             local ok
             ok, message = self:change(player, data, function(_, wallet)
