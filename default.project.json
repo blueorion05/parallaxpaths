@@ -69,6 +69,7 @@
         "$path": "src/CoilTools.luau"
       },
       "ParallaxWelcomeBadge": { "$path": "src/WelcomeBadge.luau" },
+      "ParallaxStudioCommerce": { "$path": "src/StudioCommerce.luau" },
       "ParallaxCosmeticPresentation": { "$path": "src/CosmeticPresentation.luau" },
       "Continuous": {
         "$className": "Folder",

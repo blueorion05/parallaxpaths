@@ -7,6 +7,7 @@ local Players = game:GetService("Players")
 local Run = game:GetService("RunService")
 
 local Config = require(script.Parent.ParallaxProductRegistry)
+local StudioCommerce = require(script.Parent.ParallaxStudioCommerce)
 local Hints = require(script.Parent.ParallaxPuzzleHints)
 local Journal = require(script.Parent.ParallaxReceiptJournal)
 local Progress = require(script.Parent.ParallaxProgression)
@@ -32,7 +33,10 @@ function Operations.new(context, remote)
         products = {}, options = {}, passes = {}, receiptViews = {}, event = nil,
         flags = { Rewards = true, Hints = true, Skips = true, Shop = true, Social = true, Events = true },
     }, Operations)
-    if not context.fixture then
+    self.studioCommerce = StudioCommerce.new(context.fixture)
+    if self.studioCommerce then
+        self.receipts = self.studioCommerce.store
+    elseif not context.fixture then
         self.receipts = DataStore:GetDataStore("ParallaxPaths_ReceiptLedger_v1")
         self.auditStore = DataStore:GetDataStore("ParallaxPaths_AdminAudit_v1")
     end
@@ -62,10 +66,16 @@ function Operations.new(context, remote)
         return self:receipt(info)
     end
     Market.PromptGamePassPurchaseFinished:Connect(function(player, passId, purchased)
+        StudioCommerce.record(self.studioCommerce,"passFinished",{id=passId,purchased=purchased})
         local data = context.state(player)
         if not data or not purchased then return end
         for _, pass in Config.passes do
             if validId(pass.id) and pass.id == passId then
+                if self.studioCommerce then
+                    local owned = self.studioCommerce.ownership[player.UserId] or {}
+                    self.studioCommerce.ownership[player.UserId] = owned
+                    owned[passId] = true
+                end
                 self:checkPass(player, data, pass.key, true)
                 self:send(player, self:owns(data, pass.key) and "Permanent benefit unlocked." or "Ownership verification pending. Please reopen the shop shortly.")
                 break
@@ -73,6 +83,7 @@ function Operations.new(context, remote)
         end
     end)
     Market.PromptProductPurchaseFinished:Connect(function(userId, productId, purchased)
+        StudioCommerce.record(self.studioCommerce,"productFinished",{id=productId,purchased=purchased})
         -- Cancellation only. This event never grants or consumes a product.
         if purchased or not validId(self.options.Skip.id) or productId ~= self.options.Skip.id then return end
         local player = Players:GetPlayerByUserId(userId)
@@ -150,7 +161,12 @@ function Operations:change(player, data, transform)
 end
 
 function Operations:receipt(info)
-    if Run:IsStudio() or type(info) ~= "table" then return Enum.ProductPurchaseDecision.NotProcessedYet end
+    if (Run:IsStudio() and (not self.studioCommerce or self.context.fixture ~= true))
+        or type(info) ~= "table" then return Enum.ProductPurchaseDecision.NotProcessedYet end
+    if self.studioCommerce then
+        StudioCommerce.record(self.studioCommerce,"receipt",info)
+        if type(info.PurchaseId) == "string" then self.studioCommerce.receipts[info.PurchaseId] = table.clone(info) end
+    end
     local product = self.products[info.ProductId]
     if not product then return Enum.ProductPurchaseDecision.NotProcessedYet end
     self.context.saveDelta(1)
@@ -294,7 +310,13 @@ function Operations:checkPass(player, data, key, force)
     cached = cached or { owned = false, expires = 0 }
     data.entitlements[key] = cached
     cached.checking = true
-    local ok, ownership = pcall(function() return Market:UserOwnsGamePassAsync(player.UserId, pass.id) end)
+    local ok, ownership = pcall(function()
+        if self.studioCommerce then
+            local owned = self.studioCommerce.ownership[player.UserId]
+            return owned ~= nil and owned[pass.id] == true
+        end
+        return Market:UserOwnsGamePassAsync(player.UserId, pass.id)
+    end)
     if self.context.state(player) ~= data then cached.checking = false; return false end
     if cached.refreshRequested then
         cached.refreshRequested, cached.checking = nil, false
@@ -366,7 +388,7 @@ function Operations:public(data)
         claimable = self.flags.Rewards and wallet.lastDay < day, resetAt = (day + 1) * Rules.daySeconds,
         claimNumber = claimNumber, claimDays = #schedule,
         reward = effectiveSchedule[claimNumber], challenge = Rules.challengeMode(day), challengeDone = wallet.challengeDay >= day,
-        shop = self.flags.Shop and Config.purchasesEnabled and not Run:IsStudio(),
+        shop = self.flags.Shop and self:checkoutEnabled(),
     }
 end
 
@@ -502,9 +524,14 @@ function Operations:alert(kind, level, detail)
     if #self.alerts > 25 then table.remove(self.alerts) end
 end
 
+function Operations:checkoutEnabled()
+    if Run:IsStudio() then return self.studioCommerce ~= nil and self.context.fixture == true end
+    return Config.purchasesEnabled
+end
+
 function Operations:prompt(player, data, key, expectedStage)
     local item = self.options[key]
-    if not self.flags.Shop or not Config.purchasesEnabled or Run:IsStudio() or not item or not validId(item.id)
+    if not self.flags.Shop or not self:checkoutEnabled() or not item or not validId(item.id)
         or not data.canSave or (key == "Skip" and (expectedStage ~= data.stage or not self:canSkip(data)
             or not self.context.eligible(player) or data.wallet.skips ~= 0)) then
         return "This item is unavailable."

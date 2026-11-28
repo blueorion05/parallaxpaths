@@ -1,6 +1,19 @@
 
 # Parallax Paths — Development Instructions
 
+## Active native purchase testing — PP-MON-005, 28 November 2026
+
+StudioCommerce is opt-in via ServerStorage.ParallaxMonetizationTest=true AND
+RunService:IsStudio() AND memory profiles. Native receipts use the existing journal
+with a session-only ledger; pass overrides never change actual Roblox ownership.
+Production checkout remains false and outstanding receipts stay independent.
+Native packs delivered 19,900 total (Chest needed a DNS-failure retry), repeat
+Pocket delivered +100, native Skip cancelled and then auto-skipped Level 4 -> 5.
+All four native passes were blocked by existing real ownership; simulated ownership
+and native Backpack visuals/equip were verified separately. See
+STUDIO_PURCHASE_TESTING.md for limits and release blockers. Test attributes are
+removed and Studio restored. No publishing, real purchases or production data use.
+
 ## Active product integration — PP-MON-004, 28 November 2026
 
 The 11 authenticated existing product IDs are configured; checkout remains off.
