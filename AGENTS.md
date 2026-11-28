@@ -1,6 +1,16 @@
 
 # Parallax Paths — Development Instructions
 
+## Active monetization refinements — PP-MON-003, 28 November 2026
+
+New Gleams trials last 15 minutes; preserve existing absolute expiries. Denied
+goal notices are limited per requirement per attempt and do not weaken evidence
+or change geometry. All 11 artwork slots are mapped in UIAssets.productSlots.
+Authenticated inspection now finds all 11 existing, on-sale products: reuse them,
+never create duplicates. IDs in code remain 0 and purchasing disabled. See
+MONETIZATION_REFINEMENTS.md for IDs, capabilities, tests and exact remaining setup.
+No product/icon writes, price changes or publishing are authorized in this task.
+
 ## Active monetization balancing — PP-MON-002, 28 November 2026
 
 The user authorized 1.5x speed/1.2x launch coils, Gleams cosmetics and ten-minute

@@ -404,14 +404,14 @@ function Panel:showShop()
 end
 
 function Panel:buyGleamsItem(offer)
-    local detail = offer.kind == "Trial" and " The 10-minute timer continues while offline." or " This unlock is permanent; equip it after purchase."
+    local detail = offer.kind == "Trial" and " The 15-minute timer continues while offline." or " This unlock is permanent; equip it after purchase."
     self:ask("Unlock " .. offer.name .. "?", "Spend " .. offer.cost .. " Gleams." .. detail,
         self:call("BuyGleamsItem", offer.key), "Shop")
 end
 
 function Panel:showTrials()
     local s, entries = self.state, {}
-    self:copy("TrialInfo", "Ten minutes of real time, including offline time. Equip in Backpack. Matching or superior permanent coils need no trial.", 58)
+    self:copy("TrialInfo", "Fifteen minutes of real time, including offline time. Equip in Backpack. Matching or superior permanent coils need no trial.", 58)
     local now = workspace:GetServerTimeNow()
     for _, offer in s.gleamCatalogue or {} do
         if offer.kind ~= "Trial" then continue end
@@ -420,7 +420,7 @@ function Panel:showTrials()
         local expiry = math.max(ownExpiry, superiorExpiry)
         local active = expiry > now
         local equippedKey = offer.permanentCoil or (superiorExpiry > now and "Dual" or offer.coil)
-        local caption, status, callback = "Unavailable", offer.cost .. " Gleams · 10 min", nil
+        local caption, status, callback = "Unavailable", offer.cost .. " Gleams · 15 min", nil
         if offer.permanent then
             status, caption = "Owned · permanent", "Equip"
             callback = self:call("EquipCoil", equippedKey)

@@ -62,6 +62,11 @@ Assets.aliases=table.freeze({Ticket="HintTicket",Credit="SkipCredit",Aurora="Aur
     Completion="CompletionEmblem",Chest="RewardChest",VIP="VIPEmblem",Drive="Guide"})
 function Assets.slot(kind) return Assets.slots[Assets.aliases[kind] or kind] end
 
+-- Approved-artwork handoff: edit the referenced slot.image after upload.
+Assets.productSlots=table.freeze({VIP="VIPEmblem",Speed="SpeedCoil",Jump="JumpCoil",Dual="DualCoil",
+    GleamsSmall="GleamsSmall",GleamsMedium="GleamsMedium",GleamsLarge="GleamsLarge",
+    GleamsPremium="GleamsPremium",GleamsVault="GleamsVault",GleamsTreasury="GleamsTreasury",Skip="SkipCredit"})
+
 function Assets.ready()
     for _, id in Assets.icons do if id == "" then return false end end
     return true

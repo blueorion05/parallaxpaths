@@ -2,9 +2,9 @@
 -- Native materials, gradients and existing particle presentation; no asset IDs.
 local Catalogue = {}
 Catalogue.items = {
-    {key="trial.speed", name="Speed Coil trial", kind="Trial", coil="Speed", cost=50, seconds=600, icon="SpeedCoil", detail="10 minutes of real time. Equip in Backpack."},
-    {key="trial.jump", name="Jump Coil trial", kind="Trial", coil="Jump", cost=50, seconds=600, icon="JumpCoil", detail="10 minutes of real time. Equip in Backpack."},
-    {key="trial.dual", name="Dual Coil trial", kind="Trial", coil="Dual", cost=80, seconds=600, icon="DualCoil", detail="10 minutes of real time. Both boosts; no stacking."},
+    {key="trial.speed", name="Speed Coil trial", kind="Trial", coil="Speed", cost=50, seconds=900, icon="SpeedCoil", detail="15 minutes of real time. Equip in Backpack."},
+    {key="trial.jump", name="Jump Coil trial", kind="Trial", coil="Jump", cost=50, seconds=900, icon="JumpCoil", detail="15 minutes of real time. Equip in Backpack."},
+    {key="trial.dual", name="Dual Coil trial", kind="Trial", coil="Dual", cost=80, seconds=900, icon="DualCoil", detail="15 minutes of real time. Both boosts; no stacking."},
     {key="sphere.amber.v1", name="Amber Sphere", kind="Sphere", cost=150, icon="sphere.amber.v1", detail="Warm bronze and amber ring. Permanent."},
     {key="sphere.verdant.v1", name="Verdant Sphere", kind="Sphere", cost=400, icon="sphere.verdant.v1", detail="Jade finish and mint ring. Permanent."},
     {key="sphere.starlight.v1", name="Starlight Sphere", kind="Sphere", cost=750, icon="sphere.starlight.v1", detail="Violet finish and pale gold ring. Permanent."},

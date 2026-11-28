@@ -517,6 +517,7 @@ local function teleportToStart(player, entered)
     if not data then return end
     data.commerceAttempt = (data.commerceAttempt or 0) + 1
     data.skipIntent = nil
+    data.deniedGoalFeedback = nil
     local stage = stages[data.stage]
     local spawn = stage and stage.room:FindFirstChild("StartPad")
     local char = player.Character
@@ -769,8 +770,22 @@ local function completeLevel(player, id)
     local stage = stages[id]
     local alive, _, root = isAlive(player)
     if not alive or not verifyMovement(player, data, stage, root)
-        or not PuzzleRules.near(stage.room.GoalPad, root.Position, Vector3.new(3, 7, 3))
-        or not MovementGuard.crossed(data, stage) or not MovementGuard.goalSupported(data, stage, root) then return end
+        or not PuzzleRules.near(stage.room.GoalPad, root.Position, Vector3.new(3, 7, 3)) then return end
+    local function denied(key, message)
+        data.deniedGoalFeedback = data.deniedGoalFeedback or {}
+        if not data.deniedGoalFeedback[key] then
+            data.deniedGoalFeedback[key] = true
+            notify(player, message)
+        end
+    end
+    if not MovementGuard.crossed(data, stage) then
+        denied("Path", "Portal sealed: traverse the revealed path before finishing.")
+        return
+    end
+    if not MovementGuard.goalSupported(data, stage, root) then
+        denied("Landing", "Settle onto the portal landing to finish.")
+        return
+    end
     if stage.gravity then
         local gravity = stage.gravity
         local matchesGoal = gravity.goalUp and GravityShift.up(data.gravityFrame) == gravity.goalUp
