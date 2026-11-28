@@ -750,8 +750,11 @@ function dialInteraction.update()
     end
 end
 
+local modalBackpack = require(ReplicatedStorage.ParallaxModalBackpack).new(StarterGui)
+gui.Destroying:Once(function() modalBackpack:destroy() end)
 local function updateControls()
     local modal = shade.Visible or ops.overlay.Visible or completionPanel.Visible
+    modalBackpack:setBlocked(modal)
     local wasModal = scrim.Enabled
     scrim.Enabled = modal
     hud.Visible = not modal and not GuiService.MenuIsOpen
@@ -785,6 +788,13 @@ local function updateControls()
     if refreshNavigation then refreshNavigation() end
 end
 ops.onModal = updateControls
+for _, panel in {shade, ops.overlay, completionPanel} do
+    panel:GetPropertyChangedSignal("Visible"):Connect(function()
+        task.defer(function()
+            modalBackpack:setBlocked(shade.Visible or ops.overlay.Visible or completionPanel.Visible)
+        end)
+    end)
+end
 local eventDecor
 ops.onEffect = function(kind, visual)
     if interactionGate and interactionGate.key then return end

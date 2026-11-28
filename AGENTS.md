@@ -1,6 +1,18 @@
 
 # Parallax Paths — Development Instructions
 
+## Monetization release candidate — PP-MON-006, 28 November 2026
+
+Commerce/economy frozen; checkout remains false. ModalBackpack temporarily hides
+native Backpack for aggregate full modals and restores its previous state without
+touching Tools/effects. Use supported throttled Get/SetCoreGuiEnabled; the changed
+signal is privileged. All 32 monetization groups + LiveOperations + 3 modal groups
+pass, with unboosted Level 1–5 physical replay clears and waiting context 0 verified.
+All Studio attributes, including Explore, were removed for the clean candidate.
+See MONETIZATION_RELEASE_CANDIDATE.md for audit limits, A/B configuration, approval
+gate, restart sequence and rollback. Do not publish/restart, buy or access live
+player records. Never roll back receipt mappings/ledgers to a pre-integration build.
+
 ## Active native purchase testing — PP-MON-005, 28 November 2026
 
 StudioCommerce is opt-in via ServerStorage.ParallaxMonetizationTest=true AND

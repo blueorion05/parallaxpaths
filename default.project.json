@@ -149,6 +149,7 @@
         "$path": "src/MessagePresentation.luau"
       },
       "ParallaxMenuKit": { "$path": "src/MenuKit.luau" },
+      "ParallaxModalBackpack": { "$path": "src/ModalBackpack.luau" },
       "ParallaxContextNotifications": { "$path": "src/ContextNotifications.luau" },
       "ParallaxSyncHUD": { "$path": "src/SyncHUD.luau" },
       "ParallaxOperationsUI": {
