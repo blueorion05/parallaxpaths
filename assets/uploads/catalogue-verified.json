@@ -1,0 +1,93 @@
+{
+  "universeId": 10772215833,
+  "products": [
+    {
+      "name": "Dual Coil",
+      "id": 2098309544,
+      "type": "GamePass",
+      "image": 127098438879245,
+      "price": 149
+    },
+    {
+      "name": "Jump Coil",
+      "id": 2099725718,
+      "type": "GamePass",
+      "image": 92892854102516,
+      "price": 99
+    },
+    {
+      "name": "Speed Coil",
+      "id": 2098807534,
+      "type": "GamePass",
+      "image": 90053784398361,
+      "price": 99
+    },
+    {
+      "name": "VIP",
+      "id": 2100337602,
+      "type": "GamePass",
+      "image": 93973402875757,
+      "price": 299
+    },
+    {
+      "name": "Skip Level",
+      "id": 3737168417,
+      "type": "DeveloperProduct",
+      "image": 84566399044110,
+      "price": 19
+    },
+    {
+      "name": "Treasury of Gleams",
+      "id": 3737168388,
+      "type": "DeveloperProduct",
+      "image": 137300165985317,
+      "price": 999
+    },
+    {
+      "name": "Vault of Gleams",
+      "id": 3737168362,
+      "type": "DeveloperProduct",
+      "image": 73486432100281,
+      "price": 499
+    },
+    {
+      "name": "Chest of Gleams",
+      "id": 3737168332,
+      "type": "DeveloperProduct",
+      "image": 120404999852279,
+      "price": 199
+    },
+    {
+      "name": "Bag of Gleams",
+      "id": 3737168296,
+      "type": "DeveloperProduct",
+      "image": 117748573663370,
+      "price": 99
+    },
+    {
+      "name": "Pouch of Gleams",
+      "id": 3737168251,
+      "type": "DeveloperProduct",
+      "image": 105803289932238,
+      "price": 49
+    },
+    {
+      "name": "Pocket of Gleams",
+      "id": 3737168212,
+      "type": "DeveloperProduct",
+      "image": 80340790692211,
+      "price": 19
+    }
+  ],
+  "welcomeBadge": {
+    "id": 1732062848702578,
+    "image": 136551625143194,
+    "enabled": true
+  },
+  "auxiliaryVIPDecal": {
+    "id": 76366658775949,
+    "image": 89352690656890,
+    "moderation": "Approved",
+    "used": false
+  }
+}

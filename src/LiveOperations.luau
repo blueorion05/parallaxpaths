@@ -399,18 +399,18 @@ function Operations:send(player, message, tier, stageId, claimed, preferenceAck)
         if entry.key ~= "Skip" or self:canSkip(data) then
             table.insert(view.catalogue, { key = entry.key, name = entry.label,
                 ready = view.shop and view.save and self.products[entry.id] == entry,
-                id = view.shop and entry.id or nil, description = entry.description, icon = entry.icon })
+                id = validId(entry.id) and entry.id or nil, description = entry.description, icon = entry.icon })
         end
     end
     view.gleamPacks = {}
     for _, entry in Config.gleamPacks do
         local ready = view.shop and view.save and self.products[entry.id] == entry
         table.insert(view.gleamPacks, { key = entry.key, name = entry.label, ready = ready,
-            id = ready and entry.id or nil, amount = entry.amount, icon = entry.icon, description = entry.description })
+            id = validId(entry.id) and entry.id or nil, amount = entry.amount, icon = entry.icon, description = entry.description })
     end
     for _, entry in Config.passes do
         table.insert(view.catalogue, { key = entry.key, name = entry.label, pass = true,
-            ready = view.shop and view.save and validId(entry.id), id = view.shop and entry.id or nil,
+            ready = view.shop and view.save and validId(entry.id), id = validId(entry.id) and entry.id or nil,
             owned = self:owns(data, entry.key), description = entry.description, icon = entry.icon,
             equipped = data.equippedCoil == entry.key, usable = data.coilEligibility and data.coilEligibility[entry.key] })
     end

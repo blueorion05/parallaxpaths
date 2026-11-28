@@ -161,7 +161,8 @@ function Panel:hint(stage, tier)
 end
 
 function Panel:price(item)
-    if not item.ready then return nil, "Unavailable" end
+    -- Quotes remain readable while checkout is disabled. Only ready permits buying.
+    if type(item.id) ~= "number" or item.id <= 0 then return nil, "Unavailable" end
     local key = item.key .. ":" .. item.id
     local quote = self.prices[key]
     if not quote or (quote.expires and quote.expires <= os.clock()) then
@@ -347,6 +348,7 @@ function Panel:grid(entries, maxColumns)
 end
 
 function Panel:purchase(item, label)
+    if not item.ready then return end
     self:ask("Review " .. item.name, "Current price is " .. label .. ". Review the transaction in Roblox checkout.",
         function()
             self:close()
@@ -386,8 +388,8 @@ function Panel:showShop()
         if not offer.pass then continue end
         local product = products[offer.key]
         local price, status = self:price(offer)
-        local caption = price and "Buy" or "Unavailable"
-        local callback = price and function() self:purchase(offer, price .. " Robux") end or nil
+        local caption = price and offer.ready and "Buy" or "Unavailable"
+        local callback = price and offer.ready and function() self:purchase(offer, price .. " Robux") end or nil
         if offer.owned then
             status, caption, callback = "Owned · permanent", "Owned", nil
             if offer.key ~= "VIP" then
@@ -510,8 +512,8 @@ function Panel:showGleams(inShop)
         local price, status = self:price(offer)
         table.insert(entries, { key = offer.key, name = offer.name, icon = offer.icon or "Gem", size = 62 + index * 3,
             detail = offer.amount and (offer.amount .. " Gleams") or nil,
-            available = price ~= nil, status = status, caption = price and "Buy" or "Unavailable",
-            callback = price and function() self:purchase(offer, status) end or nil })
+            available = price ~= nil, status = status, caption = price and offer.ready and "Buy" or "Unavailable",
+            callback = price and offer.ready and function() self:purchase(offer, status) end or nil })
     end
     self:grid(entries, 2)
 end
@@ -544,7 +546,7 @@ function Panel:showSkip()
             self:close()
             self.remote:FireServer("Skip", s.stage)
         end, "primary")
-    elseif s.canSkip and price then
+    elseif s.canSkip and skipOffer and skipOffer.ready and price then
         self:button("BuySkip", "Buy & skip · " .. price .. " Robux", function()
             self:close();self.remote:FireServer("Skip",s.stage)
         end, "primary")

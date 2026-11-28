@@ -1,6 +1,17 @@
 
 # Parallax Paths — Development Instructions
 
+## Active product integration — PP-MON-004, 28 November 2026
+
+The 11 authenticated existing product IDs are configured; checkout remains off.
+All 11 product icons were updated with approved normalized artwork only, preserving
+prices/descriptions/sale flags. Verified Image assets are reused by UIAssets and
+coil Tool.TextureId. Welcome badge 1732062848702578 is separate from the old solve
+milestone and awards asynchronously outside Studio with bounded protected retries.
+See PRODUCT_INTEGRATION.md for IDs, evidence, remaining native Backpack/badge/
+checkout tests, and the published revision 249 receipt risk. Do not publish, buy,
+create duplicate products/badges or alter sale settings in this task.
+
 ## Active monetization refinements — PP-MON-003, 28 November 2026
 
 New Gleams trials last 15 minutes; preserve existing absolute expiries. Denied

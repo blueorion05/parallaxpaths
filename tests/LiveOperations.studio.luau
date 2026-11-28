@@ -11,8 +11,8 @@ local Progress = fresh(service.ParallaxProgression)
 local Journal = fresh(service.ParallaxReceiptJournal)
 local Config = fresh(service.ParallaxProductRegistry)
 assert(not Config.purchasesEnabled and #Config.ownerUserIds == 0)
-for _, item in Config.products do assert(item.id == 0) end
-for _, pass in Config.passes do assert(pass.id == 0) end
+for _, item in Config.products do assert(item.legacy and item.id == 0 or item.key == "Skip" and item.id == 3737168417) end
+for _, pass in Config.passes do assert(pass.id > 0) end
 
 local wallet = Rules.read({
     tickets = 8, skips = 2, pranks = 3, gleams = 10, title = true, gleamTitle = true,

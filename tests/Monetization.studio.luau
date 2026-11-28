@@ -41,12 +41,20 @@ local function receipt(id, productId)
     return { PurchaseId = id, PlayerId = 321, ProductId = productId }
 end
 
-test("11 configured offerings with disabled unconfigured IDs", function()
+test("11 verified offerings with checkout disabled and legacy mappings retained", function()
     assert(not Config.purchasesEnabled)
     assert(#Config.passes == 4 and #Config.gleamPacks == 6)
+    local expected = {VIP=2100337602,Speed=2098807534,Jump=2099725718,Dual=2098309544,
+        GleamsSmall=3737168212,GleamsMedium=3737168251,GleamsLarge=3737168296,
+        GleamsPremium=3737168332,GleamsVault=3737168362,GleamsTreasury=3737168388,Skip=3737168417}
+    local count = 0
     for _, group in {Config.passes, Config.gleamPacks, Config.products} do
-        for _, item in group do assert(item.id == 0) end
+        for _, item in group do
+            if item.legacy then assert(item.id == 0)
+            else assert(item.id == expected[item.key]); count += 1 end
+        end
     end
+    assert(count == 11)
     assert(Config.benefits.speedMultiplier == 1.5 and Config.benefits.jumpMultiplier == 1.2)
 end)
 

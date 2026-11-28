@@ -1,0 +1,206 @@
+{
+  "DualCoil": {
+    "source": "assets/monetization/DualCoil.png",
+    "sourceSha256": "7a45822b08ce7df91eabfe9af2da6f489fd6a7a01556109aa57e096757ebc5a7",
+    "sourceBounds": [
+      0,
+      33,
+      1514,
+      1024
+    ],
+    "upload": "assets/uploads/DualCoil.png",
+    "uploadSha256": "bba73fefdc3f522db7a280d0b928bef26aba40539975b6e724aa653dd59243ba",
+    "size": [
+      512,
+      512
+    ],
+    "padding": 32
+  },
+  "GleamsLarge": {
+    "source": "assets/monetization/GleamsLarge.png",
+    "sourceSha256": "44e19bd83cff27e86689b2ec0860fbabf18315bd08bdcf1ce22770bbf98aa01c",
+    "sourceBounds": [
+      0,
+      15,
+      1306,
+      1200
+    ],
+    "upload": "assets/uploads/GleamsLarge.png",
+    "uploadSha256": "f9225f9eae975019264d487e57c167e079f73de93650736bc653324fecb81e86",
+    "size": [
+      512,
+      512
+    ],
+    "padding": 32
+  },
+  "GleamsMedium": {
+    "source": "assets/monetization/GleamsMedium,.png",
+    "sourceSha256": "8467781d52081eede2d70b656d4b166a68338a5bf53e14c4b8fdbc409f8a0039",
+    "sourceBounds": [
+      0,
+      21,
+      1298,
+      1199
+    ],
+    "upload": "assets/uploads/GleamsMedium.png",
+    "uploadSha256": "b6bf521853798e0cb68cb0eff8f97f6ad9b871978527dca745eb6720f4fc375f",
+    "size": [
+      512,
+      512
+    ],
+    "padding": 32
+  },
+  "GleamsPremium": {
+    "source": "assets/monetization/GleamsPremium.png",
+    "sourceSha256": "33153f096232d49854465fbbb53fa7b57948a821a33a3dd2aaa7ddf8e59247f2",
+    "sourceBounds": [
+      0,
+      23,
+      1332,
+      1139
+    ],
+    "upload": "assets/uploads/GleamsPremium.png",
+    "uploadSha256": "b64003916bfe9b1febefdf8a4a8aa981d6330be665211699729a25b6677f1671",
+    "size": [
+      512,
+      512
+    ],
+    "padding": 32
+  },
+  "GleamsSmall": {
+    "source": "assets/monetization/GleamsSmall.png",
+    "sourceSha256": "adcbc93f393db4407a432a3048ff44feb3610a90bc178e2ba1090e29a737c8f5",
+    "sourceBounds": [
+      9,
+      17,
+      1516,
+      1024
+    ],
+    "upload": "assets/uploads/GleamsSmall.png",
+    "uploadSha256": "430522dd8546691d613fea13869b524529b99fb0ce05a18b66d0b7e67b97c844",
+    "size": [
+      512,
+      512
+    ],
+    "padding": 32
+  },
+  "GleamsTreasury": {
+    "source": "assets/monetization/GleamsTreasury.png",
+    "sourceSha256": "6717580ff884db429f83e67781b22fd539052a1dbf43efd97771fe46fc0d89ac",
+    "sourceBounds": [
+      37,
+      17,
+      1466,
+      1006
+    ],
+    "upload": "assets/uploads/GleamsTreasury.png",
+    "uploadSha256": "ef49ee0dec4e0191168eba6060b23a1f0d1b79198f039ef024d40f05cbc4368c",
+    "size": [
+      512,
+      512
+    ],
+    "padding": 32
+  },
+  "GleamsVault": {
+    "source": "assets/monetization/GleamsVault.png",
+    "sourceSha256": "ab2c1ddac710bf5a389ae4005751b1eb414334f0c9f8d1bde0e1b742834be7cd",
+    "sourceBounds": [
+      0,
+      0,
+      1518,
+      1024
+    ],
+    "upload": "assets/uploads/GleamsVault.png",
+    "uploadSha256": "5303b2a31471be6dc5f46a24ca0d70e4e0cc98d79f90546dbbd2e9fba4702525",
+    "size": [
+      512,
+      512
+    ],
+    "padding": 32
+  },
+  "JumpCoil": {
+    "source": "assets/monetization/JumpCoil.png",
+    "sourceSha256": "61b7843ba8e6d2af7b0d1e1f84a01ff58ee85c2904278168f00ce113d2663b10",
+    "sourceBounds": [
+      0,
+      0,
+      1522,
+      1024
+    ],
+    "upload": "assets/uploads/JumpCoil.png",
+    "uploadSha256": "482e2e096c389a59e5f0aee459c69a5b0858ae59902eb5374dd1209a63c48ab6",
+    "size": [
+      512,
+      512
+    ],
+    "padding": 32
+  },
+  "SkipCredit": {
+    "source": "assets/monetization/SkipCredit.png",
+    "sourceSha256": "a00bcb9a2e400a7a88a536b6bb34a2922b11102a52c1ac2dad379d5120a1b853",
+    "sourceBounds": [
+      32,
+      70,
+      480,
+      442
+    ],
+    "upload": "assets/uploads/SkipCredit.png",
+    "uploadSha256": "cb4f62d6553cceeaf4ba38325c84e084f88015b59b65f861582ad52e3079bb4a",
+    "size": [
+      512,
+      512
+    ],
+    "padding": 32
+  },
+  "SpeedCoil": {
+    "source": "assets/monetization/SpeedCoil.png",
+    "sourceSha256": "b0e8ea12dd0590800b1a07580cf2091ab8a522be989b0caae53cb2617afc02e6",
+    "sourceBounds": [
+      0,
+      0,
+      1530,
+      1024
+    ],
+    "upload": "assets/uploads/SpeedCoil.png",
+    "uploadSha256": "681c2f4bec9c7cbd397d9bd574c62e42da65258d7c65672db532197715e8b92c",
+    "size": [
+      512,
+      512
+    ],
+    "padding": 32
+  },
+  "VIPEmblem": {
+    "source": "assets/monetization/VIPEmblem.png",
+    "sourceSha256": "d26894c176ac6418c0f4c20b3a32124dac0cb5ad2e24c858178645cb707f4e28",
+    "sourceBounds": [
+      0,
+      17,
+      1380,
+      1122
+    ],
+    "upload": "assets/uploads/VIPEmblem.png",
+    "uploadSha256": "5aa170dc5a3837d3a59bfd634ebb6aa0111e8e78dd31019b14db00f6f4022781",
+    "size": [
+      512,
+      512
+    ],
+    "padding": 32
+  },
+  "Welcome": {
+    "source": "assets/badges/Welcome.png",
+    "sourceSha256": "3f8550ee23ab00fbf590eb5156205d5ab486f410dd2c525763b459b739a1ebf1",
+    "sourceBounds": [
+      0,
+      0,
+      1251,
+      1254
+    ],
+    "upload": "assets/uploads/Welcome.png",
+    "uploadSha256": "72ad8274a576c4eaeb7afb8c2f500cab1078af27f5aa3e8a3dec5f9aee011558",
+    "size": [
+      512,
+      512
+    ],
+    "padding": 32
+  }
+}

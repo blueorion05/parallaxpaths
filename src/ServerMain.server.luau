@@ -21,6 +21,8 @@ local Development = require(ReplicatedStorage.Continuous.Development)
 local Waiting = require(ReplicatedStorage:WaitForChild("ParallaxCompletionWaiting"))
 local InputTrace = require(ReplicatedStorage:WaitForChild("ParallaxInputTrace"))
 local LiveOperations = require(script.Parent:WaitForChild("ParallaxLiveOperations"))
+local WelcomeBadge = require(script.Parent:WaitForChild("ParallaxWelcomeBadge"))
+local welcomeBadge = WelcomeBadge.new(require(script.Parent.ParallaxProductRegistry).welcomeBadgeId)
 local RewardRules = require(script.Parent:WaitForChild("ParallaxRewardRules"))
 local progressStore
 local templates = ServerStorage:FindFirstChild("ParallaxStages")
@@ -1620,6 +1622,7 @@ operations = LiveOperations.new({
 }, operationsRemote)
 
 local function onPlayerAdded(player)
+    welcomeBadge:join(player)
     local progress, canSave, profile = loadProgress(player)
     if player.Parent ~= Players or playerStates[player] then return end
     local stage = Progress.resolve(progress, levels) or levelIds[1] or 0

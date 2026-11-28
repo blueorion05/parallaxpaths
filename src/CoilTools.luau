@@ -1,4 +1,5 @@
 local Coils = {}
+local Assets = require(game:GetService("ReplicatedStorage").ParallaxUIAssets)
 Coils.keys = { "Speed", "Jump", "Dual" }
 
 local colors = {
@@ -10,6 +11,7 @@ local colors = {
 local function create(key, backpack)
     local tool = Instance.new("Tool")
     tool.Name = key .. " Coil"
+    tool.TextureId = Assets.slot(key .. "Coil").image
     tool.ToolTip = "Equip one coil for a gravity-aware boost. Coil effects do not stack."
     tool.CanBeDropped = false
     tool.Grip = CFrame.new(0, -0.3, 0)
