@@ -27,6 +27,7 @@ holder.Position=UDim2.fromOffset(28,30);holder.BackgroundTransparency=1;holder.P
 local status=label(panel,"ConnectionStatus","Drag horizontally",UDim2.new(1,-12,0,34),UDim2.fromOffset(6,182),12)
 status.TextWrapped=true
 local navigator,session
+local levels=require(game.ReplicatedStorage.ParallaxLevelRegistry)
 local function finish()
     if navigator and session then navigator:finish(true);navigator:packet("Close") end
     session=nil
@@ -37,7 +38,11 @@ local function finish()
     Actions:UnbindAction("ParallaxObjectMovement")
 end
 navigator=Navigator.new(holder,label,function()
-    return {visible=panel.Visible,enabled=panel.Visible and not Gui.MenuIsOpen and not Input:GetFocusedTextBox(),context=session and session.epoch}
+    local active=player:FindFirstChild("leaderstats") and player.leaderstats:FindFirstChild("Level")
+    local profile
+    for _,level in levels do if active and level.id==active.Value then profile=level;break end end
+    return {visible=panel.Visible,enabled=panel.Visible and not Gui.MenuIsOpen and not Input:GetFocusedTextBox(),context=session and session.epoch,
+        profile=profile or {radius=80,height=35,yaw=-90},sensitivity=player:GetAttribute("ParallaxSphereSensitivity") or 1}
 end,function(packet) remote:FireServer(packet) end,finish)
 local function button(name,text,x,fn)
     local p=Instance.new("TextButton");p.Name=name;p.Text=text;p.Position=UDim2.fromOffset(x,222);p.Size=UDim2.fromOffset(76,28)
@@ -78,6 +83,14 @@ local function showModel(model,owner)
     for _,p in model:GetDescendants() do if p:IsA("BasePart") then showPart(p,hide) end end
 end
 Run:BindToRenderStep("ParallaxObjectControl",Enum.RenderPriority.Camera.Value+10,function(dt)
+    local hud=player.PlayerGui:FindFirstChild("ParallaxHUD")
+    local gameplay=hud and hud:FindFirstChild("SafeArea") and hud.SafeArea:FindFirstChild("Gameplay")
+    local personal=gameplay and gameplay:FindFirstChild("Rotation")
+    if personal and personal.AbsoluteSize.X>0 then
+        local diameter=personal.AbsoluteSize.X
+        holder.Size=UDim2.fromOffset(diameter,diameter)
+        holder.Position=UDim2.fromOffset((panel.Size.X.Offset-diameter)/2,30)
+    end
     local folder=workspace:FindFirstChild("ParallaxObjectInstances")
     local owner=Isolation.viewOwner or player.UserId
     if folder~=lastFolder then

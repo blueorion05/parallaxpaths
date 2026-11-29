@@ -1,90 +1,80 @@
--- Reuses the personal sphere's pointer/touch capture and gamepad selection UI.
+-- The personal sphere's renderer, capture, center/rim gestures and smoothing.
+-- Only the projection and authority protocol differ for environmental objects.
 local Legacy=require(script.Parent.ParallaxGravityNavigator)
+local Continuous=require(script.Parent.Continuous.Navigator)
+local Camera=require(script.Parent.Continuous.Camera)
+local O=require(script.Parent.Continuous.Orientation)
 local Math=require(script.Parent.ParallaxObjectMath)
-local Input=game:GetService("UserInputService")
-local Actions=game:GetService("ContextActionService")
-local Gui=game:GetService("GuiService")
 local Navigator={}
+local gold={color=Color3.fromRGB(230,164,31),guides=Color3.fromRGB(255,231,153),
+    material=Enum.Material.SmoothPlastic,ringColor=Color3.fromRGB(255,210,79),
+    ringTilt=math.rad(-22),ringRadius=1.22}
+
 function Navigator.new(parent,label,getState,send,close)
-    local self=Legacy.new(parent,label,getState,send,function() end)
-    setmetatable(self,{__index=function(_,key) return Navigator[key] or Legacy[key] end})
-    self.close=close;self.grip.Name="ObjectSphere";self.marker.Visible=false
-    self.grip.BackgroundColor3=Color3.fromRGB(210,151,32)
-    for _,p in self.viewport:GetDescendants() do if p:IsA("BasePart") then p.Color=Color3.fromRGB(244,184,51) end end
-    self.angles={pitch=0,yaw=90,roll=0};self.target=Math.copy(self.angles)
+    local self=Continuous.new(parent,label,getState,send,function() end,Legacy,gold)
+    setmetatable(self,{__index=function(_,key) return Navigator[key] or Continuous[key] or Legacy[key] end})
+    self.close=close;self.grip.Name="ObjectSphere"
+    self.focusAction,self.focusPriority="ParallaxObjectSphereFocus",6000
+    self.angles={pitch=0,yaw=0,roll=0};self.targetAngles=Math.copy(self.angles)
     return self
 end
 function Navigator:sync(s)
-    if self.start and not s.holding and s.sequence>=(self.beginSequence or math.huge) then
-        self.start,self.pointer,self.stick=nil,nil,nil
-    end
-    if not self.session or self.session.epoch~=s.epoch then
+    s.frame=Math.rotation(s.angles)
+    local changed=not self.session or self.session.epoch~=s.epoch
+    if changed then
         self.sequence=s.sequence;self.start,self.pointer,self.stick=nil,nil,nil
-        self.angles=Math.copy(s.angles);self.target=Math.copy(s.angles)
-    elseif not self.start then self.angles=Math.copy(s.angles);self.target=Math.copy(s.angles) end
+        self.ending,self.returnTarget=nil,nil
+        self.angles=Math.copy(s.angles);self.targetAngles=Math.copy(s.angles)
+        self.frame,self.target=s.frame,s.frame
+    elseif (s.notice and not s.holding) or (self.start and not s.holding and s.sequence>=(self.beginSequence or math.huge)) then
+        self.start,self.pointer,self.stick=nil,nil,nil
+        self.ending=nil;self.targetAngles=Math.copy(s.angles)
+        self.target,self.returnTarget=s.frame,s.frame
+        -- A blocked turn must never leave a freely spinning prediction on screen.
+        if s.notice then self.frame=s.frame;self.angles=Math.copy(s.angles);self.returnTarget=nil end
+    elseif not self.start then
+        self.targetAngles=Math.copy(s.angles);self.target=s.frame
+        self.returnTarget=O.angle(self.frame,s.frame)>.001 and s.frame or nil
+    end
+    if self.ending and s.sequence>=self.ending then self.ending=nil end
     self.session=s;self:refresh()
 end
-function Navigator:packet(action)
+function Navigator:packet(action,frame)
     if not self.session then return end
     self.sequence=math.max(self.sequence,self.session.sequence)+1
-    self.send({action=action,id=self.session.id,epoch=self.session.epoch,sequence=self.sequence,angles=Math.copy(self.angles)})
+    self.send({action=action,id=self.session.id,epoch=self.session.epoch,sequence=self.sequence,
+        angles=Math.project(frame or self.frame,self.angles,self.session.axes)})
 end
 function Navigator:begin(point)
-    local state=self.getState()
-    if self.start or not state.enabled or not self.session then return false end
-    self.start,self.previous=state,point
-    self.target=Math.copy(self.angles)
-    self:packet("Begin");self.beginSequence=self.sequence;self:refresh();return true
+    local begun=Continuous.begin(self,point)
+    if begun then self.targetAngles=Math.copy(self.angles) end
+    return begun
 end
 function Navigator:drag(point)
+    Continuous.drag(self,point)
     if not self.start then return end
-    self.target=Math.drag(self.target,self.previous,point,self.session.axes)
-    self.previous=point
-end
-function Navigator:finish(commit)
-    if not self.start then return end
-    self.start,self.pointer,self.stick=nil,nil,nil
-    self:packet(commit and "End" or "Cancel")
-    self:refresh()
+    self.targetAngles=Math.project(self.target,self.targetAngles,self.session.axes)
+    self.target=Math.rotation(self.targetAngles)
 end
 function Navigator:cancel()
-    self:finish(false);self.pad=false
-    Actions:UnbindAction("ParallaxObjectSphereFocus")
-    if Gui.SelectedObject==self.grip then Gui.SelectedObject=nil end
+    Legacy.cancel(self)
     if self.session then self.close() end
-end
-function Navigator:focus()
-    if self.pad or not self.getState().enabled then return end
-    self.pad=true;Gui.SelectedObject=self.grip
-    Actions:BindActionAtPriority("ParallaxObjectSphereFocus",function(_,phase,input)
-        if input.KeyCode==Enum.KeyCode.Thumbstick2 then
-            local stick=Vector2.new(input.Position.X,-input.Position.Y)
-            if phase==Enum.UserInputState.Cancel then self:finish(false)
-            elseif phase==Enum.UserInputState.End or stick.Magnitude<.18 then
-                if self.stick then self:finish(true) end
-            elseif not self.pointer and (self.start or self:begin(Vector2.zero)) then self.stick=stick end
-        elseif phase==Enum.UserInputState.Begin then
-            if input.KeyCode==Enum.KeyCode.ButtonB or input.KeyCode==Enum.KeyCode.ButtonY then self:cancel() end
-        end
-        return Enum.ContextActionResult.Sink
-    end,false,6000,Enum.KeyCode.Thumbstick2,Enum.KeyCode.ButtonB,Enum.KeyCode.ButtonY,Enum.KeyCode.ButtonA)
-    self:refresh()
 end
 function Navigator:tick(dt)
     if not self.session then return end
-    if self.start and not self.getState().enabled then self:cancel();return end
-    if self.start and self.stick then self:drag(self.previous+self.stick*(2.8*math.min(dt,.05))) end
-    if self.start then
-        for _,axis in Math.axes do self.angles[axis]+=(self.target[axis]-self.angles[axis])*(1-math.exp(-dt*18)) end
-        if os.clock()-(self.sentAt or 0)>.05 then self.sentAt=os.clock();self:packet("Update") end
-    end
-    self.camera.CFrame=Math.rotation(self.angles)*CFrame.new(0,0,5.6)
-    self:refresh()
-end
-function Navigator:refresh()
     local state=self.getState()
-    self.grip.Visible=state.visible
-    self.caption.Text=self.start and "Turning object" or self.pad and "Right stick / B to finish" or "Drag to turn the object"
-    self.caption.Visible=state.visible
+    if self.start and (not state.enabled or self.start.context~=state.context) then self:cancel();return end
+    -- Same stick rate, deadzone and center gesture as the personal sphere.
+    if self.start and self.stick then self:drag(self.previous+self.stick*(2.8*math.min(dt,.05))) end
+    if self.start or self.returnTarget then
+        self.angles=Math.project(O.smooth(self.frame,self.returnTarget or self.target,dt),self.angles,self.session.axes)
+        self.frame=Math.rotation(self.angles)
+        if self.returnTarget and O.angle(self.frame,self.returnTarget)<.001 then
+            self.frame=self.returnTarget;self.angles=Math.copy(self.session.angles);self.returnTarget=nil
+        end
+    end
+    if self.start and os.clock()-(self.sentAt or -100)>=.05 then self.sentAt=os.clock();self:packet("Update") end
+    self.renderer:paint(O.sphere(self.frame,Camera.base(state.profile)),self.start~=nil,self.freeGrab)
+    self:refresh()
 end
 return Navigator

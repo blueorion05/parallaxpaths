@@ -15,20 +15,26 @@ function Math.valid(a,axes)
     return true
 end
 function Math.rotation(a) return CFrame.Angles(math.rad(a.pitch),math.rad(a.yaw),math.rad(a.roll)) end
+-- Nearest equivalent XYZ angles keep yaw continuous through +/-90 and 180.
+-- Project the shared sphere gesture onto the authored object's allowed axes.
+function Math.project(frame,reference,axes)
+    local x,y,z=frame:ToEulerAnglesXYZ()
+    local best,cost
+    for _,v in {{math.deg(x),math.deg(y),math.deg(z)},
+        {math.deg(x)+180,180-math.deg(y),math.deg(z)+180}} do
+        local candidate,total={},0
+        for i,key in Math.axes do
+            local n=v[i]+360*math.floor((reference[key]-v[i])/360+.5)
+            total+=(n-reference[key])^2
+            candidate[key]=axes[key] and math.clamp(n,axes[key].min,axes[key].max) or 0
+        end
+        if not cost or total<cost then best,cost=candidate,total end
+    end
+    return best
+end
 function Math.step(a,target,rate,dt)
     local result=Math.copy(a)
     for _,key in Math.axes do result[key]+=math.clamp(target[key]-a[key],-rate*dt,rate*dt) end
-    return result
-end
-function Math.drag(a,previous,point,axes)
-    local result=Math.copy(a)
-    local delta=point-previous
-    if axes.yaw then result.yaw+=delta.X*180 end
-    if axes.pitch then result.pitch-=delta.Y*180 end
-    if axes.roll and previous.Magnitude>.7 and point.Magnitude>.7 then
-        result.roll+=math.deg(math.atan2(previous.X*point.Y-previous.Y*point.X,previous:Dot(point)))
-    elseif axes.roll and not axes.yaw then result.roll+=delta.X*180 end
-    for _,key in Math.axes do if axes[key] then result[key]=math.clamp(result[key],axes[key].min,axes[key].max) end end
     return result
 end
 function Math.connected(a,config)

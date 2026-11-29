@@ -3,8 +3,8 @@ local Input = game:GetService("UserInputService")
 local Renderer = {}
 Renderer.__index = Renderer
 
-function Renderer.new(parent, id)
-    local skin = Skins.definitions[id] or Skins.definitions[Skins.defaultId]
+function Renderer.new(parent, id, appearance)
+    local skin = appearance or Skins.definitions[id] or Skins.definitions[Skins.defaultId]
     local viewport = Instance.new("ViewportFrame")
     viewport.Size, viewport.BackgroundTransparency = UDim2.fromScale(1,1), 1
     viewport.Ambient, viewport.LightColor = Color3.fromRGB(95,110,145), Color3.new(1,1,1)

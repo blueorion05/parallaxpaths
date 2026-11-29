@@ -6,7 +6,7 @@ local Renderer=require(script.Parent.Renderer)
 local Skins=require(script.Parent.Skins)
 local Navigator={}
 
-function Navigator.new(parent,label,getState,send,suspend,Legacy)
+function Navigator.new(parent,label,getState,send,suspend,Legacy,appearance)
     local self=Legacy.new(parent,label,getState,send,suspend)
     setmetatable(self,{__index=function(_,key) return Navigator[key] or Legacy[key] end})
     self.viewport:Destroy()
@@ -14,7 +14,7 @@ function Navigator.new(parent,label,getState,send,suspend,Legacy)
     if gradient then gradient:Destroy() end
     self.grip.BackgroundTransparency=1
     self.skinId = Skins.defaultId
-    self.renderer=Renderer.new(self.grip,self.skinId)
+    self.renderer=Renderer.new(self.grip,self.skinId,appearance)
     self.marker.Visible=false
     self.frame,self.target=CFrame.identity,CFrame.identity
     self.sequence=0

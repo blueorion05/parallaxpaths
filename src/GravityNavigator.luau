@@ -192,7 +192,7 @@ function Sphere:cancel()
     self.pending = nil
     if self.pad then
         self.pad = false
-        Actions:UnbindAction("ParallaxSphereFocus")
+        Actions:UnbindAction(self.focusAction or "ParallaxSphereFocus")
         if Gui.SelectedObject == self.grip then Gui.SelectedObject = nil end
     end
     self:finish(false)
@@ -207,7 +207,7 @@ function Sphere:focus()
     if self.pad or self.start or not self.getState().enabled then return end
     self.pad = true
     Gui.SelectedObject = self.grip
-    Actions:BindActionAtPriority("ParallaxSphereFocus", function(_, phase, input)
+    Actions:BindActionAtPriority(self.focusAction or "ParallaxSphereFocus", function(_, phase, input)
         if input.KeyCode == Enum.KeyCode.Thumbstick2 then
             local stick = Vector2.new(input.Position.X, -input.Position.Y)
             if phase == Enum.UserInputState.Cancel then self:finish(false)
@@ -218,7 +218,7 @@ function Sphere:focus()
             if input.KeyCode == Enum.KeyCode.ButtonB or input.KeyCode == Enum.KeyCode.ButtonY then self:cancel() end
         end
         return Enum.ContextActionResult.Sink
-    end, false, 5000, Enum.KeyCode.Thumbstick2, Enum.KeyCode.ButtonB, Enum.KeyCode.ButtonA, Enum.KeyCode.ButtonY)
+    end, false, self.focusPriority or 5000, Enum.KeyCode.Thumbstick2, Enum.KeyCode.ButtonB, Enum.KeyCode.ButtonA, Enum.KeyCode.ButtonY)
     self:refresh()
 end
 

@@ -49,11 +49,24 @@ press E, touch users can tap it, and gamepad users use Button X. A separate gold
 sphere panel opens. The personal sphere and camera zoom inputs are suspended for
 the duration of that object interaction; their preferences and frames are retained.
 
-The navigator reuses GravityNavigator's mouse/touch capture, window/text focus
-cancellation and selection infrastructure. Horizontal drag controls yaw, vertical
-drag controls enabled pitch, and rim movement controls enabled roll. On gamepad,
-the right stick turns the object; Button Y focuses the sphere and B exits.
+The navigator reuses the blue continuous sphere's 3D Renderer, begin/drag/release,
+center/rim gesture math and smoothing, plus GravityNavigator's mouse/touch capture,
+window/text focus cancellation and gamepad bindings. It uses the same responsive
+diameter and camera-speed sensitivity preference. A gold appearance override
+does not add a purchasable/equippable skin or change the player's blue skin.
+
+Shared Camera.drag calculates the center or rim rotation. ObjectMath.project then
+retains only enabled object-local axes, chooses the nearest equivalent XYZ angles
+and applies authored limits. Level7 remains yaw-only: vertical center motion is
+inert; rim gestures contribute their yaw component. A rim gesture cannot bypass
+axis restrictions. On gamepad, the right stick turns the object; Y focuses and B exits.
 Mouse/touch users have Done and Cancel buttons.
+
+The shared sphere body and orbit visibly spin via Renderer:paint and
+Orientation.sphere. Continuous prediction supplies the same immediate response
+as blue; acknowledgements settle it to the accepted geometry. A blocked response
+immediately clears capture and restores the accepted pose, without continued spin.
+Object messages contain bounded angles, never personal camera/gravity frames.
 
 Release retains the accepted orientation. Done closes control at the last
 server-accepted pose. Cancel, focus loss, menu opening, range loss, death or timeout
@@ -120,7 +133,7 @@ Dynamic object poses are not serialized into progression or commerce records.
 ## Modules and checks
 
 - `ObjectService.luau`: authority, private geometry, collisions and lifecycle.
-- `ObjectMath.luau`: bounded angles, drag mapping, rate steps and OBB overlap.
+- `ObjectMath.luau`: bounded/nearest equivalent angle projection, rate steps and OBB overlap.
 - `ObjectIsolation.luau`: ownership-aware query roots and streamed-part revisions.
 - `ObjectNavigator.luau`: reusable golden sphere input, using existing bindings.
 - `ObjectControl.client.luau`: panel, rendering ownership and focus cleanup.
@@ -129,6 +142,8 @@ Run ObjectMath, ObjectSafety and ObjectProtocol Studio contracts; then run the
 TurningGate real-prompt traversal and the two-client ObjectControlMultiplayer
 fixtures. ObjectInput checks actual action registration, selection, stick-driven
 navigation and cleanup, but is not a physical gamepad/touch test.
+ObjectSphereParity compares blue/gold rendering geometry, center/rim sensitivity,
+smoothing, disabled axes, configured limits, idle acquisition and blocked feedback.
 
 Keep automated runs ephemeral. Do not add target-angle checks to goal completion:
 legitimate alternative physical routes remain governed by the normal server goal

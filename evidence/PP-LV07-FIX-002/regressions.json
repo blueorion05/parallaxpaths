@@ -1,0 +1,38 @@
+{
+  "fixMultiplayer": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"result\":{\"ok\":true,\"checks\":[{\"name\":\"two clients enter with independent 90-degree gates\",\"passed\":true},{\"name\":\"only owner A actual gate rotates\",\"passed\":true},{\"name\":\"personal gravity and sphere frames preserved\",\"passed\":true},{\"name\":\"foreign gate hidden independently\",\"passed\":true},{\"name\":\"foreign gate casts no local shadow\",\"passed\":true},{\"name\":\"foreign session ticket rejected\",\"passed\":true},{\"name\":\"A crosses its open gate through B's closed colliders and completes\",\"passed\":true},{\"name\":\"B remains independent and receives no clear or reward\",\"passed\":true},{\"name\":\"180-degree reverse orientation also connects\",\"passed\":true},{\"name\":\"B reverse passage completes and reaches waiting\",\"passed\":true}]}}"
+      }
+    ],
+    "isError": false
+  },
+  "fixCheck:tests/continuous/Continuous.studio.luau": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Continuous SO(3), drift, camera release, heading, epoch, replay, rate and malformed-data checks passed"
+      }
+    ],
+    "isError": false
+  },
+  "fixCheck:tests/continuous/Optics.studio.luau": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Continuous paired segments, depth ordering, hysteresis, aperture, side/back bypass and solid occlusion checks passed"
+      }
+    ],
+    "isError": false
+  },
+  "fixCheck:tests/TurningGate.studio.luau": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"openDestination\":true,\"initialYaw\":90,\"result\":\"PASS\",\"alignedFloorSamples\":138}"
+      }
+    ],
+    "isError": false
+  }
+}

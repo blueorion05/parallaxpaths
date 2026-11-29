@@ -867,6 +867,7 @@ ops.onPreferences = function(preferences)
     local updatedHints = presentation.hints ~= preferences.hints
     presentation.quality, presentation.reduceMotion = preferences.quality, preferences.reduceMotion
     presentation.volume, presentation.cameraSpeed = preferences.volume / 100, preferences.cameraSpeed
+    player:SetAttribute("ParallaxSphereSensitivity",presentation.cameraSpeed)
     presentation.soundGroup.Volume = presentation.volume
     presentation.hints = preferences.hints
     if updatedMotion then

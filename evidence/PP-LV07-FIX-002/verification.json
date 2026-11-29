@@ -1,0 +1,110 @@
+{
+  "fixNativeBlueCenter": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"log\":{\"1\":{\"kind\":\"grip\",\"mouse\":\"845.562683, 259.354187\",\"pos\":\"845.5626831054688, 201.35418701171875, 0\"},\"3\":{\"pos\":\"829, 243, 0\",\"type\":\"Enum.UserInputType.MouseButton1\",\"kind\":\"global\",\"processed\":true},\"2\":{\"kind\":\"grip\",\"mouse\":\"829, 301\",\"pos\":\"829, 243, 0\"},\"5\":{\"pos\":\"829, 243, 0\",\"type\":\"Enum.UserInputType.MouseButton1\",\"kind\":\"global\",\"processed\":true},\"4\":{\"kind\":\"grip\",\"mouse\":\"829, 301\",\"pos\":\"829, 243, 0\"}},\"holding\":false,\"model\":\"0, 0, 0, 0.96059835, -0.110947803, 0.254835963, 0.111702718, 0.993674576, 0.0115546584, -0.254505962, 0.0173664987, 0.966915309\",\"frame\":\"0, 0, 0, 0.96059835, -0.000326480804, -0.277940035, -0.000497415545, 0.999995708, -0.002893775, 0.277939796, 0.00291800709, 0.960594058\",\"trace\":{\"ArcPrevious\":\"0.3404255211353302, -0.0006811263738200068\",\"SphereGripMode\":\"Idle\",\"ArcPoint\":\"0.4999999701976776, -0.0006811263738200068\",\"ArcBegin\":\"0, -0.009191634133458138\",\"ArcBefore\":{\"Rotation\":\"0.9746138453483582, -0.0003047816571779549, -0.22389264404773712, -0.0003664383548311889, 0.9999955892562866, -0.002956400392577052, 0.22389255464076996, 0.0029633911326527596, 0.974609375\",\"Position\":\"0, 0, 0\"}}}"
+      }
+    ],
+    "isError": false
+  },
+  "fixNativeBlueRim": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"trace\":{\"ArcPrevious\":\"0.6670207381248474, 0.36442533135414124\",\"SphereGripMode\":\"Rim\",\"ArcPoint\":\"0.5561705231666565, 0.5180423855781555\",\"ArcBegin\":\"0.7659574151039124, -0.009191634133458138\",\"ArcBefore\":{\"Rotation\":\"0.9737631678581238, 0.05951957032084465, -0.2196422815322876, -0.08123794943094254, 0.9925130009651184, -0.09120547771453857, 0.21256929636001587, 0.10665583610534668, 0.9713077545166016\",\"Position\":\"0, 0, 0\"}},\"frame\":\"0, 0, 0, 0.979829252, 0.0871835202, -0.179815784, -0.111576647, 0.98517257, -0.130329251, 0.165787026, 0.14776364, 0.975028515\"}"
+      }
+    ],
+    "isError": false
+  },
+  "fixNativeGoldCenter": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"sphereSpin\":0.1738789826631546,\"object\":{\"connected\":false,\"sequence\":65,\"label\":\"Turning Gate\",\"id\":\"TurningGate\",\"epoch\":\"102ce06f-20a3-48b9-bba1-f679c545ec1f\",\"event\":\"State\",\"instruction\":\"Match the golden entrance edges\",\"holding\":false,\"axes\":{\"yaw\":{\"min\":-180,\"max\":180}},\"angles\":{\"pitch\":0,\"roll\":0,\"yaw\":80.03742710939504}},\"personal\":\"0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1\",\"trace\":{\"ArcPrevious\":\"0.4865850508213043, -0.0005365186952985823\",\"SphereGripMode\":\"Idle\",\"ArcPoint\":\"0.49920654296875, -0.000031994233722798526\",\"ArcBegin\":\"0, 0.006451514083892107\",\"ArcBefore\":{\"Rotation\":\"0.16865283250808716, -0, 0.9856755137443542, 0, 1, -0, -0.9856755137443542, 0, 0.16865283250808716\",\"Position\":\"0, 0, 0\"}},\"log\":{\"1\":{\"pos\":\"784, 228, 0\",\"kind\":\"Enum.UserInputType.MouseButton1\"}}}"
+      }
+    ],
+    "isError": false
+  },
+  "fixNativeGoldRim": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"personal\":\"0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1\",\"trace\":{\"ArcPrevious\":\"0.5615952610969543, 0.5099142789840698\",\"SphereGripMode\":\"Rim\",\"ArcPoint\":\"0.5561286807060242, 0.5180644392967224\",\"ArcBegin\":\"0.7580645084381104, 0.006451514083892107\",\"ArcBefore\":{\"Rotation\":\"0.07743557542562485, -0, 0.9969973564147949, 0, 1, -0, -0.9969973564147949, 0, 0.07743557542562485\",\"Position\":\"0, 0, 0\"}},\"object\":{\"connected\":false,\"sequence\":131,\"label\":\"Turning Gate\",\"id\":\"TurningGate\",\"epoch\":\"102ce06f-20a3-48b9-bba1-f679c545ec1f\",\"event\":\"State\",\"instruction\":\"Match the golden entrance edges\",\"holding\":false,\"axes\":{\"yaw\":{\"min\":-180,\"max\":180}},\"angles\":{\"pitch\":0,\"roll\":0,\"yaw\":85.66763400450658}}}"
+      }
+    ],
+    "isError": false
+  },
+  "fixNativeBlocked": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"sphereError\":0,\"holding\":false,\"notice\":\"The monument is blocked.\",\"acceptedYaw\":85.66763400450658,\"personal\":\"0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1\"}"
+      }
+    ],
+    "isError": false
+  },
+  "fixNativeFinalAligned": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"spin\":1.563132405281067,\"object\":{\"connected\":true,\"sequence\":169,\"label\":\"Turning Gate\",\"id\":\"TurningGate\",\"epoch\":\"861c329d-8b72-4de4-90ca-6699b585f140\",\"event\":\"State\",\"instruction\":\"Match the golden entrance edges\",\"holding\":false,\"axes\":{\"yaw\":{\"min\":-180,\"max\":180}},\"angles\":{\"pitch\":0,\"roll\":0,\"yaw\":0.4391051777773035}},\"trace\":{\"ArcPrevious\":\"1.4759585857391357, -0.0008044952992349863\",\"SphereGripMode\":\"Idle\",\"ArcPoint\":\"1.4877773523330688, -0.00009544859494781122\",\"ArcBegin\":\"0, 0.008510508574545383\",\"ArcBefore\":{\"Rotation\":\"0.9999303817749023, -0, 0.011800120584666729, 0, 1, -0, -0.011800120584666729, 0, 0.9999303817749023\",\"Position\":\"0, 0, 0\"}},\"blue\":\"0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1\",\"size\":\"94, 94\"}"
+      }
+    ],
+    "isError": false
+  },
+  "fixNativeCompletion": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"nativeObjectDrag\":true,\"serverClear\":true,\"ok\":true,\"waiting\":true}"
+      }
+    ],
+    "isError": false
+  },
+  "fixParityFinal": {
+    "content": [
+      {
+        "type": "text",
+        "text": "PASS: shared 3D geometry, center/rim gain, smoothing, horizontal projection, blocked reconciliation and future axes"
+      }
+    ],
+    "isError": false
+  },
+  "fixCheck:tests/ObjectInput.client.studio.luau": {
+    "content": [
+      {
+        "type": "text",
+        "text": "PASS: selectable golden sphere, actual gamepad focus/action binding, stick-driven rotation and safe focus cleanup"
+      }
+    ],
+    "isError": false
+  },
+  "fixCheck:tests/ObjectMath.studio.luau": {
+    "content": [
+      {
+        "type": "text",
+        "text": "PASS: bounded axes, crossings, nearest-angle projection, rate, OBB and occupancy"
+      }
+    ],
+    "isError": false
+  },
+  "fixCheck:tests/ObjectSafety.studio.luau": {
+    "content": [
+      {
+        "type": "text",
+        "text": "PASS: blocked physical poses, occupied volume and explicit coplanar seam handling"
+      }
+    ],
+    "isError": false
+  },
+  "fixCheck:tests/ObjectProtocol.studio.luau": {
+    "content": [
+      {
+        "type": "text",
+        "text": "PASS: owner epoch, replay, malformed/nonfinite/axis/limit rejection, cancellation and rate budget"
+      }
+    ],
+    "isError": false
+  }
+}

@@ -3,6 +3,18 @@
 
 PP-LV07-FINISH-002 is saved as development version 307, not published.
 
+## Golden sphere parity — PP-LV07-FIX-002, 29 November 2026
+
+ObjectNavigator reuses the active continuous blue sphere Renderer and Navigator
+gestures, Orientation smoothing and configurable GravityNavigator focus adapter.
+Keep its gold appearance separate from owned skins. Match responsive diameter
+and camera-speed sensitivity. Project the shared gesture onto object axes/limits;
+Level7 remains yaw-only. Server-blocked feedback restores the accepted pose and
+ends capture. Preserve personal gravity/perspective, geometry, private collision,
+progression and Manual testing. See OBJECT_SPHERE_PARITY.md and OBJECT_CONTROL.md.
+Physical phone/tablet/gamepad QA remains outstanding. Do not publish.
+Saved as development version 311, not published.
+
 ## Active Turning Gate finish — PP-LV07-FINISH-002, 29 November 2026
 
 Level7 now has reusable server-authoritative private object sphere control. Keep
