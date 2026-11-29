@@ -1,0 +1,32 @@
+{
+  "visual": {
+    "ok": true,
+    "result": {
+      "1": "Monolith landing: -14.5865478515625, 54.698238372802734, -23.999034881591797",
+      "2": "Transfer landing: -14.695556640625, -5.428931713104248, -13.700201988220215",
+      "3": "Destination landing: 21.336669921875, -5.297853946685791, 61.384891510009766",
+      "4": "Recess floor: 21.335693359375, -5.318569183349609, 61.06719207763672",
+      "5": "Server-confirmed clear after 48.79 seconds; no jumps, teleports or completion injection",
+      "6": "Safe unnumbered waiting arrival; Level6 retained; zero excluded from progression"
+    }
+  },
+  "cameraRun": {
+    "ok": true,
+    "result": {
+      "1": "Monolith landing: -14.649658203125, 54.69631576538086, -23.999034881591797",
+      "2": "Transfer landing: -14.702392578125, -5.347658634185791, -13.690436363220215",
+      "3": "Destination landing: 21.309326171875, -5.298830509185791, 61.352718353271484",
+      "4": "Recess floor: 21.30712890625, -5.300423622131348, 61.209503173828125",
+      "5": "Server-confirmed clear after 72.13 seconds; no jumps, teleports or completion injection",
+      "6": "Safe unnumbered waiting arrival; Level6 retained; zero excluded from progression"
+    }
+  },
+  "negative": {
+    "ok": true,
+    "result": {
+      "epochStable": true,
+      "result": "PASS",
+      "position": "89.8355712890625, -56.7083854675293, 159.9026336669922"
+    }
+  }
+}

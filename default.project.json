@@ -25,6 +25,7 @@
         "CelestialRing": { "$path": "src/levels/CelestialRing.luau" },
         "BrokenAqueduct": { "$path": "src/levels/BrokenAqueduct.luau" },
         "SealedObservatory": { "$path": "src/levels/SealedObservatory.luau" },
+        "CelestialDescent": { "$path": "src/levels/CelestialDescent.luau" },
         "WelcomeIsland": { "$path": "src/levels/WelcomeIsland.luau" }
       }
     },

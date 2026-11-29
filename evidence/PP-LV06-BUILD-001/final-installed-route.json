@@ -1,0 +1,14 @@
+{
+  "phase": "passed",
+  "result": {
+    "ok": true,
+    "result": {
+      "1": "Monolith landing: -14.649658203125, 54.69729232788086, -23.999034881591797",
+      "2": "Transfer landing: -14.695556640625, -5.441245079040527, -13.733405113220215",
+      "3": "Destination landing: 21.422607421875, -5.252932071685791, 61.367523193359375",
+      "4": "Recess floor: 21.421630859375, -5.307127475738525, 61.113800048828125",
+      "5": "Server-confirmed clear after 25.01 seconds; no jumps, teleports or completion injection",
+      "6": "Safe unnumbered waiting arrival; Level6 retained; zero excluded from progression"
+    }
+  }
+}

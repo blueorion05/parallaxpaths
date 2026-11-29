@@ -7,11 +7,11 @@ local function fresh(module)
 end
 local Progress=fresh(game.ServerScriptService.ParallaxProgression)
 local levels=fresh(game.ReplicatedStorage.ParallaxLevelRegistry)
-assert(#levels==5 and not levels[4].placeholder and levels[4].id==4)
+assert(#levels==6 and not levels[4].placeholder and levels[4].id==4)
 local old={version=2,highestUnlocked=16,completed={["1"]=true,["2"]=true,["4"]=true,["16"]=true},
     tutorials={["1"]=true,["3"]=false,["5"]=true},rewards={gleams=99},custom="preserved"}
 local p=Progress.read(old)
-assert(Progress.resolve(p,levels)==5,"Historical highest unlock must remain compatible")
+assert(Progress.resolve(p,levels)==6,"Historical highest unlock must remain compatible")
 assert(p.tutorials[1] and not p.tutorials[3] and not p.tutorials[5])
 p.tutorials[2]=true
 local record=Progress.merge(old,p,levels)
@@ -22,10 +22,13 @@ local reconnect=Progress.read(record)
 assert(reconnect.tutorials[1] and reconnect.tutorials[2],"Status lost on serialization/reconnect")
 reconnect.completed[3]=true
 local last,all=Progress.resolve(reconnect,levels)
-assert(last==5 and not all and reconnect.completed[4],"New level must not erase saved completions")
+assert(last==6 and not all and reconnect.completed[4],"New level must not erase saved completions")
 reconnect.completed[5]=true
 last,all=Progress.resolve(reconnect,levels)
-assert(last==5 and all,"Latest completion must resolve normally")
+assert(last==6 and not all,"Level6 must remain available after Level5")
+reconnect.completed[6]=true
+last,all=Progress.resolve(reconnect,levels)
+assert(last==6 and all,"Latest completion must resolve normally")
 local clean=Progress.read({version=2,highestUnlocked=3,completed={["1"]=true,["2"]=true}})
 local wallet={skips=1}
 local skipRecord=Progress.merge(nil,clean,levels)

@@ -1,0 +1,33 @@
+{
+  "geometry": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"blockedShortcutRays\":83,\"landingRays\":24,\"result\":\"PASS\",\"solidParts\":13}"
+      }
+    ],
+    "isError": false
+  },
+  "continuous": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Continuous SO(3), drift, camera release, heading, epoch, replay, rate and malformed-data checks passed"
+      }
+    ],
+    "isError": false
+  },
+  "optics": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Continuous paired segments, depth ordering, hysteresis, aperture, side/back bypass and solid occlusion checks passed"
+      }
+    ],
+    "isError": false
+  },
+  "place": 127176765363804,
+  "savedVersion": 290,
+  "fixtureAttributesRemoved": true,
+  "sourceSync": "Targeted MCP Source writes following Rojo mapping; rojo build passed"
+}

@@ -1,6 +1,18 @@
 
 # Parallax Paths — Development Instructions
 
+## Active Level 6 — PP-LV06-BUILD-001, 29 November 2026
+
+Level 6, The Celestial Descent, is registered after Level 5 in main development
+place 127176765363804. Preserve Levels 1–5. Its static four-structure gravity
+route reuses production systems; no jumps, optical bridges or new mechanics.
+Level 5 advances to 6; latest Level 6 advances to the existing waiting platform.
+See CELESTIAL_DESCENT.md for physical clears, landing/shortcut checks, save and
+tutorial regressions, and the angle-dependent enclosed-camera limitation.
+Development version 290 is saved, not published. Shared mechanics remain
+unchanged; test fixtures are removed. IDs 7–16 remain
+reserved. Do not publish, access live data or build additional levels.
+
 ## Native Backpack and compact HUD — PP-HUD-FIX-002, 28 November 2026
 
 HUDDock is the sole feedback position writer; transitions fade without sliding.

@@ -3,7 +3,7 @@ assert(not game:GetService("RunService"):IsRunning())
 local c=game.ReplicatedStorage.ParallaxLevelRegistry:Clone()
 c.Parent=game.ReplicatedStorage
 local levels=require(c);c:Destroy()
-assert(#levels==5 and levels[5].id==5 and levels[5].available)
+assert(#levels==6 and levels[5].id==5 and levels[5].available)
 for i=1,4 do assert(game.ServerStorage.ParallaxStages["Stage"..i]) end
 local level=levels[5]
 local source=game.ServerStorage.ParallaxStages.Stage5
