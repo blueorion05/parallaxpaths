@@ -1,5 +1,6 @@
 -- One caller: the existing coordinated camera render step.
 local Visibility={}
+local ObjectIsolation=require(game.ReplicatedStorage.ParallaxObjectIsolation)
 Visibility.__index=Visibility
 local function intersects(part,from,to)
     local origin=part.CFrame:PointToObjectSpace(from)
@@ -30,13 +31,18 @@ function Visibility:clear()
     self.decor,self.decorActive,self.nextDecor=nil,nil,nil
 end
 function Visibility:update(camera,root,room,dt,visual)
+    local relevant=ObjectIsolation.include(room,root.Parent)
+    ObjectIsolation.viewOwner=ObjectIsolation.owner(root.Parent)
+    if self.objectRevision~=ObjectIsolation.revision or self.objectCount~=#relevant then
+        self:clear();self.objectRevision=ObjectIsolation.revision;self.objectCount=#relevant
+    end
     if self.root~=root or self.camera~=camera or self.room~=room then self:clear() end
     self.root,self.camera,self.room=root,camera,room
     if not self.decor then
         self.decor={}
-        for _,p in room:GetDescendants() do
+        for _,container in relevant do for _,p in container:GetDescendants() do
             if p:IsA("BasePart") and not p.CanQuery and p.Transparency<1 then table.insert(self.decor,p) end
-        end
+        end end
     end
     local active={}
     local up=root:GetAttribute("ParallaxContinuousUp") or Vector3.yAxis
@@ -47,7 +53,8 @@ function Visibility:update(camera,root,room,dt,visual)
     for _,p in visual:GetDescendants() do
         if p:IsA("BasePart") and p.Transparency<1 and #points<32 then table.insert(points,p.Position) end
     end
-    local blockers=camera:GetPartsObscuringTarget(points,{root.Parent,visual})
+    local ignored=ObjectIsolation.exclude(root.Parent);table.insert(ignored,visual)
+    local blockers=camera:GetPartsObscuringTarget(points,ignored)
     -- Nonqueryable facade decoration is intentionally absent from engine casts.
     -- Cache it and test a padded avatar sightline at 10 Hz without enabling queries.
     if os.clock()>=(self.nextDecor or 0) then
@@ -61,14 +68,14 @@ function Visibility:update(camera,root,room,dt,visual)
     for _,p in self.decorActive or {} do table.insert(blockers,p) end
     -- A fixed optical origin cannot be slid out of a wall without changing the
     -- puzzle rays. Fade camera-containing geometry locally as well as blockers.
-    self.overlap.FilterDescendantsInstances={room}
+    self.overlap.FilterDescendantsInstances=relevant
     local containing={}
     for _,p in workspace:GetPartBoundsInBox(camera.CFrame,Vector3.one*2,self.overlap) do
         table.insert(blockers,p);containing[p]=true
     end
     self.obscured=false
     for _,p in blockers do
-        if p:IsA("BasePart") and p:IsDescendantOf(room) and p.Transparency<1
+        if p:IsA("BasePart") and ObjectIsolation.contains(p,relevant) and p.Transparency<1
             and not p:GetAttribute("OpticalClue") and not p:GetAttribute("ContinuousRoute") then
             active[p]=true
             self.obscured=true

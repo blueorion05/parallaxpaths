@@ -1171,6 +1171,7 @@ end
 local function sphereState(continuous)
     local usesContinuous=true
     local visible = usesContinuous==continuous and not watchingId and role ~= "Owner"
+        and not player:GetAttribute("ParallaxObjectControlActive")
     local config = levelsById[currentStage].gravity
     local subject = role == "Driver" and partnerId and Players:GetPlayerByUserId(partnerId) or player
     local humanoid = subject and subject.Character and subject.Character:FindFirstChildOfClass("Humanoid")
@@ -1213,6 +1214,10 @@ end
 gravity.continuousSphere=require(ReplicatedStorage.Continuous.Navigator).new(rotation,label,
     function() return sphereState(true) end,function(message) actionRemote:FireServer("Sphere",message) end,suspendSphere,LegacySphere)
 gravity.sphere=gravity.continuousSphere
+player:GetAttributeChangedSignal("ParallaxObjectControlActive"):Connect(function()
+    if player:GetAttribute("ParallaxObjectControlActive") then gravity.sphere:cancel() end
+    gravity.sphere:refresh()
+end)
 tutorial=require(ReplicatedStorage:WaitForChild("ParallaxTutorial")).new(safeRoot,topGui,
     {frame=frame,label=label,button=button,rounded=rounded},
     {sphere=gravity.sphere.grip,levels=levelsButton,hint=hintButton,inventory=shopButton,
@@ -1251,6 +1256,7 @@ CameraView:bind(hud,function()
     local selected=GuiService.SelectedObject
     return {level=levelsById[currentStage],gesture=gravity.continuousSphere.start~=nil,
         enabled=focus~=nil and not watchingId and role~="Owner" and not scrim.Enabled and not GuiService.MenuIsOpen
+            and not player:GetAttribute("ParallaxObjectControlActive")
             and not (chatInput and chatInput.IsFocused)
             and (selected==nil or selected==gravity.continuousSphere.grip)}
 end)

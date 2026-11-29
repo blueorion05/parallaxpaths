@@ -1,0 +1,62 @@
+[
+  {
+    "path": "src/ObjectMath.luau",
+    "length": 2641,
+    "adler": 930113658
+  },
+  {
+    "path": "src/ObjectIsolation.luau",
+    "length": 2444,
+    "adler": 614743947
+  },
+  {
+    "path": "src/ObjectNavigator.luau",
+    "length": 4527,
+    "adler": 985992869
+  },
+  {
+    "path": "src/ObjectService.luau",
+    "length": 14320,
+    "adler": 2721575670
+  },
+  {
+    "path": "src/ObjectControl.client.luau",
+    "length": 6323,
+    "adler": 325814855
+  },
+  {
+    "path": "src/GravityController.luau",
+    "length": 10098,
+    "adler": 3455284718
+  },
+  {
+    "path": "src/continuous/Visibility.luau",
+    "length": 4832,
+    "adler": 4213132198
+  },
+  {
+    "path": "src/continuous/CameraView.luau",
+    "length": 12645,
+    "adler": 2112001080
+  },
+  {
+    "path": "src/levels/TurningGate.luau",
+    "length": 7753,
+    "adler": 3850385579
+  },
+  {
+    "path": "src/LevelRegistry.luau",
+    "length": 6470,
+    "adler": 54950112
+  },
+  {
+    "path": "src/ServerMain.server.luau",
+    "length": 89245,
+    "adler": 2605462855
+  },
+  {
+    "path": "src/ClientMain.client.luau",
+    "length": 110933,
+    "adler": 3834489655
+  }
+]

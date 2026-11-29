@@ -1,4 +1,4 @@
--- PP-LV07-BUILD-001. IDs 1–7 registered; Level7 object-control dependency remains.
+-- PP-LV07-FINISH-002. IDs 1-7 registered; private physical object control on Level7.
 return {
     {
         id = 1, template = "Stage1", name = "First Alignment", available = true,
@@ -88,11 +88,17 @@ return {
     {
         id = 7, template = "Stage7", name = "The Turning Gate", available = true,
         chapter = "Celestial Ruins", difficulty = "Medium-Hard", mechanic = "Gravity",
-        description = "A suspended sandstone gate holds an azure passage. Its golden object control awaits integration.",
-        radius = 80, height = 35, yaw = -115, fov = 62,
+        description = "Use the golden sphere to turn the sandstone gate, then follow the azure passage to the open portal island.",
+        radius = 80, height = 35, yaw = -90, fov = 62,
         camera = { lockOrigin = false, weight = 1 },
-        hint = "Matching golden entrance edges mark the passage. The dedicated object control is not yet operational.",
-        optionalHint = true, developmentDependency = "TraversableObjectControl",
+        hint = "The golden pedestal turns the monument. Match its entrance edges to the azure path.",
+        optionalHint = true,
+        objects = {
+            { id="TurningGate",label="Turning Gate",model="TurningMonument",control="GoldenObjectSphere",
+                actionText="Turn gate",instruction="Match the golden entrance edges",
+                axes={yaw={min=-180,max=180}},initial={pitch=0,yaw=90,roll=0},rate=90,radius=14,
+                connectedYaw={0,180},tolerance=3,seams={"ApproachWalkway","DestinationWalkway","DestinationApron"} },
+        },
         environment = { clock = 13.2, ambient = Color3.fromRGB(155,161,172), density = 0.16 },
     },
 }

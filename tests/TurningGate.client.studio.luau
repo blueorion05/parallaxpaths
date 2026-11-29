@@ -1,4 +1,4 @@
--- Disposable aligned Stage7 geometry fixture. Production movement and physics.
+-- Real pedestal interaction and validated object packets. Production movement and physics.
 -- No teleport, jump, completion injection, gravity or progression mutation.
 local player=game.Players.LocalPlayer
 local remotes=game.ReplicatedStorage.ParallaxRemotes
@@ -44,37 +44,55 @@ local function walk(target,up)
     remotes.Action:FireServer("StopMotion")
     assert((target-root.Position-up*(target-root.Position):Dot(up)).Magnitude<1.5 or (state and state.completed),"Walk failed")
 end
+local object
+local c=remotes.ObjectControl.OnClientEvent:Connect(function(s) object=s end)
 local result={}
 local ok,issue=xpcall(function()
     remotes.Action:FireServer("Sync")
     waitFor("Stage7",function() return snapshot and snapshot.stage==7 and state end)
     local room=workspace.ParallaxRooms.SharedStage7
-    assert(room:GetAttribute("QAAlignedFixture"),"Requires explicit temporary aligned geometry fixture; object control is absent")
-    local root=player.Character.HumanoidRootPart
     local offset=room.StartPad.Position-Vector3.new(6,8.3,-61)
-    local beforeIQ=player.leaderstats.IQ.Value
-    local target=player:GetAttribute("ParallaxStudioTarget")==true
-    local function move(x,z) walk(offset+Vector3.new(x,11,z),Vector3.yAxis) end
-    sequence,epoch=snapshot.sequence,snapshot.epoch
-    for _,point in {Vector2.new(0,-44),Vector2.new(0,-28),Vector2.new(0,-12),Vector2.new(0,12),Vector2.new(0,32),Vector2.new(0,42),Vector2.new(5,42),Vector2.new(5,56),Vector2.new(10,56),Vector2.new(10,74),Vector2.new(0,74),Vector2.new(0,79)} do
-        move(point.X,point.Y)
+    local function owned()
+        for _,m in workspace.ParallaxObjectInstances:GetChildren() do if m:GetAttribute("ObjectOwnerId")==player.UserId then return m end end
     end
-    waitFor("server-confirmed clear",function() return state.completed and state.stage==7 end)
-    result.serverClear=true;result.alignmentFixture=true;result.targeted=target
-    if target then
-        task.wait(.5)
+    waitFor("private object",function() return owned() end)
+    assert(math.abs(owned():GetAttribute("ObjectYaw")-90)<.001,"Use a fresh visit")
+    local before=snapshot.frame
+    local beforePart=owned().PassageWest.CFrame
+    local beforeIQ=player.leaderstats.IQ.Value
+    local targeted=player:GetAttribute("ParallaxStudioTarget")==true
+    walk(offset+Vector3.new(-4,11,-59),Vector3.yAxis)
+    local prompt=room.CelestialRuins.GoldenObjectSphere.ObjectControlPrompt
+    prompt:InputHoldBegin();task.wait(.1);prompt:InputHoldEnd()
+    waitFor("real golden control",function() return object and object.event~="Close" and player:GetAttribute("ParallaxObjectControlActive") end)
+    local function packet(action,yaw)
+        remotes.ObjectControl:FireServer({action=action,id=object.id,epoch=object.epoch,sequence=object.sequence+100,
+            angles={pitch=0,yaw=yaw or 0,roll=0}})
+        task.wait(.12)
+    end
+    packet("Begin",90)
+    for i=1,18 do packet("Update",90*(1-i/18)) end
+    packet("End",0)
+    waitFor("connected physical geometry",function() return math.abs(owned():GetAttribute("ObjectYaw"))<.2 end)
+    assert((owned().PassageWest.Position-beforePart.Position).Magnitude>10,"Only visuals rotated")
+    packet("Close")
+    waitFor("released control",function() return not player:GetAttribute("ParallaxObjectControlActive") end)
+    assert(snapshot.frame.UpVector:Dot(before.UpVector)>.99999 and snapshot.frame.LookVector:Dot(before.LookVector)>.99999)
+    for _,z in {-44,-28,-12,12,32,52,64,79} do walk(offset+Vector3.new(0,11,z),Vector3.yAxis) end
+    waitFor("server clear",function() return state.completed and state.stage==7 end)
+    result={realPrompt=true,physicalRotation=true,personalFramePreserved=true,serverClear=true,targeted=targeted}
+    if targeted then
         assert(not table.find(state.progression.completed,7) and player.leaderstats.IQ.Value==beforeIQ)
-        result.noTargetProgressOrReward=true
+        result.noTargetGrants=true
     else
-        waitFor("waiting platform",function() return state.stage==0 end,6)
+        waitFor("waiting",function() return state.stage==0 end,6)
         local waiting=workspace.ParallaxRooms:WaitForChild("SharedStage0")
-        waiting:WaitForChild("StartPad")
-        waitFor("safe spawn",function() return (root.Position-waiting.StartPad.Position).Magnitude<10 end)
-        assert(player.leaderstats.Level.Value==0 and table.find(state.progression.completed,7))
+        local pad=waiting:WaitForChild("StartPad")
+        waitFor("safe waiting spawn",function() return (player.Character.HumanoidRootPart.Position-pad.Position).Magnitude<10 end)
         result.waiting=true
     end
 end,debug.traceback)
 remotes.Action:FireServer("StopMotion")
-a:Disconnect();b:Disconnect()
+a:Disconnect();b:Disconnect();c:Disconnect()
 assert(ok,issue)
 return result

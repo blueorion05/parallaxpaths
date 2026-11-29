@@ -1,6 +1,22 @@
 
 # Parallax Paths — Development Instructions
 
+PP-LV07-FINISH-002 is saved as development version 307, not published.
+
+## Active Turning Gate finish — PP-LV07-FINISH-002, 29 November 2026
+
+Level7 now has reusable server-authoritative private object sphere control. Keep
+personal blue gravity/perspective independent. ObjectService owns actual per-player
+geometry and colliders; ObjectIsolation filters support/camera queries and foreign
+copies use pairwise collision exclusions. Preserve authored pivots, axis limits,
+rate/epoch validation, collision checks and occupied-volume protection. Released
+poses survive respawn during a visit; new visits begin at authored yaw90. Both0
+and180 connect. The destination is an open island with no roof/walls/baffle, and
+completion has no artificial object-angle gate. See OBJECT_CONTROL.md and
+TURNING_GATE_FINISH.md for real interaction, physics, two-client and regression
+results plus hardware/complex-object limits. Preserve Levels1–6, Manual Studio
+persistence and developer commands. Do not publish or build further levels.
+
 ## Manual Studio persistence — PP-DEV-001, 29 November 2026
 
 Manual mode uses only ParallaxPaths_STUDIO_Progress_v1, scoped to the main

@@ -2,6 +2,7 @@
 -- Optical cameras retain their exact authored ray origin. Lens/framing changes
 -- are deliberately excluded from both the server evaluator and route previews.
 local Camera=require(script.Parent.Camera)
+local ObjectIsolation=require(game.ReplicatedStorage.ParallaxObjectIsolation)
 local Framing=require(script.Parent.Framing)
 local View={}
 View.__index=View
@@ -185,7 +186,7 @@ function View:pose(level,canonical,authoredAim,root,room,frame,dt)
         self.opticalDepth=self.opticalDepth or math.max(1,-aimed:PointToObjectSpace(root.Position).Z)
         fov=Framing.opticalFov(self.value,self.opticalDepth,level.fov)
     else
-        self.overlap.FilterDescendantsInstances={room}
+        self.overlap.FilterDescendantsInstances=ObjectIsolation.include(room,root.Parent)
         self.overlap.CollisionGroup=root.CollisionGroup
         local direction=-aimed.LookVector
         desired=Framing.followDistance(self.value)

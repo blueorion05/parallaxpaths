@@ -1,0 +1,137 @@
+{
+  "nativeObjectRoute": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"root\":\"-721.792236328125, 2.6562905311584473, 0\",\"level\":0,\"route\":{\"ok\":true,\"result\":{\"waiting\":true,\"serverClear\":true,\"personalFrameUnchanged\":true,\"level7Recorded\":true}}}"
+      }
+    ],
+    "isError": false
+  },
+  "objectFinalNativeResult": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"result\":{\"realGoldenInteraction\":true,\"personalFramePreserved\":true,\"serverClear\":true,\"waiting\":true,\"actualPhysicalRotation\":true}}"
+      }
+    ],
+    "isError": false
+  },
+  "objectFinalRouteEvidence": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"result\":{\"physicalRotation\":true,\"waiting\":true,\"serverClear\":true,\"targeted\":false,\"realPrompt\":true,\"personalFramePreserved\":true}}"
+      }
+    ],
+    "isError": false
+  },
+  "objectFinalMultiplayerEvidence": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"checks\":[{\"name\":\"two clients enter with independent 90-degree gates\",\"passed\":true},{\"name\":\"only owner A actual gate rotates\",\"passed\":true},{\"name\":\"personal gravity and sphere frames preserved\",\"passed\":true},{\"name\":\"foreign gate hidden independently\",\"passed\":true},{\"name\":\"foreign gate casts no local shadow\",\"passed\":true},{\"name\":\"foreign session ticket rejected\",\"passed\":true},{\"name\":\"A crosses its open gate through B's closed colliders and completes\",\"passed\":true},{\"name\":\"B remains independent and receives no clear or reward\",\"passed\":true},{\"name\":\"180-degree reverse orientation also connects\",\"passed\":true},{\"name\":\"B reverse passage completes and reaches waiting\",\"passed\":true}]}"
+      }
+    ],
+    "isError": false
+  },
+  "objectCollisionEvidence": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"retainedYaw\":90,\"noPenetration\":true,\"solidObstacleStoppedRotation\":true}"
+      }
+    ],
+    "isError": false
+  },
+  "objectCancelEvidence": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"cancellationRetainedYaw\":179.99996969217359,\"respawnTestStarted\":true}"
+      }
+    ],
+    "isError": false
+  },
+  "objectRespawnEvidence": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"parts\":197,\"up\":\"0, 1, 0\",\"orientationRetained\":179.99996969217359,\"respawned\":true}"
+      }
+    ],
+    "isError": false
+  },
+  "objectNonYGravityEvidence": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"nonVerticalGravityPreserved\":true,\"up\":\"-0.1173071414232254, 0.9725207686424255, 0.2011028230190277\",\"objectYaw\":0.0001472873863794161,\"personalFramePreserved\":true}"
+      }
+    ],
+    "isError": false
+  },
+  "objectReentryEvidence": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"freshVisitYaw\":90,\"privateInstances\":1}"
+      }
+    ],
+    "isError": false
+  },
+  "objectManualClearEvidence": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"result\":{\"1\":\"Real Level1 clear; Level2 unlocked and active (save before Stop)\",\"2\":\"IQ in session: 100\"}}"
+      }
+    ],
+    "isError": false
+  },
+  "objectManualRestoreEvidence": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":\"Manual\",\"resetCommandPassed\":true,\"restoredLevel2AfterPlayStop\":true}"
+      }
+    ],
+    "isError": false
+  },
+  "finalCheck:ObjectMath": {
+    "content": [
+      {
+        "type": "text",
+        "text": "PASS: bounded yaw/pitch/roll, both crossings, pointer/touch/gamepad drag mapping, rate, OBB and occupancy"
+      }
+    ],
+    "isError": false
+  },
+  "finalCheck:ObjectSafety": {
+    "content": [
+      {
+        "type": "text",
+        "text": "PASS: blocked physical poses, occupied volume and explicit coplanar seam handling"
+      }
+    ],
+    "isError": false
+  },
+  "finalCheck:ObjectProtocol": {
+    "content": [
+      {
+        "type": "text",
+        "text": "PASS: owner epoch, replay, malformed/nonfinite/axis/limit rejection, cancellation and rate budget"
+      }
+    ],
+    "isError": false
+  },
+  "finalCheck:ObjectInput": {
+    "content": [
+      {
+        "type": "text",
+        "text": "PASS: selectable golden sphere, actual gamepad focus/action binding, stick-driven rotation and safe focus cleanup"
+      }
+    ],
+    "isError": false
+  }
+}

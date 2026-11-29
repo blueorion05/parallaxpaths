@@ -1,5 +1,6 @@
 -- Server-owned character assembly with a local gravity axis and physical contact.
 local GravityController = {}
+local ObjectIsolation=require(game.ReplicatedStorage.ParallaxObjectIsolation)
 GravityController.__index = GravityController
 
 local UP = Vector3.yAxis
@@ -162,6 +163,7 @@ function GravityController:shift(up, heading)
 end
 
 function GravityController:probeSupport()
+    self.query.FilterDescendantsInstances=ObjectIsolation.exclude(self.root.Parent)
     if self.continuousSupport then
         -- A center ray misses both faces when the spherical collider rests in
         -- a corner under diagonal gravity. Sweep a slightly smaller body and

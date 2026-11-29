@@ -1,10 +1,10 @@
--- PP-LV07-BUILD-001. Authored gate geometry; no new object-control mechanics.
+-- PP-LV07-FINISH-002. Authored private object-control gate and open destination.
 local Gate={}
 function Gate.build()
     local room=Instance.new("Model")
     room.Name="Stage7"
-    room:SetAttribute("BuildId","PP-LV07-BUILD-001")
-    room:SetAttribute("ObjectControlDependency","Server-authoritative traversable object rotation is not implemented")
+    room:SetAttribute("BuildId","PP-LV07-FINISH-002")
+
     local ivory=Color3.fromRGB(232,221,189)
     local sand=Color3.fromRGB(198,158,103)
     local azure=Color3.fromRGB(51,113,168)
@@ -92,58 +92,21 @@ function Gate.build()
     cube:SetAttribute("AlignedPivot",CFrame.new(0,18,0))
     cube:SetAttribute("InitialYaw",90)
     cube:PivotTo(CFrame.new(0,18,0)*CFrame.Angles(0,math.pi/2,0))
-    -- Dedicated golden control object: visibly authored, intentionally unwired.
+    -- Dedicated control object; ObjectService supplies the native proximity interaction.
     solid(room,"ObjectPedestal",Vector3.new(5,4,5),-9,10,-59)
     part(decor,"PedestalCapital",Vector3.new(6,1,6),CFrame.new(-9,12.5,-59),gold)
     diamond(decor,CFrame.new(-9,10,-61.6)*CFrame.Angles(math.pi/2,0,0),1.3)
     local sphere=part(decor,"GoldenObjectSphere",Vector3.one*3.5,CFrame.new(-9,15,-59),gold,false,Enum.Material.Neon)
     sphere.Shape=Enum.PartType.Ball
-    sphere:SetAttribute("ControlStatus","DependencyMissing")
+
     local light=Instance.new("PointLight");light.Color,light.Range,light.Brightness=gold,15,.6;light.Parent=sphere
-    -- Protected recessed destination. The offset opening and baffle block direct flight.
+    -- Open sandstone destination; no enclosing architecture or artificial route gate.
     solid(room,"DestinationFloor",Vector3.new(40,4,40),0,6,66)
-    solid(room,"DestinationRoof",Vector3.new(44,4,44),0,34,66)
-    solid(room,"DestinationBack",Vector3.new(40,24,4),0,20,86)
-    solid(room,"DestinationWest",Vector3.new(4,24,40),-20,20,66)
-    solid(room,"DestinationEast",Vector3.new(4,24,40),20,20,66)
-    solid(room,"FrontBarrier",Vector3.new(22,24,4),-9,20,48)
-    solid(room,"EntranceJamb",Vector3.new(2,24,4),19,20,48)
-    solid(room,"EntranceOverhang",Vector3.new(18,6,10),10,29,47)
-    solid(room,"PortalBaffle",Vector3.new(24,24,4),-8,20,64)
-    lane(decor,CFrame.new(10,8,56),12,16)
-    lane(decor,CFrame.new(10,8,74),12,16)
-    lane(decor,CFrame.new(0,8,76),16,16)
+    lane(decor,CFrame.new(0,8,64),16,36)
     foundation(0,4,66,40,40)
-    for _,x in {-18,18} do for _,z in {47,85} do
-        part(decor,"MonumentPilaster",Vector3.new(3,27,3),CFrame.new(x,21,z),sand)
-        part(decor,"Capital",Vector3.new(5,2,5),CFrame.new(x,34,z),ivory)
+    for _,x in {-18,18} do for _,z in {48,84} do
+        part(decor,"IslandGoldOrnament",Vector3.new(2,1,2),CFrame.new(x,8.5,z),gold)
     end end
-    for _,x in {-12,-3} do
-        part(decor,"AzureBanner",Vector3.new(6,14,.2),CFrame.new(x,21,45.8),azure,false,Enum.Material.Fabric)
-        diamond(decor,CFrame.new(x,21,45.6)*CFrame.Angles(math.pi/2,0,0),2)
-    end
-    for _,z in {45,87} do part(decor,"GoldCornice",Vector3.new(44,.4,2),CFrame.new(0,36.2,z),gold) end
-    for _,side in {-1,1} do
-        local roof=CFrame.new(0,39,66+side*6)*CFrame.Angles(side*math.rad(22),0,0)
-        part(decor,"AzureRoofPanel",Vector3.new(32,.6,13),roof,azure,false,Enum.Material.Slate)
-        for _,x in {-16,16} do part(decor,"RoofGoldRib",Vector3.new(.35,.8,13.2),roof*CFrame.new(x,.2,0),gold) end
-    end
-    part(decor,"RoofGoldRidge",Vector3.new(34,.4,1),CFrame.new(0,41.6,66),gold)
-    for _,x in {-22.2,22.2} do
-        for row=0,5 do for col=0,8 do
-            part(decor,"SideMasonry",Vector3.new(.18,3.85,3.85),CFrame.new(x,10+row*4,50+col*4),row%2==0 and ivory or sand)
-        end end
-        local sign=x<0 and -1 or 1
-        part(decor,"SideAzureBanner",Vector3.new(.18,14,8),CFrame.new(x+sign*.2,21,66),azure,false,Enum.Material.Fabric)
-        diamond(decor,CFrame.new(x+sign*.35,21,66)*CFrame.Angles(0,0,math.pi/2),2.4)
-    end
-    for _,x in {1,19} do for row=0,3 do
-        part(decor,"EntranceArchPier",Vector3.new(2.4,3.5,3),CFrame.new(x,9.75+row*3.5,46),sand)
-    end end
-    for i=-3,3 do
-        local y=23+(3-math.abs(i))*.8
-        part(decor,"EntranceArchStone",Vector3.new(2.7,2.6,3),CFrame.new(10+i*2.5,y,46)*CFrame.Angles(0,0,-i*.16),ivory)
-    end
     local source=require(script.Parent.FirstAlignment).build()
     local basis=CFrame.lookAt(Vector3.zero,Vector3.new(-.92,0,.392))
     for _,p in source.CelestialRuins:GetChildren() do
@@ -153,7 +116,7 @@ function Gate.build()
     end
     local vine=source.CelestialRuins:FindFirstChild("HangingVine")
     local leaf=source.CelestialRuins:FindFirstChild("VineLeaf")
-    for i,anchor in {Vector3.new(-15,8,-68),Vector3.new(15,8,-68),Vector3.new(-18,36,46),Vector3.new(17,36,46),Vector3.new(-17,36,82)} do
+    for i,anchor in {Vector3.new(-15,8,-68),Vector3.new(15,8,-68),Vector3.new(-18,8,82),Vector3.new(18,8,82)} do
         if vine and leaf then
             local stem=vine:Clone();stem.CFrame=CFrame.new(anchor-Vector3.yAxis*3);stem.Parent=decor
             for j=1,6 do local p=leaf:Clone();p.CFrame=CFrame.new(anchor+Vector3.new((j%2-.5)*.7,-j,0))*CFrame.Angles(0,i+j,.3);p.Parent=decor end

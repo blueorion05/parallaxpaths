@@ -66,7 +66,7 @@ assert(stopped.Z< -18 and stopped.Z> -24 and not state.completed)
 rotate(CFrame.Angles(-math.pi/2,0,0))
 task.wait(.8)
 assert(not state.completed and (root.Position-offset).Z< -18,"Direct gravity approach bypassed cube")
-local result={result="PASS",initialWallStop=tostring(stopped),directGravityBlocked=true,objectControlAbsent=true}
+local result={result="PASS",initialWallStop=tostring(stopped),directGravityBlocked=true,initialMisalignmentBlocked=true}
 remotes.Action:FireServer("ReturnToStart")
 task.wait(.6)
 a:Disconnect();b:Disconnect()

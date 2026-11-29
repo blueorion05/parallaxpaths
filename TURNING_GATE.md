@@ -1,5 +1,9 @@
 # PP-LV07-BUILD-001 — The Turning Gate
 
+Historical build record. Superseded by [PP-LV07-FINISH-002](TURNING_GATE_FINISH.md),
+which implements physical object control and replaces the destination monument
+with an open island.
+
 Geometry built and registered on 29 November 2026 in main development place
 **127176765363804**. Levels1–6 retain their existing geometry and registry entries.
 **Development version 296 is saved, not published.** IDs8–16 remain reserved.

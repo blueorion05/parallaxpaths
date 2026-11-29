@@ -75,6 +75,7 @@
       "ParallaxPerformanceScore": { "$path": "src/PerformanceScore.luau" },
       "ParallaxStudioCommerce": { "$path": "src/StudioCommerce.luau" },
       "ParallaxStudioProgress": { "$path": "src/StudioProgress.luau" },
+      "ParallaxObjectService": { "$path": "src/ObjectService.luau" },
       "ParallaxCosmeticPresentation": { "$path": "src/CosmeticPresentation.luau" },
       "Continuous": {
         "$className": "Folder",
@@ -90,6 +91,7 @@
       "StarterPlayerScripts": {
         "$className": "StarterPlayerScripts",
         "$ignoreUnknownInstances": true,
+        "ParallaxObjectControl": { "$path": "src/ObjectControl.client.luau" },
         "ParallaxMonetizationPresentation": {
           "$path": "src/MonetizationPresentation.client.luau"
         },
@@ -107,6 +109,9 @@
     "ReplicatedStorage": {
       "$className": "ReplicatedStorage",
       "$ignoreUnknownInstances": true,
+      "ParallaxObjectMath": { "$path": "src/ObjectMath.luau" },
+      "ParallaxObjectIsolation": { "$path": "src/ObjectIsolation.luau" },
+      "ParallaxObjectNavigator": { "$path": "src/ObjectNavigator.luau" },
       "ParallaxRemotes": {
         "$className": "Folder", "$ignoreUnknownInstances": true,
         "Action": { "$className": "RemoteEvent" },

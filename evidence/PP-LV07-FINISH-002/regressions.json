@@ -1,0 +1,101 @@
+{
+  "ObjectMath": {
+    "content": [
+      {
+        "type": "text",
+        "text": "PASS: bounded yaw/pitch/roll, both crossings, pointer/touch/gamepad drag mapping, rate, OBB and occupancy"
+      }
+    ],
+    "isError": false
+  },
+  "ObjectSafety": {
+    "content": [
+      {
+        "type": "text",
+        "text": "PASS: blocked physical poses, occupied volume and explicit coplanar seam handling"
+      }
+    ],
+    "isError": false
+  },
+  "TurningGate": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"openDestination\":true,\"initialYaw\":90,\"result\":\"PASS\",\"alignedFloorSamples\":138}"
+      }
+    ],
+    "isError": false
+  },
+  "StudioProgress": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"result\":\"PASS\",\"checks\":{\"1\":\"published/wrong-place/default gates\",\"3\":\"progress and active restoration\",\"2\":\"fixture precedence\",\"5\":\"target isolation\",\"4\":\"session fence\",\"7\":\"progress-only whitelist\",\"6\":\"reset generation\"}}"
+      }
+    ],
+    "isError": false
+  },
+  "FirstAlignment": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"bestScore\":0.7813559735522551,\"horizontalWindowDegrees\":24,\"checks\":{\"1\":\"geometry-derived alignment\",\"3\":\"walk-stable optics\",\"2\":\"spawn disabled\",\"5\":\"matching edges and elevation\",\"4\":\"fixed world transforms\",\"7\":\"ordered supported crossing\",\"6\":\"level continuous route\",\"9\":\"supported goal\",\"8\":\"underside/air/hold/inactive rejection\"}}"
+      }
+    ],
+    "isError": false
+  },
+  "RisingPath": {
+    "content": [
+      {
+        "type": "text",
+        "text": "PASS: IDs 1/2/3/4/5; continuous L; beginner clearance; portal faces approach with wall-relative up; only two colliders"
+      }
+    ],
+    "isError": false
+  },
+  "CelestialRing": {
+    "content": [
+      {
+        "type": "text",
+        "text": "PASS: Levels 1–4 registered; four connected deep faces; continuous azure lane; eight corner ornaments; roll-oriented portal; four colliders only"
+      }
+    ],
+    "isError": false
+  },
+  "BrokenAqueduct": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"archStones\":72,\"result\":\"PASS: stationary aqueduct, bounded horizontal alignment, depth rejection, three-span evidence, clear surfaces, wall-relative portal; decoration cannot support shortcuts\",\"acceptedYawSamples\":51,\"colliders\":8}"
+      }
+    ],
+    "isError": false
+  },
+  "SealedObservatory": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"sealedFloorAndRoofSamples\":301,\"exteriorRays\":32,\"yawSamples\":43,\"result\":\"PASS\"}"
+      }
+    ],
+    "isError": false
+  },
+  "CelestialDescent": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"blockedShortcutRays\":83,\"landingRays\":24,\"result\":\"PASS\",\"solidParts\":13}"
+      }
+    ],
+    "isError": false
+  },
+  "Tutorials": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"checks\":{\"1\":\"additive status serialization and returning eligibility\",\"3\":\"normal Level 3 successor and skip rules\",\"2\":\"reserved save preservation\",\"5\":\"completed-level manual replay\",\"4\":\"playable Level 4 geometry\",\"7\":\"menu/Watch/Drive suspension\",\"6\":\"idempotent dismissal\",\"9\":\"Level 3 rim configuration\",\"8\":\"recovery epoch reset\",\"10\":\"Level 4 has no tutorial\"}}"
+      }
+    ],
+    "isError": false
+  }
+}

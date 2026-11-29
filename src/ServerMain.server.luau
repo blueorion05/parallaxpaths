@@ -26,6 +26,7 @@ local welcomeBadge = WelcomeBadge.new(require(script.Parent.ParallaxProductRegis
 local RewardRules = require(script.Parent:WaitForChild("ParallaxRewardRules"))
 local Score = require(script.Parent:WaitForChild("ParallaxPerformanceScore"))
 local StudioProgress = require(script.Parent:WaitForChild("ParallaxStudioProgress"))
+local ObjectService = require(script.Parent:WaitForChild("ParallaxObjectService"))
 local progressStore
 local templates = ServerStorage:FindFirstChild("ParallaxStages")
 local remoteFolder = ReplicatedStorage:WaitForChild("ParallaxRemotes")
@@ -216,6 +217,12 @@ local cameraRemote=Instance.new("UnreliableRemoteEvent")
 cameraRemote.Name,cameraRemote.Parent="SyncCamera",remoteFolder
 local cameraRelay=require(script.Parent.ParallaxSyncCameraServer).new(cameraRemote,controlRemote,playerStates,controlling,controlledBy)
 cameraRemote.OnServerEvent:Connect(function(p,packet) cameraRelay:receive(p,packet,os.clock()) end)
+local objects=ObjectService.new(function(player)
+    local data=playerStates[player]
+    return data,data and stages[data.stage],data and not data.finished and not data.skipPending
+        and not data.isDriver and not controlledBy[player] and not controlling[player] and not cameraRelay.watching[player]
+        and not (data.continuous and data.continuous.hold)
+end,remoteFolder)
 local nextGravityTicket = 0
 
 local function renewGravityTicket(data)
@@ -964,6 +971,8 @@ loadRoom = function(id)
         bridgeParts = bridgeParts, supportQueries = {} }
     stages[id] = stage
 
+    objects:prepare(stage)
+
     local function playerTouching(hit)
         local character = hit:FindFirstAncestorOfClass("Model")
         local player = character and Players:GetPlayerFromCharacter(character)
@@ -1248,6 +1257,7 @@ RunService.PreSimulation:Connect(function(dt)
             end
         end
         local jump = now <= (data.jumpUntil or -1)
+        if objects:active(player) then direction=Vector3.zero;jump=false end
         if data.jumpUntil and not jump then
             InputTrace.mark("jump.expired", nil, player.UserId)
             data.jumpUntil = nil
@@ -1433,6 +1443,7 @@ actionRemote.OnServerEvent:Connect(function(player, action, direction, ...)
     if action=="Sphere" then
         if controlledBy[player] then return end
         local owner=controlling[player] or player
+        if objects:active(owner) then return end
         local data=playerStates[owner]
         local stage=data and stages[data.stage]
         local alive,_,root=isAlive(owner)
