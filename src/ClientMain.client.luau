@@ -1598,7 +1598,6 @@ stateRemote.OnClientEvent:Connect(function(data)
         hideCompletion()
         setSelectorOpen(false)
         if changed then presentation:wash(P.navy, 0.66, 0.25) end
-        presentation:cue("Enter")
         if not completionBanner.active then completionToastUntil = 0 end
         local explicitEntry = requestedArrival and requestedArrival.id == currentStage
             and requestedArrival.character == player.Character and os.clock() <= requestedArrival.expires
@@ -1623,6 +1622,7 @@ stateRemote.OnClientEvent:Connect(function(data)
                 result.assisted and " · Assisted" or (result.personalBest and " · Personal best" or ""))
         end
         presentation.audio:completion(completionKey)
+        presentation.audio:portal(completionKey)
         local room = roomsFolder:FindFirstChild("SharedStage" .. completionId)
         presentation:celebrate(room and room:FindFirstChild("GoalPad"), P.peach, true)
         if data.completion.releaseComplete or data.completion.caughtUp then

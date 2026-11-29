@@ -1,0 +1,234 @@
+{
+  "initial": {
+    "events": [],
+    "key": "Slow",
+    "loaded": true,
+    "length": 3.2295625,
+    "counts": {
+      "Land": 1
+    },
+    "time": 9.771
+  },
+  "first": {
+    "ok": true,
+    "after": {
+      "lastPortal": "2:1",
+      "time": 22.059,
+      "key": "Slow",
+      "loaded": true,
+      "length": 3.2295625,
+      "counts": {
+        "Sphere": 1,
+        "Portal": 1,
+        "Button": 1,
+        "Land": 3,
+        "Step": 7,
+        "Complete": 1
+      },
+      "events": {
+        "1": {
+          "id": "rbxassetid://135165335432475",
+          "name": "Complete",
+          "time": 658.2846428
+        },
+        "2": {
+          "id": "rbxassetid://9116395179",
+          "name": "Portal",
+          "time": 659.3504193
+        }
+      }
+    },
+    "duplicateRejected": true,
+    "result": {
+      "1": "Vertical 90-degree rotation, hold drift 0.320 studs; wall landing alive",
+      "2": "Spawn to wall to correctly oriented portal: server-confirmed clear, no jumps, teleports or moving geometry"
+    },
+    "before": {
+      "events": [],
+      "key": "Slow",
+      "loaded": true,
+      "length": 3.2295625,
+      "counts": {
+        "Land": 1,
+        "Button": 1
+      },
+      "time": 10.965
+    }
+  },
+  "respawn": {
+    "before": {
+      "lastPortal": "2:3",
+      "time": 74.091,
+      "key": "Slow",
+      "loaded": true,
+      "length": 3.2295625,
+      "counts": {
+        "Sphere": 2,
+        "Portal": 2,
+        "Button": 2,
+        "Land": 3,
+        "Step": 14,
+        "Complete": 2
+      },
+      "events": {
+        "1": {
+          "id": "rbxassetid://135165335432475",
+          "name": "Complete",
+          "time": 658.2846428
+        },
+        "2": {
+          "id": "rbxassetid://9116395179",
+          "name": "Portal",
+          "time": 659.3504193
+        },
+        "3": {
+          "id": "rbxassetid://135165335432475",
+          "name": "Complete",
+          "time": 704.4821822
+        },
+        "4": {
+          "id": "rbxassetid://9116395179",
+          "name": "Portal",
+          "time": 705.5482029
+        }
+      }
+    },
+    "after": {
+      "lastPortal": "2:3",
+      "time": 80.341,
+      "key": "Slow",
+      "loaded": true,
+      "length": 3.2295625,
+      "counts": {
+        "Sphere": 2,
+        "Land": 3,
+        "Death": 1,
+        "Button": 2,
+        "Portal": 2,
+        "Step": 14,
+        "Complete": 2
+      },
+      "events": {
+        "1": {
+          "id": "rbxassetid://135165335432475",
+          "name": "Complete",
+          "time": 658.2846428
+        },
+        "2": {
+          "id": "rbxassetid://9116395179",
+          "name": "Portal",
+          "time": 659.3504193
+        },
+        "3": {
+          "id": "rbxassetid://135165335432475",
+          "name": "Complete",
+          "time": 704.4821822
+        },
+        "4": {
+          "id": "rbxassetid://9116395179",
+          "name": "Portal",
+          "time": 705.5482029
+        }
+      }
+    }
+  },
+  "replay": {
+    "ok": true,
+    "beforeSelect": {
+      "lastPortal": "2:1",
+      "time": 52.373,
+      "key": "Slow",
+      "loaded": true,
+      "length": 3.2295625,
+      "counts": {
+        "Sphere": 1,
+        "Portal": 1,
+        "Button": 2,
+        "Land": 3,
+        "Step": 7,
+        "Complete": 1
+      },
+      "events": {
+        "1": {
+          "id": "rbxassetid://135165335432475",
+          "name": "Complete",
+          "time": 658.2846428
+        },
+        "2": {
+          "id": "rbxassetid://9116395179",
+          "name": "Portal",
+          "time": 659.3504193
+        }
+      }
+    },
+    "after": {
+      "lastPortal": "2:3",
+      "time": 68.288,
+      "key": "Slow",
+      "loaded": true,
+      "length": 3.2295625,
+      "counts": {
+        "Sphere": 2,
+        "Portal": 2,
+        "Button": 2,
+        "Land": 3,
+        "Step": 14,
+        "Complete": 2
+      },
+      "events": {
+        "1": {
+          "id": "rbxassetid://135165335432475",
+          "name": "Complete",
+          "time": 658.2846428
+        },
+        "2": {
+          "id": "rbxassetid://9116395179",
+          "name": "Portal",
+          "time": 659.3504193
+        },
+        "3": {
+          "id": "rbxassetid://135165335432475",
+          "name": "Complete",
+          "time": 704.4821822
+        },
+        "4": {
+          "id": "rbxassetid://9116395179",
+          "name": "Portal",
+          "time": 705.5482029
+        }
+      }
+    },
+    "duplicateRejected": true,
+    "result": {
+      "1": "Vertical 90-degree rotation, hold drift 0.320 studs; wall landing alive",
+      "2": "Spawn to wall to correctly oriented portal: server-confirmed clear, no jumps, teleports or moving geometry"
+    },
+    "before": {
+      "lastPortal": "2:1",
+      "time": 56.896,
+      "key": "Slow",
+      "loaded": true,
+      "length": 3.2295625,
+      "counts": {
+        "Sphere": 1,
+        "Portal": 1,
+        "Button": 2,
+        "Land": 3,
+        "Step": 7,
+        "Complete": 1
+      },
+      "events": {
+        "1": {
+          "id": "rbxassetid://135165335432475",
+          "name": "Complete",
+          "time": 658.2846428
+        },
+        "2": {
+          "id": "rbxassetid://9116395179",
+          "name": "Portal",
+          "time": 659.3504193
+        }
+      }
+    }
+  }
+}

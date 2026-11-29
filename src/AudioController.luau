@@ -64,7 +64,6 @@ function Audio.new(owner)
     end
     for _,p in Players:GetPlayers() do joined(p) end
     connect(Players.PlayerAdded,joined)
-    connect(player.CharacterAdded,function() self:cue("Respawn") end)
     local function ownCharacter(model)
         task.spawn(function()
             local h=model:WaitForChild("Humanoid",10)
@@ -161,7 +160,7 @@ function Audio:cue(name,position)
     if p.audioMuted or p.masterVolume==0 or (channel=="SFX" and p.volume==0)
         or (channel=="Ambience" and p.ambienceVolume==0) then return false end
     local now=os.clock();local family=spec.family or name
-    -- CharacterAdded and confirmed level entry can describe the same transition.
+    -- A confirmed portal attempt owns one preferred transition voice.
     if family=="arrival" and self.arrivalSound and self.arrivalSound.Parent and self.arrivalSound.IsPlaying then return false end
     if name~="Complete" and now<(self.completionUntil or 0) then return false end
     if now<(self.cooldowns[family] or 0) then return false end
@@ -257,6 +256,17 @@ function Audio:completion(key)
     if key==nil or key==self.lastCompletion then return false end
     self.lastCompletion=key
     return self:cue("Complete")
+end
+
+-- Only the existing confirmed completion handler calls this, never generic entry.
+function Audio:portal(key)
+    if key==nil or key==self.lastPortal then return false end
+    self.lastPortal=key
+    local delay=math.max(0,(self.completionUntil or 0)-os.clock())+.05
+    task.delay(delay,function()
+        if not self.destroyed and self.lastPortal==key then self:cue("Portal") end
+    end)
+    return true
 end
 
 function Audio:setContext(stage)

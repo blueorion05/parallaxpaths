@@ -1,6 +1,18 @@
 
 # Parallax Paths — Development Instructions
 
+## Portal-exclusive cue - PP-AUDIO-006, 29 November 2026
+
+Reserve 9116395179 for confirmed successful portal traversal only, at gain .09,
+pitch .8. Initial spawn, respawn and generic level entry/selection are silent.
+Client completion calls AudioController.portal with the confirmed attempt key;
+play once after the distinct completion window. Preserve deduplication, death,
+BGM/settings, synchronization and UI. ObjectAlign uses existing 9116394876 to
+keep 9116395179 exclusive. See AUDIO_PORTAL_EXCLUSIVE.md for real initial/replay
+clears, selection silence, death/respawn and limits. Manual restored; fixture
+removed. Development version347 saved, unpublished. Do not publish.
+
+
 ## Preferred portal arrival - PP-AUDIO-005, 29 November 2026
 
 Enter reuses Respawn's Chiming Hits 6 asset 9116395179 at gain .09/pitch .8.
