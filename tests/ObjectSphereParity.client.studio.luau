@@ -36,7 +36,7 @@ local ok,issue=xpcall(function()
         assert(blue:begin(point) and gold:begin(point))
         blue:drag(point+Vector2.new(.25,0));gold:drag(point+Vector2.new(.25,0))
         for _=1,30 do blue:tick(1/60);gold:tick(1/60) end
-        local expected=M.project(blue.frame,{pitch=0,yaw=0,roll=0},axes)
+        local expected=M.project(blue.frame:Inverse(),{pitch=0,yaw=0,roll=0},axes)
         assert(math.abs(gold.angles.yaw-expected.yaw)<.03,"Horizontal gain/rim projection differs")
         assert(gold.angles.pitch==0 and gold.angles.roll==0)
         assert(gold.grip:GetAttribute("SphereGripMode")== (point.Magnitude>=.7 and "Rim" or "Center"))
@@ -49,7 +49,7 @@ local ok,issue=xpcall(function()
         axes=axes,angles={pitch=0,yaw=90,roll=0}})
     gold:tick(1/60)
     assert(not gold.start and math.abs(gold.angles.yaw-90)<.001)
-    assert(O.angle(gold.frame,M.rotation(gold.session.angles))<.001)
+    assert(O.angle(M.objectFrame(gold.frame,gold.mapping),M.rotation(gold.session.angles))<.001)
     -- Idle acknowledgements must not intermittently deny a new pointer grab.
     gold:sync({epoch="idle",id="QA",sequence=0,axes=axes,angles={pitch=0,yaw=0,roll=0}})
     gold:sync({epoch="idle",id="QA",sequence=0,axes=axes,angles={pitch=0,yaw=0,roll=0}})
@@ -70,7 +70,7 @@ local ok,issue=xpcall(function()
     local limited=new(Gold,{yaw={min=-10,max=10}},{pitch=0,yaw=0,roll=0})
     limited:begin(Vector2.zero);limited:drag(Vector2.new(-8,0))
     for _=1,60 do limited:tick(1/60) end
-    assert(math.abs(limited.angles.yaw-10)<.001)
+    assert(math.abs(limited.angles.yaw+10)<.001)
     for _,m in sent do assert(not m.frame and m.angles and M.valid(m.angles,axes)) end
 end,debug.traceback)
 for _,nav in made do nav.session=nil end

@@ -1,0 +1,12 @@
+{
+  "prompt": "PP-LV07-FIX-003",
+  "status": "Saved",
+  "version": 315,
+  "location": "TeamCreate",
+  "published": false,
+  "changedRuntimeFiles": 4,
+  "sourceFilesChecked": 9,
+  "blueAndGeometryUnchanged": true,
+  "fixtureRemoved": true,
+  "studioProfile": "Manual"
+}

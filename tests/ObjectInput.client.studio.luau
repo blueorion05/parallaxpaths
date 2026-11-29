@@ -16,7 +16,7 @@ local ok,issue=xpcall(function()
     assert(next(game.ContextActionService:GetBoundActionInfo("ParallaxObjectSphereFocus")))
     nav:begin(Vector2.zero);nav.stick=Vector2.new(-.8,0)
     for _=1,20 do nav:tick(1/60) end
-    assert(nav.angles.yaw>90 and nav.angles.pitch==0 and nav.angles.roll==0)
+    assert(nav.angles.yaw<90 and nav.angles.pitch==0 and nav.angles.roll==0)
     nav:finish(true)
     assert(sent[#sent].action=="End")
     nav:cancel()

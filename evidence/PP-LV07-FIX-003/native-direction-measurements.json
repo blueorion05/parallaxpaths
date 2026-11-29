@@ -1,0 +1,56 @@
+{
+  "source": "Observed native mouse samples before Studio reconnect; same four object runtime files restored and revalidated afterward",
+  "normalRight": {
+    "beforeYaw": 90,
+    "afterYaw": 100.02638734802039,
+    "sphereRadians": 0.17499172687530518,
+    "objectRadians": 0.1749609112739563,
+    "directionDot": 0.9999999403953552,
+    "deltaError": 0,
+    "personalFrameError": 0,
+    "upError": 0
+  },
+  "normalLeft": {
+    "beforeYaw": 100.02638734802039,
+    "afterYaw": 90.00000250447816,
+    "sphereRadians": 0.1749924123287201,
+    "objectRadians": 0.17495954036712646,
+    "directionDot": 1.0000001192092896,
+    "deltaError": 0,
+    "personalFrameError": 0,
+    "upError": 0
+  },
+  "tiltedRight": {
+    "beforeYaw": 90.00000250447816,
+    "afterYaw": 99.57782833465815,
+    "sphereRadians": 0.1671631932258606,
+    "objectRadians": 0.16717036068439484,
+    "directionDot": 1,
+    "deltaError": 0,
+    "personalFrameError": 0,
+    "upError": 2.9802322387695312e-8
+  },
+  "tiltedLeft": {
+    "beforeYaw": 99.57782833465815,
+    "afterYaw": 90.88624869127683,
+    "sphereRadians": 0.15169203281402588,
+    "objectRadians": 0.15172675251960754,
+    "directionDot": 1,
+    "deltaError": 0,
+    "personalFrameError": 0,
+    "upError": 0
+  },
+  "blocked": {
+    "notice": "The monument is blocked.",
+    "renderError": 0,
+    "physicalError": 0,
+    "holding": false,
+    "personalError": 0,
+    "upError": 0
+  },
+  "tiltedUp": [
+    -0.27221426367759705,
+    0.9274114370346069,
+    0.25652965903282166
+  ]
+}

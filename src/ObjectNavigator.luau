@@ -18,8 +18,19 @@ function Navigator.new(parent,label,getState,send,close)
     self.angles={pitch=0,yaw=0,roll=0};self.targetAngles=Math.copy(self.angles)
     return self
 end
+function Navigator:rebase(state,basis)
+    local mapping=Math.controlMapping(Camera.base(state.profile),state.view,basis or (self.session and self.session.basis))
+    if self.mapping and O.angle(self.mapping,mapping)>.000001 then
+        -- Camera/gravity changes alter the view, never the physical target.
+        self.frame=Math.controlFrame(Math.rotation(self.angles),mapping)
+        self.target=Math.controlFrame(Math.rotation(self.targetAngles),mapping)
+        if self.returnTarget then self.returnTarget=Math.controlFrame(Math.rotation(self.session.angles),mapping) end
+    end
+    self.mapping=mapping
+end
 function Navigator:sync(s)
-    s.frame=Math.rotation(s.angles)
+    self:rebase(self.getState(),s.basis)
+    s.frame=Math.controlFrame(Math.rotation(s.angles),self.mapping)
     local changed=not self.session or self.session.epoch~=s.epoch
     if changed then
         self.sequence=s.sequence;self.start,self.pointer,self.stick=nil,nil,nil
@@ -43,18 +54,20 @@ function Navigator:packet(action,frame)
     if not self.session then return end
     self.sequence=math.max(self.sequence,self.session.sequence)+1
     self.send({action=action,id=self.session.id,epoch=self.session.epoch,sequence=self.sequence,
-        angles=Math.project(frame or self.frame,self.angles,self.session.axes)})
+        angles=Math.project(Math.objectFrame(frame or self.frame,self.mapping),self.angles,self.session.axes)})
 end
 function Navigator:begin(point)
+    self:rebase(self.getState())
     local begun=Continuous.begin(self,point)
     if begun then self.targetAngles=Math.copy(self.angles) end
     return begun
 end
 function Navigator:drag(point)
+    self:rebase(self.getState())
     Continuous.drag(self,point)
     if not self.start then return end
-    self.targetAngles=Math.project(self.target,self.targetAngles,self.session.axes)
-    self.target=Math.rotation(self.targetAngles)
+    self.targetAngles=Math.project(Math.objectFrame(self.target,self.mapping),self.targetAngles,self.session.axes)
+    self.target=Math.controlFrame(Math.rotation(self.targetAngles),self.mapping)
 end
 function Navigator:cancel()
     Legacy.cancel(self)
@@ -63,12 +76,14 @@ end
 function Navigator:tick(dt)
     if not self.session then return end
     local state=self.getState()
+    self:rebase(state)
     if self.start and (not state.enabled or self.start.context~=state.context) then self:cancel();return end
     -- Same stick rate, deadzone and center gesture as the personal sphere.
     if self.start and self.stick then self:drag(self.previous+self.stick*(2.8*math.min(dt,.05))) end
     if self.start or self.returnTarget then
-        self.angles=Math.project(O.smooth(self.frame,self.returnTarget or self.target,dt),self.angles,self.session.axes)
-        self.frame=Math.rotation(self.angles)
+        local control=O.smooth(self.frame,self.returnTarget or self.target,dt)
+        self.angles=Math.project(Math.objectFrame(control,self.mapping),self.angles,self.session.axes)
+        self.frame=Math.controlFrame(Math.rotation(self.angles),self.mapping)
         if self.returnTarget and O.angle(self.frame,self.returnTarget)<.001 then
             self.frame=self.returnTarget;self.angles=Math.copy(self.session.angles);self.returnTarget=nil
         end

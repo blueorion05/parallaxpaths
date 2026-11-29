@@ -1,0 +1,47 @@
+[
+  {
+    "path": "src/ObjectMath.luau",
+    "length": 3426,
+    "adler": 175923982
+  },
+  {
+    "path": "src/ObjectNavigator.luau",
+    "length": 5168,
+    "adler": 270335851
+  },
+  {
+    "path": "src/ObjectControl.client.luau",
+    "length": 7285,
+    "adler": 364500485
+  },
+  {
+    "path": "src/ObjectService.luau",
+    "length": 14355,
+    "adler": 1874263540
+  },
+  {
+    "path": "src/GravityNavigator.luau",
+    "length": 10198,
+    "adler": 2635646996
+  },
+  {
+    "path": "src/continuous/Navigator.luau",
+    "length": 6959,
+    "adler": 161234882
+  },
+  {
+    "path": "src/continuous/Renderer.luau",
+    "length": 4048,
+    "adler": 1378349718
+  },
+  {
+    "path": "src/continuous/Orientation.luau",
+    "length": 3738,
+    "adler": 1751698808
+  },
+  {
+    "path": "src/continuous/Camera.luau",
+    "length": 3490,
+    "adler": 824293137
+  }
+]

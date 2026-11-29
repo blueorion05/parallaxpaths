@@ -1,4 +1,4 @@
--- Shared object-only angles. Never references personal camera or gravity frames.
+-- Shared object angles and view-space conversion. Never mutates personal frames.
 local Math={axes={"pitch","yaw","roll"}}
 function Math.finite(n) return type(n)=="number" and n==n and math.abs(n)<math.huge end
 function Math.copy(a) return {pitch=a.pitch or 0,yaw=a.yaw or 0,roll=a.roll or 0} end
@@ -15,6 +15,18 @@ function Math.valid(a,axes)
     return true
 end
 function Math.rotation(a) return CFrame.Angles(math.rad(a.pitch),math.rad(a.yaw),math.rad(a.roll)) end
+-- Blue navigation renders B^-1 F^-1 B. An object viewed through C must render
+-- C^-1 P A P^-1 C, where P is its authored pivot basis and A its local rotation.
+-- T=P^-1 C B^-1 converts those spaces; A=T F^-1 T^-1 (not F).
+function Math.controlMapping(base,view,pivot)
+    return (pivot or CFrame.identity).Rotation:Inverse()*(view or base).Rotation*base.Rotation:Inverse()
+end
+function Math.controlFrame(physical,mapping)
+    return (mapping:Inverse()*physical:Inverse()*mapping):Orthonormalize()
+end
+function Math.objectFrame(control,mapping)
+    return (mapping*control:Inverse()*mapping:Inverse()):Orthonormalize()
+end
 -- Nearest equivalent XYZ angles keep yaw continuous through +/-90 and 180.
 -- Project the shared sphere gesture onto the authored object's allowed axes.
 function Math.project(frame,reference,axes)

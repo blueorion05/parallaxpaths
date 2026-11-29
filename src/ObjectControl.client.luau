@@ -42,7 +42,8 @@ navigator=Navigator.new(holder,label,function()
     local profile
     for _,level in levels do if active and level.id==active.Value then profile=level;break end end
     return {visible=panel.Visible,enabled=panel.Visible and not Gui.MenuIsOpen and not Input:GetFocusedTextBox(),context=session and session.epoch,
-        profile=profile or {radius=80,height=35,yaw=-90},sensitivity=player:GetAttribute("ParallaxSphereSensitivity") or 1}
+        profile=profile or {radius=80,height=35,yaw=-90},sensitivity=player:GetAttribute("ParallaxSphereSensitivity") or 1,
+        view=workspace.CurrentCamera and workspace.CurrentCamera.CFrame.Rotation}
 end,function(packet) remote:FireServer(packet) end,finish)
 local function button(name,text,x,fn)
     local p=Instance.new("TextButton");p.Name=name;p.Text=text;p.Position=UDim2.fromOffset(x,222);p.Size=UDim2.fromOffset(76,28)

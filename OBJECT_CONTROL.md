@@ -55,10 +55,17 @@ window/text focus cancellation and gamepad bindings. It uses the same responsive
 diameter and camera-speed sensitivity preference. A gold appearance override
 does not add a purchasable/equippable skin or change the player's blue skin.
 
-Shared Camera.drag calculates the center or rim rotation. ObjectMath.project then
-retains only enabled object-local axes, chooses the nearest equivalent XYZ angles
-and applies authored limits. Level7 remains yaw-only: vertical center motion is
-inert; rim gestures contribute their yaw component. A rim gesture cannot bypass
+Shared Camera.drag calculates the center or rim navigation frame. ObjectMath
+converts its inverse through the actual camera and authored pivot bases before
+projecting onto enabled object-local axes and authored limits. This matters:
+the blue sphere renders an inverse navigation frame, while objects rotate directly.
+Acknowledgements use the exact reverse conversion. Camera/gravity view changes
+rebase the control without changing physical angles or targets. See
+OBJECT_ROTATION_DIRECTION.md for the formula and signed native drag measurements.
+
+Level7 remains yaw-only. In the normal view, vertical center motion is inert;
+other camera rolls can change which screen motion contributes to local yaw.
+Rim gestures contribute only their permitted component. A rim gesture cannot bypass
 axis restrictions. On gamepad, the right stick turns the object; Y focuses and B exits.
 Mouse/touch users have Done and Cancel buttons.
 

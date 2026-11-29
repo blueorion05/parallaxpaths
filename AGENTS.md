@@ -1,6 +1,16 @@
 
 # Parallax Paths — Development Instructions
 
+## Golden rotation mapping — PP-LV07-FIX-003, 29 November 2026
+
+Keep blue sphere source and geometry unchanged. Object control converts blue's
+inverse navigation frame through actual camera and authored pivot bases, then
+projects onto physical local axes. Server acknowledgements use the reverse
+conversion. Camera/gravity rebasing must preserve physical pose and target.
+See OBJECT_ROTATION_DIRECTION.md for native signed drags, tilted-view results,
+axis/acknowledgement adapters and safety/isolation checks. Do not publish.
+Saved as development version 315, not published.
+
 PP-LV07-FINISH-002 is saved as development version 307, not published.
 
 ## Golden sphere parity — PP-LV07-FIX-002, 29 November 2026

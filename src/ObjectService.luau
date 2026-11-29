@@ -170,6 +170,7 @@ function Service:send(entry,event,notice)
     if not s then return end
     self.remote:FireClient(entry.player,{event=event or "State",id=entry.config.id,label=entry.config.label,
         epoch=s.epoch,sequence=s.sequence,angles=Math.copy(entry.angles),axes=entry.config.axes,
+        basis=entry.base.Rotation,
         connected=entry.connected,holding=s.holding,notice=notice,instruction=entry.config.instruction})
 end
 function Service:open(player,id)

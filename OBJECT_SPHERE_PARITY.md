@@ -1,5 +1,10 @@
 # PP-LV07-FIX-002 — Golden sphere parity
 
+Direction mapping is corrected by PP-LV07-FIX-003; see
+[OBJECT_ROTATION_DIRECTION.md](OBJECT_ROTATION_DIRECTION.md). This milestone
+verified spinning and traversal but did not compare the sphere's signed visual
+rotation against the physical monument in camera space.
+
 The golden object sphere now uses the active blue personal sphere implementation,
 instead of the retired globe camera and independent high-gain Euler drag widget.
 Level7 geometry, ObjectService, isolation, progression and persistence are unchanged.

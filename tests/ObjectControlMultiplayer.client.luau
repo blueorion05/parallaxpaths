@@ -52,7 +52,11 @@ rpc.OnClientInvoke=function(action,arg)
         local offset=room.StartPad.Position-Vector3.new(6,8.3,-61)
         walk(offset+Vector3.new(-4,11,-59));return true
     elseif action=="open" then
-        local prompt=workspace.ParallaxRooms.SharedStage7.CelestialRuins.GoldenObjectSphere.ObjectControlPrompt
+        local room=workspace.ParallaxRooms.SharedStage7
+        local prompt=room.CelestialRuins.GoldenObjectSphere.ObjectControlPrompt
+        if (P.Character.HumanoidRootPart.Position-prompt.Parent.Position).Magnitude>prompt.MaxActivationDistance-2 then
+            walk(room.StartPad.Position-Vector3.new(6,8.3,-61)+Vector3.new(-4,11,-59))
+        end
         local deadline=os.clock()+10
         repeat
             prompt:InputHoldBegin();task.wait(.1);prompt:InputHoldEnd();task.wait(.25)
@@ -64,7 +68,10 @@ rpc.OnClientInvoke=function(action,arg)
         local from=model():GetAttribute("ObjectYaw")
         for i=1,12 do packet("Update",{pitch=0,yaw=from+(arg-from)*i/12,roll=0}) end
         packet("End",{pitch=0,yaw=arg,roll=0})
-        waitFor(function()return math.abs(model():GetAttribute("ObjectYaw")-arg)<.2 end)
+        local ok=pcall(function() waitFor(function()return math.abs(model():GetAttribute("ObjectYaw")-arg)<.2 end,6) end)
+        assert(ok,"Object turn target="..arg.." actual="..tostring(model():GetAttribute("ObjectYaw"))
+            .." notice="..tostring(object and object.notice).." event="..tostring(object and object.event)
+            .." holding="..tostring(object and object.holding).." position="..tostring(P.Character.HumanoidRootPart.Position))
         return model():GetAttribute("ObjectYaw")
     elseif action=="close" then packet("Close");return true
     elseif action=="stale" then
@@ -83,7 +90,8 @@ rpc.OnClientInvoke=function(action,arg)
         end
         local from=sphere.frame;local target=CFrame.Angles(0,arg,0)
         send("Begin",from)
-        for i=1,12 do send("Update",from:Lerp(target,i/12):Orthonormalize()) end
+        -- Keep this setup gesture below the existing cumulative air-hold limit.
+        for i=1,6 do send("Update",from:Lerp(target,i/6):Orthonormalize()) end
         send("End",target);return true
     end
 end
