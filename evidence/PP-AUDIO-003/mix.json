@@ -1,0 +1,72 @@
+{
+  "unlockSuppressed": true,
+  "assets": {
+    "checkpoint": {
+      "loaded": true,
+      "duration": 0.8972562358276645
+    },
+    "transition": {
+      "loaded": true,
+      "duration": 1.8
+    }
+  },
+  "mixed": {
+    "Align": {
+      "weightedSFX": 4.277878562740887,
+      "played": true,
+      "musicAdvancing": true,
+      "weightedMusic": 19.551796135289415
+    },
+    "Bridge": {
+      "weightedSFX": 11.048873290046737,
+      "played": true,
+      "musicAdvancing": true,
+      "weightedMusic": 17.894781381432857
+    },
+    "Collect": {
+      "weightedSFX": 5.076522956428201,
+      "played": true,
+      "musicAdvancing": true,
+      "weightedMusic": 12.265078098950974
+    },
+    "Complete": {
+      "weightedSFX": 142.98359193689538,
+      "played": true,
+      "musicAdvancing": true,
+      "weightedMusic": 17.067551578864204
+    },
+    "Enter": {
+      "weightedSFX": 41.77564027809944,
+      "played": true,
+      "musicAdvancing": true,
+      "weightedMusic": 22.374111114874758
+    },
+    "Sphere": {
+      "weightedSFX": 13.190618160576705,
+      "played": true,
+      "musicAdvancing": true,
+      "weightedMusic": 21.033247922603454
+    },
+    "BridgeOff": {
+      "weightedSFX": 10.512859158409523,
+      "played": true,
+      "musicAdvancing": true,
+      "weightedMusic": 26.4619865033769
+    },
+    "Button": {
+      "weightedSFX": 13.086431030739032,
+      "played": true,
+      "musicAdvancing": true,
+      "weightedMusic": 18.34601794755162
+    },
+    "Rotate": {
+      "weightedSFX": 19.544099728522447,
+      "played": true,
+      "musicAdvancing": true,
+      "weightedMusic": 36.529112392759444
+    }
+  },
+  "first": true,
+  "duplicateRejected": true,
+  "replay": true
+}

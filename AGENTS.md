@@ -1,6 +1,18 @@
 
 # Parallax Paths — Development Instructions
 
+## Audible checkpoint feedback - PP-AUDIO-003, 29 November 2026
+
+Fresh SFX default is 75%; preserve saved preferences. Completion uses verified
+Checkpoint Game Sound Effect 129517269597888 once per confirmed attempt, including
+legitimate replays. Preserve completion-key deduplication, exclusive cue priority,
+music ducking and suppression of competing unlock cues. Short portal transition
+99465753537158 replaces the harp. Keep PP-AUDIO-002 music/ambience/silent cues.
+See AUDIO_CHECKPOINT.md for gains, actual initial/replay clears with music,
+verification evidence and physical listening limits. Manual restored; fixtures
+removed. Development version339 saved, unpublished. Do not publish.
+
+
 ## Pleasant audio refinement - PP-AUDIO-002, 29 November 2026
 
 Preserve AudioController architecture and the cohesive eight-track piano/acoustic

@@ -1520,7 +1520,7 @@ stateRemote.OnClientEvent:Connect(function(data)
         for _, id in ipairs(progress.completed) do completedLevels[id] = true end
         for _, id in ipairs(progress.skipped or {}) do skippedLevels[id] = true end
         newlyCompletedAll = allCompleted == false and progress.allCompleted
-        if furthestLevel and progress.furthest and progress.furthest>furthestLevel then
+        if not data.completion and furthestLevel and progress.furthest and progress.furthest>furthestLevel then
             task.delay(.65,function() if gui.Parent then presentation:cue("Unlock") end end)
         end
         furthestLevel, allCompleted, saveAvailable = progress.furthest, progress.allCompleted, progress.saveAvailable
@@ -1624,7 +1624,7 @@ stateRemote.OnClientEvent:Connect(function(data)
             resultText=string.format("%.2fs · +%d IQ%s",result.milliseconds/1000,result.gleams,
                 result.assisted and " · Assisted" or (result.personalBest and " · Personal best" or ""))
         end
-        presentation:cue("Complete")
+        presentation.audio:completion(completionKey)
         local room = roomsFolder:FindFirstChild("SharedStage" .. completionId)
         presentation:celebrate(room and room:FindFirstChild("GoalPad"), P.peach, true)
         if data.completion.releaseComplete or data.completion.caughtUp then

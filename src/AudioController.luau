@@ -160,16 +160,22 @@ function Audio:cue(name,position)
     if p.audioMuted or p.masterVolume==0 or (channel=="SFX" and p.volume==0)
         or (channel=="Ambience" and p.ambienceVolume==0) then return false end
     local now=os.clock();local family=spec.family or name
+    if name~="Complete" and now<(self.completionUntil or 0) then return false end
     if now<(self.cooldowns[family] or 0) then return false end
     local count=0
     for sound in self.voices do
         if not sound.Parent then self.voices[sound]=nil elseif sound:IsA("Sound") then count+=1 end
     end
-    if count>=12 then return false end
+    if count>=12 and name~="Complete" then return false end
     local choice=self.rng:NextInteger(1,#spec.assets)
     if #spec.assets>1 and spec.assets[choice]==self.lastAssets[name] then choice=choice%#spec.assets+1 end
     local key=spec.assets[choice];local template=self:ready(key)
     if not template then return false end -- drop stale events; never queue an old success/error.
+    if name=="Complete" then
+        for voice in self.voices do voice:Destroy() end
+        table.clear(self.voices)
+        self.completionUntil=now+template.TimeLength+.25
+    end
     local parent=self.folder
     if typeof(position)=="Vector3" then
         local camera=workspace.CurrentCamera
@@ -190,8 +196,15 @@ function Audio:cue(name,position)
     sound.Ended:Once(clean);Debris:AddItem(sound,math.min(15,template.TimeLength/sound.PlaybackSpeed+.5))
     self.cooldowns[family]=now+(spec.cooldown or .2);self.lastAssets[name]=key
     self.counts[name]=(self.counts[name] or 0)+1
-    if spec.duck then self.duckUntil=now+2.5 end
+    if spec.duck then self.duckUntil=now+(spec.duckDuration or 2.5);self.duckLevel=spec.duckLevel or .6 end
     sound:Play();return true
+end
+
+-- Confirmed attempt key deduplicates delivery; replay attempts receive fresh keys.
+function Audio:completion(key)
+    if key==nil or key==self.lastCompletion then return false end
+    self.lastCompletion=key
+    return self:cue("Complete")
 end
 
 function Audio:setContext(stage)
@@ -293,7 +306,7 @@ function Audio:step(dt)
     if self.destroyed then return end
     local now=os.clock()
     self:music(now);self:movement(dt)
-    local target=self.preferences.musicVolume/100*(now<(self.duckUntil or 0) and .6 or 1)
+    local target=self.preferences.musicVolume/100*(now<(self.duckUntil or 0) and (self.duckLevel or .6) or 1)
     local group=self.groups.Music;group.Volume+=(target-group.Volume)*(1-math.exp(-dt*4))
     for key,gain in {Wind=.035} do
         local sound=self.ambience[key]

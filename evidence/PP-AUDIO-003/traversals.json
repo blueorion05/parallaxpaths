@@ -1,0 +1,118 @@
+{
+  "replay": {
+    "before": {
+      "prefs": {
+        "audioMuted": false,
+        "volume": 75,
+        "masterVolume": 100,
+        "ambienceVolume": 15,
+        "musicVolume": 40
+      },
+      "last": "2:1",
+      "key": "Acoustic",
+      "counts": {
+        "Align": 1,
+        "Bridge": 1,
+        "Collect": 1,
+        "Complete": 4,
+        "Enter": 3,
+        "Sphere": 2,
+        "Land": 1,
+        "BridgeOff": 1,
+        "Button": 2,
+        "Rotate": 4,
+        "Respawn": 1,
+        "Step": 6
+      },
+      "time": 67.691
+    },
+    "result": {
+      "1": "Vertical 90-degree rotation, hold drift 0.320 studs; wall landing alive",
+      "2": "Spawn to wall to correctly oriented portal: server-confirmed clear, no jumps, teleports or moving geometry"
+    },
+    "after": {
+      "prefs": {
+        "audioMuted": false,
+        "volume": 75,
+        "masterVolume": 100,
+        "ambienceVolume": 15,
+        "musicVolume": 40
+      },
+      "last": "2:3",
+      "key": "Acoustic",
+      "counts": {
+        "Align": 1,
+        "Bridge": 1,
+        "Collect": 1,
+        "Complete": 5,
+        "Enter": 3,
+        "Sphere": 3,
+        "Land": 2,
+        "BridgeOff": 1,
+        "Button": 2,
+        "Rotate": 7,
+        "Respawn": 1,
+        "Step": 13
+      },
+      "time": 76.395
+    },
+    "ok": true
+  },
+  "first": {
+    "before": {
+      "prefs": {
+        "audioMuted": false,
+        "volume": 75,
+        "masterVolume": 100,
+        "ambienceVolume": 15,
+        "musicVolume": 40
+      },
+      "last": "QA:2",
+      "key": "Acoustic",
+      "counts": {
+        "Align": 1,
+        "Bridge": 1,
+        "Collect": 1,
+        "Complete": 3,
+        "Enter": 1,
+        "Sphere": 1,
+        "BridgeOff": 1,
+        "Button": 1,
+        "Rotate": 1,
+        "Respawn": 1
+      },
+      "time": 23.765
+    },
+    "result": {
+      "1": "Vertical 90-degree rotation, hold drift 0.320 studs; wall landing alive",
+      "2": "Spawn to wall to correctly oriented portal: server-confirmed clear, no jumps, teleports or moving geometry"
+    },
+    "after": {
+      "prefs": {
+        "audioMuted": false,
+        "volume": 75,
+        "masterVolume": 100,
+        "ambienceVolume": 15,
+        "musicVolume": 40
+      },
+      "last": "2:1",
+      "key": "Acoustic",
+      "counts": {
+        "Align": 1,
+        "Bridge": 1,
+        "Collect": 1,
+        "Complete": 4,
+        "Enter": 1,
+        "Sphere": 2,
+        "Land": 1,
+        "BridgeOff": 1,
+        "Button": 1,
+        "Rotate": 4,
+        "Respawn": 1,
+        "Step": 6
+      },
+      "time": 32.448
+    },
+    "ok": true
+  }
+}
