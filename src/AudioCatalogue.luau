@@ -1,4 +1,4 @@
--- PP-AUDIO-004. Creator Store assets only; names/provenance and load evidence in AUDIO.md.
+-- PP-AUDIO-005. Creator Store assets only; names/provenance and load evidence in AUDIO.md.
 local Catalogue = {}
 Catalogue.defaults = table.freeze({ masterVolume = 100, musicVolume = 40, volume = 75,
     ambienceVolume = 15, audioMuted = false }) -- volume preserves the saved SFX key.
@@ -20,7 +20,6 @@ Catalogue.assets = table.freeze({
     Step2 = { id = 82615619091463, name = "Stone Footstep 6 (SFX)", creator = "YuvoNet" },
     Click = { id = 17582213219, name = "Click - Soft UI", creator = "tDaymon" },
     Checkpoint = { id = 135165335432475, name = "Success Correct Sound", creator = "0FFZ3TI" },
-    Transition = { id = 99465753537158, name = "Success_Chime", creator = "LosPalmosLLC" },
     ObjectHum = { id = 9116393976, name = "Magic Glow Short Pulsing Bursts 9 (SFX)", creator = "ProSoundEffects" },
     Wood = { id = 9126267413, name = "Wood Hit Giant Wood Beam Dull Thuds Knocks 1 (SFX)", creator = "ProSoundEffects" },
     Chime3 = { id = 9116394756, name = "Magic Glows Soft Clusters Of Chiming Hits 3 (SFX)", creator = "ProSoundEffects" },
@@ -43,9 +42,9 @@ Catalogue.cues = table.freeze({
     Step = { assets = { "Step1", "Step2" }, gain = .055, cooldown = .3, variation = .08 },
     Land = { assets = { "Step1", "Step2" }, gain = .09, pitch = .85, cooldown = .3 },
     Collect = { assets = { "Chime3" }, gain = 0.65, pitch = 0.9, cooldown = 1.5, duck = true, duckDuration = 1.3 },
-    Enter = { assets = { "Transition" }, gain = 0.14, pitch = 1, cooldown = 2, duck = true, duckDuration = 0.8 },
+    Enter = { assets = { "Chime6" }, gain = .09, pitch = .8, cooldown = 2, family = "arrival" },
     Death = { assets = { "Step2" }, gain = 0.09, pitch = 0.6, cooldown = 2 },
-    Respawn = { assets = { "Chime6" }, gain = 0.09, pitch = 0.8, cooldown = 2 },
+    Respawn = { assets = { "Chime6" }, gain = .09, pitch = .8, cooldown = 2, family = "arrival" },
     Complete = { assets = { "Checkpoint" }, gain = 0.55, pitch = .9, variation = 0, cooldown = 0, duck = true, duckDuration = 2, duckLevel = .35 },
     Unlock = { assets = { "Chime2" }, gain = 0.2, pitch = 1.12, cooldown = 2 },
     Gleams = { assets = { "Chime1" }, gain = 0.16, pitch = 1, cooldown = 1.5 },

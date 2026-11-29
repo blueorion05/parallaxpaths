@@ -161,6 +161,8 @@ function Audio:cue(name,position)
     if p.audioMuted or p.masterVolume==0 or (channel=="SFX" and p.volume==0)
         or (channel=="Ambience" and p.ambienceVolume==0) then return false end
     local now=os.clock();local family=spec.family or name
+    -- CharacterAdded and confirmed level entry can describe the same transition.
+    if family=="arrival" and self.arrivalSound and self.arrivalSound.Parent and self.arrivalSound.IsPlaying then return false end
     if name~="Complete" and now<(self.completionUntil or 0) then return false end
     if now<(self.cooldowns[family] or 0) then return false end
     local count=0
@@ -201,6 +203,7 @@ function Audio:cue(name,position)
     self.cooldowns[family]=now+(spec.cooldown or .2);self.lastAssets[name]=key
     self.counts[name]=(self.counts[name] or 0)+1
     if spec.duck then self.duckUntil=now+(spec.duckDuration or 2.5);self.duckLevel=spec.duckLevel or .6 end
+    if family=="arrival" then self.arrivalSound=sound end
     sound:Play();return true
 end
 

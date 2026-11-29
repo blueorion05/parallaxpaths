@@ -1,6 +1,18 @@
 
 # Parallax Paths — Development Instructions
 
+## Preferred portal arrival - PP-AUDIO-005, 29 November 2026
+
+Enter reuses Respawn's Chiming Hits 6 asset 9116395179 at gain .09/pitch .8.
+Preserve the shared arrival cooldown and active-voice guard: CharacterAdded and
+confirmed level entry must not overlap the same preferred sound. Success_Chime
+99465753537158 is retired. Keep completion 135165335432475 distinct and preserve
+all BGM, gravity/sphere/UI behavior and saved settings. See AUDIO_PORTAL.md for
+actual Level2 initial/replay portal transitions, death/respawn and listening limits.
+Manual restored; fixture removed. Development version345 saved, unpublished.
+Do not publish.
+
+
 ## Audio identity and motion timing - PP-AUDIO-004, 29 November 2026
 
 Keep the eight BGM tracks, gains and saved settings unchanged. Gravity audio

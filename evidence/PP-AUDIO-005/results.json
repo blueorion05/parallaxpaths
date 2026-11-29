@@ -1,0 +1,110 @@
+{
+  "duplicates": {
+    "duplicateSuppressed": true,
+    "tailSuppressed": true,
+    "gain": 0.09000000357627869,
+    "id": "rbxassetid://9116395179",
+    "first": true,
+    "pitch": 0.8151230812072754,
+    "length": 3.2295625
+  },
+  "runs": {
+    "replay": {
+      "before": {
+        "counts": {
+          "Enter": 3,
+          "Sphere": 1,
+          "Land": 1,
+          "Button": 2,
+          "Respawn": 1,
+          "Step": 7,
+          "Complete": 1
+        },
+        "arrivalVoices": 0,
+        "time": 48.299,
+        "key": "Neoclassical"
+      },
+      "result": {
+        "1": "Vertical 90-degree rotation, hold drift 0.320 studs; wall landing alive",
+        "2": "Spawn to wall to correctly oriented portal: server-confirmed clear, no jumps, teleports or moving geometry"
+      },
+      "after": {
+        "counts": {
+          "Enter": 4,
+          "Sphere": 2,
+          "Land": 2,
+          "Button": 2,
+          "Respawn": 1,
+          "Step": 14,
+          "Complete": 2
+        },
+        "arrivalVoices": 1,
+        "time": 59.669,
+        "key": "Neoclassical"
+      },
+      "ok": true
+    },
+    "first": {
+      "before": {
+        "counts": {
+          "Enter": 1,
+          "Respawn": 1,
+          "Button": 1
+        },
+        "arrivalVoices": 0,
+        "time": 23.424,
+        "key": "Neoclassical"
+      },
+      "result": {
+        "1": "Vertical 90-degree rotation, hold drift 0.320 studs; wall landing alive",
+        "2": "Spawn to wall to correctly oriented portal: server-confirmed clear, no jumps, teleports or moving geometry"
+      },
+      "after": {
+        "counts": {
+          "Enter": 2,
+          "Sphere": 1,
+          "Land": 1,
+          "Button": 1,
+          "Respawn": 1,
+          "Step": 7,
+          "Complete": 1
+        },
+        "arrivalVoices": 1,
+        "time": 34.261,
+        "key": "Neoclassical"
+      },
+      "ok": true
+    },
+    "respawn": {
+      "before": {
+        "counts": {
+          "Enter": 4,
+          "Sphere": 2,
+          "Land": 2,
+          "Button": 2,
+          "Respawn": 1,
+          "Step": 14,
+          "Complete": 2
+        },
+        "arrivalVoices": 0,
+        "time": 87.403,
+        "key": "Neoclassical"
+      },
+      "after": {
+        "counts": {
+          "Enter": 4,
+          "Sphere": 2,
+          "Land": 2,
+          "Death": 1,
+          "Button": 2,
+          "Respawn": 2,
+          "Step": 14,
+          "Complete": 2
+        },
+        "arrivalVoices": 1,
+        "time": 93.867,
+        "key": "Neoclassical"
+      }
+    }
+  }
+}
