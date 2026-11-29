@@ -1,0 +1,165 @@
+{
+  "isolatedStoreAfterFirstStop": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"rewardsAbsent\":true,\"highest\":2,\"generation\":1,\"completed\":{\"1\":true},\"active\":2}"
+      }
+    ],
+    "isError": false
+  },
+  "manualSession1Save": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"status\":\"Saved\",\"save\":\"Development progress saved.\",\"commandResult\":\"Manual development persistence; active 2; normal progression\",\"level\":2}"
+      }
+    ],
+    "isError": false
+  },
+  "ephemeralIsolation": {
+    "equal": true,
+    "activeBefore": 1,
+    "activeAfter": 1,
+    "generationUnchanged": true,
+    "ownerUnchanged": true,
+    "completeProgressUnchanged": true
+  },
+  "reset": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"restoredLevel2Access\":true,\"active\":1,\"status\":\"Saved\",\"save\":\"Development progress saved.\",\"reset\":\"Development progress reset. Production records untouched.\"}"
+      }
+    ],
+    "isError": false
+  },
+  "resetRestored": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"completed\":[],\"normalLevel2AccessRefused\":true,\"generation\":2,\"highest\":1,\"mode\":\"Manual\",\"active\":1,\"resetSurvivedPlayStop\":true}"
+      }
+    ],
+    "isError": false
+  },
+  "level6Successor": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"result\":{\"1\":\"Monolith landing: -14.6441650390625, 54.69826889038086, -23.999034881591797\",\"3\":\"Destination landing: 21.436279296875, -5.236333847045898, 61.327430725097656\",\"2\":\"Transfer landing: -14.702392578125, -5.340734958648682, -13.703131675720215\",\"5\":\"Server-confirmed clear after 25.70 seconds; no jumps, teleports or completion injection\",\"4\":\"Recess floor: 21.435302734375, -5.269580364227295, 61.12981414794922\",\"6\":\"Level6 advanced safely to Level7; zero excluded from progression\"}}"
+      }
+    ],
+    "isError": false
+  },
+  "unalignedGate": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"result\":{\"objectControlAbsent\":true,\"directGravityBlocked\":true,\"result\":\"PASS\",\"initialWallStop\":\"-0.2950439453125, 10.685551643371582, -20.650400161743164\"}}"
+      }
+    ],
+    "isError": false
+  },
+  "contractTests": {
+    "TurningGate": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"dependency\":\"Object control absent; authored cube remains misaligned\",\"blockedSpawnGoalRays\":9,\"result\":\"PASS\",\"alignedFloorSamples\":138}"
+        }
+      ],
+      "isError": false
+    },
+    "StudioProgress": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"result\":\"PASS\",\"checks\":{\"1\":\"published/wrong-place/default gates\",\"3\":\"progress and active restoration\",\"2\":\"fixture precedence\",\"5\":\"target isolation\",\"4\":\"session fence\",\"7\":\"progress-only whitelist\",\"6\":\"reset generation\"}}"
+        }
+      ],
+      "isError": false
+    },
+    "FirstAlignment": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"bestScore\":0.7813559735522551,\"horizontalWindowDegrees\":24,\"checks\":{\"1\":\"geometry-derived alignment\",\"3\":\"walk-stable optics\",\"2\":\"spawn disabled\",\"5\":\"matching edges and elevation\",\"4\":\"fixed world transforms\",\"7\":\"ordered supported crossing\",\"6\":\"level continuous route\",\"9\":\"supported goal\",\"8\":\"underside/air/hold/inactive rejection\"}}"
+        }
+      ],
+      "isError": false
+    },
+    "RisingPath": {
+      "content": [
+        {
+          "type": "text",
+          "text": "PASS: IDs 1/2/3/4/5; continuous L; beginner clearance; portal faces approach with wall-relative up; only two colliders"
+        }
+      ],
+      "isError": false
+    },
+    "CelestialRing": {
+      "content": [
+        {
+          "type": "text",
+          "text": "PASS: Levels 1â€“4 registered; four connected deep faces; continuous azure lane; eight corner ornaments; roll-oriented portal; four colliders only"
+        }
+      ],
+      "isError": false
+    },
+    "BrokenAqueduct": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"archStones\":72,\"result\":\"PASS: stationary aqueduct, bounded horizontal alignment, depth rejection, three-span evidence, clear surfaces, wall-relative portal; decoration cannot support shortcuts\",\"acceptedYawSamples\":51,\"colliders\":8}"
+        }
+      ],
+      "isError": false
+    },
+    "SealedObservatory": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"sealedFloorAndRoofSamples\":301,\"exteriorRays\":32,\"yawSamples\":43,\"result\":\"PASS\"}"
+        }
+      ],
+      "isError": false
+    },
+    "CelestialDescent": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"blockedShortcutRays\":83,\"landingRays\":24,\"result\":\"PASS\",\"solidParts\":13}"
+        }
+      ],
+      "isError": false
+    },
+    "Tutorials": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"checks\":{\"1\":\"additive status serialization and returning eligibility\",\"3\":\"normal Level 3 successor and skip rules\",\"2\":\"reserved save preservation\",\"5\":\"completed-level manual replay\",\"4\":\"playable Level 4 geometry\",\"7\":\"menu/Watch/Drive suspension\",\"6\":\"idempotent dismissal\",\"9\":\"Level 3 rim configuration\",\"8\":\"recovery epoch reset\",\"10\":\"Level 4 has no tutorial\"}}"
+        }
+      ],
+      "isError": false
+    },
+    "continuous/Continuous": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Continuous SO(3), drift, camera release, heading, epoch, replay, rate and malformed-data checks passed"
+        }
+      ],
+      "isError": false
+    },
+    "continuous/Optics": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Continuous paired segments, depth ordering, hysteresis, aperture, side/back bypass and solid occlusion checks passed"
+        }
+      ],
+      "isError": false
+    }
+  }
+}

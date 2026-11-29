@@ -3,7 +3,7 @@ assert(game:GetService("RunService"):IsStudio() and not game:GetService("RunServ
 local copy=game.ReplicatedStorage.ParallaxLevelRegistry:Clone()
 copy.Parent=game.ReplicatedStorage
 local registry=require(copy);copy:Destroy()
-assert(#registry==6 and registry[6].id==6 and registry[6].available)
+assert(#registry==7 and registry[6].id==6 and registry[6].available)
 local level=registry[6]
 assert(not level.opticalBridges and not level.puzzle and not level.gravity)
 assert(level.camera.lockOrigin==false)

@@ -1,4 +1,4 @@
--- PP-LV06-BUILD-001. IDs 1–6 are playable; IDs 7–16 stay reserved.
+-- PP-LV07-BUILD-001. IDs 1–7 registered; Level7 object-control dependency remains.
 return {
     {
         id = 1, template = "Stage1", name = "First Alignment", available = true,
@@ -83,6 +83,16 @@ return {
         camera = { lockOrigin = false, weight = 1 },
         hint = "Broad azure faces and golden diamonds mark safe landings. The portal is sheltered beyond the entrance.",
         optionalHint = true,
+        environment = { clock = 13.2, ambient = Color3.fromRGB(155,161,172), density = 0.16 },
+    },
+    {
+        id = 7, template = "Stage7", name = "The Turning Gate", available = true,
+        chapter = "Celestial Ruins", difficulty = "Medium-Hard", mechanic = "Gravity",
+        description = "A suspended sandstone gate holds an azure passage. Its golden object control awaits integration.",
+        radius = 80, height = 35, yaw = -115, fov = 62,
+        camera = { lockOrigin = false, weight = 1 },
+        hint = "Matching golden entrance edges mark the passage. The dedicated object control is not yet operational.",
+        optionalHint = true, developmentDependency = "TraversableObjectControl",
         environment = { clock = 13.2, ambient = Color3.fromRGB(155,161,172), density = 0.16 },
     },
 }

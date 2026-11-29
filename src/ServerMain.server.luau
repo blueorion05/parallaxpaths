@@ -25,6 +25,7 @@ local WelcomeBadge = require(script.Parent:WaitForChild("ParallaxWelcomeBadge"))
 local welcomeBadge = WelcomeBadge.new(require(script.Parent.ParallaxProductRegistry).welcomeBadgeId)
 local RewardRules = require(script.Parent:WaitForChild("ParallaxRewardRules"))
 local Score = require(script.Parent:WaitForChild("ParallaxPerformanceScore"))
+local StudioProgress = require(script.Parent:WaitForChild("ParallaxStudioProgress"))
 local progressStore
 local templates = ServerStorage:FindFirstChild("ParallaxStages")
 local remoteFolder = ReplicatedStorage:WaitForChild("ParallaxRemotes")
@@ -151,9 +152,12 @@ local studioExplore = isStudio and ServerStorage:GetAttribute("ParallaxStudioPro
 local studioFixture = isStudio and (ServerStorage:GetAttribute("ParallaxTestStage")
     or (studioExplore and levelIds[#levelIds]))
 local useMemoryStore = isStudio -- Never access live player records in Studio, including the main place.
+local studioPersistence=StudioProgress.open(levels)
+local studioRecords
 if useMemoryStore then
     -- Unpublished local play and seeded fixtures exercise the same transactions in memory.
     local records = {}
+    studioRecords=records
     progressStore = {
         GetAsync = function(_, key)
             if not records[key] then
@@ -288,6 +292,16 @@ local function setCharacterGroup(player)
 end
 
 local function loadProgress(player)
+    if studioPersistence then
+        local ok,progress,active=pcall(studioPersistence.load,studioPersistence,player)
+        player:SetAttribute("ParallaxStudioProfileMode","Manual")
+        player:SetAttribute("ParallaxStudioProgressStatus",ok and "Loaded" or "Load failed; persistence disabled for this player")
+        if ok then return progress,true,nil,active end
+        warn("[PARALLAX STUDIO] Development load failed; using ephemeral progress:",progress)
+        -- Fail closed: no production fallback and no write over the unread profile.
+        return Progress.read(nil),true
+    end
+    if isStudio then player:SetAttribute("ParallaxStudioProfileMode","Ephemeral") end
     local ok, result = pcall(function()
         return progressStore:GetAsync("user_" .. player.UserId)
     end)
@@ -356,6 +370,17 @@ local function accessibleLevel(data, id)
     return id ~= nil and (id ~= 4 or data.progress.completed[3] == true)
         and (id == Progress.resolve(data.progress, levels)
         or data.progress.completed[id] or data.progress.skipped[id])
+end
+
+local function leaveStudioTarget(player,data)
+    if not isStudio or not data.studioTarget then return false end
+    data.progress=data.studioNormalProgress
+    data.studioTarget,data.studioResumeStage,data.studioNormalProgress=nil,nil,nil
+    local record=Progress.merge(nil,data.progress,levels)
+    record.rewards=data.wallet
+    studioRecords["user_"..player.UserId]=record
+    player:SetAttribute("ParallaxStudioTarget",nil)
+    return true
 end
 
 local function seamAngle(room, view, level, data, root)
@@ -766,6 +791,7 @@ local function enterLevel(player, id, resetView, restart)
     teleportToStart(player, true)
     operations:metric(player, "LevelEntered", id)
     if previous then releaseRoom(previous) end
+    if studioPersistence then studioPersistence:queue(player,data) end
 end
 
 local function completeLevel(player, id)
@@ -799,6 +825,14 @@ local function completeLevel(player, id)
             or not gravity.goalUp and data.gravityOrientation == gravity.goal
         if not matchesGoal or not data.gravityTraversed or data.gravitySupport ~= stage.room[gravity.goalSurface] then return end
     end
+    if isStudio and data.studioTarget then
+        data.finished=true
+        player:SetAttribute("ParallaxAttemptStartedAt",nil)
+        clearConnections(player)
+        sendState(player,true,nil,{id=id,development=true})
+        notify(player,"Targeted test clear. No progression or rewards granted. Use /pp resume to return.")
+        return
+    end
     local firstClear = not data.progress.completed[id]
     -- Freeze server time/category before ending Guide or advancing the attempt.
     operations:movement(player,data,player.Character:FindFirstChildOfClass("Humanoid"))
@@ -819,6 +853,7 @@ local function completeLevel(player, id)
     data.progress.skipped[id] = nil
     local furthest, allCompleted = Progress.resolve(data.progress, levels)
     data.progress.highest = math.max(data.progress.highest, furthest)
+    if studioPersistence then studioPersistence:queue(player,data) end
     local successor = nextLevel[id]
     local advance = accessibleLevel(data, successor) and successor or nil
     local token = {}
@@ -889,6 +924,7 @@ enterWaiting = function(player)
     resetPuzzle(data)
     teleportToStart(player, true)
     releaseRoom(previous)
+    if studioPersistence then studioPersistence:queue(player,data) end
 end
 
 -- The folder is reserved for transient rooms. Templates stay in ServerStorage.
@@ -1389,6 +1425,7 @@ actionRemote.OnServerEvent:Connect(function(player, action, direction, ...)
             local entry = pendingProgress[requester] or { player = player, revision = 0 }
             entry.revision += 1
             pendingProgress[requester] = entry
+            if studioPersistence then studioPersistence:queue(player,requester) end
         end
         sendState(player, true)
         return
@@ -1560,7 +1597,8 @@ actionRemote.OnServerEvent:Connect(function(player, action, direction, ...)
             notify(player, "Wait until your character is ready before changing levels.")
             return
         end
-        enterLevel(player, id, true)
+        local wasTarget=leaveStudioTarget(player,requester)
+        enterLevel(player, id, true, wasTarget)
         return
     end
     if action == "PuzzleInteract" then
@@ -1639,11 +1677,90 @@ operations = LiveOperations.new({
     enter = function(player, id) enterLevel(player, id, true) end,
 }, operationsRemote)
 
+-- Studio commands have no RemoteEvent and are never registered on live servers.
+if isStudio then
+    local commandBusy={}
+    local function command(player,verb,argument)
+        if not RunService:IsStudio() or typeof(player)~="Instance" or not player:IsA("Player")
+            or player.Parent~=Players or type(verb)~="string" then return false,"Studio player required" end
+        local data=playerStates[player]
+        if not data or commandBusy[player] or data.opsBusy or data.skipPending or data.isDriver
+            or controlledBy[player] or controlling[player] or cameraRelay.watching[player] then
+            return false,"Finish the current operation or Guide/Watch session first"
+        end
+        commandBusy[player]=true
+        local ok,message=pcall(function()
+            if verb=="level" then
+                local id=tonumber(argument)
+                assert(id and id%1==0 and id>0 and levelsById[id],"Choose a registered level ID")
+                if not data.studioTarget then
+                    data.studioResumeStage=data.stage
+                    data.studioNormalProgress=data.progress
+                    data.progress={highest=data.progress.highest,completed=table.clone(data.progress.completed),
+                        skipped=table.clone(data.progress.skipped),tutorials=table.clone(data.progress.tutorials)}
+                end
+                data.studioTarget=true
+                player:SetAttribute("ParallaxStudioTarget",true)
+                operations:cancelSkip(data)
+                enterLevel(player,id,true,true)
+                return "Targeted Level "..id.." loaded. Clears grant no progression or rewards. /pp resume returns."
+            elseif verb=="resume" then
+                local id=data.studioResumeStage or data.stage
+                leaveStudioTarget(player,data)
+                if id==0 then enterWaiting(player) else enterLevel(player,id,true,true) end
+                return "Normal Studio progression resumed."
+            elseif verb=="save" then
+                assert(studioPersistence,"Ephemeral test: nothing is written to development storage")
+                studioPersistence:flush(player,data)
+                return "Development progress saved."
+            elseif verb=="reset" then
+                if studioPersistence then studioPersistence:reset(player) end
+                pendingProgress[data]=nil
+                data.progress=Progress.read(nil)
+                data.gleamPending={}
+                data.wallet=RewardRules.read(nil)
+                data.studioTarget,data.studioResumeStage,data.studioNormalProgress=nil,nil,nil
+                player:SetAttribute("ParallaxStudioTarget",nil)
+                studioRecords["user_"..player.UserId]=Progress.merge(nil,data.progress,levels)
+                operations:cancelSkip(data)
+                enterLevel(player,levelIds[1] or 0,true,true)
+                operations:send(player)
+                return studioPersistence and "Development progress reset. Production records untouched."
+                    or "Ephemeral progress reset. Development and production records untouched."
+            elseif verb=="status" then
+                return (studioPersistence and "Manual development persistence" or "Ephemeral memory")
+                    .."; active "..data.stage..(data.studioTarget and "; targeted test (no rewards)" or "; normal progression")
+                    .."; "..(player:GetAttribute("ParallaxStudioProgressStatus") or "memory only")
+            end
+            return "Studio commands: /pp level <id>, /pp resume, /pp save, /pp reset, /pp status"
+        end)
+        commandBusy[player]=nil
+        notify(player,tostring(message))
+        player:SetAttribute("ParallaxStudioCommandResult",tostring(message))
+        return ok,message
+    end
+    local binding=Instance.new("BindableFunction")
+    binding.Name,binding.Parent="ParallaxStudioCommand",ServerStorage
+    binding.OnInvoke=command
+    local chat=Instance.new("TextChatCommand")
+    chat.Name,chat.PrimaryAlias="ParallaxStudioCommand","/pp"
+    chat.Triggered:Connect(function(source,text)
+        local player=source and Players:GetPlayerByUserId(source.UserId)
+        local verb,argument=text:match("^%S+%s+(%S+)%s*(.-)%s*$")
+        command(player,verb or "help",argument)
+    end)
+    chat.Parent=game:GetService("TextChatService")
+end
+
 local function onPlayerAdded(player)
     welcomeBadge:join(player)
-    local progress, canSave, profile = loadProgress(player)
+    local progress, canSave, profile, studioActive = loadProgress(player)
     if player.Parent ~= Players or playerStates[player] then return end
     local stage = Progress.resolve(progress, levels) or levelIds[1] or 0
+    if studioPersistence and ((studioActive==0 and select(2,Progress.resolve(progress,levels)))
+        or (levelsById[studioActive] and studioActive~=0 and accessibleLevel({progress=progress},studioActive))) then
+        stage=studioActive
+    end
     if stage ~= 0 then progress.highest = math.max(progress.highest, stage) end
     local room = loadRoom(stage)
     room.players += 1
@@ -1721,15 +1838,31 @@ Players.PlayerRemoving:Connect(function(player)
     lastInvitation[player] = nil
     lastPing[player] = nil
     if data then flushProgress(data) end
+    if studioPersistence and data then
+        local ok,issue=pcall(studioPersistence.flush,studioPersistence,player,data)
+        if not ok then warn("[PARALLAX STUDIO] Departure save:",issue) end
+    end
 end)
 for _, player in ipairs(Players:GetPlayers()) do task.spawn(onPlayerAdded, player) end
 
 game:BindToClose(function()
     local deadline = os.clock() + 25
+    local studioSaves=0
+    if studioPersistence then
+        for player,data in playerStates do
+            studioSaves+=1
+            task.spawn(function()
+                local ok,issue=pcall(studioPersistence.flush,studioPersistence,player,data)
+                if not ok then warn("[PARALLAX STUDIO] Shutdown save:",issue) end
+                studioSaves-=1
+            end)
+        end
+    end
     repeat
         for data in pendingProgress do task.spawn(flushProgress, data) end
-        if not next(pendingProgress) and activeSaves == 0 then break end
+        if not next(pendingProgress) and activeSaves == 0 and studioSaves==0 then break end
         task.wait(1)
     until os.clock() >= deadline
     if next(pendingProgress) then warn("[PARALLAX] Shutdown with unsaved progress writes remaining") end
+    if studioSaves>0 then warn("[PARALLAX STUDIO] Development shutdown writes exceeded the deadline") end
 end)

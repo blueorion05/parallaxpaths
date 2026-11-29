@@ -4,7 +4,7 @@ local m=game.ReplicatedStorage.ParallaxLevelRegistry:Clone()
 m.Parent=game.ReplicatedStorage
 local levels=require(m);m:Destroy()
 local level=levels[4]
-assert(#levels==6 and level.id==4 and not level.placeholder and level.available)
+assert(#levels==7 and level.id==4 and not level.placeholder and level.available)
 local room=game.ServerStorage.ParallaxStages.Stage4
 assert(room:GetAttribute("BuildId")=="PP-LV04-BUILD-001" and not room:GetAttribute("ParallaxPlaceholder"))
 local basis=CFrame.lookAt(Vector3.zero,Vector3.new(-.92,0,.392))

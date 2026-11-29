@@ -1,0 +1,29 @@
+{
+  "geometry": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"dependency\":\"Object control absent; authored cube remains misaligned\",\"blockedSpawnGoalRays\":9,\"result\":\"PASS\",\"alignedFloorSamples\":138}"
+      }
+    ],
+    "isError": false
+  },
+  "camera": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"root\":\"-1.177978515625, 10.650395393371582, 69.30862426757812\",\"camera\":\"-9.3663330078125, 19.96066665649414, 51.74866485595703\",\"mode\":\"Dolly\"}"
+      }
+    ],
+    "isError": false
+  },
+  "traversal": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"result\":{\"ok\":true,\"result\":{\"serverClear\":true,\"targeted\":false,\"alignmentFixture\":true,\"waiting\":true}},\"level\":0}"
+      }
+    ],
+    "isError": false
+  }
+}

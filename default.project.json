@@ -26,6 +26,7 @@
         "BrokenAqueduct": { "$path": "src/levels/BrokenAqueduct.luau" },
         "SealedObservatory": { "$path": "src/levels/SealedObservatory.luau" },
         "CelestialDescent": { "$path": "src/levels/CelestialDescent.luau" },
+        "TurningGate": { "$path": "src/levels/TurningGate.luau" },
         "WelcomeIsland": { "$path": "src/levels/WelcomeIsland.luau" }
       }
     },
@@ -73,6 +74,7 @@
       "ParallaxBadgeRegistry": { "$path": "src/BadgeRegistry.luau" },
       "ParallaxPerformanceScore": { "$path": "src/PerformanceScore.luau" },
       "ParallaxStudioCommerce": { "$path": "src/StudioCommerce.luau" },
+      "ParallaxStudioProgress": { "$path": "src/StudioProgress.luau" },
       "ParallaxCosmeticPresentation": { "$path": "src/CosmeticPresentation.luau" },
       "Continuous": {
         "$className": "Folder",

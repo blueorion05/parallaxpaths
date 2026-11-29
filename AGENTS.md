@@ -1,6 +1,27 @@
 
 # Parallax Paths — Development Instructions
 
+## Manual Studio persistence — PP-DEV-001, 29 November 2026
+
+Manual mode uses only ParallaxPaths_STUDIO_Progress_v1, scoped to the main
+development place, for progression and normal active level. Wallets/receipts
+remain in memory. Production records are never used in Studio. Fixtures override
+Manual and remain ephemeral. Use /pp level <id> for a no-grant target, /pp resume,
+/pp save, /pp reset and /pp status; see STUDIO_PERSISTENCE.md. All commands and
+development writes require IsStudio. Manual is intentionally enabled in the saved
+development place; test slots/fixtures are removed. No publication authorized.
+Development version 296 is saved, not published.
+
+## Active Level 7 — PP-LV07-BUILD-001, 29 November 2026
+
+The Turning Gate geometry is registered after Level6. Preserve Levels1–6. Its
+golden sphere is an authored control object; the existing client-only tower dial
+does not provide physical object control. The cube remains misaligned at yaw90.
+No new object-control mechanics were authorized or implemented. See TURNING_GATE.md
+for the blocking dependency, initial-wall tests, aligned geometry fixture clears,
+Level6 successor and latest-Level7 waiting routing. The intended puzzle is not
+operational or release-ready. IDs8–16 remain reserved. Do not publish.
+
 ## Active Level 6 — PP-LV06-BUILD-001, 29 November 2026
 
 Level 6, The Celestial Descent, is registered after Level 5 in main development
