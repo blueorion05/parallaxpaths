@@ -32,8 +32,8 @@ Panel.__index = Panel
 function Panel.new(gui, remote, presentation)
     local self = setmetatable({ remote = remote, presentation = presentation, state = {}, page = "Rewards",
         category = "Gamepasses", prices = {}, preferences = {
-            quality = 2, reduceMotion = false, volume = 80, masterVolume = 100, musicVolume = 35,
-            ambienceVolume = 45, audioMuted = false, cameraSpeed = 1, hints = true,
+            quality = 2, reduceMotion = false, volume = 45, masterVolume = 100, musicVolume = 40,
+            ambienceVolume = 15, audioMuted = false, cameraSpeed = 1, hints = true,
         }, pendingPreferences = {} }, Panel)
     self.modal = Kit.modal(gui, function() return presentation.reduceMotion end, function() self:close() end)
     self.overlay, self.list, self.closeButton = self.modal.overlay, self.modal.list, self.modal.closeButton

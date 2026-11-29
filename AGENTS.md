@@ -1,6 +1,17 @@
 
 # Parallax Paths — Development Instructions
 
+## Pleasant audio refinement - PP-AUDIO-002, 29 November 2026
+
+Preserve AudioController architecture and the cohesive eight-track piano/acoustic
+pool across all contexts. Whoosh is gravity-only; bell/rumble, jump/disconnect
+cues are retired. Defaults are 100/40/45/15; preserve explicit saved values and
+global mute. Legacy SFX zero must not imply global mute. See AUDIO_REFINEMENT.md
+for IDs/durations/gains, 34 passing two-client checks and subjective listening
+limits: playback is not evidence of comfort. Manual restored, fixtures removed.
+Development version337 saved, unpublished. No uploads or publication authorized.
+
+
 ## Audio foundation — PP-AUDIO-001, 29 November 2026
 
 AudioController is the single client audio owner; AudioCatalogue holds verified

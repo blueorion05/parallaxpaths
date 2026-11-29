@@ -1,5 +1,8 @@
 # PP-AUDIO-001 — Audio integration
 
+Historical baseline. [PP-AUDIO-002 refinement](AUDIO_REFINEMENT.md) supersedes the
+track pool, gains/defaults, bell/rumble and SFX-zero migration described below.
+
 29 November 2026. Main development place **127176765363804**, universe
 **10772215833**. Development only; **do not publish**.
 

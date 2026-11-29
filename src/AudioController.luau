@@ -26,6 +26,10 @@ function Audio.new(owner)
     for _,name in {"Music","SFX","Ambience"} do
         local group=Instance.new("SoundGroup");group.Name=name;group.Parent=master;self.groups[name]=group
     end
+    for name,group in self.groups do
+        local eq=Instance.new("EqualizerSoundEffect");eq.Name="ComfortEQ"
+        eq.HighGain=name=="Music" and -12 or -8;eq.MidGain=-2;eq.LowGain=name=="Ambience" and -8 or 0;eq.Parent=group
+    end
     self:applyPreferences(self.preferences)
     local function connect(signal,fn) local c=signal:Connect(fn);self.connections[c]=c;return c end
     local player=Players.LocalPlayer
@@ -107,8 +111,8 @@ function Audio.new(owner)
     end)
     connect(owner.Destroying,function() self:destroy() end)
     -- Short cues warm independently; unavailable audio never stalls gameplay.
-    for key in Catalogue.assets do
-        if key~="Aurora" and key~="Ethereal" and key~="Floating" and key~="Interlude" then self:template(key) end
+    for key,asset in Catalogue.assets do
+        if not asset.music then self:template(key) end
     end
     return self
 end
@@ -222,7 +226,7 @@ function Audio:music(now)
             if self.current.sound.TimePosition<=0 then
                 if now-self.fade.requested>5 then
                     self.current.sound:Destroy();self.current=self.fade.old;self.fade=nil
-                    if self.current then self.current.sound.Volume=.48 end
+                    if self.current then self.current.sound.Volume=(Catalogue.assets[self.current.key].gain or .36) end
                     self.nextTrack=nil;self.retryMusic=now+3
                 end
                 return
@@ -230,8 +234,8 @@ function Audio:music(now)
             self.fade.start=now
         end
         local t=math.clamp((now-self.fade.start)/4,0,1)
-        self.current.sound.Volume=.48*math.sin(t*math.pi/2)
-        if self.fade.old then self.fade.old.sound.Volume=.48*math.cos(t*math.pi/2) end
+        self.current.sound.Volume=(Catalogue.assets[self.current.key].gain or .36)*math.sin(t*math.pi/2)
+        if self.fade.old then self.fade.old.sound.Volume=(Catalogue.assets[self.fade.old.key].gain or .36)*math.cos(t*math.pi/2) end
         if t>=1 then
             if self.fade.old then self.fade.old.sound:Destroy() end
             self.fade=nil
@@ -289,13 +293,9 @@ function Audio:step(dt)
     if self.destroyed then return end
     local now=os.clock()
     self:music(now);self:movement(dt)
-    local root=self.subject and self.subject()
-    if root and self.goal and self.goal.Parent and (root.Position-self.goal.Position).Magnitude<65 then
-        self:cue("Resonant",self.goal.Position)
-    end
     local target=self.preferences.musicVolume/100*(now<(self.duckUntil or 0) and .6 or 1)
     local group=self.groups.Music;group.Volume+=(target-group.Volume)*(1-math.exp(-dt*4))
-    for key,gain in {Wind=.11,Resonance=.035} do
+    for key,gain in {Wind=.035} do
         local sound=self.ambience[key]
         if not sound then
             local template=self:ready(key)
@@ -305,7 +305,7 @@ function Audio:step(dt)
             end
         end
         if sound then
-            local level=self.stage==5 and (key=="Wind" and .035 or .07) or gain
+            local level=self.stage==5 and .012 or gain
             sound.Volume+=(level-sound.Volume)*(1-math.exp(-dt*.6))
         end
     end
@@ -315,6 +315,7 @@ end
 function Audio:sphere(snapshot)
     local last=self.sphereState
     if last and last.epoch==snapshot.epoch then
+        if snapshot.holding and not last.holding then self:cue("Sphere") end
         if typeof(self.rotationFrame)=="CFrame" and typeof(snapshot.frame)=="CFrame" then
             local _,angle=self.rotationFrame:ToObjectSpace(snapshot.frame):ToAxisAngle()
             if angle>.08 and self:cue("Rotate") then self.rotationFrame=snapshot.frame end

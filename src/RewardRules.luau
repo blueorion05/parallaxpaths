@@ -86,8 +86,6 @@ function Rewards.read(raw)
         for key in Rewards.preferences do
             if Rewards.validPreference(key, raw.preferences[key]) then data.preferences[key] = raw.preferences[key] end
         end
-        -- Preserve a legacy global mute when introducing the separate channels.
-        if raw.preferences.volume == 0 and raw.preferences.masterVolume == nil then data.preferences.audioMuted = true end
     end
     data.claimHistory = {}
     if type(raw.claimHistory) == "table" then
