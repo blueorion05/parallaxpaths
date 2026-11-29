@@ -377,7 +377,11 @@ end
 
 function Operations:public(data)
     local wallet=data.wallet
-    local hint=Hints[data.stage]
+    local hint=Hints.get(data.stage)
+    local revealed = {}
+    if hint then
+        for tier=1,math.min(wallet.hints[tostring(data.stage)] or 0,#hint.text) do revealed[tier] = hint.text[tier] end
+    end
     local collection,nextSphere=Score.collection(wallet,self.context.levels)
     return {
         tickets=wallet.tickets,skips=wallet.skips,pranks=wallet.pranks,title=wallet.title,
@@ -387,7 +391,7 @@ function Operations:public(data)
         speedMultiplier=Config.benefits.speedMultiplier,jumpMultiplier=Config.benefits.jumpMultiplier,
         ownedSpheres=wallet.ownedSpheres,equippedSphere=wallet.equippedSphere,preferences=wallet.preferences,
         ownedCosmetics=wallet.ownedCosmetics,equippedCosmetics=wallet.equippedCosmetics,
-        hintCount=hint and #hint.text or 0,hintTier=wallet.hints[tostring(data.stage)] or 0,
+        hintCount=hint and #hint.text or 0,hintTier=wallet.hints[tostring(data.stage)] or 0,revealedHints=revealed,
         hintCost=Rules.hintCost,canSkip=self:canSkip(data),save=data.canSave,
         nextStage=self.context.successor[data.stage],claimable=false,
         shop=self.flags.Shop and self:checkoutEnabled(),
@@ -419,8 +423,8 @@ function Operations:send(player, message, tier, stageId, claimed, preferenceAck)
             sphere = entry.sphere, owned = self:owns(data, entry.key), description = entry.description, icon = entry.icon,
             equipped = data.equippedCoil == entry.key, usable = data.coilEligibility and data.coilEligibility[entry.key] })
     end
-    if tier and Hints[stageId] and data.stage == stageId and (data.wallet.hints[tostring(stageId)] or 0) >= tier then
-        local hint = Hints[stageId]
+    if tier and Hints.get(stageId) and data.stage == stageId and (data.wallet.hints[tostring(stageId)] or 0) >= tier then
+        local hint = Hints.get(stageId)
         view.hint = { tier = tier, text = hint.text[tier], clues = tier == #hint.text and hint.clues or nil }
     end
     local stats=player:FindFirstChild("leaderstats")
@@ -513,14 +517,19 @@ function Operations:checkoutEnabled()
 end
 
 function Operations:canBuyHints(player,data)
-    local hint=Hints[data.stage]
-    return data.stage>=9 and hint~=nil and self.context.byId[data.stage]~=nil
+    local hint=Hints.get(data.stage)
+    return data.stage>=4 and hint~=nil and self.context.byId[data.stage]~=nil
         and not data.finished and self.flags.Hints and self.context.eligible(player)
         and (data.wallet.hints[tostring(data.stage)] or 0)<#hint.text and data.wallet.tickets<Rules.hintCost
 end
 function Operations:prompt(player, data, key, expectedStage)
     local item = self.options[key]
-    if key=="Hints" and not self:canBuyHints(player,data) then return "Hint purchase is unavailable here. Existing tickets are saved." end
+    local function hintIntentValid()
+        return type(expectedStage)=="table" and expectedStage.stage==data.stage
+            and expectedStage.tier==(data.wallet.hints[tostring(data.stage)] or 0)+1
+            and self:canBuyHints(player,data)
+    end
+    if key=="Hints" and not hintIntentValid() then return "Hint purchase is unavailable here. Existing tickets are saved." end
     if item and item.balance=="gleams" then return "IQ is earned through eligible level performance." end
     if not self.flags.Shop or not self:checkoutEnabled() or not item or not validId(item.id)
         or not data.canSave or (key == "Skip" and (expectedStage ~= data.stage or not self:canSkip(data)
@@ -532,7 +541,7 @@ function Operations:prompt(player, data, key, expectedStage)
         if info.IsForSale ~= true or not validId(info.PriceInRobux) then return false end
         if item.balance then
             if self.products[item.id] ~= item or info.ProductId ~= item.id then return false end
-            if key=="Hints" and not self:canBuyHints(player,data) then return false end
+            if key=="Hints" and (not hintIntentValid() or expectedStage.price~=info.PriceInRobux) then return false end
             if key == "Skip" and (not data.skipIntent or not self:skipValid(player,data,data.skipIntent)) then return false end
             if key == "Skip" and data.wallet.skips > 0 then
                 -- A receipt may have credited the wallet while pricing yielded.
@@ -732,7 +741,7 @@ function Operations:receive(player, action, first, second)
     if action == "Claim" then
         message = "Daily rewards are paused."
     elseif action == "Hint" and first == data.stage and type(second) == "number"
-        and second >= 1 and second % 1 == 0 and Hints[first] and second <= #Hints[first].text then
+        and second >= 1 and second % 1 == 0 and Hints.get(first) and second <= #Hints.get(first).text then
         if data.performanceAttempt then data.performanceAttempt.hinted=true end
         local tier = data.wallet.hints[tostring(first)] or 0
         if tier >= second then
@@ -744,7 +753,7 @@ function Operations:receive(player, action, first, second)
         elseif self.flags.Hints and self.context.eligible(player) then
             local ok
             ok, message = self:change(player, data, function(_, wallet)
-                return Rules.hint(wallet, first, second, #Hints[first].text)
+                return Rules.hint(wallet, first, second, #Hints.get(first).text)
             end)
             if (data.wallet.hints[tostring(first)] or 0) >= second then shownTier, expected = second, first end
             if ok then self:metric(player, "HintUnlocked", first) end
@@ -752,7 +761,8 @@ function Operations:receive(player, action, first, second)
     elseif action == "Skip" and type(first) == "number" and second == nil then
         message = self:requestSkip(player, data, first)
     elseif action == "Purchase" and type(first) == "string" and #first <= 32
-        and ((first == "Skip" and type(second) == "number") or (first ~= "Skip" and second == nil)) then
+        and ((first == "Skip" and type(second) == "number") or (first == "Hints" and type(second) == "table")
+            or (first ~= "Skip" and first ~= "Hints" and second == nil)) then
         if first == "Skip" then message = self:requestSkip(player, data, second)
         else message = self:prompt(player, data, first, second) end
     elseif action == "BuyGleamsItem" then

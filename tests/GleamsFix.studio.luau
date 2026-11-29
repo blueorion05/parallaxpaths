@@ -35,7 +35,7 @@ test('Hint receipt configured once; pending and duplicate receipts preserve tick
 end)
 test('free levels cannot prompt paid hints; VIP score multiplier is neutral',function()
  local o=setmetatable({options={Hints=Config.products[1]},context={byId={},eligible=function()return true end},flags={Hints=true}},Ops)
- for stage=1,8 do local d={stage=stage,wallet=Rules.read(nil)};assert(not o:canBuyHints({},d));assert(o:prompt({},d,'Hints'):find('unavailable'))end
+ for stage=1,3 do local d={stage=stage,wallet=Rules.read(nil)};assert(not o:canBuyHints({},d));assert(o:prompt({},d,'Hints'):find('unavailable'))end
  assert(Config.benefits.vipGleamsMultiplier==1 and Config.benefits.vipDailyGleams==0)
  assert(o:rewardMultiplier({entitlements={VIP={owned=true}}})==o:rewardMultiplier({}))
 end)

@@ -610,16 +610,15 @@ end
 
 local function updateHint()
     local level = levelsById[currentStage]
-    local paid = currentStage >= 9
+    local paid = currentStage >= 4
     local enabled = currentStage >= 1 and currentStage <= 3 or (currentStage ~= 0 and presentation.hints and not puzzleFinished and not routeActive)
     hintButton.Interactable, hintButton.Selectable = enabled, enabled
-    hintCard.Visible = enabled and showedHint and currentStage >= 4
+    hintCard.Visible = false -- Paid guidance stays readable in the scrollable Hints panel.
     local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
     local tutorial = touch and level.touchTutorial or level.tutorial
     local freeHint = level.hintSteps and level.hintSteps[hintTier] or tutorial or level.hint
-    hint.Text = paidHintText or (seamCrossed and "Across the seam! Reach the golden goal." or freeHint)
-    local cost = ops.state.stage == currentStage and ops.state.hintCost
-    hintButton:SetAttribute("Tooltip", currentStage <= 3 and "Replay tutorial" or (paid and cost and ("Hint: " .. cost .. " tickets") or "Hint"))
+    hint.Text = paid and "" or freeHint
+    hintButton:SetAttribute("Tooltip", currentStage <= 3 and "Replay tutorial" or (paid and "Hints: reread free / unlock new tier" or "Hint"))
 end
 
 local function displayHint()
@@ -645,8 +644,8 @@ local function showHint()
         return
     end
     if not presentation.hints then return end
-    if currentStage >= 9 then
-        ops:hint(currentStage, math.min(hintTier + 1, 3))
+    if currentStage >= 4 then
+        ops:show("Hints")
     else
         local steps = levelsById[currentStage].hintSteps
         if steps then hintTier = math.min(hintTier + 1, #steps) end
@@ -1591,7 +1590,7 @@ stateRemote.OnClientEvent:Connect(function(data)
     elseif data.progression and shade.Visible then
         refreshLevels(false)
     end
-    if currentStage > 4 and (firstState or changed) and not level.optionalHint then showHint() end
+    -- Paid guidance is opened deliberately; future levels never auto-offer hints.
     local completionKey = data.completion and (tostring(data.completion.id) .. ":" .. tostring(data.cameraReset))
     if data.completion and levelsById[data.completion.id] and completionKey ~= lastCompletionKey then
         lastCompletionKey = completionKey

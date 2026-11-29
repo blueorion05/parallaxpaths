@@ -1,4 +1,5 @@
 local Rewards = {}
+local Hints = require(script.Parent.ParallaxPuzzleHints)
 local Score = require(script.Parent.ParallaxPerformanceScore)
 local LevelRewards = require(game.ReplicatedStorage.ParallaxLevelRewards)
 local Spheres = require(game.ReplicatedStorage.ParallaxSphereCatalogue)
@@ -39,7 +40,7 @@ function Rewards.read(raw)
     data.gleams = data.performance.total
     data.hints = {}
     for id, tier in pairs(type(raw.hints) == "table" and raw.hints or {}) do
-        if type(id) == "string" and integer(tonumber(id), 0) >= 9 and integer(tier, 0) >= 1 and tier <= 3 then
+        if type(id) == "string" and integer(tonumber(id), 0) >= 4 and integer(tier, 0) >= 1 and tier <= 3 then
             data.hints[id] = tier
         end
     end
@@ -138,13 +139,16 @@ function Rewards.equipCosmetic(data, key, kind)
 end
 
 function Rewards.hint(data, id, tier, count)
+    local entry = Hints.get(id)
+    if not entry or type(tier) ~= "number" then return false, "Verified guidance is unavailable for this level." end
+    count = #entry.text -- Never trust a caller-supplied count.
     local key = tostring(id)
     local unlocked = data.hints[key] or 0
     if tier < 1 or tier > count or tier > unlocked + 1 or tier % 1 ~= 0 then
         return false, "Unlock the earlier hint first."
     end
     if tier <= unlocked then return false, "Already unlocked." end
-    if data.tickets < Rewards.hintCost then return false, "Later-level hints require a Robux Hint Ticket. Checkout is unavailable until configured." end
+    if data.tickets < Rewards.hintCost then return false, "This new hint tier requires 1 Hint Ticket." end
     data.tickets -= Rewards.hintCost
     data.hints[key] = tier
     return true, "Hint unlocked."

@@ -108,7 +108,7 @@ test("collection progress, all ten requirements, equip and reconnect",function()
     assert(Rules.equip(w,"sphere.amber.v1") and not Rules.equip(w,"sphere.premium1.v2"))
     w=Rules.read(copy(w));assert(w.equippedSphere=="sphere.amber.v1" and w.gleams==500)
     local summary=Score.summary(w,Registry)
-    assert(summary.mastery==1 and summary.efficiency==1 and summary.eligibleClears==5 and summary.remaining==0)
+    assert(summary.mastery==5/#Registry and summary.efficiency==1 and summary.eligibleClears==5 and summary.remaining==(#Registry-5)*100)
 end)
 test("historical packs deliver exact retained credit, never competitive Gleams",function()
     local profiles,receipts=store(),store();local total=0

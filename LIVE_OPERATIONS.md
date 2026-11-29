@@ -22,7 +22,7 @@ wallet and spending runbook below is historical and is not the active economy.
 
 ## Player experience
 
-- Levels 1–8 keep their free hints. Each new hint tier from Level 9 costs one ticket. The server releases the text and third-tier highlight after a confirmed, successful spend. Previously unlocked tiers can be reread for free.
+- Levels 1-3 keep free tutorial hints. Each new verified authored hint tier from Level 4 onward costs one ticket. The server releases the text and third-tier highlight after a confirmed, successful spend. Previously unlocked tiers can be reread for free.
 - Daily rewards reset at 00:00 UTC. The seven-claim cycle continues where the player left off after a missed day. A daily challenge alternates between solving any level and replaying a solved level for one ticket. The cycle includes a cosmetic title, one confetti charge, and timed coil trials.
 - A skip credit moves the current, highest unlocked, unsolved chamber to the next available registry entry. The skipped entry stays replayable. A current-release win requires every available level to be genuinely solved.
 - Monument Plaza becomes a social replay and coil area after the player solves Level 3. Permanent coils and timed trials pause outside that context and during Control Sync. Confetti requires target opt-in, both players in the social replay, and a saved charge.

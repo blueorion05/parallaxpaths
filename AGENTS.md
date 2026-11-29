@@ -1,6 +1,19 @@
 
 # Parallax Paths — Development Instructions
 
+## Hint policy and authored guidance — PP-HINT-FIX-002, 29 November 2026
+
+Levels 1–3 retain free interactive tutorials; Level 4 onward requires one Hint
+Ticket per new verified authored tier. Reopening owned tiers is free. Preserve
+product 3737296272, receipt idempotency, saved tickets/tier ownership and Puzzle IQ.
+PuzzleHints is server-only and fails closed without verified distinct content;
+never generate generic paid guidance for newly registered levels. Follow
+HINT_AUTHORING.md and HINT_FIX_002.md. Installed Levels 4–8 have three authored
+tiers. No geometry, mechanics, scoring or production checkout settings changed.
+Manual mode remains enabled; test fixtures removed. Saved development version328,
+not published. Do not publish.
+
+
 ## Active Level 8 — PP-LV08-BUILD-001, 29 November 2026
 
 The Fractured Stairway is registered after Level7. Preserve Levels1–7 and the
@@ -109,7 +122,7 @@ limitations. No publishing, production data/reset or product-setting changes.
 
 Milestones are 500/1000/2000/3000; retain permanent existing ownership. Hint product
 3737296272 is authenticated to this universe and grants one saved Hint Ticket.
-Levels 1–8 remain free; later-level purchases require authored unread hints and
+Levels 1-3 have free tutorial hints; Level 4 onward purchases require verified authored unread hints and
 insufficient tickets. Keep the single receipt handler and neutral VIP score rules.
 See GLEAMS_FIX_001.md for tests, limitations and development save 277. No publishing,
 progress reset, real purchases or sale-setting changes.

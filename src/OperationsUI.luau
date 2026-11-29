@@ -13,11 +13,12 @@ local products = {
     Jump = { "Gamepasses", "JumpCoil", "Permanent jump boost while equipped." },
     Dual = { "Gamepasses", "DualCoil", "Permanent speed and jump boosts while equipped." },
     VIP = { "VIP", "VIP", "Permanent VIP benefits." },
-    Hints = { "Hint Tickets", "Ticket", "Unlock optional clues in Levels 9 and later." },
+    Hints = { "Hint Tickets", "Ticket", "Unlock optional clues in Levels 4 and later." },
     Skip = { "Skip Level", "Credit", "Unlock the immediate next eligible level." },
     Pranks = { "Social", "ConfettiCharges", "Send confetti to opted-in players in the Plaza replay." },
 }
 local pages = {
+    Hints = { "Level hints", "Hint", 520 },
     Rewards = { "Sphere Collection", "StarterSphere", 650 }, Shop = { "Shop", "Shop", 650 },
     Gleams = { "Performance IQ", "Gem", 650 }, Settings = { "Settings", "Settings", 520 },
     Skip = { "Skip Level", "Skip", 420 }, Sync = { "Sync", "Friends", 570 },
@@ -61,7 +62,11 @@ function Panel.new(gui, remote, presentation)
                 if before.gleams and payload.gleams > before.gleams then self:animateBalance(before.gleams, payload.gleams) end
             end
             if message then self:feedback(message) end
-            if payload.hint and self.onHint then self.onHint(payload.stage, payload.hint) end
+            if payload.hint then
+                self.readHintStage,self.readHintTier = payload.stage,payload.hint.tier
+                if self.open and self.page == "Hints" then self:render(false) end
+                if self.onHint then self.onHint(payload.stage, payload.hint) end
+            end
         elseif event == "Admin" and self.state.owner then
             self.admin = payload
             if self.open and self.page == "Admin" then self:render(false) end
@@ -111,20 +116,62 @@ function Panel:ask(title, message, callback, cancelPage)
     self:show("Confirm")
 end
 
+-- Long guidance uses natural text height inside the existing safe-area scroll panel.
+function Panel:hintCopy(name, value)
+    local row = self:row(name, 0)
+    row.BackgroundTransparency, row.AutomaticSize = 1, Enum.AutomaticSize.Y
+    local text = Kit.text(row, "Text", value, UDim2.new(1,-12,0,0), UDim2.fromOffset(6,0),16,C.text)
+    text.AutomaticSize, text.TextTruncate = Enum.AutomaticSize.Y, Enum.TextTruncate.None
+    text.TextYAlignment = Enum.TextYAlignment.Top
+end
+function Panel:showHints()
+    local s = self.state
+    if not s.stage or s.stage < 4 then
+        self:hintCopy("Tutorial", "Levels 1-3 have free tutorials. Use Replay tutorial in the level.")
+        return
+    end
+    self:hintCopy("Policy", "Level "..s.stage.." | "..(s.tickets or 0).." Hint Tickets. New tiers cost 1 ticket each. Rereading is free. Hints do not deduct Puzzle IQ.")
+    if not s.hintCount or s.hintCount == 0 then
+        self:hintCopy("Unavailable", "Verified guidance is unavailable for this level. Hint purchases are disabled; your tickets are saved.")
+        return
+    end
+    for tier=1,math.min(s.hintTier,s.hintCount) do
+        self:button("Reread"..tier,"Reopen hint "..tier.." - free",function() self:hint(s.stage,tier) end)
+        if self.readHintStage == s.stage and self.readHintTier == tier then
+            self:hintCopy("HintText"..tier,(s.revealedHints or {})[tier] or "Loading your unlocked guidance...")
+        end
+    end
+    local nextTier = s.hintTier+1
+    if nextTier <= s.hintCount then
+        self:button("NewHint", "Unlock NEW hint "..nextTier.." of "..s.hintCount.." - 1 ticket",
+            function() self:hint(s.stage,nextTier) end,"primary")
+    else self:hintCopy("AllRead","All authored hints unlocked. Reopen any tier free anytime.") end
+end
 function Panel:hint(stage, tier)
     local s = self.state
-    if s.stage ~= stage or not s.hintCount or tier > s.hintCount then
-        self.remote:FireServer("Open")
+    if s.stage ~= stage or stage < 4 or not s.hintCount or tier > s.hintCount then
+        self:feedback("Verified guidance is unavailable for this level.")
     elseif tier <= s.hintTier then
+        self.readHintStage,self.readHintTier = stage,tier
+        self:show("Hints")
         self.remote:FireServer("Hint", stage, tier)
+    elseif tier ~= s.hintTier+1 then
+        self:feedback("Unlock the earlier hint first.")
     elseif s.tickets < s.hintCost then
         local offer
         for _,item in s.catalogue or {} do if item.key=="Hints" then offer=item end end
-        if offer and offer.ready then local price=self:price(offer);if price then self:purchase(offer,price.." Robux") elseif self.onMessage then self.onMessage("Checking Roblox price. Please try the hint again shortly.") end
-        elseif self.onMessage then self.onMessage("Hint checkout is unavailable here. Existing Hint Tickets remain usable.") end
+        if offer and offer.ready then
+            local price=self:price(offer)
+            if price then
+                self:ask("Buy ticket for hint "..tier.." of "..s.hintCount,
+                    "Level "..stage..", NEW hint "..tier..". Buy 1 Hint Ticket for "..price.." Robux. After the receipt arrives, confirm spending the ticket here to reveal this tier. Canceling checkout grants nothing.",
+                    function() self.remote:FireServer("Purchase","Hints",{stage=stage,tier=tier,price=price}) end,"Hints")
+            else self:feedback("Checking Roblox price. Try again shortly.") end
+        else self:feedback("Hint checkout is unavailable here. Existing Hint Tickets remain usable.") end
     else
-        self:ask("Unlock hint " .. tier, "Spend 1 Hint Ticket. You have " .. s.tickets .. ". Reread unlocked clues anytime.",
-            self:call("Hint", stage, tier))
+        self:ask("Unlock NEW hint "..tier.." of "..s.hintCount,
+            "Level "..stage..": spend 1 Hint Ticket to reveal hint "..tier..". You have "..s.tickets..". Reopening it afterward is free.",
+            self:call("Hint", stage, tier),"Hints")
     end
 end
 
@@ -247,6 +294,7 @@ end
 
 function Panel:purchase(item, label)
     if not item.ready then return end
+    if item.key == "Hints" then self:hint(self.state.stage,(self.state.hintTier or 0)+1); return end
     self:ask("Review " .. item.name, "Current price is " .. label .. ". Review the transaction in Roblox checkout.",
         function()
             self:close()
@@ -510,7 +558,9 @@ function Panel:render(resetScroll)
     if not heading then return end
     self.modal:heading(self.confirm and page == "Confirm" and self.confirm.title or heading[1], heading[2], heading[3])
     if self.feedbackText then self:copy("Feedback",self.feedbackText,56,true) end
-    if page == "Rewards" then
+    if page == "Hints" then
+        self:showHints()
+    elseif page == "Rewards" then
         self:showRewards()
     elseif page == "Shop" then
         self:showShop()
@@ -526,7 +576,7 @@ function Panel:render(resetScroll)
         self:showCollection()
     elseif page == "Confirm" and self.confirm then
         local confirm = self.confirm
-        self:copy("Confirmation", confirm.message, 65)
+        self:hintCopy("Confirmation", confirm.message)
         self:button("Confirm", "Confirm", function()
             self.confirm = nil
             if confirm.back then self:show(confirm.back) else self:close() end
