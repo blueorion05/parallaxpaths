@@ -27,6 +27,7 @@
         "SealedObservatory": { "$path": "src/levels/SealedObservatory.luau" },
         "CelestialDescent": { "$path": "src/levels/CelestialDescent.luau" },
         "TurningGate": { "$path": "src/levels/TurningGate.luau" },
+        "FracturedStairway": { "$path": "src/levels/FracturedStairway.luau" },
         "WelcomeIsland": { "$path": "src/levels/WelcomeIsland.luau" }
       }
     },

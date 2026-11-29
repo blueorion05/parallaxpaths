@@ -1,6 +1,20 @@
 
 # Parallax Paths — Development Instructions
 
+## Active Level 8 — PP-LV08-BUILD-001, 29 November 2026
+
+The Fractured Stairway is registered after Level7. Preserve Levels1–7 and the
+shared golden/blue sphere, gravity, jumping, camera and persistence systems.
+Its private staircase uses pitch0–55 (initial55, aligned0), a continuous inclined
+collider beneath visible treads, clear swept volume and independent owner copies.
+Three broad ascending platforms lead to an open portal island. Ordinary jumps
+and creative gravity routes use existing server completion checks; no angle gate.
+See FRACTURED_STAIRWAY.md for native direction, 221-pose clearance, actual stair
+and four-jump clears, two-client independence and Level7→8→waiting verification.
+Physical touch/gamepad QA remains outstanding. Manual mode remains enabled;
+temporary fixtures are removed. Saved development version319, not published.
+IDs9–16 remain reserved. Do not publish or build further levels without a request.
+
 ## Golden rotation mapping — PP-LV07-FIX-003, 29 November 2026
 
 Keep blue sphere source and geometry unchanged. Object control converts blue's

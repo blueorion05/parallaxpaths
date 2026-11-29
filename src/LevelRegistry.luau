@@ -1,4 +1,4 @@
--- PP-LV07-FINISH-002. IDs 1-7 registered; private physical object control on Level7.
+-- PP-LV08-BUILD-001. IDs 1-8 registered; authored private object controls.
 return {
     {
         id = 1, template = "Stage1", name = "First Alignment", available = true,
@@ -100,5 +100,19 @@ return {
                 connectedYaw={0,180},tolerance=3,seams={"ApproachWalkway","DestinationWalkway","DestinationApron"} },
         },
         environment = { clock = 13.2, ambient = Color3.fromRGB(155,161,172), density = 0.16 },
+    },
+    {
+        id=8, template="Stage8", name="The Fractured Stairway", available=true,
+        chapter="Celestial Ruins", difficulty="Medium-Hard", mechanic="Gravity",
+        description="Turn the golden sphere to raise the stairway, then jump across the ascending azure islands to the portal.",
+        radius=74, height=34, yaw=-90, fov=62,
+        camera={lockOrigin=false,weight=1},
+        hint="Turn the staircase until its broad azure treads meet both terraces. Jump from the golden edges.", optionalHint=true,
+        objects={
+            {id="FracturedStairway",label="Fractured Stairway",model="PivotStaircase",control="GoldenObjectSphere",
+                actionText="Turn staircase",instruction="Raise the azure treads to meet both terraces",
+                axes={pitch={min=0,max=55}},initial={pitch=55,yaw=0,roll=0},rate=90,radius=14},
+        },
+        environment={clock=13.2,ambient=Color3.fromRGB(155,161,172),density=.16},
     },
 }

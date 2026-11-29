@@ -5,7 +5,7 @@ local function fresh(module)
     local ok,value=pcall(require,m);m:Destroy();assert(ok,value);return value
 end
 local registry=fresh(game.ReplicatedStorage.ParallaxLevelRegistry)
-assert(#registry==7 and not registry[4].placeholder and registry[1].id==1 and registry[2].id==2 and registry[3].id==3,"Unexpected catalogue change")
+assert(#registry>=8 and not registry[4].placeholder and registry[1].id==1 and registry[2].id==2 and registry[3].id==3,"Unexpected catalogue change")
 local level=registry[1]
 local template=game.ServerStorage.ParallaxStages.Stage1
 local room=template:Clone()

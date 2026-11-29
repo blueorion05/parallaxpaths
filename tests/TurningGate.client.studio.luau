@@ -85,11 +85,11 @@ local ok,issue=xpcall(function()
         assert(not table.find(state.progression.completed,7) and player.leaderstats.IQ.Value==beforeIQ)
         result.noTargetGrants=true
     else
-        waitFor("waiting",function() return state.stage==0 end,6)
-        local waiting=workspace.ParallaxRooms:WaitForChild("SharedStage0")
-        local pad=waiting:WaitForChild("StartPad")
-        waitFor("safe waiting spawn",function() return (player.Character.HumanoidRootPart.Position-pad.Position).Magnitude<10 end)
-        result.waiting=true
+        waitFor("Level8 successor",function() return state.stage==8 end,6)
+        local successor=workspace.ParallaxRooms:WaitForChild("SharedStage8")
+        local pad=successor:WaitForChild("StartPad")
+        waitFor("safe successor spawn",function() return (player.Character.HumanoidRootPart.Position-pad.Position).Magnitude<10 end)
+        result.successor=8
     end
 end,debug.traceback)
 remotes.Action:FireServer("StopMotion")

@@ -1,6 +1,6 @@
 assert(game:GetService("RunService"):IsStudio() and not game:GetService("RunService"):IsRunning())
 local c=game.ReplicatedStorage.ParallaxLevelRegistry:Clone();c.Parent=game.ReplicatedStorage
-local registry=require(c);c:Destroy();assert(#registry==7 and registry[7].objects and not registry[7].developmentDependency)
+local registry=require(c);c:Destroy();assert(#registry>=7 and registry[7].objects and not registry[7].developmentDependency)
 for i=1,6 do assert(game.ServerStorage.ParallaxStages["Stage"..i]) end
 local room=game.ServerStorage.ParallaxStages.Stage7:Clone();room.Name="TurningGateGeometryCheck";room.Parent=workspace
 local ok,result=xpcall(function()

@@ -82,7 +82,7 @@ rpc.OnClientInvoke=function(action,arg)
         local room=workspace.ParallaxRooms.SharedStage7
         local offset=room.StartPad.Position-Vector3.new(6,8.3,-61)
         for _,z in {-44,-28,-12,12,32,52,64,79} do walk(offset+Vector3.new(0,11,z)) end
-        waitFor(function()return state.stage==0 end)
+        waitFor(function()return state.stage==8 end)
         return true
     elseif action=="blueYaw" then
         local function send(kind,frame)

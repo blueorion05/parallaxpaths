@@ -5,7 +5,7 @@ local module=game.ReplicatedStorage.ParallaxLevelRegistry:Clone()
 module.Parent=game.ReplicatedStorage
 local levels=require(module)
 module:Destroy()
-assert(#levels==7 and not levels[4].placeholder and levels[1].id==1 and levels[2].id==2 and levels[2].available)
+assert(#levels>=8 and not levels[4].placeholder and levels[1].id==1 and levels[2].id==2 and levels[2].available)
 assert(levels[2].template==r.Name and not levels[2].puzzle and not levels[2].gravity)
 assert(r.StartTerrace.Position.Y+r.StartTerrace.Size.Y/2==0)
 assert(r.RisingWall.Position.Z-r.RisingWall.Size.Z/2==4)

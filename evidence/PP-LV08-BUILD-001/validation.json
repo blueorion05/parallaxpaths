@@ -1,0 +1,145 @@
+{
+  "prompt": "PP-LV08-BUILD-001",
+  "date": "2026-11-29",
+  "placeId": 127176765363804,
+  "published": false,
+  "singleClient": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"result\":{\"jumps\":{\"1\":{\"rise\":5.570253372192383,\"landed\":\"1.729248046875, 28.688491821289062, 48.69338607788086\",\"from\":\"2.4405517578125, 26.60233497619629, 40.14544677734375\"},\"4\":{\"rise\":5.5737762451171879,\"landed\":\"1.999755859375, 34.68849182128906, 112.56450653076172\",\"from\":\"2.000732421875, 32.5166130065918, 102.88871765136719\"},\"3\":{\"rise\":5.569446563720703,\"landed\":\"2.000732421875, 32.68849182128906, 90.67094421386719\",\"from\":\"2.002685546875, 30.533218383789062, 81.83597564697266\"},\"2\":{\"rise\":5.58978271484375,\"landed\":\"1.983154296875, 30.688491821289062, 69.65725708007812\",\"from\":\"2.035400390625, 28.529666900634766, 60.850196838378906\"}},\"serverClear\":true,\"personalFramePreserved\":true,\"waiting\":true}}"
+      }
+    ],
+    "isError": false
+  },
+  "nativePitch": {
+    "down": [
+      55,
+      44.58925075102744
+    ],
+    "up": [
+      44.58925075102744,
+      52.26932718965405
+    ],
+    "measuredDown": {
+      "from": 52.26932718965405,
+      "to": 15.148987333778516,
+      "axisDot": 1,
+      "renderedRadians": 0.6478722095489502,
+      "physicalRadians": 0.6479170322418213
+    }
+  },
+  "installedChecks": {
+    "FirstAlignment": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"bestScore\":0.7813559735522551,\"horizontalWindowDegrees\":24,\"checks\":{\"1\":\"geometry-derived alignment\",\"3\":\"walk-stable optics\",\"2\":\"spawn disabled\",\"5\":\"matching edges and elevation\",\"4\":\"fixed world transforms\",\"7\":\"ordered supported crossing\",\"6\":\"level continuous route\",\"9\":\"supported goal\",\"8\":\"underside/air/hold/inactive rejection\"}}"
+        }
+      ],
+      "isError": false
+    },
+    "RisingPath": {
+      "content": [
+        {
+          "type": "text",
+          "text": "PASS: IDs 1/2/3/4/5; continuous L; beginner clearance; portal faces approach with wall-relative up; only two colliders"
+        }
+      ],
+      "isError": false
+    },
+    "CelestialRing": {
+      "content": [
+        {
+          "type": "text",
+          "text": "PASS: Levels 1â€“4 registered; four connected deep faces; continuous azure lane; eight corner ornaments; roll-oriented portal; four colliders only"
+        }
+      ],
+      "isError": false
+    },
+    "BrokenAqueduct": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"archStones\":72,\"result\":\"PASS: stationary aqueduct, bounded horizontal alignment, depth rejection, three-span evidence, clear surfaces, wall-relative portal; decoration cannot support shortcuts\",\"acceptedYawSamples\":51,\"colliders\":8}"
+        }
+      ],
+      "isError": false
+    },
+    "SealedObservatory": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"sealedFloorAndRoofSamples\":301,\"exteriorRays\":32,\"yawSamples\":43,\"result\":\"PASS\"}"
+        }
+      ],
+      "isError": false
+    },
+    "CelestialDescent": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"blockedShortcutRays\":83,\"landingRays\":24,\"result\":\"PASS\",\"solidParts\":13}"
+        }
+      ],
+      "isError": false
+    },
+    "TurningGate": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"openDestination\":true,\"initialYaw\":90,\"result\":\"PASS\",\"alignedFloorSamples\":138}"
+        }
+      ],
+      "isError": false
+    },
+    "FracturedStairway": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"solidTreads\":1,\"sweptPoses\":221,\"passed\":true,\"levels\":8}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  "multiplayer": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"result\":{\"initial\":{\"a\":{\"pitch\":55,\"shadow\":false,\"stage\":8,\"frame\":null,\"hidden\":1,\"iq\":0},\"b\":{\"pitch\":55,\"shadow\":false,\"stage\":8,\"frame\":null,\"hidden\":0,\"iq\":0}},\"ok\":true,\"checks\":[{\"name\":\"independent initial pitch55\",\"passed\":true},{\"name\":\"foreign stairs hidden\",\"passed\":true},{\"name\":\"A actual pitch independent of B\",\"passed\":true},{\"name\":\"personal frames retained\",\"passed\":true},{\"name\":\"A physical stairs jumps completion waiting\",\"passed\":true},{\"name\":\"B retains object level and reward\",\"passed\":true},{\"name\":\"B independently completes and waits\",\"passed\":true}]}}"
+      }
+    ],
+    "isError": false
+  },
+  "directionAdapter": {
+    "signedAxisComparisons": 144,
+    "liveAdapterCases": 48,
+    "passed": true
+  },
+  "sphereParity": "PASS",
+  "level7Successor": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"result\":{\"physicalRotation\":true,\"serverClear\":true,\"successor\":8,\"targeted\":false,\"realPrompt\":true,\"personalFramePreserved\":true}}"
+      }
+    ],
+    "isError": false
+  },
+  "developmentVersion": 319,
+  "cleanup": {
+    "manual": true,
+    "fixturesRemoved": true,
+    "originalCounts": [
+      253,
+      321,
+      794,
+      862,
+      1486,
+      1054,
+      486
+    ],
+    "stage8Descendants": 451
+  }
+}
