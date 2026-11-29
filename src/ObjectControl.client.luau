@@ -31,6 +31,11 @@ local navigator,session
 local levels=require(game.ReplicatedStorage.ParallaxLevelRegistry)
 local function finish()
     if navigator and session then navigator:finish(true);navigator:packet("Close") end
+    local audio=Audio.get()
+    if audio then
+        audio:rotation("Object",nil,false,nil,.016)
+        if session and session.holding then audio:cue("ObjectRelease") end
+    end
     session=nil
     if navigator then navigator.session=nil;navigator.pad=false;Actions:UnbindAction("ParallaxObjectSphereFocus") end
     local selected=Gui.SelectedObject
@@ -67,12 +72,9 @@ remote.OnClientEvent:Connect(function(s)
     local audio=Audio.get()
     if audio and s.event~="Open" then
         if s.notice then audio:cue("Error")
-        elseif s.angles and session.angles then
-            local delta=0
-            for _,axis in {"yaw","pitch","roll"} do delta+=math.abs((s.angles[axis] or 0)-(session.angles[axis] or 0)) end
-            if delta>.1 then audio:cue("Tower") end
         end
-        if s.connected and not session.connected then audio:cue("Align") end
+        if s.holding and not session.holding then audio:cue("ObjectGrab") end
+        if session.holding and not s.holding and not s.notice then audio:cue("ObjectRelease") end
     end
     session=s;navigator:sync(s)
     status.Text=s.notice or (s.connected and "Passage connected" or s.instruction or "Drag the sphere to turn the object")
@@ -122,5 +124,16 @@ Run:BindToRenderStep("ParallaxObjectControl",Enum.RenderPriority.Camera.Value+10
     local scrim=player.PlayerGui:FindFirstChild("ParallaxScrim")
     if Gui.MenuIsOpen or Input:GetFocusedTextBox() or (scrim and scrim.Enabled) then navigator:finish(false);finish();return end
     navigator:tick(dt)
+    local audio=Audio.get()
+    if audio then
+        local owned
+        if folder then for _,model in folder:GetChildren() do
+            if model:GetAttribute("ObjectOwnerId")==player.UserId and model:GetAttribute("ObjectId")==session.id then owned=model;break end
+        end end
+        audio:rotation("Object",owned and owned:GetPivot().Rotation,owned~=nil and not session.notice,session.epoch,dt)
+        local connected=owned and owned:GetAttribute("ObjectConnected")
+        if connected and audio.objectContext==session.epoch and audio.objectConnected==false then audio:cue("ObjectAlign") end
+        audio.objectContext=session.epoch;audio.objectConnected=connected
+    end
     if os.clock()-(navigator.keepAlive or 0)>1 then navigator.keepAlive=os.clock();navigator:packet("KeepAlive") end
 end)

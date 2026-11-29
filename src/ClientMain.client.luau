@@ -1538,7 +1538,6 @@ stateRemote.OnClientEvent:Connect(function(data)
     if gravity.orientation and nextGravityFrame and gravity.orientation ~= nextGravityFrame and not changed then
         InputTrace.mark("shift.state", data.gravity or nextGravityFrame)
         presentation:wash(P.mint, 0.92, 0.25)
-        presentation:cue("Rotate")
     end
     gravity.orientation, gravity.orientationName, gravity.ticket = nextGravityFrame, data.gravity, data.gravityTicket
     if changed or data.entered then
@@ -1560,7 +1559,6 @@ stateRemote.OnClientEvent:Connect(function(data)
     end
     if rotated then
         presentation:wash(P.mint, 0.93, 0.22)
-        presentation:cue("Rotate")
     end
     if seamLinked and not wasAligned then presentation:cue("Align") end
     if changed or data.entered then
@@ -1772,6 +1770,7 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
         local target=watchingId and Players:GetPlayerByUserId(watchingId) or player
         local sample=sharedCamera:sample(os.clock())
         if sample and target and sample.character==target.Character then
+            presentation.audio:rotation("Gravity",sample.frame,true,sample.character,dt)
             ContinuousHold:prepare(target.Character,camera,sample.holding)
             camera.CFrame,camera.Focus,camera.FieldOfView=sample.pose,sample.focus,sample.fov
             ContinuousHold:update(target.Character,camera,sample.holding,-sample.frame.UpVector,dt)

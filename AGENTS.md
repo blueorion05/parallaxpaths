@@ -1,6 +1,19 @@
 
 # Parallax Paths — Development Instructions
 
+## Audio identity and motion timing - PP-AUDIO-004, 29 November 2026
+
+Keep the eight BGM tracks, gains and saved settings unchanged. Gravity audio
+follows accepted rendered frames; object audio follows the actual owned pivot.
+AudioController owns one modulated voice per motion channel, cancellation/stale
+fades and distinct object grab/alignment/release cues. Do not restore snapshot
+whoosh retriggers or generic click binding on sphere grips. Universal completion
+uses 135165335432475; UI uses 17582213219. Preserve completion deduplication.
+See AUDIO_IDENTITY.md for assets/gains, actual gestures/Level7 clear, nine passing
+two-client checks and physical touch/gamepad/listening limits. Manual restored;
+fixtures removed. Development version343 saved, unpublished. Do not publish.
+
+
 ## Audible checkpoint feedback - PP-AUDIO-003, 29 November 2026
 
 Fresh SFX default is 75%; preserve saved preferences. Completion uses verified

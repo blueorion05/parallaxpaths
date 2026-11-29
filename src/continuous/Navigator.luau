@@ -4,6 +4,7 @@ local Camera=require(script.Parent.Camera)
 local O=require(script.Parent.Orientation)
 local Renderer=require(script.Parent.Renderer)
 local Skins=require(script.Parent.Skins)
+local Audio=require(game.ReplicatedStorage.ParallaxAudioController)
 local Navigator={}
 
 function Navigator.new(parent,label,getState,send,suspend,Legacy,appearance)
@@ -35,6 +36,7 @@ function Navigator:sync(snapshot)
     self.session=snapshot
     if changed then
         self.gestureCompletion=nil
+        self.audioCancelled=false
         self.returnTarget=nil
         self.start,self.pointer,self.stick=nil,nil,nil
         self.suspend(false)
@@ -73,6 +75,7 @@ end
 function Navigator:begin(point)
     local state=self.getState()
     if self.start or not state.enabled or not self.session or self.ending or self.returnTarget then return false end
+    self.audioCancelled=false
     self.start,self.previous=state,point
     self.dragFrom=self.session.frame
     self.guide=state.tutorialGesture
@@ -112,6 +115,7 @@ function Navigator:drag(point)
 end
 
 function Navigator:finish(commit)
+    if not commit then self.audioCancelled=true end
     if not self.start then
         if not commit then self.gestureCompletion=nil end
         return
@@ -158,6 +162,8 @@ function Navigator:tick(dt)
         if O.angle(self.frame,self.returnTarget)<0.001 then self.frame=self.returnTarget;self.returnTarget=nil end
     end
     self.renderer:paint(O.sphere(self.frame,Camera.base(state.profile)),self.start~=nil,self.freeGrab)
+    local audio=Audio.get()
+    if audio then audio:rotation("Gravity",self.frame,self.session and not self.audioCancelled and not self.session.rejected and (self.session.holding or not self.start),self.session and self.session.epoch,dt) end
     return self.frame
 end
 return Navigator

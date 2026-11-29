@@ -1,0 +1,362 @@
+{
+  "clear": {
+    "before": {
+      "voices": {
+        "Gravity": {
+          "target": 0,
+          "value": 3.723630203613215e-103,
+          "playing": false
+        }
+      },
+      "center": "784, 212.60000610351562",
+      "angles": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "music": {
+        "key": "Rainy",
+        "time": 24.469
+      },
+      "counts": {
+        "Sphere": 2,
+        "Land": 3,
+        "Motion_Gravity": 3,
+        "Button": 1,
+        "Respawn": 1
+      },
+      "open": false
+    },
+    "result": {
+      "physicalRotation": true,
+      "serverClear": true,
+      "successor": 8,
+      "targeted": false,
+      "realPrompt": true,
+      "personalFramePreserved": true
+    },
+    "after": {
+      "voices": {
+        "Object": {
+          "target": 0,
+          "value": 0,
+          "playing": false
+        },
+        "Gravity": {
+          "target": 0,
+          "value": 0,
+          "playing": false
+        }
+      },
+      "center": "784, 212.60000610351562",
+      "angles": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "music": {
+        "key": "Rainy",
+        "time": 39.531
+      },
+      "counts": {
+        "ObjectAlign": 1,
+        "ObjectGrab": 1,
+        "Step": 20,
+        "Complete": 1,
+        "Enter": 1,
+        "Sphere": 2,
+        "Land": 3,
+        "Motion_Gravity": 3,
+        "Button": 1,
+        "Motion_Object": 1,
+        "Respawn": 1,
+        "ObjectRelease": 1
+      },
+      "open": false
+    },
+    "ok": true
+  },
+  "native": {
+    "voices": {
+      "Object": {
+        "target": 0,
+        "value": 0,
+        "playing": false
+      },
+      "Gravity": {
+        "target": 0,
+        "value": 2.0830739722232893e-248,
+        "playing": false
+      }
+    },
+    "center": "784, 212.60000610351562",
+    "angles": {
+      "pitch": 0,
+      "roll": 0,
+      "yaw": -0.92398254811233
+    },
+    "music": {
+      "key": "Rainy",
+      "time": 129.109
+    },
+    "counts": {
+      "ObjectAlign": 4,
+      "Motion_Object": 7,
+      "Respawn": 1,
+      "Step": 21,
+      "Complete": 1,
+      "Enter": 2,
+      "Sphere": 9,
+      "Land": 12,
+      "Motion_Gravity": 7,
+      "Button": 33,
+      "ObjectGrab": 10,
+      "Error": 3,
+      "ObjectRelease": 9
+    },
+    "open": false
+  },
+  "blue": {
+    "blue": {
+      "released": {
+        "voices": {
+          "Gravity": {
+            "target": 0.13396576889283346,
+            "value": 0.1838386735444063,
+            "playing": true
+          }
+        },
+        "center": "784, 212.60000610351562",
+        "angles": {
+          "pitch": 0,
+          "roll": 0,
+          "yaw": 0
+        },
+        "music": {
+          "key": "Rainy",
+          "time": 4.181
+        },
+        "counts": {
+          "Sphere": 1,
+          "Respawn": 1,
+          "Motion_Gravity": 1
+        },
+        "open": false
+      },
+      "before": {
+        "voices": {
+          "Gravity": {
+            "value": 0,
+            "target": 0
+          }
+        },
+        "center": "784, 212.60000610351562",
+        "angles": {
+          "pitch": 0,
+          "roll": 0,
+          "yaw": 0
+        },
+        "music": {
+          "key": "Rainy",
+          "time": 3.371
+        },
+        "counts": {
+          "Respawn": 1
+        },
+        "open": false
+      },
+      "idle": {
+        "voices": {
+          "Gravity": {
+            "target": 0,
+            "value": 4.1516912852038135e-7,
+            "playing": false
+          }
+        },
+        "center": "784, 212.60000610351562",
+        "angles": {
+          "pitch": 0,
+          "roll": 0,
+          "yaw": 0
+        },
+        "music": {
+          "key": "Rainy",
+          "time": 4.779
+        },
+        "counts": {
+          "Respawn": 1,
+          "Sphere": 1,
+          "Land": 1,
+          "Motion_Gravity": 1
+        },
+        "open": false
+      },
+      "interrupted": {
+        "voices": {
+          "Gravity": {
+            "target": 0,
+            "value": 4.203463731441258e-9,
+            "playing": false
+          }
+        },
+        "center": "784, 212.60000610351562",
+        "angles": {
+          "pitch": 0,
+          "roll": 0,
+          "yaw": 0
+        },
+        "music": {
+          "key": "Rainy",
+          "time": 5.675
+        },
+        "counts": {
+          "Respawn": 1,
+          "Sphere": 1,
+          "Land": 2,
+          "Motion_Gravity": 2
+        },
+        "open": false
+      }
+    }
+  },
+  "navigator": {
+    "ok": true,
+    "result": {
+      "initial": {
+        "center": "784, 212.60000610351562",
+        "voices": {
+          "Object": {
+            "target": 0,
+            "value": 0,
+            "playing": false
+          },
+          "Gravity": {
+            "target": 0,
+            "value": 0,
+            "playing": false
+          }
+        },
+        "holding": false,
+        "open": true,
+        "angles": {
+          "pitch": 0,
+          "roll": 0,
+          "yaw": 90
+        },
+        "music": {
+          "key": "Rainy",
+          "time": 68.331
+        },
+        "counts": {
+          "ObjectAlign": 1,
+          "ObjectGrab": 1,
+          "Step": 21,
+          "Complete": 1,
+          "Enter": 2,
+          "Sphere": 2,
+          "Land": 3,
+          "Motion_Gravity": 3,
+          "Button": 1,
+          "Motion_Object": 1,
+          "Respawn": 1,
+          "ObjectRelease": 1
+        },
+        "accepted": {
+          "pitch": 0,
+          "roll": 0,
+          "yaw": 90
+        }
+      },
+      "idle": {
+        "center": "784, 212.60000610351562",
+        "voices": {
+          "Object": {
+            "target": 0,
+            "value": 6.766140369717759e-9,
+            "playing": false
+          },
+          "Gravity": {
+            "target": 0,
+            "value": 0,
+            "playing": false
+          }
+        },
+        "holding": false,
+        "open": true,
+        "angles": {
+          "pitch": 0,
+          "roll": 0,
+          "yaw": 93.11489160612781
+        },
+        "music": {
+          "key": "Rainy",
+          "time": 69.867
+        },
+        "counts": {
+          "ObjectAlign": 1,
+          "ObjectGrab": 2,
+          "Step": 21,
+          "Complete": 1,
+          "Enter": 2,
+          "Sphere": 2,
+          "Land": 3,
+          "Motion_Gravity": 3,
+          "Button": 1,
+          "Motion_Object": 2,
+          "Respawn": 1,
+          "ObjectRelease": 2
+        },
+        "accepted": {
+          "pitch": 0,
+          "roll": 0,
+          "yaw": 93.11489160612781
+        }
+      },
+      "aligned": {
+        "center": "784, 212.60000610351562",
+        "voices": {
+          "Object": {
+            "target": 0,
+            "value": 5.5225510545431505e-15,
+            "playing": false
+          },
+          "Gravity": {
+            "target": 0,
+            "value": 0,
+            "playing": false
+          }
+        },
+        "holding": false,
+        "open": true,
+        "angles": {
+          "pitch": 0,
+          "roll": 0,
+          "yaw": -0.000018645001446577015
+        },
+        "music": {
+          "key": "Rainy",
+          "time": 74.005
+        },
+        "counts": {
+          "ObjectAlign": 2,
+          "ObjectGrab": 3,
+          "Step": 21,
+          "Complete": 1,
+          "Enter": 2,
+          "Sphere": 2,
+          "Land": 3,
+          "Motion_Gravity": 3,
+          "Button": 1,
+          "Motion_Object": 3,
+          "Respawn": 1,
+          "ObjectRelease": 3
+        },
+        "accepted": {
+          "pitch": 0,
+          "roll": 0,
+          "yaw": -0.000018645003075021014
+        }
+      }
+    }
+  }
+}

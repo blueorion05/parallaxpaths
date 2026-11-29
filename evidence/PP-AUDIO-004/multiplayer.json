@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "checks": [
+    "independent player gets one gravity voice",
+    "other player hears no private rotation",
+    "idle gravity voice stops",
+    "normal Guide consent roles",
+    "one shared motion voice per listener",
+    "shared subject preserved",
+    "both stop after settling",
+    "music continues during Guide",
+    "Guide stop restores independent roles"
+  ]
+}

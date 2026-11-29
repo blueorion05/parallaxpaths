@@ -1,4 +1,4 @@
--- PP-AUDIO-003. Creator Store assets only; names/provenance and load evidence in AUDIO.md.
+-- PP-AUDIO-004. Creator Store assets only; names/provenance and load evidence in AUDIO.md.
 local Catalogue = {}
 Catalogue.defaults = table.freeze({ masterVolume = 100, musicVolume = 40, volume = 75,
     ambienceVolume = 15, audioMuted = false }) -- volume preserves the saved SFX key.
@@ -18,9 +18,10 @@ Catalogue.assets = table.freeze({
     Whoosh = { id = 9125648149, name = "Magic Zoom Up Sharp Tubular Whoosh Fast Hiss (SFX)", creator = "ProSoundEffects" },
     Step1 = { id = 140594308250996, name = "Stone Footstep 5 (SFX)", creator = "YuvoNet" },
     Step2 = { id = 82615619091463, name = "Stone Footstep 6 (SFX)", creator = "YuvoNet" },
-    Click = { id = 88442833509532, name = "ui-simple-button-click", creator = "AmbientSorcery" },
-    Checkpoint = { id = 129517269597888, name = "Checkpoint Game Sound Effect", creator = "ilyas020509" },
+    Click = { id = 17582213219, name = "Click - Soft UI", creator = "tDaymon" },
+    Checkpoint = { id = 135165335432475, name = "Success Correct Sound", creator = "0FFZ3TI" },
     Transition = { id = 99465753537158, name = "Success_Chime", creator = "LosPalmosLLC" },
+    ObjectHum = { id = 9116393976, name = "Magic Glow Short Pulsing Bursts 9 (SFX)", creator = "ProSoundEffects" },
     Wood = { id = 9126267413, name = "Wood Hit Giant Wood Beam Dull Thuds Knocks 1 (SFX)", creator = "ProSoundEffects" },
     Chime3 = { id = 9116394756, name = "Magic Glows Soft Clusters Of Chiming Hits 3 (SFX)", creator = "ProSoundEffects" },
     Chime6 = { id = 9116395179, name = "Magic Glows Soft Clusters Of Chiming Hits 6 (SFX)", creator = "ProSoundEffects" },
@@ -28,9 +29,13 @@ Catalogue.assets = table.freeze({
 local soundtrack = { "Felt", "Slow", "Peaceful", "Neoclassical", "Starlight", "Window", "Rainy", "Acoustic" }
 Catalogue.themes = table.freeze({ Tutorial = soundtrack, Regular = soundtrack, Hangout = soundtrack })
 -- Gain, pitch and cooldown are deliberately restrained. Shared families coalesce repeated events.
+Catalogue.motion = table.freeze({ Gravity = { asset = "Whoosh", gain = .18, pitch = .72 }, Object = { asset = "ObjectHum", gain = .35, pitch = .85 } })
 Catalogue.cues = table.freeze({
-    Rotate = { assets = { "Whoosh" }, gain = 0.16, pitch = 0.75, cooldown = 1.2, duck = true, duckDuration = 0.5 },
-    Sphere = { assets = { "Wood" }, gain = 0.24, pitch = 1.1, cooldown = 1.5, duck = true, duckDuration = 0.4 },
+    Rotate = { assets = { "Whoosh" }, gain = 0.16, pitch = 0.75, cooldown = 1.2 },
+    Sphere = { assets = { "Wood" }, gain = 0.24, pitch = 1.1, cooldown = 1.5 },
+    ObjectGrab = { assets = { "Chime2" }, gain = .42, pitch = .9, cooldown = .25 },
+    ObjectRelease = { assets = { "Wood" }, gain = .24, pitch = 1.2, cooldown = .25 },
+    ObjectAlign = { assets = { "Chime6" }, gain = .45, pitch = 1, cooldown = .8 },
     Tower = { assets = { "Wood" }, gain = 0.16, pitch = 1, cooldown = 1 },
     Align = { assets = { "Chime1" }, gain = 0.55, pitch = 0.9, cooldown = 1.5, family = "alignment", duck = true, duckDuration = 1 },
     Bridge = { assets = { "Chime2" }, gain = 0.42, pitch = 0.85, cooldown = 1, family = "alignment", duck = true, duckDuration = 0.6 },
@@ -41,10 +46,10 @@ Catalogue.cues = table.freeze({
     Enter = { assets = { "Transition" }, gain = 0.14, pitch = 1, cooldown = 2, duck = true, duckDuration = 0.8 },
     Death = { assets = { "Step2" }, gain = 0.09, pitch = 0.6, cooldown = 2 },
     Respawn = { assets = { "Chime6" }, gain = 0.09, pitch = 0.8, cooldown = 2 },
-    Complete = { assets = { "Checkpoint" }, gain = 0.48, pitch = 1, variation = 0, cooldown = 0, duck = true, duckDuration = 2, duckLevel = .35 },
+    Complete = { assets = { "Checkpoint" }, gain = 0.55, pitch = .9, variation = 0, cooldown = 0, duck = true, duckDuration = 2, duckLevel = .35 },
     Unlock = { assets = { "Chime2" }, gain = 0.2, pitch = 1.12, cooldown = 2 },
     Gleams = { assets = { "Chime1" }, gain = 0.16, pitch = 1, cooldown = 1.5 },
-    Button = { assets = { "Click" }, gain = 0.26, pitch = 0.9, cooldown = 0.12 },
+    Button = { assets = { "Click" }, gain = 0.48, pitch = 0.9, cooldown = 0.12 },
     Invite = { assets = { "Chime1" }, gain = 0.18, cooldown = 1 },
     Accept = { assets = { "Chime2" }, gain = 0.2, cooldown = 1 },
     Hint = { assets = { "Chime1" }, gain = 0.2, pitch = .9, cooldown = 1 },

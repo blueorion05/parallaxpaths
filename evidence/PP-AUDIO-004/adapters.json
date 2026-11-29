@@ -1,0 +1,90 @@
+{
+  "adapters": {
+    "before": {
+      "voices": {
+        "Gravity": {
+          "value": 0,
+          "target": 0
+        }
+      },
+      "center": "784, 212.60000610351562",
+      "angles": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "music": {
+        "key": "Rainy",
+        "time": 3.435
+      },
+      "counts": {
+        "Respawn": 1
+      },
+      "open": false
+    },
+    "analog": {
+      "voices": {
+        "Gravity": {
+          "target": 0,
+          "value": 0.0000035912275704880175,
+          "playing": false
+        }
+      },
+      "center": "784, 212.60000610351562",
+      "angles": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "music": {
+        "key": "Rainy",
+        "time": 10.624
+      },
+      "counts": {
+        "Sphere": 2,
+        "Respawn": 1,
+        "Motion_Gravity": 2
+      },
+      "open": false
+    },
+    "circle": {
+      "voices": {
+        "Gravity": {
+          "target": 0,
+          "value": 0.000003927479093085692,
+          "playing": false
+        }
+      },
+      "center": "784, 212.60000610351562",
+      "angles": {
+        "pitch": 0,
+        "roll": 0,
+        "yaw": 0
+      },
+      "music": {
+        "key": "Rainy",
+        "time": 8.853
+      },
+      "counts": {
+        "Sphere": 1,
+        "Respawn": 1,
+        "Motion_Gravity": 1
+      },
+      "open": false
+    }
+  },
+  "completionMix": {
+    "played": true,
+    "weightedMusic": 28.952827022134045,
+    "duplicateRejected": true,
+    "musicAdvanced": true,
+    "weightedCompletion": 101.5207704740252
+  },
+  "nativeUI": {
+    "id": 17582213219,
+    "gain": 0.48,
+    "oneClickVoices": 1,
+    "musicChannel": 0.4
+  },
+  "parity": "PASS: shared 3D geometry, center/rim gain, smoothing, horizontal projection, blocked reconciliation and future axes"
+}

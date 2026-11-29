@@ -91,6 +91,7 @@ function Audio.new(owner)
     local bound=setmetatable({},{__mode="k"})
     local function button(d)
         if not d:IsA("GuiButton") or bound[d] then return end
+        if d.Name=="WorldSphere" or d.Name=="ObjectSphere" then return end
         local screen=d:FindFirstAncestorOfClass("ScreenGui")
         if not screen or not screen.Name:match("^Parallax") then return end
         bound[d]=true
@@ -174,7 +175,10 @@ function Audio:cue(name,position)
     if name=="Complete" then
         for voice in self.voices do voice:Destroy() end
         table.clear(self.voices)
-        self.completionUntil=now+template.TimeLength+.25
+        self.completionUntil=now+template.TimeLength/(spec.pitch or 1)+.25
+        for _,motion in self.motionVoices or {} do
+            motion.target=0;motion.value=0;if motion.sound then motion.sound:Stop() end
+        end
     end
     local parent=self.folder
     if typeof(position)=="Vector3" then
@@ -201,6 +205,51 @@ function Audio:cue(name,position)
 end
 
 -- Confirmed attempt key deduplicates delivery; replay attempts receive fresh keys.
+-- Feed from rendered, accepted presentation or the actual private object pivot.
+-- One reusable voice per local motion channel; snapshots never trigger whooshes.
+function Audio:rotation(channel,frame,accepted,context,dt)
+    if self.destroyed then return end
+    self.motionVoices=self.motionVoices or {}
+    local state=self.motionVoices[channel]
+    if not state then state={};self.motionVoices[channel]=state end
+    local now=os.clock()
+    local speed=0
+    if state.context~=context then state.activity=nil;state.intensity=nil end
+    if accepted and typeof(frame)=="CFrame" and state.context==context and state.frame and dt>0 and dt<.2 then
+        local _,angle=state.frame:ToObjectSpace(frame):ToAxisAngle()
+        -- Ignore hard rebases/teleports rather than playing a delayed burst.
+        if angle<.6 then speed=angle/dt end
+    end
+    state.frame=frame;state.context=context;state.updated=now
+    if speed>.025 then state.activity=now;state.intensity=math.sqrt(math.clamp((speed-.025)/1.8,0,1)) end
+    state.target=(accepted and now-(state.activity or -100)<.12) and (state.intensity or 0) or 0
+end
+
+function Audio:updateRotations(dt)
+    local now=os.clock()
+    for channel,state in self.motionVoices or {} do
+        local spec=Catalogue.motion[channel]
+        local target=(now-(state.updated or 0)<.12 and now>=(self.completionUntil or 0)) and state.target or 0
+        local p=self.preferences
+        if p.audioMuted or p.masterVolume==0 or p.volume==0 then target=0 end
+        state.value=(state.value or 0)+(target-(state.value or 0))*(1-math.exp(-dt*24))
+        if not state.sound and state.value>.01 then
+            local template=self:ready(spec.asset)
+            if template then
+                local sound=template:Clone();sound.Name="Motion_"..channel;sound.SoundGroup=self.groups.SFX
+                sound.Looped=true;sound.Volume=0;sound.Parent=self.folder;state.sound=sound
+            end
+        end
+        local sound=state.sound
+        if sound then
+            sound.Volume=spec.gain*state.value;sound.PlaybackSpeed=spec.pitch+.2*state.value
+            if state.value>.01 then
+                if not sound.IsPlaying then sound:Play();self.counts["Motion_"..channel]=(self.counts["Motion_"..channel] or 0)+1 end
+            elseif sound.IsPlaying then sound:Stop() end
+        end
+    end
+end
+
 function Audio:completion(key)
     if key==nil or key==self.lastCompletion then return false end
     self.lastCompletion=key
@@ -305,7 +354,7 @@ end
 function Audio:step(dt)
     if self.destroyed then return end
     local now=os.clock()
-    self:music(now);self:movement(dt)
+    self:music(now);self:movement(dt);self:updateRotations(dt)
     local target=self.preferences.musicVolume/100*(now<(self.duckUntil or 0) and (self.duckLevel or .6) or 1)
     local group=self.groups.Music;group.Volume+=(target-group.Volume)*(1-math.exp(-dt*4))
     for key,gain in {Wind=.035} do
@@ -329,16 +378,12 @@ function Audio:sphere(snapshot)
     local last=self.sphereState
     if last and last.epoch==snapshot.epoch then
         if snapshot.holding and not last.holding then self:cue("Sphere") end
-        if typeof(self.rotationFrame)=="CFrame" and typeof(snapshot.frame)=="CFrame" then
-            local _,angle=self.rotationFrame:ToObjectSpace(snapshot.frame):ToAxisAngle()
-            if angle>.08 and self:cue("Rotate") then self.rotationFrame=snapshot.frame end
-        end
         for index,value in snapshot.active or {} do
             if value~=(last.active and last.active[index]==true) then
                 self:cue(value and "Bridge" or "BridgeOff")
             end
         end
-    else self.rotationFrame=snapshot.frame end
+    end
     self.sphereState=snapshot
 end
 
