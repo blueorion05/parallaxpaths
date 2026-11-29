@@ -117,7 +117,6 @@ local function button(parent, name, text, size, pos, color)
     end
     b.Activated:Connect(function()
         if interactionGate and interactionGate:intercept(b) then return end
-        presentation:cue("Button")
     end)
     return b
 end
@@ -387,6 +386,7 @@ local function announce(message, duration, accent)
         title=kind=="error" and "Please try again" or kind=="warning" and "Please note" or "Update"
         detail=text
     end
+    if kind=="error" or kind=="warning" then presentation:cue("Error") end
     notifications:push(title,detail,kind,text,math.max(duration or 2.8,#text>100 and 5 or 2.8))
 end
 ops.onMessage = announce
@@ -640,6 +640,7 @@ local function showHint()
     if currentStage == 0 then return end
     if tutorial and currentStage <= 3 and not watchingId and not role then
         operationsRemote:FireServer("HintUsed",currentStage)
+        presentation:cue("Hint")
         tutorial:start(currentStage, true)
         return
     end
@@ -658,6 +659,7 @@ hintButton.Activated:Connect(function()
 end)
 ops.onHint = function(stage, payload)
     if stage ~= currentStage or not presentation.hints or puzzleFinished or routeActive then return end
+    presentation:cue("Hint")
     hintTier, paidHintText = payload.tier, payload.text
     local room = roomsFolder:FindFirstChild("SharedStage" .. stage)
     if room and payload.clues then
@@ -867,7 +869,7 @@ ops.onPreferences = function(preferences)
     presentation.quality, presentation.reduceMotion = preferences.quality, preferences.reduceMotion
     presentation.volume, presentation.cameraSpeed = preferences.volume / 100, preferences.cameraSpeed
     player:SetAttribute("ParallaxSphereSensitivity",presentation.cameraSpeed)
-    presentation.soundGroup.Volume = presentation.volume
+    presentation.audio:applyPreferences(preferences)
     presentation.hints = preferences.hints
     if updatedMotion then
         arrival:applyMotionPreference()
@@ -1109,6 +1111,7 @@ ops.onState = function(state, before)
     elseif type(state.gleams) == "number" then
         currencyText.Text = "IQ " .. formatGleams(state.gleams)
         if before.gleams and state.gleams > before.gleams then
+            presentation:cue("Gleams")
             currencyText.TextColor3 = P.peach
             presentation:animate(currencyText, 0.55, { TextColor3 = P.white })
             if not presentation.reduceMotion then
@@ -1121,6 +1124,11 @@ ops.onState = function(state, before)
                 tween.Completed:Once(function() connection:Disconnect(); counter:Destroy() end)
                 tween:Play()
             end
+        end
+    end
+    if before.ownedSpheres then
+        for key,owned in state.ownedSpheres or {} do
+            if owned and not before.ownedSpheres[key] then presentation:cue("Collect");break end
         end
     end
     currency.Interactable, currency.Selectable = true, true
@@ -1167,6 +1175,10 @@ end)
 local LegacySphere=require(ReplicatedStorage:WaitForChild("ParallaxGravityNavigator"))
 local function controlledSubjectId()
     return role == "Driver" and partnerId or player.UserId
+end
+presentation.audio.subject = function()
+    local subject=Players:GetPlayerByUserId(watchingId or controlledSubjectId())
+    return subject and subject.Character and subject.Character:FindFirstChild("HumanoidRootPart")
 end
 local function sphereState(continuous)
     local usesContinuous=true
@@ -1277,6 +1289,7 @@ remoteFolder:WaitForChild("SphereState").OnClientEvent:Connect(function(snapshot
     if type(snapshot)~="table" or snapshot.stage~=currentStage or snapshot.subjectId~=controlledSubjectId() then return end
     gravity.continuous=snapshot
     gravity.continuousSphere:sync(snapshot)
+    presentation.audio:sphere(snapshot)
     if snapshot.notice then
         local key = tostring(snapshot.epoch) .. "/" .. tostring(snapshot.notice.id)
         if key ~= sphereNoticeKey then
@@ -1398,6 +1411,8 @@ controlRemote.OnClientEvent:Connect(function(event, payload)
     if event == "Notice" then
         announce(payload.message or "")
     elseif event == "Invite" or event == "InviteCancelled" or event == "InviteSent" or event == "InviteResolved" then
+        if event=="InviteSent" then presentation:cue("Invite") end
+        if event=="InviteCancelled" then presentation:cue("Disconnect") end
         syncHUD:receive(event, payload)
         if payload.message and not (interactionGate and interactionGate.key) then announce(payload.message) end
         refreshRoster()
@@ -1407,6 +1422,7 @@ controlRemote.OnClientEvent:Connect(function(event, payload)
         watchedBy=payload.names or ""
         updateControls()
     elseif event == "WatchStarted" then
+        presentation:cue("Accept")
         gravity.sphere:reset()
         ContinuousHold:clear()
         sharedCamera:clear()
@@ -1415,6 +1431,7 @@ controlRemote.OnClientEvent:Connect(function(event, payload)
         if ops.page == "Sync" then ops:close(true) end
         updateControls()
     elseif event == "WatchStopped" then
+        presentation:cue("Disconnect")
         cameraRig.clearWatch()
         ContinuousHold:clear()
         updateControls()
@@ -1433,6 +1450,7 @@ controlRemote.OnClientEvent:Connect(function(event, payload)
         actionRemote:FireServer("Sync")
         updateControls()
     elseif event == "Stopped" then
+        presentation:cue("Disconnect")
         gravity.sphere:reset()
         sharedCamera:clear()
         ContinuousHold:clear()
@@ -1502,9 +1520,14 @@ stateRemote.OnClientEvent:Connect(function(data)
         for _, id in ipairs(progress.completed) do completedLevels[id] = true end
         for _, id in ipairs(progress.skipped or {}) do skippedLevels[id] = true end
         newlyCompletedAll = allCompleted == false and progress.allCompleted
+        if furthestLevel and progress.furthest and progress.furthest>furthestLevel then
+            task.delay(.65,function() if gui.Parent then presentation:cue("Unlock") end end)
+        end
         furthestLevel, allCompleted, saveAvailable = progress.furthest, progress.allCompleted, progress.saveAvailable
     end
     currentStage, currentView, focus = data.stage, data.view, data.focus
+    presentation.audio:setContext(currentStage)
+    if data.continuous then presentation.audio:sphere(data.continuous) end
     if changed then gravity.sphere:reset();ContinuousVisibility:clear();ContinuousHold:clear() end
     gravity.sphere=gravity.continuousSphere
     if data.subjectId==controlledSubjectId() then

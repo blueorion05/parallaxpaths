@@ -1,5 +1,5 @@
 local TweenService = game:GetService("TweenService")
-local SoundService = game:GetService("SoundService")
+local AudioController = require(game:GetService("ReplicatedStorage").ParallaxAudioController)
 local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
 
@@ -7,27 +7,18 @@ local Presentation = {}
 local GleamCatalogue = require(game:GetService("ReplicatedStorage").ParallaxGleamCatalogue)
 Presentation.__index = Presentation
 
--- Add approved, experience-accessible rbxassetid:// values here. Empty cues are silent.
-local soundIds = {
-    Rotate = "", Align = "", Bridge = "", Complete = "", Button = "",
-    Enter = "", Invite = "", Accept = "", Tower = "rbxasset://sounds/action_jump_land.mp3",
-}
-
 function Presentation.new(gui)
     local self = setmetatable({}, Presentation)
     self.quality = 2
     self.reduceMotion = false
-    self.volume = 0.6
+    self.volume = 0.8
     self.cameraSpeed = 1
     self.hints = true
     self.tweens = setmetatable({}, { __mode = "k" })
-    self.sounds = {}
     self.rotors = {}
     self.hintOutlines = setmetatable({}, { __mode = "kv" })
-    local group = Instance.new("SoundGroup")
-    group.Name = "ParallaxCues"
-    group.Parent = SoundService
-    self.soundGroup = group
+    self.audio = AudioController.new(gui)
+    self.soundGroup = self.audio.groups.SFX
     local overlay = Instance.new("Frame")
     overlay.Name = "PerspectiveWash"
     overlay.Size = UDim2.fromScale(1, 1)
@@ -43,7 +34,6 @@ function Presentation.new(gui)
     gui.Destroying:Once(function()
         if self.environmentBaseline then self:applyEnvironment(nil) end
         self:clearCelebration()
-        group:Destroy()
         outlines:Destroy()
         for _, rotor in self.rotors do rotor.angle:Destroy() end
     end)
@@ -90,20 +80,8 @@ function Presentation:animate(instance, duration, properties)
     return tween
 end
 
-function Presentation:cue(name)
-    local id = soundIds[name]
-    if not id or id == "" or self.volume == 0 then return end
-    local sound = self.sounds[name]
-    if not sound then
-        sound = Instance.new("Sound")
-        sound.Name = name
-        sound.SoundId = id
-        sound.SoundGroup = self.soundGroup
-        sound.Parent = self.soundGroup
-        self.sounds[name] = sound
-    end
-    self.soundGroup.Volume = self.volume
-    sound:Play()
+function Presentation:cue(name, position)
+    return self.audio:cue(name, position)
 end
 
 function Presentation:wash(color, transparency, duration)

@@ -1,0 +1,381 @@
+{
+  "traversal": {
+    "ok": true,
+    "observed": {
+      "floorSteps": 4,
+      "events": {
+        "Gleams": 1,
+        "Rotate": 5,
+        "Step": 8,
+        "Complete": 1
+      },
+      "wallSteps": 4
+    },
+    "result": {
+      "1": "Vertical 90-degree rotation, hold drift 0.320 studs; wall landing alive",
+      "2": "Spawn to wall to correctly oriented portal: server-confirmed clear, no jumps, teleports or moving geometry"
+    }
+  },
+  "before": {
+    "decks": {
+      "1": {
+        "gain": 0.47999998927116394,
+        "time": 14.229,
+        "key": "Music_Floating",
+        "playing": true
+      }
+    },
+    "defaults": 9,
+    "theme": "Tutorial",
+    "statuses": {
+      "Whoosh": {
+        "state": "ready",
+        "started": 7822.6188881
+      },
+      "Wind": {
+        "state": "ready",
+        "started": 7822.619478799999
+      },
+      "Floating": {
+        "state": "ready",
+        "started": 7824.1344745999995
+      },
+      "Step1": {
+        "state": "ready",
+        "started": 7822.619016199999
+      },
+      "Chime2": {
+        "state": "ready",
+        "started": 7822.6190943
+      },
+      "Chime1": {
+        "state": "ready",
+        "started": 7822.6191675
+      },
+      "Click": {
+        "state": "ready",
+        "started": 7822.6192279
+      },
+      "Step2": {
+        "state": "ready",
+        "started": 7822.6192942
+      },
+      "Interlude": {
+        "state": "ready",
+        "started": 7829.627244599999
+      },
+      "Chime4": {
+        "state": "ready",
+        "started": 7822.619357099999
+      },
+      "Bell": {
+        "state": "ready",
+        "started": 7822.6195392
+      },
+      "Resonance": {
+        "state": "ready",
+        "started": 7822.6194164
+      }
+    },
+    "stage": 2,
+    "pending": [],
+    "epoch": "0df232af-45c6-4008-82eb-06de93663383",
+    "preferences": {
+      "audioMuted": false,
+      "volume": 80,
+      "masterVolume": 100,
+      "ambienceVolume": 45,
+      "musicVolume": 35
+    },
+    "subject": "blueorion05",
+    "up": "0, 1, 0",
+    "groups": {
+      "Music": 0.3499999940395355,
+      "SFX": 0.800000011920929,
+      "Ambience": 0.44999998807907104,
+      "master": 1
+    },
+    "position": "358.2007751464844, 2.6484780311584473, -25.000381469726562",
+    "unsuppressed": 0,
+    "frame": {
+      "Rotation": "1, 0, 0, 0, 1, 0, 0, 0, 1",
+      "Position": "0, 0, 0"
+    },
+    "counts": {
+      "Respawn": 1,
+      "Resonant": 1
+    },
+    "grounded": true
+  },
+  "after": {
+    "decks": {
+      "1": {
+        "gain": 0.47999998927116394,
+        "time": 94.4,
+        "key": "Music_Floating",
+        "playing": true
+      }
+    },
+    "defaults": 9,
+    "theme": "Tutorial",
+    "statuses": {
+      "Whoosh": {
+        "state": "ready",
+        "started": 7822.6188881
+      },
+      "Wind": {
+        "state": "ready",
+        "started": 7822.619478799999
+      },
+      "Floating": {
+        "state": "ready",
+        "started": 7824.1344745999995
+      },
+      "Step1": {
+        "state": "ready",
+        "started": 7822.619016199999
+      },
+      "Chime2": {
+        "state": "ready",
+        "started": 7822.6190943
+      },
+      "Chime1": {
+        "state": "ready",
+        "started": 7822.6191675
+      },
+      "Click": {
+        "state": "ready",
+        "started": 7822.6192279
+      },
+      "Step2": {
+        "state": "ready",
+        "started": 7822.6192942
+      },
+      "Interlude": {
+        "state": "ready",
+        "started": 7829.627244599999
+      },
+      "Chime4": {
+        "state": "ready",
+        "started": 7822.619357099999
+      },
+      "Bell": {
+        "state": "ready",
+        "started": 7822.6195392
+      },
+      "Resonance": {
+        "state": "ready",
+        "started": 7822.6194164
+      }
+    },
+    "stage": 3,
+    "pending": [],
+    "epoch": "d3db3fb3-399e-4bd9-b1af-365039308cb4",
+    "preferences": {
+      "audioMuted": false,
+      "volume": 80,
+      "masterVolume": 100,
+      "ambienceVolume": 45,
+      "musicVolume": 35
+    },
+    "subject": "blueorion05",
+    "up": "0, 1, 0",
+    "groups": {
+      "Music": 0.34999996423721313,
+      "SFX": 0.800000011920929,
+      "Ambience": 0.44999998807907104,
+      "master": 1
+    },
+    "position": "706.1983032226562, 2.6562905311584473, 0",
+    "unsuppressed": 0,
+    "frame": {
+      "Rotation": "1, 0, 0, 0, 1, 0, 0, 0, 1",
+      "Position": "0, 0, 0"
+    },
+    "counts": {
+      "Bridge": 1,
+      "Unlock": 2,
+      "Complete": 2,
+      "Land": 1,
+      "Button": 1,
+      "Respawn": 2,
+      "Hint": 1,
+      "Invite": 1,
+      "Jump": 11,
+      "Gleams": 2,
+      "Accept": 1,
+      "Align": 2,
+      "Purchase": 1,
+      "Collect": 1,
+      "Tower": 1,
+      "Enter": 2,
+      "Step": 9,
+      "Disconnect": 1,
+      "Death": 1,
+      "BridgeOff": 1,
+      "Rotate": 6,
+      "Error": 1,
+      "Resonant": 3
+    },
+    "grounded": true
+  },
+  "checks": {
+    "state": {
+      "decks": {
+        "1": {
+          "gain": 0.47999998927116394,
+          "time": 69.952,
+          "key": "Music_Floating",
+          "playing": true
+        }
+      },
+      "defaults": 9,
+      "theme": "Tutorial",
+      "statuses": {
+        "Whoosh": {
+          "state": "ready",
+          "started": 7822.6188881
+        },
+        "Wind": {
+          "state": "ready",
+          "started": 7822.619478799999
+        },
+        "Floating": {
+          "state": "ready",
+          "started": 7824.1344745999995
+        },
+        "Step1": {
+          "state": "ready",
+          "started": 7822.619016199999
+        },
+        "Chime2": {
+          "state": "ready",
+          "started": 7822.6190943
+        },
+        "Chime1": {
+          "state": "ready",
+          "started": 7822.6191675
+        },
+        "Click": {
+          "state": "ready",
+          "started": 7822.6192279
+        },
+        "Step2": {
+          "state": "ready",
+          "started": 7822.6192942
+        },
+        "Interlude": {
+          "state": "ready",
+          "started": 7829.627244599999
+        },
+        "Chime4": {
+          "state": "ready",
+          "started": 7822.619357099999
+        },
+        "Bell": {
+          "state": "ready",
+          "started": 7822.6195392
+        },
+        "Resonance": {
+          "state": "ready",
+          "started": 7822.6194164
+        }
+      },
+      "stage": 3,
+      "pending": [],
+      "epoch": "d3db3fb3-399e-4bd9-b1af-365039308cb4",
+      "preferences": {
+        "audioMuted": false,
+        "volume": 80,
+        "masterVolume": 100,
+        "ambienceVolume": 45,
+        "musicVolume": 35
+      },
+      "subject": "blueorion05",
+      "up": "0, 1, 0",
+      "groups": {
+        "Music": 0.34983304142951965,
+        "SFX": 0.800000011920929,
+        "Ambience": 0.44999998807907104,
+        "master": 1
+      },
+      "position": "706.1983032226562, 2.6562905311584473, 0",
+      "unsuppressed": 0,
+      "frame": {
+        "Rotation": "1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "Position": "0, 0, 0"
+      },
+      "counts": {
+        "Bridge": 1,
+        "Unlock": 2,
+        "Complete": 2,
+        "Land": 1,
+        "Button": 1,
+        "Respawn": 2,
+        "Hint": 1,
+        "Invite": 1,
+        "Jump": 11,
+        "Gleams": 2,
+        "Accept": 1,
+        "Align": 2,
+        "Purchase": 1,
+        "Collect": 1,
+        "Tower": 1,
+        "Enter": 2,
+        "Step": 9,
+        "Disconnect": 1,
+        "Death": 1,
+        "BridgeOff": 1,
+        "Rotate": 6,
+        "Error": 1,
+        "Resonant": 3
+      },
+      "grounded": true
+    },
+    "cues": {
+      "Bridge": true,
+      "Step": true,
+      "Complete": true,
+      "Land": true,
+      "Button": true,
+      "Respawn": true,
+      "Hint": true,
+      "Jump": true,
+      "Invite": true,
+      "Gleams": true,
+      "Accept": true,
+      "Align": true,
+      "Purchase": true,
+      "Collect": true,
+      "Tower": true,
+      "Enter": true,
+      "Unlock": true,
+      "Disconnect": true,
+      "BridgeOff": true,
+      "Death": true,
+      "Rotate": true,
+      "Error": true,
+      "Resonant": true
+    },
+    "limits": {
+      "before": 2,
+      "bounded": true,
+      "after": 12,
+      "cooldown": true,
+      "accepted": 10
+    },
+    "profile": {
+      "meanStepMilliseconds": 0.005390899999838439,
+      "iterations": 1000
+    }
+  },
+  "regressions": {
+    "Gleams2": {
+      "passed": 18
+    },
+    "Monetization": {
+      "passed": false,
+      "reason": "Historical suite stops at line 45 asserting checkout disabled. Existing ProductRegistry.purchasesEnabled=true was preserved; no commerce changes were made."
+    }
+  }
+}

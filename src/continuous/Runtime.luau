@@ -111,6 +111,8 @@ end
 function Runtime.reset(data,root,level)
     Runtime.destroy(data)
     root:SetAttribute("ParallaxContinuousFrame",nil)
+    root:SetAttribute("ParallaxAudioGrounded",false)
+    root:SetAttribute("ParallaxAudioJump",nil)
     local physical=Runtime.physicalLevel(level)
     data.continuous={protocol=Session.new(Http:GenerateGUID(false),os.clock()),mask=0,active={},scores={},air=1.25,lastEnd=-100}
     if physical then
@@ -213,6 +215,13 @@ function Runtime.motion(data,dt,direction,jump,now,speed)
     local s=data.continuous
     assert(s and s.physics,"Continuous physics was not authorized at entry")
     local support,launched=s.physics:step(dt,direction,jump,now,speed,data.allowedJump or 1)
+    -- Cosmetic evidence only: the audio client never infers contact from world Y.
+    local audioRoot=s.physics.base.root
+    local grounded=support~=nil
+    if audioRoot:GetAttribute("ParallaxAudioGrounded")~=grounded then
+        audioRoot:SetAttribute("ParallaxAudioGrounded",grounded)
+    end
+    if launched then audioRoot:SetAttribute("ParallaxAudioJump",workspace:GetServerTimeNow()) end
     if s.physics.expired then
         Runtime.feedback(data, s.physics.expired)
         s.physics.expired=nil

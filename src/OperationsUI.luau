@@ -6,6 +6,7 @@ local Input = game:GetService("UserInputService")
 local Kit = require(script.Parent.ParallaxMenuKit)
 local Skins = require(script.Parent.Continuous.Skins)
 local SphereRenderer = require(script.Parent.Continuous.Renderer)
+local AudioCatalogue = require(script.Parent.ParallaxAudioCatalogue)
 local C = Kit.colors
 local categories = { "Gamepasses", "Collection", "Owned cosmetics" }
 local products = {
@@ -31,7 +32,8 @@ Panel.__index = Panel
 function Panel.new(gui, remote, presentation)
     local self = setmetatable({ remote = remote, presentation = presentation, state = {}, page = "Rewards",
         category = "Gamepasses", prices = {}, preferences = {
-            quality = 2, reduceMotion = false, volume = 60, cameraSpeed = 1, hints = true,
+            quality = 2, reduceMotion = false, volume = 80, masterVolume = 100, musicVolume = 35,
+            ambienceVolume = 45, audioMuted = false, cameraSpeed = 1, hints = true,
         }, pendingPreferences = {} }, Panel)
     self.modal = Kit.modal(gui, function() return presentation.reduceMotion end, function() self:close() end)
     self.overlay, self.list, self.closeButton = self.modal.overlay, self.modal.list, self.modal.closeButton
@@ -78,6 +80,9 @@ function Panel.new(gui, remote, presentation)
 end
 
 function Panel:feedback(message)
+    if message == "Purchase credited." or message == "Permanent benefit unlocked." then self.presentation:cue("Purchase") end
+    local lower=tostring(message):lower()
+    if lower:find("unavailable") or lower:find("cannot") or lower:find("failed") or lower:find("could not") then self.presentation:cue("Error") end
     if self.open then
         self.feedbackText=tostring(message)
         self:render(false)
@@ -476,48 +481,61 @@ function Panel:showSettings()
     self:copy("Graphics", "Graphics and performance", 27, true)
     segmented("quality", "Effects quality", { { 1, "Low" }, { 2, "Medium" }, { 3, "High" } })
     self:copy("Audio", "Audio", 27, true)
-    local audio = self:row("Sound", 86)
-    local level = Kit.text(audio, "Volume", "", UDim2.new(1, -24, 0, 27), UDim2.fromOffset(12, 5), 14, C.text, true)
-    local track = Kit.surface(audio, "Track", UDim2.new(1, -142, 0, 6), UDim2.fromOffset(71, 53), C.inset)
-    Kit.round(track, 3)
-    local fill = Kit.surface(track, "Fill", UDim2.fromScale(0, 1), nil, C.cyan)
-    Kit.round(fill, 3)
-    local knob = Kit.surface(track, "Knob", UDim2.fromOffset(16, 16), nil, C.text)
-    knob.AnchorPoint = Vector2.one / 2
-    Kit.round(knob, 8)
-    local function refresh()
-        level.Text = "Sound effects volume  ·  " .. settings.volume .. "%"
-        fill.Size = UDim2.fromScale(settings.volume / 100, 1)
-        knob.Position = UDim2.fromScale(settings.volume / 100, 0.5)
-    end
-    local function setVolume(value)
-        self:preference("volume", math.clamp(value, 0, 100))
+    local function volumeRow(key, title)
+        local audio = self:row(key, 86)
+        local level = Kit.text(audio, "Volume", "", UDim2.new(1, -24, 0, 27), UDim2.fromOffset(12, 5), 14, C.text, true)
+        local track = Kit.surface(audio, "Track", UDim2.new(1, -142, 0, 6), UDim2.fromOffset(71, 53), C.inset)
+        Kit.round(track, 3)
+        local fill = Kit.surface(track, "Fill", UDim2.fromScale(0, 1), nil, C.cyan)
+        Kit.round(fill, 3)
+        local knob = Kit.surface(track, "Knob", UDim2.fromOffset(16, 16), nil, C.text)
+        knob.AnchorPoint = Vector2.one / 2
+        Kit.round(knob, 8)
+        local function refresh()
+            level.Text = title .. "  |  " .. settings[key] .. "%"
+            fill.Size = UDim2.fromScale(settings[key] / 100, 1)
+            knob.Position = UDim2.fromScale(settings[key] / 100, 0.5)
+        end
+        local function setVolume(value)
+            self:preference(key, math.clamp(value, 0, 100))
+            refresh()
+        end
+        Kit.action(audio, "Quieter", "−", UDim2.fromOffset(44, 42), UDim2.fromOffset(8, 35),
+            function() setVolume(settings[key] - 5) end, "inset")
+        Kit.action(audio, "Louder", "+", UDim2.fromOffset(44, 42), UDim2.new(1, -52, 0, 35),
+            function() setVolume(settings[key] + 5) end, "inset")
+        local hit = Kit.surface(audio, "Slider", UDim2.new(1, -128, 0, 42), UDim2.fromOffset(64, 35), nil, "TextButton")
+        hit.Text, hit.BackgroundTransparency, hit.Selectable = "", 1, false
+        local drag
+        local function update(x)
+            if track.AbsoluteSize.X <= 0 then return end
+            setVolume(math.round(math.clamp((x - track.AbsolutePosition.X) / track.AbsoluteSize.X, 0, 1) * 20) * 5)
+        end
+        hit.InputBegan:Connect(function(input)
+            if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+                drag = input
+                update(input.Position.X)
+            end
+        end)
+        local movement = Input.InputChanged:Connect(function(input)
+            if drag and self.open and (input == drag or (drag.UserInputType == Enum.UserInputType.MouseButton1
+                and input.UserInputType == Enum.UserInputType.MouseMovement)) then update(input.Position.X) end
+        end)
+        local release = Input.InputEnded:Connect(function(input) if input == drag then drag = nil end end)
+        hit.Destroying:Once(function() movement:Disconnect(); release:Disconnect() end)
         refresh()
     end
-    Kit.action(audio, "Quieter", "−", UDim2.fromOffset(44, 42), UDim2.fromOffset(8, 35),
-        function() setVolume(settings.volume - 20) end, "inset")
-    Kit.action(audio, "Louder", "+", UDim2.fromOffset(44, 42), UDim2.new(1, -52, 0, 35),
-        function() setVolume(settings.volume + 20) end, "inset")
-    local hit = Kit.surface(audio, "Slider", UDim2.new(1, -128, 0, 42), UDim2.fromOffset(64, 35), nil, "TextButton")
-    hit.Text, hit.BackgroundTransparency, hit.Selectable = "", 1, false
-    local drag
-    local function update(x)
-        if track.AbsoluteSize.X <= 0 then return end
-        setVolume(math.round(math.clamp((x - track.AbsolutePosition.X) / track.AbsoluteSize.X, 0, 1) * 5) * 20)
-    end
-    hit.InputBegan:Connect(function(input)
-        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-            drag = input
-            update(input.Position.X)
-        end
-    end)
-    local movement = Input.InputChanged:Connect(function(input)
-        if drag and self.open and (input == drag or (drag.UserInputType == Enum.UserInputType.MouseButton1
-            and input.UserInputType == Enum.UserInputType.MouseMovement)) then update(input.Position.X) end
-    end)
-    local release = Input.InputEnded:Connect(function(input) if input == drag then drag = nil end end)
-    hit.Destroying:Once(function() movement:Disconnect(); release:Disconnect() end)
-    refresh()
+    volumeRow("masterVolume", "Master Volume")
+    volumeRow("musicVolume", "Music")
+    volumeRow("volume", "Sound Effects")
+    volumeRow("ambienceVolume", "Ambience")
+    toggle("audioMuted", "Mute all audio", settings.audioMuted, function()
+        self:preference("audioMuted", not settings.audioMuted); self:render(false)
+    end, "Keep your channel levels while muted.")
+    self:button("ResetAudio", "Reset audio to defaults", function()
+        for key,value in AudioCatalogue.defaults do self:preference(key,value) end
+        self:render(false)
+    end, "inset")
     self:copy("Gameplay", "Gameplay and accessibility", 27, true)
     toggle("reduceMotion", "Reduce motion", settings.reduceMotion, function()
         self:preference("reduceMotion", not settings.reduceMotion); self:render(false)

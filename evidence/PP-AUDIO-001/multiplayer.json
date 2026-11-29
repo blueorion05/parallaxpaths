@@ -1,0 +1,868 @@
+{
+  "initial": {
+    "a": {
+      "up": null,
+      "defaults": 18,
+      "grounded": true,
+      "statuses": {
+        "Whoosh": {
+          "state": "ready",
+          "started": 8.12913380000009
+        },
+        "Interlude": {
+          "state": "ready",
+          "started": 16.88609859999997
+        },
+        "Floating": {
+          "state": "ready",
+          "started": 8.436776200000168
+        },
+        "Step1": {
+          "state": "ready",
+          "started": 8.129474800000025
+        },
+        "Chime2": {
+          "state": "ready",
+          "started": 8.129690400000072
+        },
+        "Chime1": {
+          "state": "ready",
+          "started": 8.129978900000424
+        },
+        "Step2": {
+          "state": "ready",
+          "started": 8.13043259999995
+        },
+        "Wind": {
+          "state": "ready",
+          "started": 8.131322700000055
+        },
+        "Chime4": {
+          "state": "ready",
+          "started": 8.130726800000048
+        },
+        "Click": {
+          "state": "ready",
+          "started": 8.130241599999863
+        },
+        "Bell": {
+          "state": "ready",
+          "started": 8.131733600000189
+        },
+        "Resonance": {
+          "state": "ready",
+          "started": 8.131085500000154
+        }
+      },
+      "theme": "Tutorial",
+      "epoch": "1c1f0246-bacb-4c4c-9ff9-c03a4a63604e",
+      "position": null,
+      "pending": [],
+      "groups": {
+        "master": 1,
+        "SFX": 0.800000011920929,
+        "Ambience": 0.44999998807907104,
+        "Music": 0.3499999940395355
+      },
+      "stage": 2,
+      "decks": [
+        {
+          "gain": 0.47999998927116394,
+          "key": "Music_Floating",
+          "time": 5.461,
+          "playing": true
+        }
+      ],
+      "preferences": {
+        "ambienceVolume": 45,
+        "volume": 80,
+        "masterVolume": 100,
+        "audioMuted": false,
+        "musicVolume": 35
+      },
+      "unsuppressed": 0,
+      "frame": null,
+      "counts": {
+        "Respawn": 1,
+        "Resonant": 1
+      },
+      "subject": "Player1"
+    },
+    "b": {
+      "up": null,
+      "defaults": 18,
+      "grounded": true,
+      "statuses": {
+        "Whoosh": {
+          "state": "ready",
+          "started": 12.038096000000223
+        },
+        "Interlude": {
+          "state": "ready",
+          "started": 12.381309999999758
+        },
+        "Step1": {
+          "state": "ready",
+          "started": 12.038501099999849
+        },
+        "Chime2": {
+          "state": "ready",
+          "started": 12.038784100000157
+        },
+        "Chime1": {
+          "state": "ready",
+          "started": 12.03901869999936
+        },
+        "Step2": {
+          "state": "ready",
+          "started": 12.03952500000014
+        },
+        "Wind": {
+          "state": "ready",
+          "started": 12.040158299999348
+        },
+        "Chime4": {
+          "state": "ready",
+          "started": 12.039713899999697
+        },
+        "Click": {
+          "state": "ready",
+          "started": 12.039290499999879
+        },
+        "Bell": {
+          "state": "ready",
+          "started": 12.04062089999934
+        },
+        "Resonance": {
+          "state": "ready",
+          "started": 12.03994590000002
+        }
+      },
+      "theme": "Tutorial",
+      "epoch": "5b087673-e3e4-42f0-a412-6fd6b895bf0f",
+      "position": null,
+      "pending": [],
+      "groups": {
+        "master": 1,
+        "SFX": 0.800000011920929,
+        "Ambience": 0.44999998807907104,
+        "Music": 0.3499999940395355
+      },
+      "stage": 2,
+      "decks": [
+        {
+          "gain": 0.031019195914268494,
+          "key": "Music_Interlude",
+          "time": 0.427,
+          "playing": true
+        }
+      ],
+      "preferences": {
+        "ambienceVolume": 45,
+        "volume": 80,
+        "masterVolume": 100,
+        "audioMuted": false,
+        "musicVolume": 35
+      },
+      "unsuppressed": 0,
+      "frame": null,
+      "counts": {
+        "Respawn": 1,
+        "Resonant": 1
+      },
+      "subject": "Player2"
+    }
+  },
+  "assets": {
+    "Whoosh": {
+      "loudness": 0,
+      "id": 9125648149,
+      "time": 0.021,
+      "playing": true,
+      "loaded": true,
+      "length": 0.7233125,
+      "advanced": true,
+      "ended": false
+    },
+    "Interlude": {
+      "loudness": 3.037562593817711,
+      "id": 125032085440264,
+      "time": 0.021,
+      "playing": true,
+      "loaded": true,
+      "length": 151.84,
+      "advanced": true,
+      "ended": false
+    },
+    "Floating": {
+      "loudness": 0,
+      "id": 1836657116,
+      "time": 0.021,
+      "playing": true,
+      "loaded": true,
+      "length": 150.17795918367347,
+      "advanced": true,
+      "ended": false
+    },
+    "Step1": {
+      "loudness": 1.2557152658700943,
+      "id": 140594308250996,
+      "time": 0.021,
+      "playing": true,
+      "loaded": true,
+      "length": 0.494875283446712,
+      "advanced": true,
+      "ended": false
+    },
+    "Chime2": {
+      "loudness": 7.1296480018645525,
+      "id": 9116394876,
+      "time": 0.021,
+      "playing": true,
+      "loaded": true,
+      "length": 2.006479166666667,
+      "advanced": true,
+      "ended": false
+    },
+    "Ethereal": {
+      "loudness": 86.77484467625618,
+      "id": 1837463526,
+      "time": 0.021,
+      "playing": true,
+      "loaded": true,
+      "length": 122.69344671201814,
+      "advanced": true,
+      "ended": false
+    },
+    "Chime1": {
+      "loudness": 6.50379853323102,
+      "id": 9116394545,
+      "time": 0.021,
+      "playing": true,
+      "loaded": true,
+      "length": 1.4305625,
+      "advanced": true,
+      "ended": false
+    },
+    "Step2": {
+      "loudness": 2.039215061813593,
+      "id": 82615619091463,
+      "time": 0.021,
+      "playing": true,
+      "loaded": true,
+      "length": 0.44843537414965984,
+      "advanced": true,
+      "ended": false
+    },
+    "Wind": {
+      "loudness": 0.14871586245135404,
+      "id": 9114057104,
+      "time": 0.021,
+      "playing": true,
+      "loaded": true,
+      "length": 37.3835,
+      "advanced": true,
+      "ended": false
+    },
+    "Chime4": {
+      "loudness": 7.287310669198632,
+      "id": 9116395089,
+      "time": 0.021,
+      "playing": true,
+      "loaded": true,
+      "length": 2.4622083333333333,
+      "advanced": true,
+      "ended": false
+    },
+    "Click": {
+      "loudness": 64.31078165769577,
+      "id": 88442833509532,
+      "time": 0.021,
+      "playing": true,
+      "loaded": true,
+      "length": 0.03375,
+      "advanced": true,
+      "ended": false
+    },
+    "Aurora": {
+      "loudness": 0.019185614291927777,
+      "id": 1841460294,
+      "time": 0.043,
+      "playing": true,
+      "loaded": true,
+      "length": 181.58804988662132,
+      "advanced": true,
+      "ended": false
+    },
+    "Bell": {
+      "loudness": 0.006810596914874623,
+      "id": 9125485591,
+      "time": 0.021,
+      "playing": true,
+      "loaded": true,
+      "length": 4.5299375,
+      "advanced": true,
+      "ended": false
+    },
+    "Resonance": {
+      "loudness": 37.28186525404453,
+      "id": 9118747853,
+      "time": 0.021,
+      "playing": true,
+      "loaded": true,
+      "length": 40.138666666666666,
+      "advanced": true,
+      "ended": false
+    }
+  },
+  "checks": [
+    {
+      "name": "one client mixer and native character sounds suppressed",
+      "passed": true
+    },
+    {
+      "name": "requested fresh defaults",
+      "passed": true
+    },
+    {
+      "name": "tutorial music plays",
+      "passed": true
+    },
+    {
+      "name": "asset loaded and playback advanced: Whoosh",
+      "passed": true
+    },
+    {
+      "name": "asset loaded and playback advanced: Interlude",
+      "passed": true
+    },
+    {
+      "name": "asset loaded and playback advanced: Floating",
+      "passed": true
+    },
+    {
+      "name": "asset loaded and playback advanced: Step1",
+      "passed": true
+    },
+    {
+      "name": "asset loaded and playback advanced: Chime2",
+      "passed": true
+    },
+    {
+      "name": "asset loaded and playback advanced: Click",
+      "passed": true
+    },
+    {
+      "name": "asset loaded and playback advanced: Chime1",
+      "passed": true
+    },
+    {
+      "name": "asset loaded and playback advanced: Aurora",
+      "passed": true
+    },
+    {
+      "name": "asset loaded and playback advanced: Chime4",
+      "passed": true
+    },
+    {
+      "name": "asset loaded and playback advanced: Resonance",
+      "passed": true
+    },
+    {
+      "name": "asset loaded and playback advanced: Step2",
+      "passed": true
+    },
+    {
+      "name": "asset loaded and playback advanced: Wind",
+      "passed": true
+    },
+    {
+      "name": "asset loaded and playback advanced: Bell",
+      "passed": true
+    },
+    {
+      "name": "asset loaded and playback advanced: Ethereal",
+      "passed": true
+    },
+    {
+      "name": "gravity axes step/jump/land: 0, 1, 0",
+      "passed": true
+    },
+    {
+      "name": "gravity axes step/jump/land: -0, -1, -0",
+      "passed": true
+    },
+    {
+      "name": "gravity axes step/jump/land: 1, 0, 0",
+      "passed": true
+    },
+    {
+      "name": "gravity axes step/jump/land: -1, -0, -0",
+      "passed": true
+    },
+    {
+      "name": "gravity axes step/jump/land: 0, 0, 1",
+      "passed": true
+    },
+    {
+      "name": "gravity axes step/jump/land: -0, -0, -1",
+      "passed": true
+    },
+    {
+      "name": "gravity axes step/jump/land: 0.26726123690605164, 0.5345224738121033, 0.8017836809158325",
+      "passed": true
+    },
+    {
+      "name": "preference server acknowledged",
+      "passed": true
+    },
+    {
+      "name": "per-player music mix isolation",
+      "passed": true
+    },
+    {
+      "name": "master mute and cue suppression",
+      "passed": true
+    },
+    {
+      "name": "muting A leaves B audible",
+      "passed": true
+    },
+    {
+      "name": "reset persisted through preference acknowledgement",
+      "passed": true
+    },
+    {
+      "name": "missing asset drops stale cue",
+      "passed": true
+    },
+    {
+      "name": "real gravity movement produces footsteps",
+      "passed": true
+    },
+    {
+      "name": "real jump and landing cues",
+      "passed": true
+    },
+    {
+      "name": "Guide accepted",
+      "passed": true
+    },
+    {
+      "name": "Guide one jump per listener",
+      "passed": true
+    },
+    {
+      "name": "Guide one movement subject",
+      "passed": true
+    },
+    {
+      "name": "single acceptance cue per participant",
+      "passed": true
+    },
+    {
+      "name": "Guide disconnect audio",
+      "passed": true
+    },
+    {
+      "name": "Guide restored independent movement subjects",
+      "passed": true
+    },
+    {
+      "name": "Watch one subject and independent mixer",
+      "passed": true
+    },
+    {
+      "name": "music survives death and respawn",
+      "passed": true
+    },
+    {
+      "name": "death and respawn audio",
+      "passed": true
+    },
+    {
+      "name": "smooth theme crossfade bounded to two decks",
+      "passed": true
+    },
+    {
+      "name": "shuffled next track without repeat",
+      "passed": true
+    },
+    {
+      "name": "distinct hangout theme",
+      "passed": true
+    },
+    {
+      "name": "preference saved-schema round trip",
+      "passed": true
+    },
+    {
+      "name": "legacy SFX and mute preserved",
+      "passed": true
+    },
+    {
+      "name": "invalid preferences rejected",
+      "passed": true
+    },
+    {
+      "name": "audio never replicated from clients to server",
+      "passed": true
+    },
+    {
+      "name": "teardown removes mixer",
+      "passed": true
+    }
+  ],
+  "final": {
+    "a": {
+      "up": null,
+      "defaults": 18,
+      "grounded": true,
+      "statuses": {
+        "Whoosh": {
+          "state": "ready",
+          "started": 8.12913380000009
+        },
+        "Interlude": {
+          "state": "ready",
+          "started": 16.88609859999997
+        },
+        "Floating": {
+          "state": "ready",
+          "started": 8.436776200000168
+        },
+        "Step1": {
+          "state": "ready",
+          "started": 8.129474800000025
+        },
+        "Chime2": {
+          "state": "ready",
+          "started": 8.129690400000072
+        },
+        "Ethereal": {
+          "state": "ready",
+          "started": 20.12645430000066
+        },
+        "Chime1": {
+          "state": "ready",
+          "started": 8.129978900000424
+        },
+        "Step2": {
+          "state": "ready",
+          "started": 8.13043259999995
+        },
+        "Wind": {
+          "state": "ready",
+          "started": 8.131322700000055
+        },
+        "Chime4": {
+          "state": "ready",
+          "started": 8.130726800000048
+        },
+        "Click": {
+          "state": "loading",
+          "started": 28.427196900000126
+        },
+        "Aurora": {
+          "state": "ready",
+          "started": 18.32687310000074
+        },
+        "Bell": {
+          "state": "ready",
+          "started": 8.131733600000189
+        },
+        "Resonance": {
+          "state": "ready",
+          "started": 8.131085500000154
+        }
+      },
+      "theme": "Hangout",
+      "epoch": "2ec3c0f1-41f1-44cb-bc48-311fb45cad73",
+      "position": null,
+      "pending": [],
+      "groups": {
+        "master": 1,
+        "SFX": 0.800000011920929,
+        "Ambience": 0.44999998807907104,
+        "Music": 0.3499999940395355
+      },
+      "stage": 2,
+      "decks": [
+        {
+          "gain": 0.47999998927116394,
+          "key": "Music_Aurora",
+          "time": 10.005,
+          "playing": true
+        }
+      ],
+      "preferences": {
+        "ambienceVolume": 45,
+        "volume": 80,
+        "masterVolume": 100,
+        "audioMuted": false,
+        "musicVolume": 35
+      },
+      "unsuppressed": 0,
+      "frame": null,
+      "counts": {
+        "Accept": 1,
+        "Step": 10,
+        "Invite": 1,
+        "Disconnect": 1,
+        "Death": 1,
+        "Jump": 9,
+        "Land": 9,
+        "Respawn": 2,
+        "Resonant": 1
+      },
+      "subject": "Player1"
+    },
+    "b": {
+      "up": null,
+      "defaults": 18,
+      "grounded": true,
+      "statuses": {
+        "Whoosh": {
+          "state": "ready",
+          "started": 12.038096000000223
+        },
+        "Interlude": {
+          "state": "ready",
+          "started": 12.381309999999758
+        },
+        "Floating": {
+          "state": "ready",
+          "started": 22.700232700000015
+        },
+        "Step1": {
+          "state": "ready",
+          "started": 12.038501099999849
+        },
+        "Chime2": {
+          "state": "ready",
+          "started": 12.038784100000157
+        },
+        "Chime1": {
+          "state": "ready",
+          "started": 12.03901869999936
+        },
+        "Step2": {
+          "state": "ready",
+          "started": 12.03952500000014
+        },
+        "Wind": {
+          "state": "ready",
+          "started": 12.040158299999348
+        },
+        "Chime4": {
+          "state": "ready",
+          "started": 12.039713899999697
+        },
+        "Click": {
+          "state": "ready",
+          "started": 12.039290499999879
+        },
+        "Bell": {
+          "state": "ready",
+          "started": 12.04062089999934
+        },
+        "Resonance": {
+          "state": "ready",
+          "started": 12.03994590000002
+        }
+      },
+      "theme": "Tutorial",
+      "epoch": "d3f4d2c7-8e5e-42a4-ad68-7ec66c2b5f57",
+      "position": null,
+      "pending": [],
+      "groups": {
+        "master": 1,
+        "SFX": 0.800000011920929,
+        "Ambience": 0.44999998807907104,
+        "Music": 0.3499999940395355
+      },
+      "stage": 2,
+      "decks": [
+        {
+          "gain": 0.47999998927116394,
+          "key": "Music_Interlude",
+          "time": 40.555,
+          "playing": true
+        }
+      ],
+      "preferences": {
+        "ambienceVolume": 45,
+        "volume": 80,
+        "masterVolume": 100,
+        "audioMuted": false,
+        "musicVolume": 35
+      },
+      "unsuppressed": 0,
+      "frame": null,
+      "counts": {
+        "Invite": 1,
+        "Disconnect": 3,
+        "Accept": 2,
+        "Land": 1,
+        "Jump": 1,
+        "Respawn": 1,
+        "Resonant": 2
+      },
+      "subject": "Player2"
+    }
+  },
+  "ok": true,
+  "regular": {
+    "up": null,
+    "defaults": 18,
+    "grounded": true,
+    "statuses": {
+      "Whoosh": {
+        "state": "ready",
+        "started": 8.12913380000009
+      },
+      "Interlude": {
+        "state": "ready",
+        "started": 16.88609859999997
+      },
+      "Floating": {
+        "state": "ready",
+        "started": 8.436776200000168
+      },
+      "Step1": {
+        "state": "ready",
+        "started": 8.129474800000025
+      },
+      "Chime2": {
+        "state": "ready",
+        "started": 8.129690400000072
+      },
+      "Ethereal": {
+        "state": "ready",
+        "started": 20.12645430000066
+      },
+      "Chime1": {
+        "state": "ready",
+        "started": 8.129978900000424
+      },
+      "Step2": {
+        "state": "ready",
+        "started": 8.13043259999995
+      },
+      "Wind": {
+        "state": "ready",
+        "started": 8.131322700000055
+      },
+      "Chime4": {
+        "state": "ready",
+        "started": 8.130726800000048
+      },
+      "Click": {
+        "state": "loading",
+        "started": 28.427196900000126
+      },
+      "Aurora": {
+        "state": "ready",
+        "started": 18.32687310000074
+      },
+      "Bell": {
+        "state": "ready",
+        "started": 8.131733600000189
+      },
+      "Resonance": {
+        "state": "ready",
+        "started": 8.131085500000154
+      }
+    },
+    "theme": "Regular",
+    "epoch": "2ec3c0f1-41f1-44cb-bc48-311fb45cad73",
+    "position": null,
+    "pending": [],
+    "groups": {
+      "master": 1,
+      "SFX": 0.800000011920929,
+      "Ambience": 0.44999998807907104,
+      "Music": 0.3499999940395355
+    },
+    "stage": 2,
+    "decks": [
+      {
+        "gain": 0.47999998927116394,
+        "key": "Music_Ethereal",
+        "time": 9.92,
+        "playing": true
+      }
+    ],
+    "preferences": {
+      "ambienceVolume": 45,
+      "volume": 80,
+      "masterVolume": 100,
+      "audioMuted": false,
+      "musicVolume": 35
+    },
+    "unsuppressed": 0,
+    "frame": null,
+    "counts": {
+      "Accept": 1,
+      "Step": 10,
+      "Invite": 1,
+      "Disconnect": 1,
+      "Death": 1,
+      "Jump": 9,
+      "Land": 9,
+      "Respawn": 2,
+      "Resonant": 1
+    },
+    "subject": "Player1"
+  },
+  "realWalk": {
+    "before": 7,
+    "distance": 15.94919204711914,
+    "after": 10
+  },
+  "failures": [],
+  "axes": [
+    {
+      "up": "0, 1, 0",
+      "step": true,
+      "land": true,
+      "jump": true
+    },
+    {
+      "up": "-0, -1, -0",
+      "step": true,
+      "land": true,
+      "jump": true
+    },
+    {
+      "up": "1, 0, 0",
+      "step": true,
+      "land": true,
+      "jump": true
+    },
+    {
+      "up": "-1, -0, -0",
+      "step": true,
+      "land": true,
+      "jump": true
+    },
+    {
+      "up": "0, 0, 1",
+      "step": true,
+      "land": true,
+      "jump": true
+    },
+    {
+      "up": "-0, -0, -1",
+      "step": true,
+      "land": true,
+      "jump": true
+    },
+    {
+      "up": "0.26726123690605164, 0.5345224738121033, 0.8017836809158325",
+      "step": true,
+      "land": true,
+      "jump": true
+    }
+  ]
+}

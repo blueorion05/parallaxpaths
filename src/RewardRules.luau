@@ -7,14 +7,15 @@ local Catalogue = require(game:GetService("ReplicatedStorage"):WaitForChild("Par
 
 Rewards.starterSphere = "sphere.blue.v1"
 Rewards.auroraSphere = "sphere.aurora.v1"
-Rewards.preferences = table.freeze({ quality = 2, reduceMotion = false, volume = 60, cameraSpeed = 1, hints = true })
+local AudioCatalogue = require(game.ReplicatedStorage.ParallaxAudioCatalogue)
+local preferences = { quality = 2, reduceMotion = false, cameraSpeed = 1, hints = true }
+for key,value in AudioCatalogue.defaults do preferences[key]=value end
+Rewards.preferences = table.freeze(preferences)
 
 function Rewards.validPreference(key, value)
     if key == "quality" then return value == 1 or value == 2 or value == 3 end
     if key == "cameraSpeed" then return value == 0.7 or value == 1 or value == 1.5 end
-    if key == "volume" then
-        return type(value) == "number" and value >= 0 and value <= 100 and value % 20 == 0
-    end
+    if AudioCatalogue.defaults[key] ~= nil then return AudioCatalogue.validPreference(key,value) end
     return (key == "hints" or key == "reduceMotion") and type(value) == "boolean"
 end
 Rewards.hintCost = 1
@@ -85,6 +86,8 @@ function Rewards.read(raw)
         for key in Rewards.preferences do
             if Rewards.validPreference(key, raw.preferences[key]) then data.preferences[key] = raw.preferences[key] end
         end
+        -- Preserve a legacy global mute when introducing the separate channels.
+        if raw.preferences.volume == 0 and raw.preferences.masterVolume == nil then data.preferences.audioMuted = true end
     end
     data.claimHistory = {}
     if type(raw.claimHistory) == "table" then

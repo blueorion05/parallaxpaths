@@ -1,6 +1,20 @@
 
 # Parallax Paths — Development Instructions
 
+## Audio foundation — PP-AUDIO-001, 29 November 2026
+
+AudioController is the single client audio owner; AudioCatalogue holds verified
+Creator Store assets, themes, cue mixing and defaults. Keep Master with separate
+Music/SFX/Ambience groups, continuous shuffled crossfades and listener-local
+Guide/Watch movement. Runtime publishes cosmetic support/jump evidence only;
+preserve physics, geometry, progression, receipts and checkout settings. Settings
+use the existing saved preference pipeline; retain legacy SFX/mute choices.
+See AUDIO.md for all 14 IDs, 49 passing two-client checks, real floor/wall Level2
+clear, old monetization-suite mismatch and physical listening/device limits.
+Manual restored; fixtures removed. Development version335, not published.
+Do not publish or upload/create audio assets without a new request.
+
+
 ## Hint policy and authored guidance — PP-HINT-FIX-002, 29 November 2026
 
 Levels 1–3 retain free interactive tutorials; Level 4 onward requires one Hint

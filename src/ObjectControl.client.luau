@@ -7,6 +7,7 @@ local player=Players.LocalPlayer
 local remote=game.ReplicatedStorage.ParallaxRemotes:WaitForChild("ObjectControl")
 local Navigator=require(game.ReplicatedStorage.ParallaxObjectNavigator)
 local Isolation=require(game.ReplicatedStorage.ParallaxObjectIsolation)
+local Audio=require(game.ReplicatedStorage.ParallaxAudioController)
 local screen=Instance.new("ScreenGui")
 screen.Name="ParallaxObjectControl";screen.ResetOnSpawn=false;screen.DisplayOrder=20
 screen.ScreenInsets=Enum.ScreenInsets.CoreUISafeInsets;screen.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
@@ -63,6 +64,16 @@ remote.OnClientEvent:Connect(function(s)
         if Input.PreferredInput==Enum.PreferredInput.Gamepad then task.defer(function() if session then navigator:focus() end end) end
     end
     if not session or s.epoch~=session.epoch then return end
+    local audio=Audio.get()
+    if audio and s.event~="Open" then
+        if s.notice then audio:cue("Error")
+        elseif s.angles and session.angles then
+            local delta=0
+            for _,axis in {"yaw","pitch","roll"} do delta+=math.abs((s.angles[axis] or 0)-(session.angles[axis] or 0)) end
+            if delta>.1 then audio:cue("Tower") end
+        end
+        if s.connected and not session.connected then audio:cue("Align") end
+    end
     session=s;navigator:sync(s)
     status.Text=s.notice or (s.connected and "Passage connected" or s.instruction or "Drag the sphere to turn the object")
     status.TextColor3=s.connected and Color3.fromRGB(129,245,213) or Color3.fromRGB(245,225,178)
