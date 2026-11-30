@@ -1,0 +1,139 @@
+{
+  "prompt": "PP-DUO-001",
+  "date": "2026-11-30",
+  "placeId": 127176765363804,
+  "universeId": 10772215833,
+  "savedDevelopmentVersion": 383,
+  "published": false,
+  "studioProfile": "Manual",
+  "fixturesRemoved": true,
+  "deviceViewportReset": true,
+  "sourceChecksumAlgorithm": "DJB2 over UTF-8 with CRLF normalized to LF",
+  "sources": [
+    {
+      "file": "src/DuoService.luau",
+      "target": "game.ServerScriptService.ParallaxDuoService",
+      "bytes": 10123,
+      "hash": 355454657,
+      "studio": {
+        "hash": 355454657,
+        "file": "src/DuoService.luau",
+        "bytes": 10123,
+        "fixtures": false
+      },
+      "matched": true
+    },
+    {
+      "file": "src/DuoPods.luau",
+      "target": "game.ReplicatedStorage.ParallaxDuoPods",
+      "bytes": 3689,
+      "hash": 1564422772,
+      "studio": {
+        "hash": 1564422772,
+        "file": "src/DuoPods.luau",
+        "bytes": 3689,
+        "fixtures": false
+      },
+      "matched": true
+    },
+    {
+      "file": "src/ServerMain.server.luau",
+      "target": "game.ServerScriptService.ParallaxServer",
+      "bytes": 97805,
+      "hash": 1870697477,
+      "studio": {
+        "hash": 1870697477,
+        "file": "src/ServerMain.server.luau",
+        "bytes": 97805,
+        "fixtures": false
+      },
+      "matched": true
+    },
+    {
+      "file": "src/ClientMain.client.luau",
+      "target": "game.StarterPlayer.StarterPlayerScripts.ParallaxClient",
+      "bytes": 118638,
+      "hash": 1996490763,
+      "studio": {
+        "hash": 1996490763,
+        "file": "src/ClientMain.client.luau",
+        "bytes": 118638,
+        "fixtures": false
+      },
+      "matched": true
+    },
+    {
+      "file": "src/LiveOperations.luau",
+      "target": "game.ServerScriptService.ParallaxLiveOperations",
+      "bytes": 42405,
+      "hash": 3972315688,
+      "studio": {
+        "hash": 3972315688,
+        "file": "src/LiveOperations.luau",
+        "bytes": 42405,
+        "fixtures": false
+      },
+      "matched": true
+    },
+    {
+      "file": "src/StudioProgress.luau",
+      "target": "game.ServerScriptService.ParallaxStudioProgress",
+      "bytes": 5850,
+      "hash": 4032532672,
+      "studio": {
+        "hash": 4032532672,
+        "file": "src/StudioProgress.luau",
+        "bytes": 5850,
+        "fixtures": false
+      },
+      "matched": true
+    },
+    {
+      "file": "src/SyncHUD.luau",
+      "target": "game.ReplicatedStorage.ParallaxSyncHUD",
+      "bytes": 12981,
+      "hash": 1912002273,
+      "studio": {
+        "hash": 1912002273,
+        "file": "src/SyncHUD.luau",
+        "bytes": 12981,
+        "fixtures": false
+      },
+      "matched": true
+    }
+  ],
+  "checks": {
+    "threeNetworkClients": 28,
+    "recoveryNetworkClients": 8,
+    "allPassed": true,
+    "rojoBuild": true,
+    "gitDiffCheck": true
+  },
+  "templateDescendants": {
+    "1": 509,
+    "2": 583,
+    "3": 1056,
+    "4": 1120,
+    "5": 1740,
+    "6": 1308,
+    "7": 741,
+    "8": 710,
+    "9": 1252
+  },
+  "scope": {
+    "prototypePuzzle": "First Alignment",
+    "newPlayableRig": false,
+    "permanentDuoRewards": false,
+    "soloProgressionChanged": false,
+    "purchasesOrSaleSettingsChanged": false
+  },
+  "limitations": [
+    "Physical phone/tablet/gamepad testing outstanding",
+    "Analog gamepad axis injection unavailable; focus/cancel binding checked",
+    "Surface holds used staged temporary slabs",
+    "Full clear used scripted Pathfinder input through real physics and completion validation",
+    "Impaired network and extended soak not tested",
+    "Existing asset SSL failures limit delivery/listening claims"
+  ],
+  "gitCheckpoint": "The commit containing this manifest; hash reported in completion reply"
+}

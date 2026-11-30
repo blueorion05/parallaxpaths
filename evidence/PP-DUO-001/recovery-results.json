@@ -1,0 +1,38 @@
+{
+  "kind": "two real network clients; scripted lifecycle triggers",
+  "passed": true,
+  "checks": [
+    {
+      "name": "Return to Start safely ends both grants",
+      "passed": true
+    },
+    {
+      "name": "replay safely ends both grants",
+      "passed": true
+    },
+    {
+      "name": "character replacement restores independent Solo",
+      "passed": true
+    },
+    {
+      "name": "disabled controller triggers camera timeout cleanup",
+      "passed": true
+    },
+    {
+      "name": "replaced client restores Solo view without proxy",
+      "passed": true
+    },
+    {
+      "name": "simultaneous Leave is idempotent",
+      "passed": true
+    },
+    {
+      "name": "post recovery own sphere control restored",
+      "passed": true
+    },
+    {
+      "name": "post recovery own walking restored",
+      "passed": true
+    }
+  ]
+}

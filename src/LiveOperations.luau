@@ -523,6 +523,7 @@ function Operations:canBuyHints(player,data)
         and (data.wallet.hints[tostring(data.stage)] or 0)<#hint.text and data.wallet.tickets<Rules.hintCost
 end
 function Operations:prompt(player, data, key, expectedStage)
+    if player:GetAttribute("ParallaxDuoBusy") then return "Leave Duo before checkout." end
     local item = self.options[key]
     local function hintIntentValid()
         return type(expectedStage)=="table" and expectedStage.stage==data.stage
@@ -723,6 +724,7 @@ function Operations:tick(player, data, humanoid)
 end
 
 function Operations:receive(player, action, first, second)
+    if player:GetAttribute("ParallaxDuoBusy") and table.find({"Hint","HintUsed","Skip","Buy","Purchase","Prompt"},action) then self:send(player,"Leave Duo before using Hint, Skip or checkout. Your credits are saved.");return end
     local data = self.context.state(player)
     if not data or not data.wallet or type(action) ~= "string" or #action > 18 then return end
     if action=="HintUsed" and first==data.stage and second==nil then

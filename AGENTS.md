@@ -1,6 +1,28 @@
 
 # Parallax Paths — Development Instructions
 
+## Optional Duo prototype — PP-DUO-001, 30 November 2026
+
+Nexus Duo staging uses explicit proximity prompts and server reservations, with
+one Pilot and one Pathfinder per pair and a cancellable three-second countdown.
+DuoService owns distinct GUID/attempt grants; reject wrong roles, stale epochs,
+foreign characters and conflicting Guide/Watch. First Alignment is the prototype
+environment. The Pathfinder keeps the existing physical avatar/controller; the
+Pilot's own avatar is parked noninteractive and restored on exit. Reuse production
+sphere gestures, gravity, optical support, camera/framing and hold presentation.
+StopMotion clears movement; Pause separately cancels holds for menus. Never queue
+movement or jump through a hold. Revoke both grants before lifecycle restoration.
+Prototype completion must pass existing crossing/goal checks and return to Nexus
+before every Solo progression, IQ, permanent performance or reward mutation.
+Hint, Skip and checkout are unavailable during Duo; preserve receipts, personal
+entitlements and existing Solo records. No continuous course or multiplayer
+rewards/checkpoints/rankings are authorized. See DUO_PROTOTYPE.md and
+evidence/PP-DUO-001 for native input observations, 28 passing three-client checks,
+eight passing recovery checks, staged-surface distinctions and device limits.
+All seven runtime sources checksum-match Studio. Manual restored; test hooks,
+attributes and ephemeral fixtures removed. Saved development version383.
+Do not publish.
+
 ## Nexus social refinement - PP-LOBBY-FIX-001, 30 November 2026
 
 CelestialNexus version2 preserves the exact16-part enclosure, canonical274-part

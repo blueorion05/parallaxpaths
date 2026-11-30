@@ -214,19 +214,25 @@ local inviteSequence = 0
 local controlledBy = {} -- avatar owner -> driver
 local controlling = {} -- driver -> avatar owner
 local sessions = {} -- avatar owner -> session data
+local duo
 local cameraRemote=Instance.new("UnreliableRemoteEvent")
 cameraRemote.Name,cameraRemote.Parent="SyncCamera",remoteFolder
 local cameraRelay=require(script.Parent.ParallaxSyncCameraServer).new(cameraRemote,controlRemote,playerStates,controlling,controlledBy)
-cameraRemote.OnServerEvent:Connect(function(p,packet) cameraRelay:receive(p,packet,os.clock()) end)
+cameraRemote.OnServerEvent:Connect(function(p,packet)
+    if duo and duo.members[p] then duo:receiveCamera(p,packet,os.clock());return end
+    cameraRelay:receive(p,packet,os.clock())
+end)
 local objects=ObjectService.new(function(player)
     local data=playerStates[player]
     return data,data and stages[data.stage],data and not data.joinStaging and not data.finished and not data.skipPending
+        and not (duo and duo:busy(player))
         and not data.isDriver and not controlledBy[player] and not controlling[player] and not cameraRelay.watching[player]
         and not (data.continuous and data.continuous.hold)
 end,remoteFolder)
 local seating=require(script.Parent:WaitForChild("ParallaxSocialSeating")).new(function(player)
     local data=playerStates[player]
     return data,data and stages[data.stage],data and not data.joinStaging and not data.skipPending
+        and not (duo and duo:busy(player))
         and not data.isDriver and not controlledBy[player] and not controlling[player] and not cameraRelay.watching[player]
 end)
 local nextGravityTicket = 0
@@ -452,17 +458,19 @@ end
 local function sendState(player, includeProgress, entered, completion)
     local data = playerStates[player]
     if not data then return end
-    local stage = stages[data.stage]
+    local duoSubject=duo and duo:subject(player)
+    local visibleData=duoSubject and playerStates[duoSubject] or data
+    local stage = stages[visibleData.stage]
     if not stage then return end
     local room = stage.room
     local focus = room:FindFirstChild("CameraFocus")
     if not focus then return end
     local seamA = room:FindFirstChild("SeamStart")
     local seamB = room:FindFirstChild("SeamEnd")
-    local visiblePuzzle = playerStates[controlling[player]] or data
-    local subject=controlling[player] or player
+    local visiblePuzzle = duoSubject and visibleData or playerStates[controlling[player]] or data
+    local subject=duoSubject or controlling[player] or player
     local subjectRoot=subject.Character and subject.Character:FindFirstChild("HumanoidRootPart")
-    local angle = seamAngle(room, visiblePuzzle.view, levelsById[data.stage],visiblePuzzle,subjectRoot)
+    local angle = seamAngle(room, visiblePuzzle.view, stage.level,visiblePuzzle,subjectRoot)
     local progression
     if includeProgress then
         local furthest, allCompleted = Progress.resolve(data.progress, levels)
@@ -477,7 +485,7 @@ local function sendState(player, includeProgress, entered, completion)
     data.stateRevision = (data.stateRevision or 0) + 1
     stateRemote:FireClient(player, {
         revision = data.stateRevision,
-        stage = data.stage,
+        stage = visibleData.stage,
         progression = progression,
         entered = entered,
         completion = completion,
@@ -498,7 +506,7 @@ local function sendState(player, includeProgress, entered, completion)
         seamLinked = angle ~= nil and angle <= SEAM_TOLERANCE_DEGREES,
         seamCrossed = visiblePuzzle.seamCrossed == true,
         cameraReset = visiblePuzzle.cameraReset,
-        shared = controlledBy[player] ~= nil or controlling[player] ~= nil,
+        shared = duoSubject~=nil or controlledBy[player] ~= nil or controlling[player] ~= nil,
     })
     if includeProgress and operations then operations:send(player) end
 end
@@ -605,6 +613,7 @@ local function teleportToStart(player, entered)
     end
     if data.equippedCoil then Score.assist(data,"Coil: "..data.equippedCoil) end
     if controlledBy[player] then Score.assist(data,"Guide") end
+    if data.duoPrototype then Score.assist(data,"Duo prototype");player:SetAttribute("ParallaxAttemptStartedAt",nil) end
     data.cameraReset = (data.cameraReset or 0) + 1
     sendState(player, true, entered)
 end
@@ -618,6 +627,8 @@ end
 
 local function sendPuzzleState(player)
     sendState(player)
+    local ds=duo and duo.members[player]
+    if ds and ds.pathfinder==player then sendState(ds.pilot) end
     local driver = controlledBy[player]
     if driver then sendState(driver) end
 end
@@ -634,6 +645,8 @@ local function sendSphereState(player)
         snapshot.seamError=root and seamAngle(stages[data.stage].room,data.view,levelsById[data.stage],data,root)
     end
     sphereRemote:FireClient(player,snapshot)
+    local ds=duo and duo.members[player]
+    if ds and ds.pathfinder==player then sphereRemote:FireClient(ds.pilot,snapshot) end
     if controlledBy[player] then sphereRemote:FireClient(controlledBy[player],snapshot) end
     data.continuous.rejected=nil
 end
@@ -746,6 +759,7 @@ local function resolveInvite(owner, invite, ownerMessage, driverMessage)
 end
 
 local function clearConnections(player)
+    if duo then duo:clear(player) end
     seating:clear(player)
     cameraRelay:clear(player)
     if controlledBy[player] then stopControl(player, "Sync ended: player changed or left.") end
@@ -808,7 +822,7 @@ local function enterLevel(player, id, resetView, restart)
     teleportToStart(player, true)
     operations:metric(player, "LevelEntered", id)
     if previous then releaseRoom(previous) end
-    if studioPersistence then studioPersistence:queue(player,data) end
+    if studioPersistence and not data.duoPrototype then studioPersistence:queue(player,data) end
 end
 
 local function completeLevel(player, id)
@@ -842,6 +856,11 @@ local function completeLevel(player, id)
         local matchesGoal = gravity.goalUp and GravityShift.up(data.gravityFrame) == gravity.goalUp
             or not gravity.goalUp and data.gravityOrientation == gravity.goal
         if not matchesGoal or not data.gravityTraversed or data.gravitySupport ~= stage.room[gravity.goalSurface] then return end
+    end
+    if data.duoPrototype then
+        duo:record("completed")
+        duo:finish(player,"Duo prototype cleared! No Solo progress or rewards. Back to Nexus.")
+        return
     end
     if isStudio and data.studioTarget then
         data.finished=true
@@ -955,7 +974,7 @@ loadRoom = function(id)
         local stage = { room = if emptyContent then Development.create(rooms) else Waiting.create(rooms), level = levelsById[0], players = 0,
             development = true, bridgeParts = {}, supportQueries = {}, continuousRoutes = {} }
         stages[0] = stage
-        if not emptyContent then seating:prepare(stage) end
+        if not emptyContent then seating:prepare(stage);duo:prepare(stage.room) end
         return stage
     end
     local level = levelsById[id]
@@ -1028,6 +1047,7 @@ loadRoom = function(id)
 end
 
 local function beginControl(owner, driver)
+    if duo:busy(owner) or duo:busy(driver) then notify(driver,"Leave Duo before starting Guide.");return end
     if seating:busy(owner) or seating:busy(driver) then
         notify(driver,"Both players must stand before starting Guide.")
         return
@@ -1105,6 +1125,7 @@ end
 
 controlRemote.OnServerEvent:Connect(function(player, action, arg1, arg2, arg3, ...)
     if joinGate:blocked(player) then return end
+    if duo:busy(player) or (type(arg1)=="number" and Players:GetPlayerByUserId(arg1) and duo:busy(Players:GetPlayerByUserId(arg1))) then notify(player,"Leave Duo before using Guide or Watch.");return end
     local sender = playerStates[player]
     if not sender or type(action) ~= "string" or #action > 10 or select("#", ...) ~= 0 then return end
     if action ~= "Drive" then
@@ -1325,6 +1346,7 @@ end)
 
 RunService.PreSimulation:Connect(function()
     local now=os.clock()
+    duo:step(now)
     cameraRelay:step(now)
     for owner, invite in pending do
         if operations.flagged[owner.UserId] or operations.flagged[invite.driver.UserId] then
@@ -1365,7 +1387,7 @@ RunService.Heartbeat:Connect(function()
                 operations:tick(player, data, humanoid)
                 local stage = stages[data.stage]
                 if data.stage == 0 and stage and stage.room:FindFirstChild("ContinueTrigger")
-                    and not data.isDriver and not controlledBy[player] and not controlling[player]
+                    and not duo:busy(player) and not data.isDriver and not controlledBy[player] and not controlling[player]
                     and not cameraRelay.watching[player] and not data.skipPending
                     and data.continuous and not data.continuous.hold
                     and PuzzleRules.near(stage.room.ContinueTrigger,root.Position,Vector3.zero)
@@ -1454,7 +1476,7 @@ end)
 
 -- Normal rotation changes only the sender. During accepted Control Sync,
 -- the driver's rotation changes exactly the owner + driver viewpoints.
-actionRemote.OnServerEvent:Connect(function(player, action, direction, ...)
+local function handleAction(player, action, direction, ...)
     local requester = playerStates[player]
     if not requester or type(action) ~= "string" or #action > 16 or select("#", ...) ~= 0 then return end
     if requester.joinStaging and action~="Sync" then return end
@@ -1727,6 +1749,77 @@ actionRemote.OnServerEvent:Connect(function(player, action, direction, ...)
         setPlayerView(player, nextView, true)
     end
     sendPuzzleState(chosen)
+end
+
+local duoRemote=Instance.new("RemoteEvent");duoRemote.Name="Duo";duoRemote.Parent=remoteFolder
+duo=require(script.Parent.ParallaxDuoService).new({
+    state=function(p) return playerStates[p] end,
+    send=sendState,dispatch=handleAction,
+    eligible=function(p)
+        local d=playerStates[p];local alive,_,root=isAlive(p)
+        if not d or d.stage~=0 or not alive or root.Anchored or d.joinStaging or d.advance or d.tutorialMode
+            or d.opsBusy or d.skipPending or d.skipIntent or d.isDriver or controlledBy[p] or controlling[p]
+            or cameraRelay.watching[p] or seating:busy(p) or objects:active(p)
+            or not d.continuous or d.continuous.hold or operations.flagged[p.UserId] then return false end
+        for owner,invite in pending do if owner==p or invite.driver==p then return false end end
+        return true
+    end,
+    start=function(s)
+        local a,b=s.pilot,s.pathfinder
+        local pd,fd=playerStates[a],playerStates[b]
+        pd.duoPrototype,fd.duoPrototype=true,true
+        pd.skipIntent,fd.skipIntent=nil,nil
+        cameraRelay:clear(a);cameraRelay:clear(b)
+        enterLevel(b,1,true,true)
+        Score.assist(fd,"Duo prototype")
+        removeGravity(pd)
+        pd.isDriver=true;pd.gravityInput=nil;pd.jumpUntil=nil
+        local root=a.Character.HumanoidRootPart
+        s.root,s.wasAnchored=root,root.Anchored
+        s.parts={}
+        s.effects={}
+        for _,part in a.Character:GetDescendants() do
+            if part:IsA("BasePart") then
+                s.parts[part]={part.Transparency,part.CanCollide,part.CanTouch,part.CanQuery}
+                part.Transparency=1;part.CanCollide=false;part.CanTouch=false;part.CanQuery=false
+            elseif part:IsA("ParticleEmitter") or part:IsA("Trail") or part:IsA("Beam") or part:IsA("Light") or part:IsA("Sparkles") or part:IsA("Fire") or part:IsA("Smoke") then
+                s.effects[part]=part.Enabled;part.Enabled=false
+            end
+        end
+        root.AssemblyLinearVelocity=Vector3.zero;root.AssemblyAngularVelocity=Vector3.zero;root.Anchored=true
+        fd.continuous.serverOwned=true
+        a:SetAttribute("ParallaxAttemptStartedAt",nil);b:SetAttribute("ParallaxAttemptStartedAt",nil)
+    end,
+    pause=function(s)
+        local d=playerStates[s.pathfinder]
+        if d then d.gravityInput=nil;d.jumpUntil=nil;Continuous.release(d,os.clock());sendPuzzleState(s.pathfinder) end
+    end,
+    finish=function(s)
+        for _,p in {s.pilot,s.pathfinder} do
+            local d=playerStates[p]
+            if d then d.gravityInput=nil;d.jumpUntil=nil;Continuous.reticket(d) end
+        end
+        for part,props in s.parts or {} do
+            if part.Parent then part.Transparency,part.CanCollide,part.CanTouch,part.CanQuery=table.unpack(props) end
+        end
+        for effect,enabled in s.effects or {} do if effect.Parent then effect.Enabled=enabled end end
+        if s.root and s.root.Parent then s.root.Anchored=s.wasAnchored end
+        for _,p in {s.pilot,s.pathfinder} do
+            local d=playerStates[p]
+            if d then
+                d.isDriver=false;d.duoPrototype=nil;d.performanceAttempt=nil
+                if p.Parent==Players then enterWaiting(p);sendState(p,true) end
+            end
+        end
+    end,
+},duoRemote,cameraRemote)
+actionRemote.OnServerEvent:Connect(function(player,action,direction,...)
+    if duo.members[player] then
+        if action=="Sync" then handleAction(player,action,direction,...)
+        elseif action=="ReturnToStart" or action=="ReturnToLobby" or action=="SelectLevel" then duo:finish(player,"Duo ended. Choose your Solo path from Nexus.") end
+        return
+    end
+    handleAction(player,action,direction,...)
 end)
 
 operations = LiveOperations.new({
@@ -1736,7 +1829,7 @@ operations = LiveOperations.new({
     testOwner = studioFixture and ServerStorage:GetAttribute("ParallaxTestOwner"),
     saveDelta = function(delta) activeSaves += delta end,
     eligible = function(player)
-        return not joinGate:blocked(player) and not cameraRelay.watching[player] and not controlling[player] and not controlledBy[player] and isAlive(player)
+        return not duo:busy(player) and not joinGate:blocked(player) and not cameraRelay.watching[player] and not controlling[player] and not controlledBy[player] and isAlive(player)
     end,
     canUseCoils = function(player)
         return not joinGate:blocked(player) and not cameraRelay.watching[player] and not controlling[player] and isAlive(player)

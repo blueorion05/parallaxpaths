@@ -200,7 +200,7 @@ function HUD:showIncoming(item, position, width, travel)
     self.presentation:cue("Invite")
 end
 
-local statuses = { Driver = "You are guiding", Owner = "Guiding you", Watch = "Watching", Audience = "Watching you" }
+local statuses = { DuoPilot="Sphere Pilot", DuoPathfinder="Pathfinder", DuoWaiting="Stay in your pod", Driver = "You are guiding", Owner = "Guiding you", Watch = "Watching", Audience = "Watching you" }
 
 function HUD:session(mode, name, expires, userId)
     local key = mode and (mode .. ":" .. tostring(userId) .. ":" .. name) or nil
@@ -210,8 +210,8 @@ function HUD:session(mode, name, expires, userId)
     if not mode then return end
     local watch = mode == "Watch" or mode == "Audience"
     self.active = compactCard(self.layer, "ActiveSync", name, statuses[mode], {
-        { id = "Stop", text = mode == "Watch" and "Exit" or "STOP", width = 62,
-            description = watch and "End Watch" or "Stop guiding", callback = self.onStop,
+        { id = "Stop", text = mode=="DuoWaiting" and "Cancel" or (mode=="DuoPilot" or mode=="DuoPathfinder") and "Leave" or mode == "Watch" and "Exit" or "STOP", width = 62,
+            description = mode=="DuoWaiting" and "Cancel reservation" or mode:sub(1,3)=="Duo" and "Leave Duo" or watch and "End Watch" or "Stop guiding", callback = self.onStop,
             style = mode == "Watch" and "primary" or "danger" },
     }, userId, watch and "Watch" or "Drive")
     self.activeMode = mode
@@ -266,7 +266,7 @@ function HUD:update(blocked)
         self.pendingCard.Size, self.pendingCard.Position = UDim2.fromOffset(pendingWidth, height), pendingPos
     end
     if self.active then
-        local activePos, activeWidth = self:position(226, 176)
+        local activePos, activeWidth = self:position(self.activeMode:sub(1,3)=="Duo" and 300 or 226, 176)
         self.active.Visible = activePos ~= nil and not GuiService.MenuIsOpen
         if self.active.Visible then
             self.active.Size, self.active.Position = UDim2.fromOffset(activeWidth, height), activePos

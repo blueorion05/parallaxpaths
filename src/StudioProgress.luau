@@ -50,7 +50,7 @@ end
 function Studio:payload(data)
     -- Targets never become saved progression or saved active destinations.
     return {progress=Progress.merge(nil,data.studioTarget and data.studioNormalProgress or data.progress,self.levels),
-        active=data.studioTarget and data.studioResumeStage or data.stage}
+        active=data.duoPrototype and 0 or (data.studioTarget and data.studioResumeStage or data.stage)}
 end
 
 function Studio:write(key,payload)

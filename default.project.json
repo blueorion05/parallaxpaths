@@ -41,6 +41,7 @@
     "ServerScriptService": {
       "$className": "ServerScriptService",
       "$ignoreUnknownInstances": true,
+      "ParallaxDuoService": { "$path": "src/DuoService.luau" },
       "ParallaxSyncCameraServer": { "$path": "src/SyncCameraServer.luau" },
       "ParallaxServer": {
         "$path": "src/ServerMain.server.luau"
@@ -134,6 +135,7 @@
         "Action": { "$className": "RemoteEvent" },
         "State": { "$className": "RemoteEvent" }
       },
+      "ParallaxDuoPods": { "$path": "src/DuoPods.luau" },
       "ParallaxNexusInterior": { "$path": "src/NexusInterior.luau" },
       "ParallaxNexusPresentation": { "$path": "src/NexusPresentation.luau" },
       "ParallaxNexusSignage": { "$path": "src/NexusSignage.luau" },

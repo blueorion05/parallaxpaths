@@ -1,0 +1,168 @@
+{
+  "checks": [
+    {
+      "name": "single pod waiting",
+      "passed": true
+    },
+    {
+      "name": "duplicate role reservation rejected",
+      "passed": true
+    },
+    {
+      "name": "same pod contention rejected",
+      "passed": true
+    },
+    {
+      "name": "leaving pod cancels countdown",
+      "passed": true
+    },
+    {
+      "name": "cancel releases reservation",
+      "passed": true
+    },
+    {
+      "name": "explicit roles and one shared subject",
+      "passed": true
+    },
+    {
+      "name": "only pilot sphere enabled",
+      "passed": true
+    },
+    {
+      "name": "Solo tutorial suppressed without completion",
+      "passed": true
+    },
+    {
+      "name": "wrong role and stale/foreign targets rejected",
+      "passed": true
+    },
+    {
+      "name": "conflicting Guide/Watch rejected",
+      "passed": true
+    },
+    {
+      "name": "Hint Tickets and Skip credits unchanged",
+      "passed": true
+    },
+    {
+      "name": "floor physical hold (staged surface)",
+      "passed": true
+    },
+    {
+      "name": "held movement/jump never queued",
+      "passed": true
+    },
+    {
+      "name": "Pathfinder menu cancels Pilot hold",
+      "passed": true
+    },
+    {
+      "name": "wall physical hold (staged surface)",
+      "passed": true
+    },
+    {
+      "name": "ceiling physical hold (staged surface)",
+      "passed": true
+    },
+    {
+      "name": "diagonal physical hold (staged surface)",
+      "passed": true
+    },
+    {
+      "name": "either role leaves and restores both",
+      "passed": true
+    },
+    {
+      "name": "Duo optical alignment authorizes only shared body",
+      "passed": true
+    },
+    {
+      "passed": true,
+      "name": "real supported First Alignment clear grants no Solo completion",
+      "detail": "Duo prototype cleared! No Solo progress or rewards. Back to Nexus."
+    },
+    {
+      "name": "repeat pairing and hold",
+      "passed": true
+    },
+    {
+      "name": "leaving during hold removes both proxies",
+      "passed": true
+    },
+    {
+      "name": "death/respawn revokes Duo and restores Solo",
+      "passed": true
+    },
+    {
+      "name": "all Solo progression and performance records unchanged",
+      "passed": true
+    },
+    {
+      "name": "ordinary Watch after Duo",
+      "passed": true
+    },
+    {
+      "name": "ordinary Guide after Duo",
+      "passed": true
+    },
+    {
+      "name": "network disconnect during countdown releases pod",
+      "passed": true
+    },
+    {
+      "name": "network disconnect during gameplay restores survivor",
+      "passed": true
+    }
+  ],
+  "audit": {
+    "acceptedGravityMove": 52,
+    "reservationReleased": 4,
+    "started": 6,
+    "staleRejected": 6,
+    "acceptedStopMotion": 12,
+    "reserved": 16,
+    "ended": 6,
+    "acceptedMoveJump": 2,
+    "occupiedRejected": 1,
+    "acceptedSphere": 185,
+    "countdown": 8,
+    "duplicateRejected": 1,
+    "completed": 1,
+    "cameraRelayed": 4162,
+    "roleRejected": 2
+  },
+  "kind": "three real Studio clients; scripted setup/intent",
+  "passed": true,
+  "measurements": {
+    "clear": {
+      "pilot": -1,
+      "seconds": 5.351343300000053,
+      "pathfinder": -2,
+      "reason": "Duo prototype cleared! No Solo progress or rewards. Back to Nexus."
+    },
+    "diagonal": {
+      "drift": 0.3219470977783203,
+      "cameraPositionError": 0.000003814697265625,
+      "cameraAngleError": 0.00048828125,
+      "upError": 0.00003885939440806396
+    },
+    "wall": {
+      "drift": 0.32183074951171875,
+      "cameraPositionError": 0,
+      "cameraAngleError": 0.0006905339541845024,
+      "upError": 2.225253581400466e-7
+    },
+    "ceiling": {
+      "drift": 0.3218335807323456,
+      "cameraPositionError": 0,
+      "cameraAngleError": 0,
+      "upError": 8.834721398898182e-8
+    },
+    "floor": {
+      "drift": 0.32194799184799194,
+      "cameraPositionError": 0,
+      "cameraAngleError": 0.0011960399569943547,
+      "upError": 0
+    }
+  }
+}

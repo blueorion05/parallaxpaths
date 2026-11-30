@@ -26,7 +26,18 @@ levelsById[0] = if emptyContent then require(ReplicatedStorage.Continuous.Develo
 
 local player = Players.LocalPlayer
 local remoteFolder = ReplicatedStorage:WaitForChild("ParallaxRemotes")
-local actionRemote = remoteFolder:WaitForChild("Action")
+local duo={remote=remoteFolder:WaitForChild("Duo"),sequence=0}
+function duo:packet(action,value)
+    local s=self.session;if not s then return end
+    self.sequence+=1
+    return {id=s.id,epoch=s.epoch,subjectId=s.subjectId,character=s.character,sequence=self.sequence,action=action,value=value}
+end
+local actionRemote = {FireServer=function(_,action,value)
+    if duo.session and action~="Sync" then
+        if table.find({"ReturnToStart","ReturnToLobby","SelectLevel"},action) then duo.remote:FireServer("Leave",duo:packet());return end
+        duo.remote:FireServer("Input",duo:packet(action,value))
+    else remoteFolder.Action:FireServer(action,value) end
+end}
 local stateRemote = remoteFolder:WaitForChild("State")
 local controlRemote = remoteFolder:WaitForChild("ControlSync")
 local operationsRemote = remoteFolder:WaitForChild("Operations")
@@ -637,6 +648,7 @@ local function displayHint()
     end)
 end
 local function showHint()
+    if duo.session or duo.reserved then announce("Leave Duo before using hints.");return end
     if currentStage == 0 then return end
     if tutorial and currentStage <= 3 and not watchingId and not role then
         operationsRemote:FireServer("HintUsed",currentStage)
@@ -757,6 +769,7 @@ local function updateControls()
     local modal = shade.Visible or ops.overlay.Visible or completionPanel.Visible
     local wasModal = scrim.Enabled
     scrim.Enabled = modal
+    if modal and not wasModal and duo.session then duo.remote:FireServer("Input",duo:packet("Pause")) end
     hud.Visible = not modal and not GuiService.MenuIsOpen
     topGui.Enabled = not GuiService.MenuIsOpen
     dock.Visible = not modal
@@ -772,13 +785,13 @@ local function updateControls()
             GuiService.SelectedObject = target
         end
     end
-    setControlsEnabled((role == nil or role == "Driver") and watchingId == nil and not modal)
+    setControlsEnabled((role == nil or role == "Driver") and not (duo.session and duo.session.role=="Pilot") and watchingId == nil and not modal)
     gravity.refresh()
     dialInteraction.update()
-    local otherId = partnerId or watchingId
+    local otherId = duo.session and duo.session.partnerId or partnerId or watchingId
     local other = otherId and Players:GetPlayerByUserId(otherId)
-    local mode = role or (watchingId and "Watch") or (watchedBy ~= "" and "Audience") or nil
-    syncHUD:session(mode, (other and other.DisplayName) or (mode == "Audience" and watchedBy) or "Player",
+    local mode = duo.session and (duo.session.role=="Pilot" and "DuoPilot" or "DuoPathfinder") or duo.reserved and "DuoWaiting" or role or (watchingId and "Watch") or (watchedBy ~= "" and "Audience") or nil
+    syncHUD:session(mode, (other and other.DisplayName) or (duo.reserved and duo.reserved.message) or (mode == "Audience" and watchedBy) or "Player",
         role and syncExpiresAt or nil, otherId)
     ops.modal.reserved = mode and 52 or 0
     ops.modal:resize()
@@ -946,6 +959,8 @@ local function refreshLevels(resetScroll)
 end
 
 local function stopAssistance()
+    if duo.session then duo.remote:FireServer("Leave",duo:packet());return end
+    if duo.reserved then duo.remote:FireServer("Cancel");return end
     controlRemote:FireServer("Stop")
 end
 syncHUD.onStop = stopAssistance
@@ -1215,7 +1230,7 @@ end)
 
 local LegacySphere=require(ReplicatedStorage:WaitForChild("ParallaxGravityNavigator"))
 local function controlledSubjectId()
-    return role == "Driver" and partnerId or player.UserId
+    return duo.session and duo.session.subjectId or (role == "Driver" and partnerId or player.UserId)
 end
 presentation.audio.subject = function()
     local subject=Players:GetPlayerByUserId(watchingId or controlledSubjectId())
@@ -1223,10 +1238,10 @@ presentation.audio.subject = function()
 end
 local function sphereState(continuous)
     local usesContinuous=true
-    local visible = usesContinuous==continuous and not watchingId and role ~= "Owner"
+    local visible = usesContinuous==continuous and not (duo.session and duo.session.role=="Pathfinder") and not watchingId and role ~= "Owner"
         and not player:GetAttribute("ParallaxObjectControlActive")
     local config = levelsById[currentStage].gravity
-    local subject = role == "Driver" and partnerId and Players:GetPlayerByUserId(partnerId) or player
+    local subject = Players:GetPlayerByUserId(controlledSubjectId()) or player
     local humanoid = subject and subject.Character and subject.Character:FindFirstChildOfClass("Humanoid")
     return {
         view = currentView, frame = gravity.orientation, name = gravity.orientationName, config = config,profile=levelsById[currentStage],
@@ -1299,7 +1314,7 @@ tutorial=require(ReplicatedStorage:WaitForChild("ParallaxTutorial")).new(safeRoo
             room=roomsFolder:FindFirstChild("SharedStage"..currentStage),
             routeActive=s and s.active and s.active[1],finished=puzzleFinished,
             moving=gravity.desiredMove~=nil and gravity.desiredMove.Magnitude>.1,
-            blocked=watchingId~=nil or role~=nil or scrim.Enabled or GuiService.MenuIsOpen
+            blocked=duo.session~=nil or watchingId~=nil or role~=nil or scrim.Enabled or GuiService.MenuIsOpen
                 or UserInputService:GetFocusedTextBox()~=nil or (chatInput and chatInput.IsFocused),
             width=safeRoot.AbsoluteSize.X,motion=not presentation.reduceMotion,
             gamepad=UserInputService.PreferredInput==Enum.PreferredInput.Gamepad}
@@ -1322,7 +1337,7 @@ gui.Destroying:Once(function() interactionGate:destroy() end)
 CameraView:bind(hud,function()
     local selected=GuiService.SelectedObject
     return {level=levelsById[currentStage],gesture=gravity.continuousSphere.start~=nil,
-        enabled=focus~=nil and not watchingId and role~="Owner" and not scrim.Enabled and not GuiService.MenuIsOpen
+        enabled=focus~=nil and not (duo.session and duo.session.role=="Pathfinder") and not watchingId and role~="Owner" and not scrim.Enabled and not GuiService.MenuIsOpen
             and not player:GetAttribute("ParallaxObjectControlActive")
             and not (chatInput and chatInput.IsFocused)
             and (selected==nil or selected==gravity.continuousSphere.grip)}
@@ -1359,7 +1374,7 @@ player.CharacterRemoving:Connect(function() gravity.sphere:reset();ContinuousHol
 
 function gravity.sampleMotion(kind)
     if not InputTrace.enabled then return end
-    local target = role == "Driver" and partnerId and Players:GetPlayerByUserId(partnerId) or player
+    local target = Players:GetPlayerByUserId(controlledSubjectId()) or player
     local root = target.Character and target.Character:FindFirstChild("HumanoidRootPart")
     if root then
         gravity[kind] = { root = root, position = root.Position, expires = os.clock() + 0.65 }
@@ -1367,6 +1382,7 @@ function gravity.sampleMotion(kind)
 end
 
 function gravity.requestJump()
+    if duo.session and (duo.session.role~="Pathfinder" or (gravity.continuous and gravity.continuous.holding)) then return end
     if watchingId or gravity.dragging or scrim.Enabled or GuiService.MenuIsOpen or UserInputService:GetFocusedTextBox()
         or (chatInput and chatInput.IsFocused) then return end
     local physical=gravity.continuous and gravity.continuous.physical
@@ -1459,6 +1475,32 @@ UserInputService.InputBegan:Connect(function(input, processed)
         dialInteraction.request()
     end
 end)
+
+duo.remote.OnClientEvent:Connect(function(event,payload)
+    if type(payload)~="table" then return end
+    if event=="Notice" then announce(payload.message or "");return end
+    if event=="Reserved" then duo.reserved=payload
+    elseif event=="Idle" then duo.reserved=nil
+    elseif event=="Started" then
+        if tutorial then tutorial:finish(false) end
+        gravity.sphere:reset();sharedCamera:clear();ContinuousHold:clear();cameraRig.clearWatch()
+        duo.session=payload;duo.reserved=nil;duo.sequence=0
+        ops:close(true);setSelectorOpen(false)
+        gravity.sentMove,gravity.desiredMove=nil,nil
+        actionRemote:FireServer("Sync")
+    elseif event=="Ended" then
+        if duo.session and payload.id~=duo.session.id then return end
+        gravity.sphere:reset();sharedCamera:clear();ContinuousHold:clear();ContinuousVisibility:clear();CameraView:clearNearAvatar()
+        duo.session=nil;duo.reserved=nil;gravity.sentMove,gravity.desiredMove=nil,nil
+        cameraRig.reset();actionRemote:FireServer("Sync")
+        announce(payload.message or "Back to Solo.")
+    end
+    updateControls()
+end)
+GuiService.MenuOpened:Connect(function()
+    if duo.session then gravity.sphere:cancel();duo.remote:FireServer("Input",duo:packet("Pause")) end
+end)
+gui.Destroying:Once(function() if duo.session then duo.remote:FireServer("Leave",duo:packet()) elseif duo.reserved then duo.remote:FireServer("Cancel") end end)
 
 controlRemote.OnClientEvent:Connect(function(event, payload)
     if type(event) ~= "string" or typeof(payload) ~= "table" then return end
@@ -1702,7 +1744,7 @@ stateRemote.OnClientEvent:Connect(function(data)
     end
     if changed or firstState or data.entered then updateControls() else refreshNavigation() end
     refreshRoster()
-    if (firstState or changed or data.entered) and presentation.hints then
+    if (firstState or changed or data.entered) and presentation.hints and not duo.session then
         tutorial:arrive(currentStage,completedLevels,tutorialStatuses)
     end
     player:SetAttribute("ParallaxJoinStateReady", true)
@@ -1767,10 +1809,10 @@ function cameraRig.paintRoutes(room,level,pose,snapshot,dt)
 end
 
 cameraRemote.OnClientEvent:Connect(function(packet)
-    local subjectId=watchingId or (role == "Owner" and player.UserId)
+    local subjectId=(duo.session and duo.session.role=="Pathfinder" and duo.session.subjectId) or watchingId or (role == "Owner" and player.UserId)
     local target=subjectId and Players:GetPlayerByUserId(subjectId)
     local root=target and target.Character and target.Character:FindFirstChild("HumanoidRootPart")
-    if type(packet)~="table" or packet.subjectId~=subjectId or packet.stage~=currentStage
+    if type(packet)~="table" or (duo.session and (packet.id~=duo.session.id or packet.epoch~=duo.session.epoch)) or packet.subjectId~=subjectId or packet.stage~=currentStage
         or packet.character~=(target and target.Character) or not root or not SyncCamera.valid(packet,root) then return end
     if role == "Owner" and gravity.continuous and packet.epoch~=gravity.continuous.epoch then return end
     sharedCamera:push(packet,os.clock())
@@ -1785,19 +1827,19 @@ local function clearCameraPresentation()
 end
 RunService:BindToRenderStep("ParallaxCameraBroadcast",Enum.RenderPriority.Camera.Value+2,function()
     local now=os.clock()
-    if not cameraBroadcast or watchingId or role=="Owner" or now-lastCameraPacket<0.05 then return end
+    if (not cameraBroadcast and not (duo.session and duo.session.role=="Pilot")) or (duo.session and duo.session.role=="Pathfinder") or watchingId or role=="Owner" or now-lastCameraPacket<0.05 then return end
     local subject=Players:GetPlayerByUserId(controlledSubjectId())
     local camera=workspace.CurrentCamera
     local snapshot=gravity.continuous
     if not subject or not subject.Character or not camera or not snapshot then return end
     lastCameraPacket=now;cameraSequence+=1
-    cameraRemote:FireServer({subjectId=subject.UserId,character=subject.Character,stage=currentStage,
+    cameraRemote:FireServer({id=duo.session and duo.session.id,subjectId=subject.UserId,character=subject.Character,stage=currentStage,
         epoch=snapshot.epoch,sequence=cameraSequence,pose=camera.CFrame,focus=camera.Focus,
         fov=camera.FieldOfView,frame=gravity.continuousSphere.frame})
 end)
 
 RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value + 1, function(dt)
-    local skinSubject=Players:GetPlayerByUserId(watchingId or controlledSubjectId())
+    local skinSubject=(duo.session and (duo.session.role=="Pilot" and player or Players:GetPlayerByUserId(duo.session.partnerId))) or Players:GetPlayerByUserId(watchingId or controlledSubjectId())
     local skin=skinSubject and skinSubject:GetAttribute("ParallaxSphereSkin") or ops.state.equippedSphere
     gravity.continuousSphere:setSkin(skin,skinSubject~=player and {[skin or ""]=true} or ops.state.ownedSpheres)
     -- End the previous frame's near-camera fade before hold captures/restores
@@ -1821,8 +1863,8 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
     if camera.CameraType ~= Enum.CameraType.Scriptable then camera.CameraType = Enum.CameraType.Scriptable end
     local level = levelsById[currentStage]
     local profile, view, orientation = level, currentView, gravity.orientation
-    local subject = role == "Driver" and Players:GetPlayerByUserId(partnerId) or player
-    if watchingId or role == "Owner" then
+    local subject = Players:GetPlayerByUserId(controlledSubjectId()) or player
+    if (duo.session and duo.session.role=="Pathfinder") or watchingId or role == "Owner" then
         local target=watchingId and Players:GetPlayerByUserId(watchingId) or player
         local sample=sharedCamera:sample(os.clock())
         if sample and target and sample.character==target.Character then
@@ -2018,7 +2060,7 @@ RunService.Heartbeat:Connect(function()
     end
     syncHUD:update(scrim.Enabled or GuiService.MenuIsOpen or (tutorial and tutorial.active and true))
     local physical=gravity.continuous and gravity.continuous.physical
-    local mode = not watchingId and (role == "Driver" and "Drive" or (not role and (gravity.orientation or physical) and "GravityMove" or nil))
+    local mode = not (duo.session and duo.session.role=="Pilot") and not watchingId and (role == "Driver" and "Drive" or (not role and (gravity.orientation or physical) and "GravityMove" or nil))
     if gravity.moveMode ~= mode then
         gravity.moveMode = mode
         gravity.sentMove, gravity.sentAt, gravity.desiredMove, gravity.stopRetry = nil, nil, nil, nil
@@ -2026,7 +2068,7 @@ RunService.Heartbeat:Connect(function()
     end
     if not mode then return end
     local x, forward = 0, 0
-    local active = not gravity.dragging and not scrim.Enabled and not GuiService.MenuIsOpen
+    local active = not (duo.session and gravity.continuous and gravity.continuous.holding) and not gravity.dragging and not scrim.Enabled and not GuiService.MenuIsOpen
         and not UserInputService:GetFocusedTextBox() and not (chatInput and chatInput.IsFocused)
     if active and ((mode == "Drive" and UserInputService.PreferredInput ~= Enum.PreferredInput.Touch)
         or (physical and not native)) then
@@ -2059,7 +2101,7 @@ RunService.Heartbeat:Connect(function()
     local desired = Vector2.new(math.round(math.clamp(x, -1, 1) * 32),
         math.round(math.clamp(forward, -1, 1) * 32)) / 32
     if physical and workspace.CurrentCamera then
-        local subject=role=="Driver" and Players:GetPlayerByUserId(partnerId) or player
+        local subject=Players:GetPlayerByUserId(controlledSubjectId()) or player
         local root=subject and subject.Character and subject.Character:FindFirstChild("HumanoidRootPart")
         local snapshot=gravity.continuous
         if root and snapshot then

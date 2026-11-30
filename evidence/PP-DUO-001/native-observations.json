@@ -1,0 +1,59 @@
+{
+  "prompt": "PP-DUO-001",
+  "date": "2026-11-30",
+  "kind": "Native input observations from earlier tool responses in this conversation; three real Studio clients, ephemeral memory",
+  "podPrompt": {
+    "key": "E",
+    "holdSeconds": 0.8,
+    "paired": true
+  },
+  "pilotGestures": [
+    "horizontal",
+    "vertical",
+    "rim"
+  ],
+  "stationaryCamera": {
+    "positionErrorStuds": 0,
+    "rotationErrorRadians": 0.0011960399569943547,
+    "fovErrorDegrees": 0
+  },
+  "pathfinderW": {
+    "heldSeconds": 0.5,
+    "distanceStuds": 7.676719188690186,
+    "deltaStuds": [
+      4.234193801879883,
+      0.0436549186706543,
+      -6.403257846832275
+    ],
+    "displayedDirectionDot": 0.9999838471412659
+  },
+  "pathfinderJump": {
+    "sampledRiseStuds": 4.39325475692749
+  },
+  "floorHold": {
+    "positionDriftStuds": 0.3221953809261322,
+    "holding": true,
+    "noQueuedJump": true,
+    "oneLocalProxyEach": true
+  },
+  "pilotWalkingAndJumping": {
+    "couldMoveSharedCharacter": false
+  },
+  "iPhone17ProSimulator": {
+    "effectiveViewport": [
+      749,
+      381
+    ],
+    "inputType": "Touch",
+    "pilotHeldRotation": true,
+    "pathfinderJumpPeakStuds": 5.599342346191406,
+    "physicalDevice": false
+  },
+  "gamepad": {
+    "virtualButtonYFocus": true,
+    "virtualButtonBCancel": true,
+    "bindingCleared": true,
+    "analogAxisVerified": false,
+    "physicalDevice": false
+  }
+}
