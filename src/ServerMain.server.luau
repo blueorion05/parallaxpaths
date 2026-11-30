@@ -17,6 +17,8 @@ local GravityAnimation = require(script.Parent:WaitForChild("ParallaxGravityAnim
 local GravityShift = require(ReplicatedStorage:WaitForChild("ParallaxGravityShift"))
 local Continuous = require(script.Parent.Continuous.Runtime)
 local ContinuousCamera = require(ReplicatedStorage.Continuous.Camera)
+local DuoCourse=require(ReplicatedStorage.ParallaxDuoCourse)
+local DuoRun=require(script.Parent.ParallaxDuoRun)
 local Development = require(ReplicatedStorage.Continuous.Development)
 local Waiting = require(ReplicatedStorage:WaitForChild("ParallaxCompletionWaiting"))
 local InputTrace = require(ReplicatedStorage:WaitForChild("ParallaxInputTrace"))
@@ -143,6 +145,7 @@ for _, level in ipairs(registry) do
 end
 local emptyContent = #levels == 0
 levelsById[0] = if emptyContent then Development.profile else Waiting.profile
+levelsById[-1]=DuoCourse.profile(1)
 Players.CharacterAutoLoads = false
 
 local nextLevel = {}
@@ -492,7 +495,8 @@ local function sendState(player, includeProgress, entered, completion)
         view = data.view,
         continuous = Continuous.snapshot(visiblePuzzle),
         subjectId = subject.UserId,
-        focus = focus.Position,
+        focus = visiblePuzzle.duoFocus or focus.Position,
+        courseSection = visiblePuzzle.duoSection,
         completed = data.finished == true,
         routeActive = visiblePuzzle.routeActive == true,
         dialTurned = visiblePuzzle.dialTurned == true,
@@ -569,7 +573,7 @@ local function teleportToStart(player, entered)
     data.skipIntent = nil
     data.deniedGoalFeedback = nil
     local stage = stages[data.stage]
-    local spawn = stage and stage.room:FindFirstChild("StartPad")
+    local spawn = data.duoSpawn or (stage and stage.room:FindFirstChild("StartPad"))
     local char = player.Character
     local root = char and char:FindFirstChild("HumanoidRootPart")
     if not (spawn and root) then return end
@@ -663,6 +667,7 @@ local function verifyMovement(player, data, stage, root)
         return (root.Position-data.continuous.hold.position).Magnitude<=6
     end
     local ok, reason = MovementGuard.check(data, stage, root, characterGroup(data))
+    if reason and data.duoPrototype then duo:finish(player,"Duo ended after invalid movement. Your Solo data is safe.");return false end
     if reason then
         InputTrace.mark("movement.correction", reason, player.UserId)
         local now = os.clock()
@@ -970,6 +975,15 @@ for _, child in ipairs(rooms:GetChildren()) do child:Destroy() end
 
 loadRoom = function(id)
     if stages[id] then return stages[id] end
+    if id==-1 then
+        local room,definitions=DuoCourse.create(rooms)
+        local stage={room=room,level=levelsById[-1],players=0,development=true,bridgeParts={},supportQueries={},continuousRoutes={},definitions=definitions}
+        for i,definition in definitions do
+            definition.routes=Continuous.compile(room,definition.profile)
+            for _,route in definition.routes do for part in route.parts do stage.bridgeParts[part]=true end end
+        end
+        stage.hazards=Hazards.compile(room);stages[-1]=stage;return stage
+    end
     if id == 0 then
         local stage = { room = if emptyContent then Development.create(rooms) else Waiting.create(rooms), level = levelsById[0], players = 0,
             development = true, bridgeParts = {}, supportQueries = {}, continuousRoutes = {} }
@@ -1299,14 +1313,14 @@ RunService.PreSimulation:Connect(function(dt)
         local direction = Vector3.zero
         if input and now - input.lastInput <= 0.25 then
             if physical then
-                direction=ContinuousCamera.direction(data.continuous.protocol.frame,levelsById[data.stage],Vector2.new(input.x,input.z),controller.up)
+                direction=ContinuousCamera.direction(data.continuous.protocol.frame,data.duoProfile or levelsById[data.stage],Vector2.new(input.x,input.z),controller.up)
             else
                 local theta = Camera.angle(levelsById[data.stage], data.view)
                 direction = GravityShift.direction(theta, data.gravityFrame, input.x, input.z)
             end
         end
         local jump = now <= (data.jumpUntil or -1)
-        if objects:active(player) then direction=Vector3.zero;jump=false end
+        if objects:active(player) or data.duoQueued or data.duoFrozen then direction=Vector3.zero;jump=false;data.jumpUntil=nil end
         if data.jumpUntil and not jump then
             InputTrace.mark("jump.expired", nil, player.UserId)
             data.jumpUntil = nil
@@ -1752,9 +1766,35 @@ local function handleAction(player, action, direction, ...)
 end
 
 local duoRemote=Instance.new("RemoteEvent");duoRemote.Name="Duo";duoRemote.Parent=remoteFolder
+local function duoSection(s)
+    local d=playerStates[s.pathfinder];local stage=stages[-1]
+    local index=math.min(10,s.run.checkpoint+1)
+    d.duoSection=index;d.duoProfile=DuoCourse.profile(index);d.duoFocus=DuoCourse.focus(index)
+    d.duoRoutes=stage.definitions[index].routes
+    d.continuous.active={};d.continuous.mask=0;d.cameraReset=(d.cameraReset or 0)+1
+    if s.focusPart then s.focusPart.Position=d.duoFocus end
+    setCharacterGroup(s.pathfinder)
+end
+local function duoFocus(s)
+    local root=s.pathfinder.Character.HumanoidRootPart
+    if s.streamRoot~=root then
+        if s.streamRoot and s.streamRoot.Parent then pcall(function()s.pilot:RemoveReplicationFocus(s.streamRoot)end) end
+        s.streamRoot=root;s.pilot:AddReplicationFocus(root)
+    end
+    if not s.focusPart then
+        local p=Instance.new("Part");p.Name="DuoStreamingFocus";p.Size=Vector3.one*.1;p.Anchored=true;p.Transparency=1;p.CanCollide=false;p.CanQuery=false;p.CanTouch=false;p.Parent=workspace
+        s.focusPart=p;s.pilot:AddReplicationFocus(p);s.pathfinder:AddReplicationFocus(p)
+    end
+    s.focusPart.Position=playerStates[s.pathfinder].duoFocus or DuoCourse.focus(1)
+end
+local function resetDuoRun(s)
+    local d=playerStates[s.pathfinder];local stage=stages[-1]
+    s.run=DuoRun.new(stage.room,stage.definitions);s.recoverAt=nil
+    d.duoSpawn=stage.room.StartPad;d.duoFrozen=true;d.finished=false
+    teleportToStart(s.pathfinder,true);duoSection(s);duoFocus(s)
+end
 duo=require(script.Parent.ParallaxDuoService).new({
-    state=function(p) return playerStates[p] end,
-    send=sendState,dispatch=handleAction,
+    state=function(p)return playerStates[p]end,send=sendState,dispatch=handleAction,
     eligible=function(p)
         local d=playerStates[p];local alive,_,root=isAlive(p)
         if not d or d.stage~=0 or not alive or root.Anchored or d.joinStaging or d.advance or d.tutorialMode
@@ -1764,53 +1804,67 @@ duo=require(script.Parent.ParallaxDuoService).new({
         for owner,invite in pending do if owner==p or invite.driver==p then return false end end
         return true
     end,
+    queue=function(p,pod)
+        local d=playerStates[p];local root=p.Character.HumanoidRootPart
+        local at=pod.Position+Vector3.yAxis*2.65
+        d.duoQueued=true;d.gravityInput=nil;d.jumpUntil=nil
+        local anchor=Instance.new("Attachment");anchor.Name="DuoPodHold";anchor.Parent=root
+        local hold=Instance.new("AlignPosition");hold.Mode=Enum.PositionAlignmentMode.OneAttachment;hold.Attachment0=anchor
+        hold.Position=at;hold.MaxForce=root.AssemblyMass*workspace.Gravity*12;hold.MaxVelocity=12;hold.Responsiveness=35;hold.ApplyAtCenterOfMass=true;hold.Parent=anchor
+        d.duoPodHold=anchor;d.duoPodTarget=at;root.AssemblyLinearVelocity=Vector3.zero
+        MovementGuard.reset(d,root)
+    end,
+    contain=function(p,pod)
+        local d=playerStates[p];local root=p.Character.HumanoidRootPart
+        d.gravityInput=nil;d.jumpUntil=nil
+        if (root.Position-d.duoPodTarget).Magnitude>2.5 then root.CFrame=CFrame.new(d.duoPodTarget);root.AssemblyLinearVelocity=Vector3.zero;MovementGuard.reset(d,root) end
+    end,
+    dequeue=function(p,starting)
+        local d=playerStates[p];if not d then return end
+        if d.duoPodHold then d.duoPodHold:Destroy();d.duoPodHold=nil end
+        d.duoQueued=nil;d.gravityInput=nil;d.jumpUntil=nil
+        local root=p.Character and p.Character:FindFirstChild("HumanoidRootPart")
+        if root and not starting and d.duoPodTarget then root.CFrame=CFrame.new(d.duoPodTarget+Vector3.new(0,0,-10));root.AssemblyLinearVelocity=Vector3.zero;MovementGuard.reset(d,root) end
+        d.duoPodTarget=nil
+    end,
     start=function(s)
-        local a,b=s.pilot,s.pathfinder
-        local pd,fd=playerStates[a],playerStates[b]
+        local a,b=s.pilot,s.pathfinder;local pd,fd=playerStates[a],playerStates[b]
         pd.duoPrototype,fd.duoPrototype=true,true
-        pd.skipIntent,fd.skipIntent=nil,nil
         cameraRelay:clear(a);cameraRelay:clear(b)
-        enterLevel(b,1,true,true)
-        Score.assist(fd,"Duo prototype")
-        removeGravity(pd)
-        pd.isDriver=true;pd.gravityInput=nil;pd.jumpUntil=nil
-        local root=a.Character.HumanoidRootPart
-        s.root,s.wasAnchored=root,root.Anchored
-        s.parts={}
-        s.effects={}
-        for _,part in a.Character:GetDescendants() do
-            if part:IsA("BasePart") then
-                s.parts[part]={part.Transparency,part.CanCollide,part.CanTouch,part.CanQuery}
-                part.Transparency=1;part.CanCollide=false;part.CanTouch=false;part.CanQuery=false
-            elseif part:IsA("ParticleEmitter") or part:IsA("Trail") or part:IsA("Beam") or part:IsA("Light") or part:IsA("Sparkles") or part:IsA("Fire") or part:IsA("Smoke") then
-                s.effects[part]=part.Enabled;part.Enabled=false
-            end
+        local previous=fd.stage;local stage=loadRoom(-1);stage.players+=1;fd.stage=-1;fd.levelStat.Value=0
+        resetPuzzle(fd);resetDuoRun(s);if previous then releaseRoom(previous)end
+        removeGravity(pd);pd.isDriver=true;pd.gravityInput=nil;pd.jumpUntil=nil
+        local root=a.Character.HumanoidRootPart;s.root,s.wasAnchored=root,root.Anchored;s.parts={};s.effects={}
+        for _,part in a.Character:GetDescendants()do
+            if part:IsA("BasePart")then s.parts[part]={part.Transparency,part.CanCollide,part.CanTouch,part.CanQuery};part.Transparency=1;part.CanCollide=false;part.CanTouch=false;part.CanQuery=false
+            elseif part:IsA("ParticleEmitter")or part:IsA("Trail")or part:IsA("Beam")or part:IsA("Light")or part:IsA("Sparkles")or part:IsA("Fire")or part:IsA("Smoke")then s.effects[part]=part.Enabled;part.Enabled=false end
         end
-        root.AssemblyLinearVelocity=Vector3.zero;root.AssemblyAngularVelocity=Vector3.zero;root.Anchored=true
-        fd.continuous.serverOwned=true
+        root.AssemblyLinearVelocity=Vector3.zero;root.Anchored=true
         a:SetAttribute("ParallaxAttemptStartedAt",nil);b:SetAttribute("ParallaxAttemptStartedAt",nil)
     end,
+    section=duoSection,replay=resetDuoRun,
+    play=function(s)local d=playerStates[s.pathfinder];d.duoFrozen=false;d.gravityInput=nil;d.jumpUntil=nil;s.recoverAt=nil end,
+    complete=function(s)playerStates[s.pathfinder].duoFrozen=true end,
+    recover=function(s)
+        local d=playerStates[s.pathfinder];local stage=stages[-1]
+        s.run:resetSection();d.duoSpawn=stage.room:FindFirstChild("Recovery"..s.run.checkpoint)or stage.room.StartPad;d.duoFrozen=true
+        teleportToStart(s.pathfinder,true);duoSection(s);duoFocus(s)
+    end,
+    validate=function(s,d,root)return verifyMovement(s.pathfinder,d,stages[-1],root)end,
     pause=function(s)
-        local d=playerStates[s.pathfinder]
-        if d then d.gravityInput=nil;d.jumpUntil=nil;Continuous.release(d,os.clock());sendPuzzleState(s.pathfinder) end
+        local d=playerStates[s.pathfinder];if d then d.gravityInput=nil;d.jumpUntil=nil;Continuous.release(d,os.clock());sendPuzzleState(s.pathfinder)end
     end,
     finish=function(s)
-        for _,p in {s.pilot,s.pathfinder} do
-            local d=playerStates[p]
-            if d then d.gravityInput=nil;d.jumpUntil=nil;Continuous.reticket(d) end
-        end
-        for part,props in s.parts or {} do
-            if part.Parent then part.Transparency,part.CanCollide,part.CanTouch,part.CanQuery=table.unpack(props) end
-        end
-        for effect,enabled in s.effects or {} do if effect.Parent then effect.Enabled=enabled end end
+        if s.streamRoot and s.streamRoot.Parent then pcall(function()s.pilot:RemoveReplicationFocus(s.streamRoot)end)end
+        if s.focusPart then for _,p in {s.pilot,s.pathfinder}do pcall(function()p:RemoveReplicationFocus(s.focusPart)end)end;s.focusPart:Destroy()end
+        for _,p in {s.pilot,s.pathfinder}do local d=playerStates[p];if d then d.gravityInput=nil;d.jumpUntil=nil;Continuous.reticket(d)end end
+        for part,props in s.parts or {}do if part.Parent then part.Transparency,part.CanCollide,part.CanTouch,part.CanQuery=table.unpack(props)end end
+        for effect,enabled in s.effects or {}do if effect.Parent then effect.Enabled=enabled end end
         if s.root and s.root.Parent then s.root.Anchored=s.wasAnchored end
-        for _,p in {s.pilot,s.pathfinder} do
-            local d=playerStates[p]
-            if d then
-                d.isDriver=false;d.duoPrototype=nil;d.performanceAttempt=nil
-                if p.Parent==Players then enterWaiting(p);sendState(p,true) end
-            end
-        end
+        for _,p in {s.pilot,s.pathfinder}do local d=playerStates[p];if d then
+            d.isDriver=false;d.duoPrototype=nil;d.performanceAttempt=nil;d.duoSpawn=nil;d.duoFrozen=nil;d.duoProfile=nil;d.duoRoutes=nil;d.duoFocus=nil;d.duoSection=nil
+            if p.Parent==Players then enterWaiting(p);sendState(p,true)end
+        end end
     end,
 },duoRemote,cameraRemote)
 actionRemote.OnServerEvent:Connect(function(player,action,direction,...)
@@ -1819,6 +1873,7 @@ actionRemote.OnServerEvent:Connect(function(player,action,direction,...)
         elseif action=="ReturnToStart" or action=="ReturnToLobby" or action=="SelectLevel" then duo:finish(player,"Duo ended. Choose your Solo path from Nexus.") end
         return
     end
+    if duo.reservations[player] and action~="Sync" and action~="StopMotion" then return end
     handleAction(player,action,direction,...)
 end)
 
@@ -1832,7 +1887,7 @@ operations = LiveOperations.new({
         return not duo:busy(player) and not joinGate:blocked(player) and not cameraRelay.watching[player] and not controlling[player] and not controlledBy[player] and isAlive(player)
     end,
     canUseCoils = function(player)
-        return not joinGate:blocked(player) and not cameraRelay.watching[player] and not controlling[player] and isAlive(player)
+        return not duo:busy(player) and not joinGate:blocked(player) and not cameraRelay.watching[player] and not controlling[player] and isAlive(player)
     end,
     enter = function(player, id) if not joinGate:blocked(player) then enterLevel(player, id, true) end end,
 }, operationsRemote)
@@ -1942,10 +1997,11 @@ local function onPlayerAdded(player)
     operations:join(player, playerStates[player], profile)
     operations:metric(player, "LevelEntered", stage)
     player.CharacterAdded:Connect(function(character)
-        clearConnections(player)
+        local duoRecovery=duo:characterAdded(player,character)
+        if not duoRecovery then clearConnections(player) end
         local state = playerStates[player]
         if state then
-            state.levelStat.Value = state.stage
+            state.levelStat.Value = state.stage==-1 and 0 or state.stage
             state.seamCrossed = false
             state.lastTransfer = -100
             state.finished = false
@@ -1964,13 +2020,14 @@ local function onPlayerAdded(player)
                 end
             end
         end)
-        task.defer(teleportToStart, player)
+        if duoRecovery then task.defer(function()duo:resume(player)end) else task.defer(teleportToStart, player) end
         local recovering = false
         local function onDeath()
             if recovering or player.Character ~= character then return end
             recovering = true
             player:SetAttribute("ParallaxAttemptStartedAt",nil)
-            clearConnections(player)
+            local duoRecovery=duo:recover(player)
+            if not duoRecovery then clearConnections(player) end
             local data = playerStates[player]
             if data then data.performanceAttempt=nil;removeGravity(data) end
             task.delay(1.8, function()

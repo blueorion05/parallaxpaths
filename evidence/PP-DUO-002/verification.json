@@ -1,0 +1,162 @@
+{
+  "promptId": "PP-DUO-002",
+  "date": "2026-11-30",
+  "placeId": 127176765363804,
+  "universeId": 10772215833,
+  "startingCommit": "90d2264",
+  "developmentVersion": 389,
+  "published": false,
+  "sourceVerification": {
+    "runtimeFiles": [
+      {
+        "file": "src/ServerMain.server.luau",
+        "sha256": "C9591B6A321701E9FA8CBDF57CF21A2E71835E807D46D978399AE30327F64DBE"
+      },
+      {
+        "file": "src/ClientMain.client.luau",
+        "sha256": "D7821EA847A06C4D3C1E4FB8362911C443DF4650DC28483FD2F63B57ACAF37A2"
+      },
+      {
+        "file": "src/DuoPods.luau",
+        "sha256": "7E069E9F76B5DDEA8C51BC7ED7DB50FA82DEB3BEE171B1AAAA94EC059EC056AF"
+      },
+      {
+        "file": "src/DuoService.luau",
+        "sha256": "6F6B7748F2A8B9E089052C313EF063643B4C8FF969FADC9F09EB9EE51812A551"
+      },
+      {
+        "file": "src/SyncHUD.luau",
+        "sha256": "EE18CF990209A33ABD9376E1007DEEC69903F3A86DBD4DFBAC07DA6AF83773F4"
+      },
+      {
+        "file": "src/continuous/Runtime.luau",
+        "sha256": "9927B82E04C88B798655AF4BF3DEA3AAB22A6E358354A7E289B3EA014A712C8A"
+      },
+      {
+        "file": "src/DuoCourse.luau",
+        "sha256": "00B7E592B4476EC34AC32070C56FB1D13624C51172D560476B42E38410CCA398"
+      },
+      {
+        "file": "src/DuoHUD.luau",
+        "sha256": "582CC52B9C84F29F8369D88A68A09602CE68264A68F3A9226D0501F63A607AD1"
+      },
+      {
+        "file": "src/DuoPresentation.luau",
+        "sha256": "8B2C2225B6BB6483DE76F8F929EC71C760FF95676E57E6158E88477546CFB32E"
+      },
+      {
+        "file": "src/DuoRun.luau",
+        "sha256": "DCF833507F0CB591C0C8A8FD9DB5C9C8FC00CBC953D28B53CF51BB85E697A46D"
+      }
+    ],
+    "compiled": 10,
+    "matchedStudioSources": 10,
+    "lineEndingsNormalizedForComparison": true,
+    "rojoBuild": "passed",
+    "gitDiffCheck": "passed",
+    "finalUIVisibilityGuard": "Compiled and matched after gameplay; hides Duo HUD during custom modals."
+  },
+  "cleanup": {
+    "profile": "Manual",
+    "installedFixtures": [],
+    "testAttributes": [],
+    "serverSourceHookRemoved": true,
+    "clientSourceHookRemoved": true,
+    "viewport": "default",
+    "network": {
+      "inboundDelayMs": 0,
+      "outboundDelayMs": 0,
+      "inboundJitterMs": 0,
+      "outboundJitterMs": 0,
+      "inboundLossPercent": 0,
+      "outboundLossPercent": 0
+    },
+    "temporaryBuildRemoved": true,
+    "oneOffIntegrationScriptsRemoved": true
+  },
+  "course": {
+    "sections": 10,
+    "length": 1200,
+    "baseParts": 910,
+    "colliders": 307,
+    "lights": 0,
+    "soloRegistryChanged": false,
+    "context": -1,
+    "persistentDuoRecords": false
+  },
+  "verification": {
+    "realNetworkClients": 3,
+    "finalSourceClear": {
+      "seconds": 307.702,
+      "deaths": 2,
+      "checkpoints": 10,
+      "kind": "scripted production intent plus native warmup",
+      "harness": "Stopped on section 8 miss. Continued after natural recovery through sections 8–10.",
+      "courseTeleports": false,
+      "proofGrants": false
+    },
+    "samePartnerReplay": {
+      "seconds": 558.873,
+      "deaths": 8,
+      "checkpoints": 10,
+      "network": "Both clients: 30/30 ms minimum delay, 12/15 ms jitter, .2/.3 percent packet loss",
+      "note": "Includes authoring refinements and inspection pauses; not a par time."
+    },
+    "lifecycleChecks": {
+      "passed": 25,
+      "failed": 0
+    },
+    "native": {
+      "walkInReentry": true,
+      "queuedWalkJumpConfinement": true,
+      "keyboardKActiveExit": true,
+      "virtualGamepadBackQueuedExit": true,
+      "mousePilotDrag": true,
+      "pathfinderKeyboardWalkJump": true,
+      "entryWarmupFellAndRecovered": true,
+      "phone": "iPhone 17 Pro simulator, landscape left/right, effective 749x381",
+      "touchExitPod": {
+        "confirmedInputPosition": [
+          603,
+          83
+        ],
+        "buttonBounds": [
+          561,
+          61,
+          84,
+          44
+        ],
+        "releasedHold": true,
+        "returnedToApron": true
+      },
+      "touchReplayConsent": true,
+      "physicalDevices": false
+    },
+    "coilIsolation": "Ephemeral Dual trial: Solo speed24/jump1.2; Duo speed16/jump1; expiry retained",
+    "soloIsolation": "Progress and performance deep comparison passed; ordinary consented Guide and Watch passed afterwards",
+    "negativeTests": "wrong role, stale epoch, foreign character/sender, wrong order, duplicate/direct finish and impossible movement warp"
+  },
+  "camera": {
+    "relayHz": 20,
+    "bufferMs": 75,
+    "movingSamples": 55,
+    "meanPositionDifferenceStuds": 2.202628628002499,
+    "maxPositionDifferenceStuds": 25.0025577545166,
+    "maxAngleDifferenceDegrees": 27.95588914078132,
+    "note": "Sequential paired samples include rapid rotation and reset boundaries; no zero-latency or comfort claim."
+  },
+  "limitations": [
+    "Physical phone/tablet/analog gamepad untested",
+    "Low-end GPU/memory and prolonged soak untested",
+    "Large simultaneous pair populations untested",
+    "Severe delay/loss beyond preset untested",
+    "Fast rotations and reset boundaries show relay differences",
+    "Exhaustive creative-route and adversarial exploit audit remains before ranked rewards",
+    "Existing Studio plugin and asset-type warnings"
+  ],
+  "gitCheckpoint": {
+    "subject": "Implement PP-DUO-002 walk-in pods and Twin Paths course",
+    "parent": "90d2264",
+    "commit": "Identified by final completion report; this manifest is included in that checkpoint"
+  }
+}

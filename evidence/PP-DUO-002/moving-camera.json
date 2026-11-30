@@ -1,0 +1,393 @@
+﻿{
+    "angleMax":  27.95588914078132,
+    "mean":  2.202628628002499,
+    "checkpoint":  3,
+    "max":  25.0025577545166,
+    "samples":  [
+                    {
+                        "position":  0,
+                        "phase":  "Playing",
+                        "angle":  0.027976454840372229,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  0.17480963468551637,
+                        "phase":  "Playing",
+                        "angle":  0.055952909680744459,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.9233958721160889,
+                        "phase":  "Playing",
+                        "angle":  0.4306930527624923,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  2.1844465732574465,
+                        "phase":  "Playing",
+                        "angle":  0,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  2.234393835067749,
+                        "phase":  "Playing",
+                        "angle":  0,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  2.0336737632751467,
+                        "phase":  "Playing",
+                        "angle":  0.14803752007085636,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.7983758449554444,
+                        "phase":  "Playing",
+                        "angle":  0.35827402441630165,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.9953685998916627,
+                        "phase":  "Playing",
+                        "angle":  0,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.9420015811920167,
+                        "phase":  "Playing",
+                        "angle":  0,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.9407892227172852,
+                        "phase":  "Playing",
+                        "angle":  0,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.9632707834243775,
+                        "phase":  "Playing",
+                        "angle":  0,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  9.242728233337403,
+                        "phase":  "Playing",
+                        "angle":  27.95588914078132,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  6.8317084312438969,
+                        "phase":  "Playing",
+                        "angle":  20.038407279436116,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  0.005030317232012749,
+                        "phase":  "Playing",
+                        "angle":  0.22899729976775133,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  0.21259255707263947,
+                        "phase":  "Playing",
+                        "angle":  0.10467832529117166,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.620766520500183,
+                        "phase":  "Playing",
+                        "angle":  0.21670481355136635,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.6033776998519898,
+                        "phase":  "Playing",
+                        "angle":  0.09691329399915308,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.673227310180664,
+                        "phase":  "Playing",
+                        "angle":  0.048456643664523239,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.4093817472457886,
+                        "phase":  "Playing",
+                        "angle":  0.15825877810186146,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.8365864753723145,
+                        "phase":  "Playing",
+                        "angle":  0.15323339971895845,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.7539968490600587,
+                        "phase":  "Playing",
+                        "angle":  0.5581307222965902,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  5.208335876464844,
+                        "phase":  "Playing",
+                        "angle":  10.989243327342548,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  6.741078853607178,
+                        "phase":  "Playing",
+                        "angle":  20.010861126513455,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  0.027712350711226465,
+                        "phase":  "Playing",
+                        "angle":  0.06255725571100383,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  0.21790869534015656,
+                        "phase":  "Playing",
+                        "angle":  2.519637788354075,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  0.9569109678268433,
+                        "phase":  "Playing",
+                        "angle":  0.18130822529163474,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  2.5165836811065676,
+                        "phase":  "Playing",
+                        "angle":  0.21306245509389835,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.5915499925613404,
+                        "phase":  "Playing",
+                        "angle":  0.19382665469937228,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.6916536092758179,
+                        "phase":  "Playing",
+                        "angle":  0.5934728958265865,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.9496606588363648,
+                        "phase":  "Playing",
+                        "angle":  0.07912936904061088,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.3436379432678223,
+                        "phase":  "Playing",
+                        "angle":  0.03956468118525214,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.2354484796524048,
+                        "phase":  "Playing",
+                        "angle":  0,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.0105715990066529,
+                        "phase":  "Playing",
+                        "angle":  0.03956468118525214,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  2.291609764099121,
+                        "phase":  "Playing",
+                        "angle":  0.06852804166478502,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.7542028427124024,
+                        "phase":  "Playing",
+                        "angle":  0.027976454840372229,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.4668298959732056,
+                        "phase":  "Playing",
+                        "angle":  0,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.5034499168395997,
+                        "phase":  "Playing",
+                        "angle":  0.048456643664523239,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  2.2548723220825197,
+                        "phase":  "Playing",
+                        "angle":  0.03956468118525214,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.7390176057815552,
+                        "phase":  "Playing",
+                        "angle":  0.03956468118525214,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.5505174398422242,
+                        "phase":  "Playing",
+                        "angle":  0.09278741284332241,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  2.2369024753570558,
+                        "phase":  "Playing",
+                        "angle":  0,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.737125277519226,
+                        "phase":  "Playing",
+                        "angle":  0.048456643664523239,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  2.2374966144561769,
+                        "phase":  "Playing",
+                        "angle":  0,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  2.0200459957122804,
+                        "phase":  "Playing",
+                        "angle":  0,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.8855623006820679,
+                        "phase":  "Playing",
+                        "angle":  0.048456643664523239,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.9788577556610108,
+                        "phase":  "Playing",
+                        "angle":  0.17245851460269316,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  0.8379268050193787,
+                        "phase":  "Playing",
+                        "angle":  0.24708155961668236,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  1.7615926265716553,
+                        "phase":  "Playing",
+                        "angle":  0.03956468118525214,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  25.0025577545166,
+                        "phase":  "Playing",
+                        "angle":  0.9379522059557103,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  0.012207141146063805,
+                        "phase":  "Playing",
+                        "angle":  0.027976454840372229,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  0.00048828125,
+                        "phase":  "Playing",
+                        "angle":  0,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  0,
+                        "phase":  "Playing",
+                        "angle":  0,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  0.0021524394396692516,
+                        "phase":  "Playing",
+                        "angle":  0,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  0.0001793313422240317,
+                        "phase":  "Playing",
+                        "angle":  0,
+                        "root":  null,
+                        "fov":  0
+                    },
+                    {
+                        "position":  0.000005394796517066425,
+                        "phase":  "Playing",
+                        "angle":  0,
+                        "root":  null,
+                        "fov":  0
+                    }
+                ]
+}

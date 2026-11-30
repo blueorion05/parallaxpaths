@@ -10,6 +10,7 @@ local registry = require(ReplicatedStorage:WaitForChild("ParallaxLevelRegistry")
 local CameraProfile = require(ReplicatedStorage:WaitForChild("ParallaxCameraProfile"))
 local GravityShift = require(ReplicatedStorage:WaitForChild("ParallaxGravityShift"))
 local ContinuousCamera=require(ReplicatedStorage.Continuous.Camera)
+local DuoCourse=require(ReplicatedStorage.ParallaxDuoCourse)
 local CameraView=require(ReplicatedStorage.Continuous.CameraView).new()
 local ContinuousCatalogue=require(ReplicatedStorage.Continuous.OpticalCatalogue)
 local ContinuousVisibility=require(ReplicatedStorage.Continuous.Visibility).new()
@@ -24,6 +25,7 @@ local emptyContent = #registry == 0
 levelsById[0] = if emptyContent then require(ReplicatedStorage.Continuous.Development).profile
     else require(ReplicatedStorage:WaitForChild("ParallaxCompletionWaiting")).profile
 
+levelsById[-1]=DuoCourse.profile(1)
 local player = Players.LocalPlayer
 local remoteFolder = ReplicatedStorage:WaitForChild("ParallaxRemotes")
 local duo={remote=remoteFolder:WaitForChild("Duo"),sequence=0}
@@ -141,6 +143,8 @@ end
 
 local safeRoot = frame(gui, "SafeArea", UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), P.navy, 1)
 local hud = frame(safeRoot, "Gameplay", UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), P.navy, 1)
+duo.visual=require(ReplicatedStorage.ParallaxDuoPresentation).new(presentation,workspace:WaitForChild("ParallaxRooms"))
+gui.Destroying:Once(function()duo.visual:destroy()end)
 local dialogs = frame(safeRoot, "Dialogs", UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), P.navy, 1)
 dialogs.ZIndex = 2
 local ops = OperationsUI.new(dialogs, operationsRemote, presentation)
@@ -785,12 +789,12 @@ local function updateControls()
             GuiService.SelectedObject = target
         end
     end
-    setControlsEnabled((role == nil or role == "Driver") and not (duo.session and duo.session.role=="Pilot") and watchingId == nil and not modal)
+    setControlsEnabled((role == nil or role == "Driver") and not duo.reserved and not (duo.session and (duo.session.role=="Pilot" or duo.session.phase~="Playing")) and watchingId == nil and not modal)
     gravity.refresh()
     dialInteraction.update()
     local otherId = duo.session and duo.session.partnerId or partnerId or watchingId
     local other = otherId and Players:GetPlayerByUserId(otherId)
-    local mode = duo.session and (duo.session.role=="Pilot" and "DuoPilot" or "DuoPathfinder") or duo.reserved and "DuoWaiting" or role or (watchingId and "Watch") or (watchedBy ~= "" and "Audience") or nil
+    local mode = duo.reserved and "DuoWaiting" or role or (watchingId and "Watch") or (watchedBy ~= "" and "Audience") or nil
     syncHUD:session(mode, (other and other.DisplayName) or (duo.reserved and duo.reserved.message) or (mode == "Audience" and watchedBy) or "Player",
         role and syncExpiresAt or nil, otherId)
     ops.modal.reserved = mode and 52 or 0
@@ -1114,7 +1118,7 @@ refreshNavigation = function()
     local showSkip = offerSkip(successor) and not accessible(successor)
     skipButton.Interactable = showSkip == true
     skipButton.Selectable = skipButton.Interactable
-    levelsButton.Text = if currentStage == 0 then levelsById[0].name else "Level " .. currentStage
+    levelsButton.Text = if currentStage==-1 then "Twin Paths" elseif currentStage == 0 then levelsById[0].name else "Level " .. currentStage
 end
 prevStage.Activated:Connect(function()
     if interactionGate and interactionGate:intercept(prevStage) then return end
@@ -1248,7 +1252,7 @@ local function sphereState(continuous)
         sensitivity=presentation.cameraSpeed,
         tutorialGesture=tutorial and tutorial:gestureMode(),
         onGesture=function(kind,angle,directed) if tutorial then tutorial:gesture(kind,angle,directed) end end,
-        visible = visible, enabled = visible and not (tutorial and tutorial.active==4) and humanoid ~= nil and humanoid.Health > 0
+        visible = visible, enabled = visible and not duo.reserved and (not duo.session or duo.session.phase=="Playing") and not (tutorial and tutorial.active==4) and humanoid ~= nil and humanoid.Health > 0
             and not (player.Character and player.Character:GetAttribute("ParallaxSeated"))
             and focus ~= nil and hud.Visible
             and gravity.continuous~=nil and not scrim.Enabled and not GuiService.MenuIsOpen
@@ -1382,7 +1386,8 @@ function gravity.sampleMotion(kind)
 end
 
 function gravity.requestJump()
-    if duo.session and (duo.session.role~="Pathfinder" or (gravity.continuous and gravity.continuous.holding)) then return end
+    if duo.reserved then return end
+    if duo.session and (duo.session.phase~="Playing" or duo.session.role~="Pathfinder" or (gravity.continuous and gravity.continuous.holding)) then return end
     if watchingId or gravity.dragging or scrim.Enabled or GuiService.MenuIsOpen or UserInputService:GetFocusedTextBox()
         or (chatInput and chatInput.IsFocused) then return end
     local physical=gravity.continuous and gravity.continuous.physical
@@ -1445,9 +1450,10 @@ GuiService.MenuClosed:Connect(function()
     topGui.Enabled = not GuiService.MenuIsOpen
 end)
 UserInputService.InputBegan:Connect(function(input, processed)
+    if duo.reserved and not processed and not GuiService.MenuIsOpen and input.KeyCode==Enum.KeyCode.ButtonB then duo.remote:FireServer("Cancel");return end
     if input.KeyCode == Enum.KeyCode.ButtonR3
         or (input.KeyCode == Enum.KeyCode.K and not UserInputService:GetFocusedTextBox() and not (chatInput and chatInput.IsFocused)) then
-        if syncHUD.active then stopAssistance(); return end
+        if not GuiService.MenuIsOpen and (duo.session or syncHUD.active) then stopAssistance(); return end
     end
     if UserInputService:GetFocusedTextBox() or (chatInput and chatInput.IsFocused) then return end
     if gravity.sphere.pad then return end
@@ -1476,6 +1482,10 @@ UserInputService.InputBegan:Connect(function(input, processed)
     end
 end)
 
+duo.ui=require(ReplicatedStorage.ParallaxDuoHUD).new(safeRoot,function()return not scrim.Enabled and duo.session or nil end,
+    function()if duo.session then duo.remote:FireServer("Leave",duo:packet())end end,
+    function()if duo.session then duo.remote:FireServer("Replay",duo:packet())end end)
+gui.Destroying:Once(function()duo.ui:destroy()end)
 duo.remote.OnClientEvent:Connect(function(event,payload)
     if type(payload)~="table" then return end
     if event=="Notice" then announce(payload.message or "");return end
@@ -1484,10 +1494,18 @@ duo.remote.OnClientEvent:Connect(function(event,payload)
     elseif event=="Started" then
         if tutorial then tutorial:finish(false) end
         gravity.sphere:reset();sharedCamera:clear();ContinuousHold:clear();cameraRig.clearWatch()
-        duo.session=payload;duo.reserved=nil;duo.sequence=0
+        duo.session=payload;duo.reserved=nil;duo.sequence=0;duo.readySent=nil
         ops:close(true);setSelectorOpen(false)
         gravity.sentMove,gravity.desiredMove=nil,nil
         actionRemote:FireServer("Sync")
+    elseif event=="Updated" then
+        local previous=duo.session
+        if previous and payload.id~=previous.id then return end
+        if not previous or payload.epoch~=previous.epoch then
+            gravity.sphere:reset();sharedCamera:clear();ContinuousHold:clear();cameraRig.reset();duo.sequence=0;duo.readySent=nil
+        end
+        if previous and payload.checkpoint>(previous.checkpoint or 0) then announce("Checkpoint "..payload.checkpoint.." / 10",2) end
+        duo.session=payload
     elseif event=="Ended" then
         if duo.session and payload.id~=duo.session.id then return end
         gravity.sphere:reset();sharedCamera:clear();ContinuousHold:clear();ContinuousVisibility:clear();CameraView:clearNearAvatar()
@@ -1589,6 +1607,9 @@ stateRemote.OnClientEvent:Connect(function(data)
     if typeof(data) ~= "table" or typeof(data.focus) ~= "Vector3"
         or type(data.revision) ~= "number" or data.revision <= lastStateRevision then return end
     lastStateRevision = data.revision
+    if data.stage==-1 and data.courseSection and duo.section~=data.courseSection then
+        duo.section=data.courseSection;levelsById[-1]=DuoCourse.profile(data.courseSection);cameraRig.continuousRoom=nil
+    end
     local previousStage = currentStage
     local changed = previousStage ~= data.stage
     if changed then notifications:clear() end
@@ -1785,11 +1806,11 @@ function cameraRig.avoidObstacles(pose, aim, room, root, config, dt, snap)
 end
 
 function cameraRig.paintRoutes(room,level,pose,snapshot,dt)
-        if cameraRig.continuousRoom~=room then
+        if cameraRig.continuousRoom~=room or cameraRig.continuousProfile~=level then
             local ready,routes=pcall(ContinuousCatalogue.compile,room,level)
             if not ready then return end -- room descendants may still be replicating
             cameraRig.continuousRoutes=routes
-            cameraRig.continuousRoom=room
+            cameraRig.continuousRoom=room;cameraRig.continuousProfile=level
         end
         local previews={}
         for index,puzzle in cameraRig.continuousRoutes do
@@ -1799,8 +1820,9 @@ function cameraRig.paintRoutes(room,level,pose,snapshot,dt)
         for _,p in room:GetDescendants() do
             local index=p:IsA("BasePart") and p:GetAttribute("ContinuousRoute")
             if index then
-                local active=snapshot.active and snapshot.active[index]==true
-                local target=if snapshot.presentationOptical==false then 1 else (active and 0 or 1-0.55*(previews[index] or 0))
+                local relevant=not duo.session or p:GetAttribute("DuoSection")==duo.section
+                local active=relevant and snapshot.active and snapshot.active[index]==true
+                local target=if not relevant or snapshot.presentationOptical==false then 1 else (active and 0 or 1-0.55*(previews[index] or 0))
                 if level.puzzle and not snapshot.routeActive then target=math.max(target,0.55) end
                 if snapshot.presentationOptical==false then p.LocalTransparencyModifier=1
                 else p.LocalTransparencyModifier+=(target-p.LocalTransparencyModifier)*(1-math.exp(-dt*18)) end
@@ -2044,6 +2066,22 @@ end)
 local lastContextRefresh = 0
 RunService.Heartbeat:Connect(function()
     local now = os.clock()
+    local session=duo.session
+    if session and (session.phase=="Loading" or session.phase=="Recovering") then
+        local key=session.id.."/"..tostring(session.epoch)
+        local room=roomsFolder:FindFirstChild("SharedStage-1")
+        local subject=Players:GetPlayerByUserId(session.subjectId)
+        if currentStage==-1 and room and room:FindFirstChild(string.format("Gallery%02d",math.min(10,(session.checkpoint or 0)+1)))
+            and subject and subject.Character==session.character and subject.Character:FindFirstChild("HumanoidRootPart")
+            and duo.readySent~=key and duo.readyPending~=key then
+            duo.readyPending=key
+            task.spawn(function()
+                pcall(function()player:RequestStreamAroundAsync(focus,5)end)
+                if duo.session==session then duo.readySent=key;duo.remote:FireServer("Ready",duo:packet())end
+                duo.readyPending=nil
+            end)
+        end
+    end
     local native = getControls()
     if native and native.GetJumpState then
         local jumping = native:GetJumpState()
@@ -2060,7 +2098,7 @@ RunService.Heartbeat:Connect(function()
     end
     syncHUD:update(scrim.Enabled or GuiService.MenuIsOpen or (tutorial and tutorial.active and true))
     local physical=gravity.continuous and gravity.continuous.physical
-    local mode = not (duo.session and duo.session.role=="Pilot") and not watchingId and (role == "Driver" and "Drive" or (not role and (gravity.orientation or physical) and "GravityMove" or nil))
+    local mode = not duo.reserved and not (duo.session and (duo.session.role=="Pilot" or duo.session.phase~="Playing")) and not watchingId and (role == "Driver" and "Drive" or (not role and (gravity.orientation or physical) and "GravityMove" or nil))
     if gravity.moveMode ~= mode then
         gravity.moveMode = mode
         gravity.sentMove, gravity.sentAt, gravity.desiredMove, gravity.stopRetry = nil, nil, nil, nil

@@ -1,0 +1,828 @@
+﻿{
+    "audit":  {
+                  "acceptedGravityMove":  1902,
+                  "cameraRelayed":  4506,
+                  "started":  1,
+                  "checkpointDeath":  2,
+                  "acceptedStopMotion":  111,
+                  "acceptedSphere":  377,
+                  "completed":  1,
+                  "countdown":  1,
+                  "reservationReleased":  2,
+                  "checkpoint":  10,
+                  "reserved":  4,
+                  "acceptedMoveJump":  10,
+                  "staleRejected":  82,
+                  "playable":  3
+              },
+    "players":  {
+                    "Player1":  {
+                                    "position":  "-678, 3.0921945571899414, 26.001224517822266",
+                                    "progress":  {
+                                                     "completed":  [
+
+                                                                   ],
+                                                     "tutorials":  [
+
+                                                                   ],
+                                                     "version":  2,
+                                                     "skipped":  [
+
+                                                                 ],
+                                                     "lastPlayed":  1796050807,
+                                                     "stage":  1,
+                                                     "highestUnlocked":  1
+                                                 },
+                                    "anchored":  true,
+                                    "stage":  0,
+                                    "wallet":  {
+                                                   "optIn":  false,
+                                                   "hintCost":  1,
+                                                   "hintCount":  0,
+                                                   "equippedSphere":  "sphere.blue.v1",
+                                                   "save":  true,
+                                                   "tickets":  0,
+                                                   "trial":  {
+                                                                 "Speed":  0,
+                                                                 "Dual":  0,
+                                                                 "Jump":  0
+                                                             },
+                                                   "shop":  false,
+                                                   "collection":  {
+                                                                      "1":  {
+                                                                                "owned":  true,
+                                                                                "requirement":  "Included",
+                                                                                "name":  "Starter Blue",
+                                                                                "key":  "sphere.blue.v1",
+                                                                                "progress":  1,
+                                                                                "kind":  "Default",
+                                                                                "equipped":  true,
+                                                                                "total":  1
+                                                                            },
+                                                                      "3":  {
+                                                                                "owned":  false,
+                                                                                "requirement":  "1000 lifetime IQ",
+                                                                                "name":  "Verdant",
+                                                                                "key":  "sphere.verdant.v1",
+                                                                                "progress":  0,
+                                                                                "kind":  "Milestone",
+                                                                                "equipped":  false,
+                                                                                "total":  1000
+                                                                            },
+                                                                      "2":  {
+                                                                                "owned":  false,
+                                                                                "requirement":  "500 lifetime IQ",
+                                                                                "name":  "Amber",
+                                                                                "key":  "sphere.amber.v1",
+                                                                                "progress":  0,
+                                                                                "kind":  "Milestone",
+                                                                                "equipped":  false,
+                                                                                "total":  500
+                                                                            },
+                                                                      "5":  {
+                                                                                "owned":  false,
+                                                                                "requirement":  "3000 lifetime IQ",
+                                                                                "name":  "Aurora",
+                                                                                "key":  "sphere.aurora.v1",
+                                                                                "progress":  0,
+                                                                                "kind":  "Milestone",
+                                                                                "equipped":  false,
+                                                                                "total":  3000
+                                                                            },
+                                                                      "4":  {
+                                                                                "owned":  false,
+                                                                                "requirement":  "2000 lifetime IQ",
+                                                                                "name":  "Starlight",
+                                                                                "key":  "sphere.starlight.v1",
+                                                                                "progress":  0,
+                                                                                "kind":  "Milestone",
+                                                                                "equipped":  false,
+                                                                                "total":  2000
+                                                                            },
+                                                                      "7":  {
+                                                                                "owned":  false,
+                                                                                "requirement":  "Maximum eligible IQ on Levels 11â€“20",
+                                                                                "name":  "Horizon Master",
+                                                                                "key":  "sphere.mastery2.v2",
+                                                                                "progress":  0,
+                                                                                "kind":  "Mastery",
+                                                                                "equipped":  false,
+                                                                                "total":  10
+                                                                            },
+                                                                      "6":  {
+                                                                                "owned":  false,
+                                                                                "requirement":  "Maximum eligible IQ on Levels 1â€“10",
+                                                                                "name":  "Ruins Master",
+                                                                                "key":  "sphere.mastery1.v2",
+                                                                                "progress":  0,
+                                                                                "kind":  "Mastery",
+                                                                                "equipped":  false,
+                                                                                "total":  10
+                                                                            },
+                                                                      "9":  {
+                                                                                "owned":  false,
+                                                                                "requirement":  "Robux exclusive; not configured",
+                                                                                "name":  "Solar (premium slot)",
+                                                                                "key":  "sphere.premium1.v2",
+                                                                                "progress":  0,
+                                                                                "kind":  "Premium",
+                                                                                "equipped":  false,
+                                                                                "total":  1
+                                                                            },
+                                                                      "8":  {
+                                                                                "owned":  false,
+                                                                                "requirement":  "Maximum eligible IQ on Levels 21â€“30",
+                                                                                "name":  "Parallax Master",
+                                                                                "key":  "sphere.mastery3.v2",
+                                                                                "progress":  0,
+                                                                                "kind":  "Mastery",
+                                                                                "equipped":  false,
+                                                                                "total":  10
+                                                                            },
+                                                                      "10":  {
+                                                                                 "owned":  false,
+                                                                                 "requirement":  "Robux exclusive; not configured",
+                                                                                 "name":  "Lunar (premium slot)",
+                                                                                 "key":  "sphere.premium2.v2",
+                                                                                 "progress":  0,
+                                                                                 "kind":  "Premium",
+                                                                                 "equipped":  false,
+                                                                                 "total":  1
+                                                                             }
+                                                                  },
+                                                   "claimable":  false,
+                                                   "canSkip":  false,
+                                                   "vip":  false,
+                                                   "skips":  0,
+                                                   "nextSphere":  {
+                                                                      "progress":  0,
+                                                                      "total":  500,
+                                                                      "name":  "Amber"
+                                                                  },
+                                                   "gleams":  0,
+                                                   "ownedSpheres":  {
+                                                                        "sphere.blue.v1":  true
+                                                                    },
+                                                   "pranks":  0,
+                                                   "hintTier":  0,
+                                                   "equippedCosmetics":  {
+                                                                             "Trail":  "",
+                                                                             "Title":  "",
+                                                                             "Completion":  ""
+                                                                         },
+                                                   "preferences":  {
+                                                                       "audioMuted":  false,
+                                                                       "ambienceVolume":  15,
+                                                                       "quality":  2,
+                                                                       "reduceMotion":  false,
+                                                                       "volume":  75,
+                                                                       "cameraSpeed":  1,
+                                                                       "masterVolume":  100,
+                                                                       "hints":  true,
+                                                                       "musicVolume":  40
+                                                                   },
+                                                   "ownedCosmetics":  [
+
+                                                                      ],
+                                                   "vipAura":  true,
+                                                   "title":  false,
+                                                   "revealedHints":  [
+
+                                                                     ],
+                                                   "speedMultiplier":  1.5,
+                                                   "jumpMultiplier":  1.2,
+                                                   "stage":  0,
+                                                   "performance":  {
+                                                                       "clearedMaximum":  0,
+                                                                       "levels":  {
+                                                                                      "1":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            },
+                                                                                      "3":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            },
+                                                                                      "2":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            },
+                                                                                      "5":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            },
+                                                                                      "4":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            },
+                                                                                      "7":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            },
+                                                                                      "6":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            },
+                                                                                      "9":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            },
+                                                                                      "8":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            }
+                                                                                  },
+                                                                       "efficiency":  0,
+                                                                       "maximum":  900,
+                                                                       "earned":  0,
+                                                                       "mastery":  0,
+                                                                       "eligibleClears":  0,
+                                                                       "remaining":  900
+                                                                   }
+                                               }
+                                },
+                    "Player3":  {
+                                    "up":  "0, 1, 0",
+                                    "progress":  {
+                                                     "completed":  [
+
+                                                                   ],
+                                                     "tutorials":  [
+
+                                                                   ],
+                                                     "version":  2,
+                                                     "skipped":  [
+
+                                                                 ],
+                                                     "lastPlayed":  1796050807,
+                                                     "stage":  1,
+                                                     "highestUnlocked":  1
+                                                 },
+                                    "anchored":  false,
+                                    "mask":  0,
+                                    "holding":  false,
+                                    "support":  "Workspace.ParallaxRooms.SharedStage0.Enclosure.Floor",
+                                    "position":  "-678, 2.649993658065796, 15.999995231628418",
+                                    "active":  [
+
+                                               ],
+                                    "frame":  {
+                                                  "Rotation":  "1, 0, 0, 0, 1, 0, 0, 0, 1",
+                                                  "Position":  "0, 0, 0"
+                                              },
+                                    "stage":  0,
+                                    "wallet":  {
+                                                   "optIn":  false,
+                                                   "hintCost":  1,
+                                                   "hintCount":  0,
+                                                   "equippedSphere":  "sphere.blue.v1",
+                                                   "save":  true,
+                                                   "tickets":  0,
+                                                   "trial":  {
+                                                                 "Speed":  0,
+                                                                 "Dual":  0,
+                                                                 "Jump":  0
+                                                             },
+                                                   "shop":  false,
+                                                   "collection":  {
+                                                                      "1":  {
+                                                                                "owned":  true,
+                                                                                "requirement":  "Included",
+                                                                                "name":  "Starter Blue",
+                                                                                "key":  "sphere.blue.v1",
+                                                                                "progress":  1,
+                                                                                "kind":  "Default",
+                                                                                "equipped":  true,
+                                                                                "total":  1
+                                                                            },
+                                                                      "3":  {
+                                                                                "owned":  false,
+                                                                                "requirement":  "1000 lifetime IQ",
+                                                                                "name":  "Verdant",
+                                                                                "key":  "sphere.verdant.v1",
+                                                                                "progress":  0,
+                                                                                "kind":  "Milestone",
+                                                                                "equipped":  false,
+                                                                                "total":  1000
+                                                                            },
+                                                                      "2":  {
+                                                                                "owned":  false,
+                                                                                "requirement":  "500 lifetime IQ",
+                                                                                "name":  "Amber",
+                                                                                "key":  "sphere.amber.v1",
+                                                                                "progress":  0,
+                                                                                "kind":  "Milestone",
+                                                                                "equipped":  false,
+                                                                                "total":  500
+                                                                            },
+                                                                      "5":  {
+                                                                                "owned":  false,
+                                                                                "requirement":  "3000 lifetime IQ",
+                                                                                "name":  "Aurora",
+                                                                                "key":  "sphere.aurora.v1",
+                                                                                "progress":  0,
+                                                                                "kind":  "Milestone",
+                                                                                "equipped":  false,
+                                                                                "total":  3000
+                                                                            },
+                                                                      "4":  {
+                                                                                "owned":  false,
+                                                                                "requirement":  "2000 lifetime IQ",
+                                                                                "name":  "Starlight",
+                                                                                "key":  "sphere.starlight.v1",
+                                                                                "progress":  0,
+                                                                                "kind":  "Milestone",
+                                                                                "equipped":  false,
+                                                                                "total":  2000
+                                                                            },
+                                                                      "7":  {
+                                                                                "owned":  false,
+                                                                                "requirement":  "Maximum eligible IQ on Levels 11â€“20",
+                                                                                "name":  "Horizon Master",
+                                                                                "key":  "sphere.mastery2.v2",
+                                                                                "progress":  0,
+                                                                                "kind":  "Mastery",
+                                                                                "equipped":  false,
+                                                                                "total":  10
+                                                                            },
+                                                                      "6":  {
+                                                                                "owned":  false,
+                                                                                "requirement":  "Maximum eligible IQ on Levels 1â€“10",
+                                                                                "name":  "Ruins Master",
+                                                                                "key":  "sphere.mastery1.v2",
+                                                                                "progress":  0,
+                                                                                "kind":  "Mastery",
+                                                                                "equipped":  false,
+                                                                                "total":  10
+                                                                            },
+                                                                      "9":  {
+                                                                                "owned":  false,
+                                                                                "requirement":  "Robux exclusive; not configured",
+                                                                                "name":  "Solar (premium slot)",
+                                                                                "key":  "sphere.premium1.v2",
+                                                                                "progress":  0,
+                                                                                "kind":  "Premium",
+                                                                                "equipped":  false,
+                                                                                "total":  1
+                                                                            },
+                                                                      "8":  {
+                                                                                "owned":  false,
+                                                                                "requirement":  "Maximum eligible IQ on Levels 21â€“30",
+                                                                                "name":  "Parallax Master",
+                                                                                "key":  "sphere.mastery3.v2",
+                                                                                "progress":  0,
+                                                                                "kind":  "Mastery",
+                                                                                "equipped":  false,
+                                                                                "total":  10
+                                                                            },
+                                                                      "10":  {
+                                                                                 "owned":  false,
+                                                                                 "requirement":  "Robux exclusive; not configured",
+                                                                                 "name":  "Lunar (premium slot)",
+                                                                                 "key":  "sphere.premium2.v2",
+                                                                                 "progress":  0,
+                                                                                 "kind":  "Premium",
+                                                                                 "equipped":  false,
+                                                                                 "total":  1
+                                                                             }
+                                                                  },
+                                                   "claimable":  false,
+                                                   "canSkip":  false,
+                                                   "vip":  false,
+                                                   "skips":  0,
+                                                   "nextSphere":  {
+                                                                      "progress":  0,
+                                                                      "total":  500,
+                                                                      "name":  "Amber"
+                                                                  },
+                                                   "gleams":  0,
+                                                   "ownedSpheres":  {
+                                                                        "sphere.blue.v1":  true
+                                                                    },
+                                                   "pranks":  0,
+                                                   "hintTier":  0,
+                                                   "equippedCosmetics":  {
+                                                                             "Trail":  "",
+                                                                             "Title":  "",
+                                                                             "Completion":  ""
+                                                                         },
+                                                   "preferences":  {
+                                                                       "audioMuted":  false,
+                                                                       "ambienceVolume":  15,
+                                                                       "quality":  2,
+                                                                       "reduceMotion":  false,
+                                                                       "volume":  75,
+                                                                       "cameraSpeed":  1,
+                                                                       "masterVolume":  100,
+                                                                       "hints":  true,
+                                                                       "musicVolume":  40
+                                                                   },
+                                                   "ownedCosmetics":  [
+
+                                                                      ],
+                                                   "vipAura":  true,
+                                                   "title":  false,
+                                                   "revealedHints":  [
+
+                                                                     ],
+                                                   "speedMultiplier":  1.5,
+                                                   "jumpMultiplier":  1.2,
+                                                   "stage":  0,
+                                                   "performance":  {
+                                                                       "clearedMaximum":  0,
+                                                                       "levels":  {
+                                                                                      "1":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            },
+                                                                                      "3":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            },
+                                                                                      "2":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            },
+                                                                                      "5":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            },
+                                                                                      "4":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            },
+                                                                                      "7":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            },
+                                                                                      "6":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            },
+                                                                                      "9":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            },
+                                                                                      "8":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            }
+                                                                                  },
+                                                                       "efficiency":  0,
+                                                                       "maximum":  900,
+                                                                       "earned":  0,
+                                                                       "mastery":  0,
+                                                                       "eligibleClears":  0,
+                                                                       "remaining":  900
+                                                                   }
+                                               }
+                                },
+                    "Player2":  {
+                                    "up":  "0, 1, 0",
+                                    "progress":  {
+                                                     "completed":  [
+
+                                                                   ],
+                                                     "tutorials":  [
+
+                                                                   ],
+                                                     "version":  2,
+                                                     "skipped":  [
+
+                                                                 ],
+                                                     "lastPlayed":  1796050807,
+                                                     "stage":  1,
+                                                     "highestUnlocked":  1
+                                                 },
+                                    "anchored":  false,
+                                    "frozen":  true,
+                                    "mask":  2,
+                                    "support":  "Workspace.ParallaxRooms.SharedStage-1.Gallery10.CheckpointLanding",
+                                    "holding":  false,
+                                    "position":  "7191.93310546875, 62.68687057495117, -0.4345739781856537",
+                                    "active":  {
+                                                   "1":  false,
+                                                   "2":  true
+                                               },
+                                    "frame":  {
+                                                  "Rotation":  "-0.6156351566314697, 0, -0.7880317568778992, 0, 1, 0, 0.7880317568778992, 0, -0.6156351566314697",
+                                                  "Position":  "0, 0, 0"
+                                              },
+                                    "stage":  -1,
+                                    "wallet":  {
+                                                   "optIn":  false,
+                                                   "hintCost":  1,
+                                                   "hintCount":  0,
+                                                   "equippedSphere":  "sphere.blue.v1",
+                                                   "save":  true,
+                                                   "tickets":  0,
+                                                   "trial":  {
+                                                                 "Speed":  0,
+                                                                 "Dual":  0,
+                                                                 "Jump":  0
+                                                             },
+                                                   "shop":  false,
+                                                   "collection":  {
+                                                                      "1":  {
+                                                                                "owned":  true,
+                                                                                "requirement":  "Included",
+                                                                                "name":  "Starter Blue",
+                                                                                "key":  "sphere.blue.v1",
+                                                                                "progress":  1,
+                                                                                "kind":  "Default",
+                                                                                "equipped":  true,
+                                                                                "total":  1
+                                                                            },
+                                                                      "3":  {
+                                                                                "owned":  false,
+                                                                                "requirement":  "1000 lifetime IQ",
+                                                                                "name":  "Verdant",
+                                                                                "key":  "sphere.verdant.v1",
+                                                                                "progress":  0,
+                                                                                "kind":  "Milestone",
+                                                                                "equipped":  false,
+                                                                                "total":  1000
+                                                                            },
+                                                                      "2":  {
+                                                                                "owned":  false,
+                                                                                "requirement":  "500 lifetime IQ",
+                                                                                "name":  "Amber",
+                                                                                "key":  "sphere.amber.v1",
+                                                                                "progress":  0,
+                                                                                "kind":  "Milestone",
+                                                                                "equipped":  false,
+                                                                                "total":  500
+                                                                            },
+                                                                      "5":  {
+                                                                                "owned":  false,
+                                                                                "requirement":  "3000 lifetime IQ",
+                                                                                "name":  "Aurora",
+                                                                                "key":  "sphere.aurora.v1",
+                                                                                "progress":  0,
+                                                                                "kind":  "Milestone",
+                                                                                "equipped":  false,
+                                                                                "total":  3000
+                                                                            },
+                                                                      "4":  {
+                                                                                "owned":  false,
+                                                                                "requirement":  "2000 lifetime IQ",
+                                                                                "name":  "Starlight",
+                                                                                "key":  "sphere.starlight.v1",
+                                                                                "progress":  0,
+                                                                                "kind":  "Milestone",
+                                                                                "equipped":  false,
+                                                                                "total":  2000
+                                                                            },
+                                                                      "7":  {
+                                                                                "owned":  false,
+                                                                                "requirement":  "Maximum eligible IQ on Levels 11â€“20",
+                                                                                "name":  "Horizon Master",
+                                                                                "key":  "sphere.mastery2.v2",
+                                                                                "progress":  0,
+                                                                                "kind":  "Mastery",
+                                                                                "equipped":  false,
+                                                                                "total":  10
+                                                                            },
+                                                                      "6":  {
+                                                                                "owned":  false,
+                                                                                "requirement":  "Maximum eligible IQ on Levels 1â€“10",
+                                                                                "name":  "Ruins Master",
+                                                                                "key":  "sphere.mastery1.v2",
+                                                                                "progress":  0,
+                                                                                "kind":  "Mastery",
+                                                                                "equipped":  false,
+                                                                                "total":  10
+                                                                            },
+                                                                      "9":  {
+                                                                                "owned":  false,
+                                                                                "requirement":  "Robux exclusive; not configured",
+                                                                                "name":  "Solar (premium slot)",
+                                                                                "key":  "sphere.premium1.v2",
+                                                                                "progress":  0,
+                                                                                "kind":  "Premium",
+                                                                                "equipped":  false,
+                                                                                "total":  1
+                                                                            },
+                                                                      "8":  {
+                                                                                "owned":  false,
+                                                                                "requirement":  "Maximum eligible IQ on Levels 21â€“30",
+                                                                                "name":  "Parallax Master",
+                                                                                "key":  "sphere.mastery3.v2",
+                                                                                "progress":  0,
+                                                                                "kind":  "Mastery",
+                                                                                "equipped":  false,
+                                                                                "total":  10
+                                                                            },
+                                                                      "10":  {
+                                                                                 "owned":  false,
+                                                                                 "requirement":  "Robux exclusive; not configured",
+                                                                                 "name":  "Lunar (premium slot)",
+                                                                                 "key":  "sphere.premium2.v2",
+                                                                                 "progress":  0,
+                                                                                 "kind":  "Premium",
+                                                                                 "equipped":  false,
+                                                                                 "total":  1
+                                                                             }
+                                                                  },
+                                                   "claimable":  false,
+                                                   "canSkip":  false,
+                                                   "vip":  false,
+                                                   "skips":  0,
+                                                   "nextSphere":  {
+                                                                      "progress":  0,
+                                                                      "total":  500,
+                                                                      "name":  "Amber"
+                                                                  },
+                                                   "gleams":  0,
+                                                   "ownedSpheres":  {
+                                                                        "sphere.blue.v1":  true
+                                                                    },
+                                                   "pranks":  0,
+                                                   "hintTier":  0,
+                                                   "equippedCosmetics":  {
+                                                                             "Trail":  "",
+                                                                             "Title":  "",
+                                                                             "Completion":  ""
+                                                                         },
+                                                   "preferences":  {
+                                                                       "audioMuted":  false,
+                                                                       "ambienceVolume":  15,
+                                                                       "quality":  2,
+                                                                       "reduceMotion":  false,
+                                                                       "volume":  75,
+                                                                       "cameraSpeed":  1,
+                                                                       "masterVolume":  100,
+                                                                       "hints":  true,
+                                                                       "musicVolume":  40
+                                                                   },
+                                                   "ownedCosmetics":  [
+
+                                                                      ],
+                                                   "vipAura":  true,
+                                                   "title":  false,
+                                                   "revealedHints":  [
+
+                                                                     ],
+                                                   "speedMultiplier":  1.5,
+                                                   "jumpMultiplier":  1.2,
+                                                   "stage":  -1,
+                                                   "performance":  {
+                                                                       "clearedMaximum":  0,
+                                                                       "levels":  {
+                                                                                      "1":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            },
+                                                                                      "3":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            },
+                                                                                      "2":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            },
+                                                                                      "5":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            },
+                                                                                      "4":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            },
+                                                                                      "7":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            },
+                                                                                      "6":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            },
+                                                                                      "9":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            },
+                                                                                      "8":  {
+                                                                                                "gleams":  0,
+                                                                                                "maximum":  100
+                                                                                            }
+                                                                                  },
+                                                                       "efficiency":  0,
+                                                                       "maximum":  900,
+                                                                       "earned":  0,
+                                                                       "mastery":  0,
+                                                                       "eligibleClears":  0,
+                                                                       "remaining":  900
+                                                                   }
+                                               }
+                                }
+                },
+    "reservations":  [
+
+                     ],
+    "members":  {
+                    "Player2":  {
+                                    "deaths":  2,
+                                    "id":  "35c5b20f-fe86-44a4-b730-9f123a442256",
+                                    "epoch":  "30158f0f-1220-4969-9251-9223efe17802",
+                                    "phase":  "Complete",
+                                    "checkpoint":  10,
+                                    "duration":  273.655,
+                                    "elapsed":  273.655,
+                                    "node":  1,
+                                    "proof":  {
+                                                  "1":  {
+                                                            "at":  13.51487398147583,
+                                                            "nodes":  3
+                                                        },
+                                                  "3":  {
+                                                            "at":  51.08017611503601,
+                                                            "nodes":  4
+                                                        },
+                                                  "2":  {
+                                                            "at":  22.498414993286134,
+                                                            "nodes":  5
+                                                        },
+                                                  "5":  {
+                                                            "at":  93.11210608482361,
+                                                            "nodes":  5
+                                                        },
+                                                  "4":  {
+                                                            "at":  64.84617018699646,
+                                                            "nodes":  5
+                                                        },
+                                                  "7":  {
+                                                            "at":  167.20927619934083,
+                                                            "nodes":  4
+                                                        },
+                                                  "6":  {
+                                                            "at":  115.47803401947022,
+                                                            "nodes":  5
+                                                        },
+                                                  "9":  {
+                                                            "at":  250.6558530330658,
+                                                            "nodes":  7
+                                                        },
+                                                  "8":  {
+                                                            "at":  195.39101219177247,
+                                                            "nodes":  6
+                                                        },
+                                                  "10":  {
+                                                             "at":  273.6546630859375,
+                                                             "nodes":  6
+                                                         }
+                                              }
+                                },
+                    "Player1":  {
+                                    "deaths":  2,
+                                    "id":  "35c5b20f-fe86-44a4-b730-9f123a442256",
+                                    "epoch":  "30158f0f-1220-4969-9251-9223efe17802",
+                                    "phase":  "Complete",
+                                    "checkpoint":  10,
+                                    "duration":  273.655,
+                                    "elapsed":  273.655,
+                                    "node":  1,
+                                    "proof":  {
+                                                  "1":  {
+                                                            "at":  13.51487398147583,
+                                                            "nodes":  3
+                                                        },
+                                                  "3":  {
+                                                            "at":  51.08017611503601,
+                                                            "nodes":  4
+                                                        },
+                                                  "2":  {
+                                                            "at":  22.498414993286134,
+                                                            "nodes":  5
+                                                        },
+                                                  "5":  {
+                                                            "at":  93.11210608482361,
+                                                            "nodes":  5
+                                                        },
+                                                  "4":  {
+                                                            "at":  64.84617018699646,
+                                                            "nodes":  5
+                                                        },
+                                                  "7":  {
+                                                            "at":  167.20927619934083,
+                                                            "nodes":  4
+                                                        },
+                                                  "6":  {
+                                                            "at":  115.47803401947022,
+                                                            "nodes":  5
+                                                        },
+                                                  "9":  {
+                                                            "at":  250.6558530330658,
+                                                            "nodes":  7
+                                                        },
+                                                  "8":  {
+                                                            "at":  195.39101219177247,
+                                                            "nodes":  6
+                                                        },
+                                                  "10":  {
+                                                             "at":  273.6546630859375,
+                                                             "nodes":  6
+                                                         }
+                                              }
+                                }
+                }
+}

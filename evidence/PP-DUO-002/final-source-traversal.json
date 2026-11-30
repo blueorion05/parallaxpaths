@@ -1,0 +1,1011 @@
+{
+  "continuation": "After natural checkpoint recovery, repeated section 8, then traversed 9 and 10. No pose writes or proof grants in course traversal.",
+  "snapshot": {
+    "players": {
+      "Player1": {
+        "progress": {
+          "completed": [],
+          "tutorials": [],
+          "version": 2,
+          "skipped": [],
+          "lastPlayed": 1796052084,
+          "stage": 1,
+          "highestUnlocked": 1
+        },
+        "guide": false,
+        "holdConstraint": false,
+        "anchored": true,
+        "jumpMultiplier": 1,
+        "position": "-678, 3.092243194580078, 26.00117301940918",
+        "speed": 16,
+        "watch": false,
+        "stage": 0,
+        "wallet": {
+          "optIn": false,
+          "hintCost": 1,
+          "hintCount": 0,
+          "equippedSphere": "sphere.blue.v1",
+          "save": true,
+          "tickets": 0,
+          "trial": {
+            "Speed": 0,
+            "Dual": 0,
+            "Jump": 0
+          },
+          "shop": false,
+          "collection": {
+            "1": {
+              "owned": true,
+              "requirement": "Included",
+              "name": "Starter Blue",
+              "key": "sphere.blue.v1",
+              "progress": 1,
+              "kind": "Default",
+              "equipped": true,
+              "total": 1
+            },
+            "2": {
+              "owned": false,
+              "requirement": "500 lifetime IQ",
+              "name": "Amber",
+              "key": "sphere.amber.v1",
+              "progress": 0,
+              "kind": "Milestone",
+              "equipped": false,
+              "total": 500
+            },
+            "3": {
+              "owned": false,
+              "requirement": "1000 lifetime IQ",
+              "name": "Verdant",
+              "key": "sphere.verdant.v1",
+              "progress": 0,
+              "kind": "Milestone",
+              "equipped": false,
+              "total": 1000
+            },
+            "4": {
+              "owned": false,
+              "requirement": "2000 lifetime IQ",
+              "name": "Starlight",
+              "key": "sphere.starlight.v1",
+              "progress": 0,
+              "kind": "Milestone",
+              "equipped": false,
+              "total": 2000
+            },
+            "5": {
+              "owned": false,
+              "requirement": "3000 lifetime IQ",
+              "name": "Aurora",
+              "key": "sphere.aurora.v1",
+              "progress": 0,
+              "kind": "Milestone",
+              "equipped": false,
+              "total": 3000
+            },
+            "6": {
+              "owned": false,
+              "requirement": "Maximum eligible IQ on Levels 1–10",
+              "name": "Ruins Master",
+              "key": "sphere.mastery1.v2",
+              "progress": 0,
+              "kind": "Mastery",
+              "equipped": false,
+              "total": 10
+            },
+            "7": {
+              "owned": false,
+              "requirement": "Maximum eligible IQ on Levels 11–20",
+              "name": "Horizon Master",
+              "key": "sphere.mastery2.v2",
+              "progress": 0,
+              "kind": "Mastery",
+              "equipped": false,
+              "total": 10
+            },
+            "8": {
+              "owned": false,
+              "requirement": "Maximum eligible IQ on Levels 21–30",
+              "name": "Parallax Master",
+              "key": "sphere.mastery3.v2",
+              "progress": 0,
+              "kind": "Mastery",
+              "equipped": false,
+              "total": 10
+            },
+            "9": {
+              "owned": false,
+              "requirement": "Robux exclusive; not configured",
+              "name": "Solar (premium slot)",
+              "key": "sphere.premium1.v2",
+              "progress": 0,
+              "kind": "Premium",
+              "equipped": false,
+              "total": 1
+            },
+            "10": {
+              "owned": false,
+              "requirement": "Robux exclusive; not configured",
+              "name": "Lunar (premium slot)",
+              "key": "sphere.premium2.v2",
+              "progress": 0,
+              "kind": "Premium",
+              "equipped": false,
+              "total": 1
+            }
+          },
+          "claimable": false,
+          "canSkip": false,
+          "vip": false,
+          "skips": 0,
+          "nextSphere": {
+            "progress": 0,
+            "total": 500,
+            "name": "Amber"
+          },
+          "gleams": 0,
+          "ownedSpheres": {
+            "sphere.blue.v1": true
+          },
+          "pranks": 0,
+          "hintTier": 0,
+          "equippedCosmetics": {
+            "Trail": "",
+            "Title": "",
+            "Completion": ""
+          },
+          "preferences": {
+            "audioMuted": false,
+            "ambienceVolume": 15,
+            "quality": 2,
+            "reduceMotion": false,
+            "volume": 75,
+            "cameraSpeed": 1,
+            "masterVolume": 100,
+            "hints": true,
+            "musicVolume": 40
+          },
+          "ownedCosmetics": [],
+          "vipAura": true,
+          "title": false,
+          "revealedHints": [],
+          "speedMultiplier": 1.5,
+          "jumpMultiplier": 1.2,
+          "stage": 0,
+          "performance": {
+            "clearedMaximum": 0,
+            "levels": {
+              "1": {
+                "gleams": 0,
+                "maximum": 100
+              },
+              "2": {
+                "gleams": 0,
+                "maximum": 100
+              },
+              "3": {
+                "gleams": 0,
+                "maximum": 100
+              },
+              "4": {
+                "gleams": 0,
+                "maximum": 100
+              },
+              "5": {
+                "gleams": 0,
+                "maximum": 100
+              },
+              "6": {
+                "gleams": 0,
+                "maximum": 100
+              },
+              "7": {
+                "gleams": 0,
+                "maximum": 100
+              },
+              "8": {
+                "gleams": 0,
+                "maximum": 100
+              },
+              "9": {
+                "gleams": 0,
+                "maximum": 100
+              }
+            },
+            "efficiency": 0,
+            "maximum": 900,
+            "earned": 0,
+            "mastery": 0,
+            "eligibleClears": 0,
+            "remaining": 900
+          }
+        }
+      },
+      "Player3": {
+        "active": [],
+        "anchored": false,
+        "frame": {
+          "Rotation": "1, 0, 0, 0, 1, 0, 0, 0, 1",
+          "Position": "0, 0, 0"
+        },
+        "up": "0, 1, 0",
+        "progress": {
+          "completed": [],
+          "tutorials": [],
+          "version": 2,
+          "skipped": [],
+          "lastPlayed": 1796052084,
+          "stage": 1,
+          "highestUnlocked": 1
+        },
+        "mask": 0,
+        "guide": false,
+        "jumpMultiplier": 1,
+        "holdConstraint": false,
+        "holding": false,
+        "support": "Workspace.ParallaxRooms.SharedStage0.Enclosure.Floor",
+        "position": "-720, 2.649984836578369, 41.99994659423828",
+        "speed": 16,
+        "watch": false,
+        "stage": 0,
+        "wallet": {
+          "optIn": false,
+          "hintCost": 1,
+          "hintCount": 0,
+          "equippedSphere": "sphere.blue.v1",
+          "save": true,
+          "tickets": 0,
+          "trial": {
+            "Speed": 0,
+            "Dual": 0,
+            "Jump": 0
+          },
+          "shop": false,
+          "collection": {
+            "1": {
+              "owned": true,
+              "requirement": "Included",
+              "name": "Starter Blue",
+              "key": "sphere.blue.v1",
+              "progress": 1,
+              "kind": "Default",
+              "equipped": true,
+              "total": 1
+            },
+            "2": {
+              "owned": false,
+              "requirement": "500 lifetime IQ",
+              "name": "Amber",
+              "key": "sphere.amber.v1",
+              "progress": 0,
+              "kind": "Milestone",
+              "equipped": false,
+              "total": 500
+            },
+            "3": {
+              "owned": false,
+              "requirement": "1000 lifetime IQ",
+              "name": "Verdant",
+              "key": "sphere.verdant.v1",
+              "progress": 0,
+              "kind": "Milestone",
+              "equipped": false,
+              "total": 1000
+            },
+            "4": {
+              "owned": false,
+              "requirement": "2000 lifetime IQ",
+              "name": "Starlight",
+              "key": "sphere.starlight.v1",
+              "progress": 0,
+              "kind": "Milestone",
+              "equipped": false,
+              "total": 2000
+            },
+            "5": {
+              "owned": false,
+              "requirement": "3000 lifetime IQ",
+              "name": "Aurora",
+              "key": "sphere.aurora.v1",
+              "progress": 0,
+              "kind": "Milestone",
+              "equipped": false,
+              "total": 3000
+            },
+            "6": {
+              "owned": false,
+              "requirement": "Maximum eligible IQ on Levels 1–10",
+              "name": "Ruins Master",
+              "key": "sphere.mastery1.v2",
+              "progress": 0,
+              "kind": "Mastery",
+              "equipped": false,
+              "total": 10
+            },
+            "7": {
+              "owned": false,
+              "requirement": "Maximum eligible IQ on Levels 11–20",
+              "name": "Horizon Master",
+              "key": "sphere.mastery2.v2",
+              "progress": 0,
+              "kind": "Mastery",
+              "equipped": false,
+              "total": 10
+            },
+            "8": {
+              "owned": false,
+              "requirement": "Maximum eligible IQ on Levels 21–30",
+              "name": "Parallax Master",
+              "key": "sphere.mastery3.v2",
+              "progress": 0,
+              "kind": "Mastery",
+              "equipped": false,
+              "total": 10
+            },
+            "9": {
+              "owned": false,
+              "requirement": "Robux exclusive; not configured",
+              "name": "Solar (premium slot)",
+              "key": "sphere.premium1.v2",
+              "progress": 0,
+              "kind": "Premium",
+              "equipped": false,
+              "total": 1
+            },
+            "10": {
+              "owned": false,
+              "requirement": "Robux exclusive; not configured",
+              "name": "Lunar (premium slot)",
+              "key": "sphere.premium2.v2",
+              "progress": 0,
+              "kind": "Premium",
+              "equipped": false,
+              "total": 1
+            }
+          },
+          "claimable": false,
+          "canSkip": false,
+          "vip": false,
+          "skips": 0,
+          "nextSphere": {
+            "progress": 0,
+            "total": 500,
+            "name": "Amber"
+          },
+          "gleams": 0,
+          "ownedSpheres": {
+            "sphere.blue.v1": true
+          },
+          "pranks": 0,
+          "hintTier": 0,
+          "equippedCosmetics": {
+            "Trail": "",
+            "Title": "",
+            "Completion": ""
+          },
+          "preferences": {
+            "audioMuted": false,
+            "ambienceVolume": 15,
+            "quality": 2,
+            "reduceMotion": false,
+            "volume": 75,
+            "cameraSpeed": 1,
+            "masterVolume": 100,
+            "hints": true,
+            "musicVolume": 40
+          },
+          "ownedCosmetics": [],
+          "vipAura": true,
+          "title": false,
+          "revealedHints": [],
+          "speedMultiplier": 1.5,
+          "jumpMultiplier": 1.2,
+          "stage": 0,
+          "performance": {
+            "clearedMaximum": 0,
+            "levels": {
+              "1": {
+                "gleams": 0,
+                "maximum": 100
+              },
+              "2": {
+                "gleams": 0,
+                "maximum": 100
+              },
+              "3": {
+                "gleams": 0,
+                "maximum": 100
+              },
+              "4": {
+                "gleams": 0,
+                "maximum": 100
+              },
+              "5": {
+                "gleams": 0,
+                "maximum": 100
+              },
+              "6": {
+                "gleams": 0,
+                "maximum": 100
+              },
+              "7": {
+                "gleams": 0,
+                "maximum": 100
+              },
+              "8": {
+                "gleams": 0,
+                "maximum": 100
+              },
+              "9": {
+                "gleams": 0,
+                "maximum": 100
+              }
+            },
+            "efficiency": 0,
+            "maximum": 900,
+            "earned": 0,
+            "mastery": 0,
+            "eligibleClears": 0,
+            "remaining": 900
+          }
+        }
+      },
+      "Player2": {
+        "active": {
+          "1": false,
+          "2": true
+        },
+        "progress": {
+          "completed": [],
+          "tutorials": [],
+          "version": 2,
+          "skipped": [],
+          "lastPlayed": 1796052084,
+          "stage": 1,
+          "highestUnlocked": 1
+        },
+        "anchored": false,
+        "holdConstraint": false,
+        "support": "Workspace.ParallaxRooms.SharedStage-1.Gallery10.CheckpointLanding",
+        "speed": 16,
+        "watch": false,
+        "wallet": {
+          "optIn": false,
+          "hintCost": 1,
+          "hintCount": 0,
+          "equippedSphere": "sphere.blue.v1",
+          "save": true,
+          "tickets": 0,
+          "trial": {
+            "Speed": 0,
+            "Dual": 0,
+            "Jump": 0
+          },
+          "shop": false,
+          "collection": {
+            "1": {
+              "owned": true,
+              "requirement": "Included",
+              "name": "Starter Blue",
+              "key": "sphere.blue.v1",
+              "progress": 1,
+              "kind": "Default",
+              "equipped": true,
+              "total": 1
+            },
+            "2": {
+              "owned": false,
+              "requirement": "500 lifetime IQ",
+              "name": "Amber",
+              "key": "sphere.amber.v1",
+              "progress": 0,
+              "kind": "Milestone",
+              "equipped": false,
+              "total": 500
+            },
+            "3": {
+              "owned": false,
+              "requirement": "1000 lifetime IQ",
+              "name": "Verdant",
+              "key": "sphere.verdant.v1",
+              "progress": 0,
+              "kind": "Milestone",
+              "equipped": false,
+              "total": 1000
+            },
+            "4": {
+              "owned": false,
+              "requirement": "2000 lifetime IQ",
+              "name": "Starlight",
+              "key": "sphere.starlight.v1",
+              "progress": 0,
+              "kind": "Milestone",
+              "equipped": false,
+              "total": 2000
+            },
+            "5": {
+              "owned": false,
+              "requirement": "3000 lifetime IQ",
+              "name": "Aurora",
+              "key": "sphere.aurora.v1",
+              "progress": 0,
+              "kind": "Milestone",
+              "equipped": false,
+              "total": 3000
+            },
+            "6": {
+              "owned": false,
+              "requirement": "Maximum eligible IQ on Levels 1–10",
+              "name": "Ruins Master",
+              "key": "sphere.mastery1.v2",
+              "progress": 0,
+              "kind": "Mastery",
+              "equipped": false,
+              "total": 10
+            },
+            "7": {
+              "owned": false,
+              "requirement": "Maximum eligible IQ on Levels 11–20",
+              "name": "Horizon Master",
+              "key": "sphere.mastery2.v2",
+              "progress": 0,
+              "kind": "Mastery",
+              "equipped": false,
+              "total": 10
+            },
+            "8": {
+              "owned": false,
+              "requirement": "Maximum eligible IQ on Levels 21–30",
+              "name": "Parallax Master",
+              "key": "sphere.mastery3.v2",
+              "progress": 0,
+              "kind": "Mastery",
+              "equipped": false,
+              "total": 10
+            },
+            "9": {
+              "owned": false,
+              "requirement": "Robux exclusive; not configured",
+              "name": "Solar (premium slot)",
+              "key": "sphere.premium1.v2",
+              "progress": 0,
+              "kind": "Premium",
+              "equipped": false,
+              "total": 1
+            },
+            "10": {
+              "owned": false,
+              "requirement": "Robux exclusive; not configured",
+              "name": "Lunar (premium slot)",
+              "key": "sphere.premium2.v2",
+              "progress": 0,
+              "kind": "Premium",
+              "equipped": false,
+              "total": 1
+            }
+          },
+          "claimable": false,
+          "canSkip": false,
+          "vip": false,
+          "skips": 0,
+          "nextSphere": {
+            "progress": 0,
+            "total": 500,
+            "name": "Amber"
+          },
+          "gleams": 0,
+          "ownedSpheres": {
+            "sphere.blue.v1": true
+          },
+          "pranks": 0,
+          "hintTier": 0,
+          "equippedCosmetics": {
+            "Trail": "",
+            "Title": "",
+            "Completion": ""
+          },
+          "preferences": {
+            "audioMuted": false,
+            "ambienceVolume": 15,
+            "quality": 2,
+            "reduceMotion": false,
+            "volume": 75,
+            "cameraSpeed": 1,
+            "masterVolume": 100,
+            "hints": true,
+            "musicVolume": 40
+          },
+          "ownedCosmetics": [],
+          "vipAura": true,
+          "title": false,
+          "revealedHints": [],
+          "speedMultiplier": 1.5,
+          "jumpMultiplier": 1.2,
+          "stage": -1,
+          "performance": {
+            "clearedMaximum": 0,
+            "levels": {
+              "1": {
+                "gleams": 0,
+                "maximum": 100
+              },
+              "2": {
+                "gleams": 0,
+                "maximum": 100
+              },
+              "3": {
+                "gleams": 0,
+                "maximum": 100
+              },
+              "4": {
+                "gleams": 0,
+                "maximum": 100
+              },
+              "5": {
+                "gleams": 0,
+                "maximum": 100
+              },
+              "6": {
+                "gleams": 0,
+                "maximum": 100
+              },
+              "7": {
+                "gleams": 0,
+                "maximum": 100
+              },
+              "8": {
+                "gleams": 0,
+                "maximum": 100
+              },
+              "9": {
+                "gleams": 0,
+                "maximum": 100
+              }
+            },
+            "efficiency": 0,
+            "maximum": 900,
+            "earned": 0,
+            "mastery": 0,
+            "eligibleClears": 0,
+            "remaining": 900
+          }
+        },
+        "up": "0, 1, 0",
+        "guide": false,
+        "mask": 2,
+        "holding": false,
+        "position": "7191.9267578125, 62.64994812011719, -0.4582793116569519",
+        "frame": {
+          "Rotation": "-0.6156351566314697, 0, -0.7880317568778992, 0, 1, 0, 0.7880317568778992, 0, -0.6156351566314697",
+          "Position": "0, 0, 0"
+        },
+        "jumpMultiplier": 1,
+        "stage": -1,
+        "frozen": true
+      }
+    },
+    "audit": {
+      "acceptedGravityMove": 1813,
+      "cameraRelayed": 5683,
+      "started": 2,
+      "checkpointDeath": 2,
+      "acceptedStopMotion": 100,
+      "completed": 1,
+      "ended": 1,
+      "countdown": 2,
+      "reserved": 5,
+      "reservationReleased": 1,
+      "checkpoint": 10,
+      "acceptedMoveJump": 10,
+      "staleRejected": 79,
+      "acceptedSphere": 347,
+      "playable": 4
+    },
+    "focusCount": 1,
+    "members": {
+      "Player2": {
+        "deaths": 2,
+        "id": "8970582b-ef36-4d53-98d0-73818fba580a",
+        "epoch": "37d7ab40-5002-4542-94b1-d0ca6d8397b5",
+        "phase": "Complete",
+        "checkpoint": 10,
+        "duration": 307.702,
+        "elapsed": 307.702,
+        "node": 1,
+        "proof": {
+          "1": {
+            "at": 69.94412112236023,
+            "nodes": 3
+          },
+          "2": {
+            "at": 79.07744193077087,
+            "nodes": 5
+          },
+          "3": {
+            "at": 92.00997114181519,
+            "nodes": 4
+          },
+          "4": {
+            "at": 104.25904607772827,
+            "nodes": 5
+          },
+          "5": {
+            "at": 119.80801010131836,
+            "nodes": 5
+          },
+          "6": {
+            "at": 142.40751194953918,
+            "nodes": 5
+          },
+          "7": {
+            "at": 157.59099006652832,
+            "nodes": 4
+          },
+          "8": {
+            "at": 261.9867150783539,
+            "nodes": 6
+          },
+          "9": {
+            "at": 292.2516551017761,
+            "nodes": 7
+          },
+          "10": {
+            "at": 307.70166301727295,
+            "nodes": 6
+          }
+        }
+      },
+      "Player1": {
+        "deaths": 2,
+        "id": "8970582b-ef36-4d53-98d0-73818fba580a",
+        "epoch": "37d7ab40-5002-4542-94b1-d0ca6d8397b5",
+        "phase": "Complete",
+        "checkpoint": 10,
+        "duration": 307.702,
+        "elapsed": 307.702,
+        "node": 1,
+        "proof": {
+          "1": {
+            "at": 69.94412112236023,
+            "nodes": 3
+          },
+          "2": {
+            "at": 79.07744193077087,
+            "nodes": 5
+          },
+          "3": {
+            "at": 92.00997114181519,
+            "nodes": 4
+          },
+          "4": {
+            "at": 104.25904607772827,
+            "nodes": 5
+          },
+          "5": {
+            "at": 119.80801010131836,
+            "nodes": 5
+          },
+          "6": {
+            "at": 142.40751194953918,
+            "nodes": 5
+          },
+          "7": {
+            "at": 157.59099006652832,
+            "nodes": 4
+          },
+          "8": {
+            "at": 261.9867150783539,
+            "nodes": 6
+          },
+          "9": {
+            "at": 292.2516551017761,
+            "nodes": 7
+          },
+          "10": {
+            "at": 307.70166301727295,
+            "nodes": 6
+          }
+        }
+      }
+    },
+    "reservations": []
+  },
+  "harness": {
+    "error": "ServerScriptService.Duo002PhysicalDriver:13: Pathfinder died during section 8 toward 56, 2.6500000953674316, 0 at 48.8759765625, -15.32802963256836, 0.0013857942540198565\nServerScriptService.Duo002FinalTraversal:6\nServerScriptService.Duo002FinalTraversal:4\n",
+    "kind": "Scripted intent in real multi-client physics",
+    "passed": false,
+    "sections": {
+      "1": {
+        "id": "8970582b-ef36-4d53-98d0-73818fba580a",
+        "deaths": 1,
+        "elapsed": 70.77920198440552,
+        "checkpoint": 1,
+        "phase": "Playing",
+        "epoch": "8fe66373-7b6b-48e9-b66b-2f111476d6ff",
+        "node": 1,
+        "proof": {
+          "1": {
+            "at": 69.94412112236023,
+            "nodes": 3
+          }
+        }
+      },
+      "2": {
+        "id": "8970582b-ef36-4d53-98d0-73818fba580a",
+        "deaths": 1,
+        "elapsed": 79.86167097091675,
+        "checkpoint": 2,
+        "phase": "Playing",
+        "epoch": "8fe66373-7b6b-48e9-b66b-2f111476d6ff",
+        "node": 1,
+        "proof": {
+          "1": {
+            "at": 69.94412112236023,
+            "nodes": 3
+          },
+          "2": {
+            "at": 79.07744193077087,
+            "nodes": 5
+          }
+        }
+      },
+      "3": {
+        "id": "8970582b-ef36-4d53-98d0-73818fba580a",
+        "deaths": 1,
+        "elapsed": 92.84436297416687,
+        "checkpoint": 3,
+        "phase": "Playing",
+        "epoch": "8fe66373-7b6b-48e9-b66b-2f111476d6ff",
+        "node": 1,
+        "proof": {
+          "1": {
+            "at": 69.94412112236023,
+            "nodes": 3
+          },
+          "2": {
+            "at": 79.07744193077087,
+            "nodes": 5
+          },
+          "3": {
+            "at": 92.00997114181519,
+            "nodes": 4
+          }
+        }
+      },
+      "4": {
+        "id": "8970582b-ef36-4d53-98d0-73818fba580a",
+        "deaths": 1,
+        "elapsed": 105.12859892845154,
+        "checkpoint": 4,
+        "phase": "Playing",
+        "epoch": "8fe66373-7b6b-48e9-b66b-2f111476d6ff",
+        "node": 1,
+        "proof": {
+          "1": {
+            "at": 69.94412112236023,
+            "nodes": 3
+          },
+          "2": {
+            "at": 79.07744193077087,
+            "nodes": 5
+          },
+          "3": {
+            "at": 92.00997114181519,
+            "nodes": 4
+          },
+          "4": {
+            "at": 104.25904607772827,
+            "nodes": 5
+          }
+        }
+      },
+      "5": {
+        "id": "8970582b-ef36-4d53-98d0-73818fba580a",
+        "deaths": 1,
+        "elapsed": 120.57805109024048,
+        "checkpoint": 5,
+        "phase": "Playing",
+        "epoch": "8fe66373-7b6b-48e9-b66b-2f111476d6ff",
+        "node": 1,
+        "proof": {
+          "1": {
+            "at": 69.94412112236023,
+            "nodes": 3
+          },
+          "2": {
+            "at": 79.07744193077087,
+            "nodes": 5
+          },
+          "3": {
+            "at": 92.00997114181519,
+            "nodes": 4
+          },
+          "4": {
+            "at": 104.25904607772827,
+            "nodes": 5
+          },
+          "5": {
+            "at": 119.80801010131836,
+            "nodes": 5
+          }
+        }
+      },
+      "6": {
+        "id": "8970582b-ef36-4d53-98d0-73818fba580a",
+        "deaths": 1,
+        "elapsed": 143.23200392723083,
+        "checkpoint": 6,
+        "phase": "Playing",
+        "epoch": "8fe66373-7b6b-48e9-b66b-2f111476d6ff",
+        "node": 1,
+        "proof": {
+          "1": {
+            "at": 69.94412112236023,
+            "nodes": 3
+          },
+          "2": {
+            "at": 79.07744193077087,
+            "nodes": 5
+          },
+          "3": {
+            "at": 92.00997114181519,
+            "nodes": 4
+          },
+          "4": {
+            "at": 104.25904607772827,
+            "nodes": 5
+          },
+          "5": {
+            "at": 119.80801010131836,
+            "nodes": 5
+          },
+          "6": {
+            "at": 142.40751194953918,
+            "nodes": 5
+          }
+        }
+      },
+      "7": {
+        "id": "8970582b-ef36-4d53-98d0-73818fba580a",
+        "deaths": 1,
+        "elapsed": 158.4592249393463,
+        "checkpoint": 7,
+        "phase": "Playing",
+        "epoch": "8fe66373-7b6b-48e9-b66b-2f111476d6ff",
+        "node": 1,
+        "proof": {
+          "1": {
+            "at": 69.94412112236023,
+            "nodes": 3
+          },
+          "2": {
+            "at": 79.07744193077087,
+            "nodes": 5
+          },
+          "3": {
+            "at": 92.00997114181519,
+            "nodes": 4
+          },
+          "4": {
+            "at": 104.25904607772827,
+            "nodes": 5
+          },
+          "5": {
+            "at": 119.80801010131836,
+            "nodes": 5
+          },
+          "6": {
+            "at": 142.40751194953918,
+            "nodes": 5
+          },
+          "7": {
+            "at": 157.59099006652832,
+            "nodes": 4
+          }
+        }
+      }
+    }
+  },
+  "nativeWarmup": "Native W / Space and Pilot mouse drag accepted; exploratory warmup fell from Entry and recovered at start."
+}

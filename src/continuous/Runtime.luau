@@ -260,15 +260,16 @@ function Runtime.step(data,stage,root,now)
         s.groundSince=s.groundSince or now
         if now-s.groundSince>0.35 and now-s.lastEnd>0.5 then s.air=1.25 end
     else s.groundSince=nil end
-    local pose=Camera.pose(stage.level,stage.room.CameraFocus.Position,root.Position,s.protocol.frame,data.seamCrossed)
+    local level=data.duoProfile or stage.level
+    local pose=Camera.pose(level,data.duoFocus or stage.room.CameraFocus.Position,root.Position,s.protocol.frame,data.seamCrossed)
     s.mask=0
-    for index,puzzle in stage.continuousRoutes do
+    for index,puzzle in data.duoRoutes or stage.continuousRoutes do
         local permitted=not data.isDriver
         if stage.puzzle then
             permitted=permitted and (data.routeObserved or (not data.finished
                 and require(script.Parent.Parent.ParallaxPuzzleRules).near(stage.puzzle.observation,root.Position,Vector3.new(2,3,2))))
         end
-        local score,active=Catalogue.evaluate(puzzle,stage.level,pose,data.dialTurned,data.dialMoving,s.active[index])
+        local score,active=Catalogue.evaluate(puzzle,level,pose,data.dialTurned,data.dialMoving,s.active[index])
         active=active and permitted==true
         s.scores[index],s.active[index]=math.clamp(1-score/4,0,1),active
         if active then s.mask+=2^(index-1) end

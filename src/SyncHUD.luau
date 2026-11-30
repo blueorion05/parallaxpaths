@@ -200,7 +200,7 @@ function HUD:showIncoming(item, position, width, travel)
     self.presentation:cue("Invite")
 end
 
-local statuses = { DuoPilot="Sphere Pilot", DuoPathfinder="Pathfinder", DuoWaiting="Stay in your pod", Driver = "You are guiding", Owner = "Guiding you", Watch = "Watching", Audience = "Watching you" }
+local statuses = { DuoPilot="Sphere Pilot", DuoPathfinder="Pathfinder", DuoWaiting="Walk-in role reserved", Driver = "You are guiding", Owner = "Guiding you", Watch = "Watching", Audience = "Watching you" }
 
 function HUD:session(mode, name, expires, userId)
     local key = mode and (mode .. ":" .. tostring(userId) .. ":" .. name) or nil
@@ -210,7 +210,7 @@ function HUD:session(mode, name, expires, userId)
     if not mode then return end
     local watch = mode == "Watch" or mode == "Audience"
     self.active = compactCard(self.layer, "ActiveSync", name, statuses[mode], {
-        { id = "Stop", text = mode=="DuoWaiting" and "Cancel" or (mode=="DuoPilot" or mode=="DuoPathfinder") and "Leave" or mode == "Watch" and "Exit" or "STOP", width = 62,
+        { id = "Stop", text = mode=="DuoWaiting" and "Exit Pod" or (mode=="DuoPilot" or mode=="DuoPathfinder") and "Leave" or mode == "Watch" and "Exit" or "STOP", width = mode=="DuoWaiting" and 84 or 62,
             description = mode=="DuoWaiting" and "Cancel reservation" or mode:sub(1,3)=="Duo" and "Leave Duo" or watch and "End Watch" or "Stop guiding", callback = self.onStop,
             style = mode == "Watch" and "primary" or "danger" },
     }, userId, watch and "Watch" or "Drive")

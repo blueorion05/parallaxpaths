@@ -1,11 +1,11 @@
--- PP-DUO-001. Reservations and grants are ephemeral and independent of Guide.
+-- PP-DUO-002. Walk-in reservations and run grants remain independent of Guide.
 local Players=game:GetService("Players")
 local Http=game:GetService("HttpService")
 local Stream=require(game.ReplicatedStorage.ParallaxSyncCamera)
 local Duo={};Duo.__index=Duo
 local roles={"Pilot","Pathfinder"}
 function Duo.new(context,remote,camera)
-    local self=setmetatable({context=context,remote=remote,camera=camera,pairs={},members={},reservations={},audit={}},Duo)
+    local self=setmetatable({context=context,remote=remote,camera=camera,pairs={},members={},reservations={},cooldowns={},audit={}},Duo)
     remote.OnServerEvent:Connect(function(p,action,packet,...)
         if select("#",...)~=0 then return end
         self:receive(p,action,packet)
@@ -38,8 +38,6 @@ function Duo:refresh(pair)
         local pod=pair.pods[role];local p=pair[role]
         pod:SetAttribute("DuoOccupant",p and p.UserId or nil)
         pod:SetAttribute("DuoStatus",p and (pair.readyAt and "Starting shortly" or "Waiting for Partner") or "Available")
-        local prompt=pod:FindFirstChildOfClass("ProximityPrompt")
-        prompt.ActionText=p and "Occupied" or "Choose role"
         local status=pod.Parent:FindFirstChild("Status",true)
         if status then status.Text=p and "Occupied" or "Available" end
     end
@@ -47,6 +45,8 @@ end
 function Duo:release(p,reason)
     local r=self.reservations[p];if not r then return end
     self.reservations[p]=nil;r.pair[r.role]=nil;r.pair.readyAt=nil
+    self.cooldowns[p]=os.clock()+2.5
+    self.context.dequeue(p,false)
     self:record("reservationReleased")
     if p.Parent==Players then p:SetAttribute("ParallaxDuoBusy",nil);self.remote:FireClient(p,"Idle",{message=reason}) end
     for _,role in roles do
@@ -56,10 +56,12 @@ function Duo:release(p,reason)
     self:refresh(r.pair)
 end
 function Duo:reserve(p,pair,role)
+    if os.clock()<(self.cooldowns[p] or 0) then return false end
     if self:busy(p) then self:record("duplicateRejected");self:notice(p,"Cancel your current role first.");return false end
     if pair[role] then self:record("occupiedRejected");self:notice(p,"That pod is occupied.");return false end
     if not self:eligible(p) or not self:near(p,pair.pods[role]) then self:record("eligibilityRejected");self:notice(p,"Stand inside the pod and finish other actions first.");return false end
-    pair[role]=p;self.reservations[p]={pair=pair,role=role}
+    pair[role]=p;self.reservations[p]={pair=pair,role=role,at=os.clock()}
+    self.context.queue(p,pair.pods[role])
     p:SetAttribute("ParallaxDuoBusy","Waiting")
     self.remote:FireClient(p,"Reserved",{role=role,message="Waiting for Partner"})
     self:record("reserved");self:refresh(pair);return true
@@ -70,7 +72,6 @@ function Duo:prepare(room,definition)
     self.pairs[pair.id]=pair
     for _,role in roles do
         local pod=model[role].Occupancy;pair.pods[role]=pod
-        pod.ProximityPrompt.Triggered:Connect(function(p) self:reserve(p,pair,role) end)
     end
     self:refresh(pair)
 end
@@ -82,9 +83,10 @@ function Duo:start(pair)
         if not r or r.pair~=pair or r.role~=role or not self:eligible(p) or not self:near(p,pair.pods[role]) then return end
     end
     local s={id=Http:GenerateGUID(false),pilot=a,pathfinder=b,characters={[a]=a.Character,[b]=b.Character},
-        started=os.clock(),transition=true,sequences={}}
+        started=os.clock(),transition=true,sequences={},phase="Loading",ready={},replay={}}
     for _,p in {a,b} do
         self.reservations[p]=nil;self.members[p]=s
+        self.context.dequeue(p,true)
         p:SetAttribute("ParallaxDuoBusy","Active")
     end
     pair.Pilot,pair.Pathfinder,pair.readyAt=nil,nil,nil;self:refresh(pair)
@@ -94,12 +96,40 @@ function Duo:start(pair)
     self:record("started")
     local data=self.context.state(b)
     s.epoch=data.continuous.protocol.epoch
-    for _,p in {a,b} do
-        self.remote:FireClient(p,"Started",{id=s.id,epoch=s.epoch,role=p==a and "Pilot" or "Pathfinder",
-            subjectId=b.UserId,character=b.Character,partnerId=(p==a and b or a).UserId,
-            partnerName=(p==a and b or a).DisplayName})
+    self:publish(s,"Started")
+end
+function Duo:publish(s,event)
+    local run=s.run
+    for _,p in {s.pilot,s.pathfinder} do
+        if p.Parent~=Players then continue end
+        local partner=p==s.pilot and s.pathfinder or s.pilot
+        self.remote:FireClient(p,event or "Updated",{id=s.id,epoch=s.epoch,role=p==s.pilot and "Pilot" or "Pathfinder",
+            subjectId=s.pathfinder.UserId,character=s.pathfinder.Character,partnerId=partner.UserId,
+            partnerName=partner.DisplayName,pilotName=s.pilot.Name,pathfinderName=s.pathfinder.Name,
+            phase=s.phase,checkpoint=run and run.checkpoint or 0,deaths=run and run.deaths or 0,
+            startTime=run and run.started,finalTime=run and run.duration,
+            replayMine=s.replay[p]==true,replayPartner=s.replay[partner]==true})
         self.context.send(p)
     end
+end
+function Duo:recover(p)
+    local s=self.members[p]
+    if not s or p~=s.pathfinder or s.phase~="Playing" then return false end
+    s.phase="Recovering";s.recovering=true;s.ready={};s.recoverAt=os.clock()
+    s.run.deaths+=1;self.context.pause(s);self:publish(s)
+    self:record("checkpointDeath");return true
+end
+function Duo:characterAdded(p,character)
+    local s=self.members[p]
+    if not s or p~=s.pathfinder or not s.recovering then return false end
+    s.characters[p]=character;return true
+end
+function Duo:resume(p)
+    local s=self.members[p]
+    if not s or not s.recovering or p~=s.pathfinder then return false end
+    self.context.recover(s);s.recovering=false;s.epoch=self.context.state(p).continuous.protocol.epoch
+    s.ready={};s.sequences={};s.cameraAt=nil;s.started=os.clock();self:publish(s)
+    return true
 end
 function Duo:finish(p,reason)
     local s=self.members[p]
@@ -117,7 +147,7 @@ function Duo:finish(p,reason)
     self:record("ended")
 end
 function Duo:clear(p)
-    local s=self.members[p];if s and s.transition then return end
+    local s=self.members[p];if s and (s.transition or (s.recovering and p==s.pathfinder)) then return end
     self:finish(p,"Duo ended: a player changed or left.")
 end
 function Duo:valid(p,packet)
@@ -135,8 +165,28 @@ function Duo:receive(p,action,packet)
         if packet==nil and self.reservations[p] then self:release(p,"Reservation cancelled.") end
         return
     end
+    if action=="Leave" and self.members[p] and type(packet)=="table" and packet.id==self.members[p].id then self:finish(p);return end
     local s,d=self:valid(p,packet);if not s then return end
-    if action=="Leave" then self:finish(p);return end
+    if action=="Ready" then
+        if s.phase=="Loading" or s.phase=="Recovering" then
+            s.ready[p]=true
+            if s.ready[s.pilot] and s.ready[s.pathfinder] then
+                s.phase="Playing";if not s.run.started then s.run:begin(workspace:GetServerTimeNow()) end
+                self.context.play(s);self:publish(s);self:record("playable")
+            end
+        end
+        return
+    end
+    if action=="Replay" and s.phase=="Complete" then
+        s.replay[p]=true;self:publish(s)
+        if s.replay[s.pilot] and s.replay[s.pathfinder] then
+            s.transition=true;s.id=Http:GenerateGUID(false);s.ready={};s.replay={};s.sequences={};s.phase="Loading"
+            self.context.replay(s);s.epoch=d.continuous.protocol.epoch;s.started=os.clock();s.transition=false
+            self:publish(s,"Started");self:record("replayed")
+        end
+        return
+    end
+    if s.phase~="Playing" and action=="Input" then return end
     if action~="Input" or type(packet.action)~="string" then return end
     local permitted=(p==s.pilot and table.find({"Sphere","StopMotion","Pause"},packet.action))
         or (p==s.pathfinder and table.find({"GravityMove","MoveJump","PuzzleInteract","StopMotion","Pause"},packet.action))
@@ -167,7 +217,16 @@ function Duo:step(now)
     for _,pair in self.pairs do
         for _,role in roles do
             local p=pair[role]
-            if p and (not pair.pods[role]:IsDescendantOf(workspace) or not self:eligible(p) or not self:near(p,pair.pods[role])) then self:release(p,"You left the pod. Reservation released.") end
+            if p then
+                if not pair.pods[role]:IsDescendantOf(workspace) or not self:eligible(p) or now-self.reservations[p].at>120 then self:release(p,"Pod released. Walk in again when ready.")
+                else self.context.contain(p,pair.pods[role]) end
+            elseif pair.pods[role]:IsDescendantOf(workspace) then
+                for _,candidate in Players:GetPlayers() do
+                    if not self:busy(candidate) and now>=(self.cooldowns[candidate] or 0) and self:near(candidate,pair.pods[role]) and self:eligible(candidate) then
+                        self:reserve(candidate,pair,role);break
+                    end
+                end
+            end
         end
         if pair.Pilot and pair.Pathfinder then
             if not pair.readyAt then pair.readyAt=now+3;self:record("countdown") end
@@ -186,11 +245,26 @@ function Duo:step(now)
         local valid=true
         for _,member in {s.pilot,s.pathfinder} do
             local c=member.Character;local h=c and c:FindFirstChildOfClass("Humanoid")
-            if member.Parent~=Players or c~=s.characters[member] or not h or h.Health<=0 then valid=false end
+            if member.Parent~=Players or c~=s.characters[member] or not h or (h.Health<=0 and not (member==s.pathfinder and s.recovering)) then valid=false end
         end
         local d=self.context.state(s.pathfinder)
-        if not d or not d.continuous or d.continuous.protocol.epoch~=s.epoch or d.stage~=1 then valid=false end
-        if not valid or now-s.started>900 or now-(s.cameraAt or s.started)>4 then self:finish(p,"Duo ended safely after a player or camera interruption.") end
+        if not d or d.stage~=-1 then valid=false end
+        if not s.recovering and (not d or not d.continuous or d.continuous.protocol.epoch~=s.epoch) then valid=false end
+        local grace=s.phase=="Loading" or s.phase=="Recovering"
+        if not valid or (not grace and now-(s.cameraAt or s.started)>5) or (grace and now-(s.recoverAt or s.started)>20) then
+            self:finish(p,"Duo ended safely after a player or camera interruption.")
+        elseif s.phase=="Playing" then
+            local root=s.pathfinder.Character:FindFirstChild("HumanoidRootPart")
+            if root and self.context.validate(s,d,root) then
+                local checkpoint=s.run:step(d,root,workspace:GetServerTimeNow())
+                if checkpoint then
+                    self:record("checkpoint")
+                    if s.run.finished then s.phase="Complete";self.context.pause(s);self.context.complete(s);self:record("completed")
+                    else self.context.section(s) end
+                    self:publish(s)
+                end
+            end
+        end
     end
 end
 return Duo

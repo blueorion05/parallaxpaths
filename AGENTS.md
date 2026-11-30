@@ -1,6 +1,28 @@
 
 # Parallax Paths — Development Instructions
 
+## Continuous Duo course — PP-DUO-002, 30 November 2026
+
+Twin Paths is an optional continuous ten-checkpoint Duo course in session context
+-1, never a Solo registry entry or saved progression. Nexus role stations use
+server-verified automatic walk-in occupancy, reversible AlignPosition confinement,
+Exit Pod and a 2.5-second re-entry guard; no entry ProximityPrompt. Preserve the
+existing physical Pathfinder, parked Pilot, shared sphere/gravity engine and
+GUID/epoch/character/role/sequence validation. DuoRun owns ordered supported-surface,
+optical-crossing and real-jump proof plus the server clock. Pathfinder deaths retain
+the pair/clock/checkpoints and restore a safe floor frame with a fresh epoch.
+New sessions and mutually consented replay start at zero. Server-owned additional
+replication foci stream the moving body and authored section to Pilot; remove them
+on cleanup. Camera relay remains buffered, with measured motion/reset differences.
+Paid movement effects, Hint and Skip checkout are disabled in Duo; personal trial
+expiries, receipts, Solo IQ, bests and unlocks remain independent. No persistent
+Duo rewards or rankings. Preserve all Solo levels, Nexus seating and Gateway.
+See DUO_COURSE.md and evidence/PP-DUO-002 for actual ten-section scripted-intent
+traversals, same-partner network replay, 25 passing lifecycle checks, native/touch
+observations and physical-device/latency limits. All ten runtime sources match
+Studio. Manual restored; temporary hooks/attributes removed, network and viewport
+reset. Saved development version389, unpublished. Do not publish.
+
 ## Optional Duo prototype — PP-DUO-001, 30 November 2026
 
 Nexus Duo staging uses explicit proximity prompts and server reservations, with
