@@ -101,7 +101,9 @@ function Guard.check(data, stage, root, group)
     local position = root.Position
     local motion = data.motion
     if not motion or (root.Anchored and data.isDriver) then return false end
-    if (position - stage.room.CameraFocus.Position).Magnitude > 155 then
+    -- Authored server metadata accommodates large shared social enclosures.
+    local radius = (stage.level and stage.level.movementRadius) or 155
+    if (position - stage.room.CameraFocus.Position).Magnitude > radius then
         return false, "Outside chamber"
     end
     if data.gravityController then

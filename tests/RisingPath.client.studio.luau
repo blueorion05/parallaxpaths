@@ -35,7 +35,7 @@ local ok,issue=xpcall(function()
     local room=workspace.ParallaxRooms.SharedStage2
     local root=p.Character.HumanoidRootPart
     local poses={}
-    for _,part in room:GetDescendants() do if part:IsA("BasePart") then poses[part]=part.CFrame end end
+    for _,part in room:GetDescendants() do if part:IsA("BasePart") and not part:IsDescendantOf(room.ParallaxGateway) then poses[part]=part.CFrame end end
     walk(room.RisingWall.Position+Vector3.new(0,-18,-6),Vector3.yAxis)
     waitFor("walking velocity settled",function() return root.AssemblyLinearVelocity.Magnitude<.5 end)
     task.wait(.35)

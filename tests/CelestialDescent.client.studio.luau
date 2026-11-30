@@ -59,7 +59,7 @@ local ok,issue=xpcall(function()
         table.insert(results,label..": "..tostring(position()))
     end
     local poses={}
-    for _,p in room:GetDescendants() do if p:IsA("BasePart") then poses[p]=p.CFrame end end
+    for _,p in room:GetDescendants() do if p:IsA("BasePart") and not p:IsDescendantOf(room.ParallaxGateway) then poses[p]=p.CFrame end end
     sequence,epoch=snapshot.sequence,snapshot.epoch
     local began=os.clock()
     _G.DescentRoute={phase="monolith",results=results}

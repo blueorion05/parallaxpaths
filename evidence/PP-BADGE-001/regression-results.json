@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-28",
+  "studioPlaceId": 127176765363804,
+  "editPassed": 14,
+  "serverPlay": {
+    "realAwards": false,
+    "productionDataStores": false,
+    "passed": 14,
+    "cases": {
+      "1": "join schedules without blocking; nonowner awarded once",
+      "2": "existing owner needs no award or metadata call",
+      "3": "ownership failures never assume nonownership; bounded retries",
+      "4": "transient ownership failure recovers",
+      "5": "award and metadata outages bounded; disabled badge stops",
+      "6": "disconnect and Studio never award",
+      "7": "returning nonowner retries on a new Player session",
+      "8": "uncertain award rechecks ownership before retrying",
+      "9": "false award result retries with two and four second backoff",
+      "10": "departure during service yield prevents later award",
+      "11": "actual Studio default blocks every badge service call",
+      "12": "central registry exposes only Welcome; aliases retain IDs",
+      "13": "milestone rejects unlocks, skips, missing solves and truthy claims",
+      "14": "disabled milestone and Studio short-circuit without APIs"
+    }
+  },
+  "smoke": {
+    "playerLevel": 1,
+    "character": true,
+    "studioAwardGuard": true,
+    "serverStorageAttributes": [],
+    "checkout": true
+  },
+  "notes": [
+    "Checkout true was present before this task and was preserved.",
+    "All awarding tests use injected service doubles.",
+    "Console contained plugin and asset 203785492 warnings; no badge or initialization errors observed."
+  ]
+}

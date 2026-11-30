@@ -55,17 +55,14 @@ function RisingPath.build()
             end
         end
     end
-    -- Reuse the exact Level 1 architectural vocabulary and native material textures.
+    -- Reuse Level 1 environment assets; the shared gateway is built below.
     local source = require(script.Parent.FirstAlignment).build()
     local inverse = CFrame.lookAt(Vector3.zero,Vector3.new(-.92,0,.392)):Inverse()
     local portal = wall*CFrame.new(0,0,31)
     for _,p in source.CelestialRuins:GetChildren() do
         local cf = inverse*p.CFrame
         local name = p.Name
-        if string.sub(name,1,6)=="Portal" or (name=="DiamondInlay" and cf.Position.Y>6 and cf.Position.Z>28) then
-            p.CFrame = portal*CFrame.new(0,0,-29)*cf
-            p.Parent = decor
-        elseif string.sub(name,1,7)=="Distant" or name=="Cloudbank" then
+        if string.sub(name,1,7)=="Distant" or name=="Cloudbank" then
             p.CFrame=cf; p.Parent=decor
         elseif cf.Position.Z < -16 and (name=="ColumnFoot" or name=="IvoryColumn" or name=="Capital"
             or name=="GoldenBanner" or (name=="DiamondInlay" and cf.Position.Y>1)) then
@@ -96,6 +93,7 @@ function RisingPath.build()
     marker("CameraFocus",Vector3.one,CFrame.new(0,12,-5))
     local fall=marker("FallZone",Vector3.new(240,3,240),CFrame.new(0,-48,0))
     fall.CanTouch=true
+    require(game:GetService("ReplicatedStorage").ParallaxGateway).install(room)
     return room
 end
 return RisingPath

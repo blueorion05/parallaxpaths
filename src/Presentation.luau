@@ -3,6 +3,8 @@ local AudioController = require(game:GetService("ReplicatedStorage").ParallaxAud
 local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
 
+local GatewayEffects = require(game:GetService("ReplicatedStorage").ParallaxGatewayEffects)
+local HazardVisuals = require(game:GetService("ReplicatedStorage").ParallaxHazardVisuals)
 local Presentation = {}
 local GleamCatalogue = require(game:GetService("ReplicatedStorage").ParallaxGleamCatalogue)
 Presentation.__index = Presentation
@@ -31,7 +33,13 @@ function Presentation.new(gui)
     outlines.Name = "ParallaxLocalOutlines"
     outlines.Parent = workspace
     self.outlines = outlines
+    self.gatewayEffects = GatewayEffects.new(self, workspace:WaitForChild("ParallaxRooms"))
+    self.hazardVisuals = HazardVisuals.new(self, workspace.ParallaxRooms)
+    self.nexusPresentation = require(game.ReplicatedStorage.ParallaxNexusPresentation).new(self,workspace.ParallaxRooms)
     gui.Destroying:Once(function()
+        self.gatewayEffects:destroy()
+        self.hazardVisuals:destroy()
+        self.nexusPresentation:destroy()
         if self.environmentBaseline then self:applyEnvironment(nil) end
         self:clearCelebration()
         outlines:Destroy()
@@ -185,6 +193,7 @@ function Presentation:celebrate(goal, color, confirmed)
         return
     end
     if confirmed and self.goalCelebration and self.goalCelebration.Parent then return end
+    if confirmed then self.gatewayEffects:complete(goal) end
 
     local attachment = Instance.new("Attachment")
     attachment.Name = confirmed and "GoalCelebration" or "ParallaxCelebration"

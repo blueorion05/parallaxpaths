@@ -62,7 +62,7 @@ local ok,issue=xpcall(function()
     assert(not state.completed and not snapshot.active[1],"Use a fresh attempt")
     local room=workspace.ParallaxRooms.SharedStage1
     local poses={}
-    for _,p in room:GetDescendants() do if p:IsA("BasePart") then poses[p]=p.CFrame end end
+    for _,p in room:GetDescendants() do if p:IsA("BasePart") and not p:IsDescendantOf(room.ParallaxGateway) then poses[p]=p.CFrame end end
     local root=player.Character.HumanoidRootPart
     waitFor("spawn settled",function() return root.AssemblyLinearVelocity.Magnitude<.5 end)
     sequence,epoch=snapshot.sequence,snapshot.epoch

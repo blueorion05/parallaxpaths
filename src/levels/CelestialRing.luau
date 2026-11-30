@@ -102,10 +102,7 @@ function CelestialRing.build()
     for _,p in source.CelestialRuins:GetChildren() do
         local cf=inverse*p.CFrame
         local name=p.Name
-        if string.sub(name,1,6)=="Portal" or (name=="DiamondInlay" and cf.Position.Y>6 and cf.Position.Z>28) then
-            p.CFrame=portal*CFrame.new(0,0,-29)*cf
-            p.Parent=decor
-        elseif string.sub(name,1,7)=="Distant" or name=="Cloudbank" then
+        if string.sub(name,1,7)=="Distant" or name=="Cloudbank" then
             p.CFrame=CFrame.new(0,20,0)*cf;p.Parent=decor
         elseif name=="HangingVine" or name=="VineLeaf" then
             p.CFrame=CFrame.new(math.sign(cf.Position.X)*30.4,47+cf.Position.Y,cf.Position.Z*.43)*cf.Rotation
@@ -117,6 +114,7 @@ function CelestialRing.build()
     marker("GoalPad",Vector3.new(7,6,3),portal*CFrame.new(0,3,0)).CanTouch=true
     marker("CameraFocus",Vector3.one,CFrame.new(0,24,0))
     marker("FallZone",Vector3.new(260,3,260),CFrame.new(0,-50,0)).CanTouch=true
+    require(game:GetService("ReplicatedStorage").ParallaxGateway).install(room)
     return room
 end
 return CelestialRing

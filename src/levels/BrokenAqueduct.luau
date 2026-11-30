@@ -84,17 +84,14 @@ function Aqueduct.build()
         end
         part(decor,"TowerCrown",Vector3.new(5,2,6),CFrame.new(x,44,60),sand)
     end
-    -- Exact portal architecture/environment assets from First Alignment.
+    -- Environment assets from First Alignment; gateway construction is shared.
     local source=require(script.Parent.FirstAlignment).build()
     local inverse=basis:Inverse()
     local portal=wall*CFrame.new(0,0,34)
     for _,p in source.CelestialRuins:GetChildren() do
         local cf=inverse*p.CFrame
         local name=p.Name
-        if string.sub(name,1,6)=="Portal" or (name=="DiamondInlay" and cf.Position.Y>6 and cf.Position.Z>28) then
-            p.CFrame=basis*portal*CFrame.new(0,0,-29)*cf
-            p.Parent=decor
-        elseif string.sub(name,1,7)=="Distant" or name=="Cloudbank" then
+        if string.sub(name,1,7)=="Distant" or name=="Cloudbank" then
             p.Parent=decor
         elseif name=="HangingVine" or name=="VineLeaf" then
             for _,z in {-48,-16,16,48} do
@@ -115,6 +112,7 @@ function Aqueduct.build()
     marker("CameraFocus",Vector3.one,CFrame.new(0,12,-20))
     local fall=marker("FallZone",Vector3.new(300,3,300),CFrame.new(0,-60,0))
     fall.CanTouch=true
+    require(game:GetService("ReplicatedStorage").ParallaxGateway).install(room)
     return room
 end
 return Aqueduct

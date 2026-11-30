@@ -863,6 +863,8 @@ settingsButton.Activated:Connect(function()
 end)
 
 ops.onPreferences = function(preferences)
+    player:SetAttribute("ParallaxJoinReduceMotion", preferences.reduceMotion == true)
+    player:SetAttribute("ParallaxJoinPreferencesReady", true)
     local updatedQuality = presentation.quality ~= preferences.quality
     local updatedMotion = presentation.reduceMotion ~= preferences.reduceMotion
     local updatedHints = presentation.hints ~= preferences.hints
@@ -1033,6 +1035,45 @@ local function setSelectorOpen(open)
     updateControls()
 end
 
+-- Nexus controls reuse the existing selector and personal progression snapshot.
+do
+    local home=button(selector,"Nexus","Nexus - Social Lobby",UDim2.new(1,-32,0,34),UDim2.fromOffset(16,84))
+    levelRows.Position=UDim2.fromOffset(16,124)
+    levelRows.Size=UDim2.new(1,-32,1,-191)
+    home.Activated:Connect(function()
+        if interactionGate and interactionGate:intercept(home) then return end
+        actionRemote:FireServer("ReturnToLobby")
+        setSelectorOpen(false)
+    end)
+    local function updateSign()
+        local room=roomsFolder:FindFirstChild("SharedStage0")
+        local sign=room and room:FindFirstChild("Architecture") and room.Architecture:FindFirstChild("ContinueSign")
+        local text=sign and sign:FindFirstChild("Lettering") and sign.Lettering:FindFirstChild("Text")
+        local level=levelsById[furthestLevel]
+        if text and level then
+            local destination=sign.Lettering:FindFirstChild("Destination")
+            if destination then text.Text="CONTINUE";destination.Text="LEVEL "..furthestLevel.."\n"..string.upper(level.name)
+            else text.Text="CONTINUE\nLevel "..furthestLevel.." - "..level.name end
+        end
+    end
+    stateRemote.OnClientEvent:Connect(function() task.defer(updateSign) end)
+    local function bindLobby(room)
+        if room.Name~="SharedStage0" then return end
+        task.spawn(function()
+            -- Remote state can arrive before the replicated sign descendants.
+            local architecture=room:WaitForChild("Architecture",5)
+            local sign=architecture and architecture:WaitForChild("ContinueSign",5)
+            local lettering=sign and sign:WaitForChild("Lettering",5)
+            if lettering and lettering:WaitForChild("Text",5) and room.Parent==roomsFolder then
+                lettering:WaitForChild("Destination",5)
+                updateSign()
+            end
+        end)
+    end
+    roomsFolder.ChildAdded:Connect(bindLobby)
+    local existing=roomsFolder:FindFirstChild("SharedStage0");if existing then bindLobby(existing) end
+end
+
 local function accessible(id)
     return id ~= nil and (id ~= 4 or completedLevels[3] == true)
         and (completedLevels[id] or skippedLevels[id] or id == furthestLevel)
@@ -1193,6 +1234,7 @@ local function sphereState(continuous)
         tutorialGesture=tutorial and tutorial:gestureMode(),
         onGesture=function(kind,angle,directed) if tutorial then tutorial:gesture(kind,angle,directed) end end,
         visible = visible, enabled = visible and not (tutorial and tutorial.active==4) and humanoid ~= nil and humanoid.Health > 0
+            and not (player.Character and player.Character:GetAttribute("ParallaxSeated"))
             and focus ~= nil and hud.Visible
             and gravity.continuous~=nil and not scrim.Enabled and not GuiService.MenuIsOpen
             and not UserInputService:GetFocusedTextBox() and not (chatInput and chatInput.IsFocused),
@@ -1226,6 +1268,19 @@ end
 gravity.continuousSphere=require(ReplicatedStorage.Continuous.Navigator).new(rotation,label,
     function() return sphereState(true) end,function(message) actionRemote:FireServer("Sphere",message) end,suspendSphere,LegacySphere)
 gravity.sphere=gravity.continuousSphere
+do
+    local seatConnection
+    local function bindSeat(character)
+        if seatConnection then seatConnection:Disconnect() end
+        if not character then return end
+        seatConnection=character:GetAttributeChangedSignal("ParallaxSeated"):Connect(function()
+            if character:GetAttribute("ParallaxSeated") then gravity.sphere:cancel() end
+            gravity.sphere:refresh()
+        end)
+    end
+    player.CharacterAdded:Connect(bindSeat);bindSeat(player.Character)
+    gui.Destroying:Once(function()if seatConnection then seatConnection:Disconnect() end end)
+end
 player:GetAttributeChangedSignal("ParallaxObjectControlActive"):Connect(function()
     if player:GetAttribute("ParallaxObjectControlActive") then gravity.sphere:cancel() end
     gravity.sphere:refresh()
@@ -1650,6 +1705,7 @@ stateRemote.OnClientEvent:Connect(function(data)
     if (firstState or changed or data.entered) and presentation.hints then
         tutorial:arrive(currentStage,completedLevels,tutorialStatuses)
     end
+    player:SetAttribute("ParallaxJoinStateReady", true)
 end)
 
 function cameraRig.avoidObstacles(pose, aim, room, root, config, dt, snap)
@@ -1818,6 +1874,7 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
         end
         camera.CFrame,camera.Focus=pose,CFrame.new(aim)
         camera.FieldOfView=viewFov
+        player:SetAttribute("ParallaxJoinCameraReady", true)
         ContinuousHold:update(character,camera,held,proposedDown,dt)
         if not snapshot.physical and not role and not watchingId and not getControls() and not suppressMovement then
             local function down(code) return UserInputService:IsKeyDown(code) end
@@ -1912,6 +1969,7 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
         camera.CFrame = base
     end
     camera.Focus = CFrame.new(aim)
+    player:SetAttribute("ParallaxJoinCameraReady", true)
     local aspect = camera.ViewportSize.X / math.max(1, camera.ViewportSize.Y)
     camera.FieldOfView = CameraProfile.fov(profile, aspect)
     if not watchingId and level.mechanic == "Seam" and seamStart and seamEnd then

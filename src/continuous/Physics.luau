@@ -24,6 +24,7 @@ function Physics.new(character)
 end
 
 function Physics:begin(now)
+    if self.seat then return false, "Unavailable" end
     if self.holding then return false, "AlreadyHolding" end
     if now-self.lastEnd < 0.25 then return false, "Cooldown" end
     if self.base.humanoid.Health <= 0 then return false, "Unavailable" end
@@ -40,6 +41,47 @@ function Physics:begin(now)
     return true
 end
 
+-- Social seating shares this assembly; no native Seat weld, root teleport,
+-- second gravity controller, anchoring or alteration of the sphere frame.
+function Physics:sit(anchor, exitPosition, clearance)
+    if self.seat or self.holding then return false end
+    local base=self.base
+    local position=Instance.new("AlignPosition")
+    position.Name="ParallaxSeatPosition";position.Mode=Enum.PositionAlignmentMode.OneAttachment
+    position.Attachment0=base.attachment;position.ApplyAtCenterOfMass=true
+    position.MaxForce=base.root.AssemblyMass*math.max(workspace.Gravity,1)*8
+    position.MaxVelocity=6;position.Responsiveness=22
+    position.Position=anchor.Position+anchor.UpVector*(base.root.Size.Y*.5+.12)
+    position.Parent=base.attachment
+    self.seat={anchor=anchor,position=position,exit=exitPosition,phase="Seated",clearance=clearance,bodyCollision=base.body.CanCollide}
+    base.body.CanCollide=false;base.motor.Enabled=false
+    base.root.Parent:SetAttribute("ParallaxSeated",true)
+    base.root.Parent:SetAttribute("ParallaxSeatPhase","Seated")
+    return true
+end
+
+function Physics:stand(jump)
+    local s=self.seat;if not s then return false end
+    s.jump=s.jump or jump==true
+    if s.phase~="Standing" then
+        s.phase="Standing";s.position.Position=s.exit
+        self.base.root.Parent:SetAttribute("ParallaxSeatPhase","Standing")
+    end
+    return true
+end
+
+function Physics:clearSeat()
+    local s=self.seat;if not s then return end
+    self.seat=nil;s.position:Destroy()
+    self.base.body.CanCollide=s.bodyCollision
+    self.base.motor.Enabled=true
+    local character=self.base.root.Parent
+    if character then
+        character:SetAttribute("ParallaxSeated",nil)
+        character:SetAttribute("ParallaxSeatPhase",nil)
+    end
+end
+
 function Physics:finish(frame, now)
     if not self.holding then return false end
     if self.airborneHold then self.airRemaining = math.max(0, self.airRemaining-(now-self.started)) end
@@ -52,6 +94,22 @@ end
 function Physics:step(dt, direction, jump, now, speed, jumpMultiplier)
     local base = self.base
     speed = speed or 16
+    local seat=self.seat
+    if seat then
+        if jump then self:stand(true) end
+        base.force.Force=Vector3.yAxis*workspace.Gravity*base.root.AssemblyMass
+        base.orientation.CFrame=seat.anchor.Rotation
+        base.facing=seat.anchor.LookVector
+        if seat.phase=="Standing" and (base.root.Position-seat.exit).Magnitude<.5
+            and base.root.AssemblyLinearVelocity.Magnitude<1.5
+            and #workspace:GetPartBoundsInRadius(base.root.Position,base.height-.1,seat.clearance)==0 then
+            local launch=seat.jump
+            self:clearSeat()
+            self.seatJumpUntil=launch and now+.35 or nil
+            return nil,false
+        end
+        return nil,false
+    end
     local reason
     if self.holding then
         if base.humanoid.Health <= 0 then reason = "Unavailable"
@@ -82,7 +140,8 @@ function Physics:step(dt, direction, jump, now, speed, jumpMultiplier)
     end
     self.frame = frame
     base.up, base.facing = up, facing.Unit
-    local support, launched = base:step(direction, jump, speed, jumpMultiplier)
+    local support, launched = base:step(direction, jump or (self.seatJumpUntil and now<self.seatJumpUntil) or false, speed, jumpMultiplier)
+    if launched then self.seatJumpUntil=nil end
     if support then
         if base.supportNormal then
             local normal=base.supportNormal
@@ -112,6 +171,7 @@ function Physics:step(dt, direction, jump, now, speed, jumpMultiplier)
 end
 
 function Physics:destroy()
+    self:clearSeat()
     self:finish(nil, os.clock())
     self.base:destroy()
 end

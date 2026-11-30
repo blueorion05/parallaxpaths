@@ -60,6 +60,7 @@ local ok,issue=xpcall(function()
     local before=snapshot.frame
     local beforePart=owned().PassageWest.CFrame
     local beforeIQ=player.leaderstats.IQ.Value
+    local beforeCompleted=table.find(state.progression.completed,7)~=nil
     local targeted=player:GetAttribute("ParallaxStudioTarget")==true
     walk(offset+Vector3.new(-4,11,-59),Vector3.yAxis)
     local prompt=room.CelestialRuins.GoldenObjectSphere.ObjectControlPrompt
@@ -82,7 +83,7 @@ local ok,issue=xpcall(function()
     waitFor("server clear",function() return state.completed and state.stage==7 end)
     result={realPrompt=true,physicalRotation=true,personalFramePreserved=true,serverClear=true,targeted=targeted}
     if targeted then
-        assert(not table.find(state.progression.completed,7) and player.leaderstats.IQ.Value==beforeIQ)
+        assert((table.find(state.progression.completed,7)~=nil)==beforeCompleted and player.leaderstats.IQ.Value==beforeIQ)
         result.noTargetGrants=true
     else
         waitFor("Level8 successor",function() return state.stage==8 end,6)

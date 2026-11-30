@@ -1,0 +1,149 @@
+{
+  "prompt": "PP-LV09-FIX-001",
+  "baselineDevelopmentVersion": 357,
+  "savedDevelopmentVersion": 362,
+  "cleanup": {"profile": "Manual", "temporaryFixtures": 0, "runtimeSourcesSynchronized": 5, "graphicsRestored": "Automatic"},
+  "published": false,
+  "portal": {
+    "identicalParts": 274,
+    "architecturalParts": 178,
+    "openingStrips": 96,
+    "themeOverride": false,
+    "goalFramePreserved": true,
+    "comparison": {
+      "graphics": 10,
+      "restoredGraphics": "Automatic",
+      "fov": 55,
+      "localCameraOffsets": [
+        [
+          0,
+          8,
+          -30
+        ],
+        [
+          0,
+          8,
+          -75
+        ]
+      ],
+      "aim": [
+        0,
+        6,
+        0
+      ],
+      "effectCounts": {
+        "parts": 274,
+        "beams": 144,
+        "attachments": 165,
+        "particleEmitters": 28,
+        "pointLights": 2
+      }
+    },
+    "opticalZoom": {
+      "physicalDistance": 195.16403198242188,
+      "fov": 9.15777587890625,
+      "equivalentCosmeticDistance": 30.02523634692669,
+      "beforeFrameLight": false,
+      "afterFrameLight": true,
+      "beforeEnabledEmitters": 1,
+      "afterEnabledEmitters": 28,
+      "zeroRateOutwardEmitterIncluded": true,
+      "physicalAudioRadiusRetained": 42
+    }
+  },
+  "hazards": {
+    "inspected": [
+      "CorruptedStrip1",
+      "CorruptedStrip2",
+      "CorruptedStrip3",
+      "SidewaysCorruption"
+    ],
+    "views": [
+      "normal",
+      "diagonal camera roll",
+      "inverted camera roll",
+      "authored sideways basis"
+    ],
+    "authoredEmbersPerSecond": 24,
+    "maximumEmbersPerSecond": 32,
+    "lights": 4,
+    "shadowless": true,
+    "lightRange": 11,
+    "visualControllerHz": 10,
+    "contactRegionsUnchanged": true
+  },
+  "preservation": {
+    "preservedGeometryParts": 1002,
+    "shadowlessLights": 4,
+    "hazards": 4,
+    "openingStrips": 96,
+    "emitters": 4,
+    "identicalGatewayParts": 274,
+    "neonParts": 140
+  },
+  "hazardContracts": {
+    "levels": 9,
+    "maximumEmbersPerSecond": 24,
+    "hazards": 4,
+    "hazardGeometryChecks": 20,
+    "passed": true,
+    "parts": 1222
+  },
+  "gatewayEffects": {
+    "lowQuality": true,
+    "distanceCull": true,
+    "reduceMotion": true,
+    "burstExpiry": true,
+    "audioRadiusPreserved": true,
+    "lensZoom": true,
+    "nearAnimation": true,
+    "meanStepMilliseconds": 0.2252150000003894
+  },
+  "hazardEffects": {
+    "lowQuality": true,
+    "distanceCull": true,
+    "reduceMotion": true,
+    "lensZoom": true,
+    "staticDangerRetained": true,
+    "removedRoomCleaned": true,
+    "near": true
+  },
+  "physicalRoute": {
+    "phase": "passed",
+    "result": {
+      "ok": true,
+      "result": {
+        "jumps": {
+          "1": {
+            "rise": 4.8256635665893555,
+            "landed": "-0.0635986328125, 2.6878457069396973, -38.85262680053711",
+            "from": "-0.0635986328125, 2.6932384967803955, -51.39459228515625"
+          },
+          "2": {
+            "rise": 4.507678985595703,
+            "landed": "-0.0081787109375, 2.6878724098205566, -15.328327178955078",
+            "from": "-0.0081787109375, 2.6893279552459717, -27.375709533691406"
+          },
+          "3": {
+            "rise": 4.825828552246094,
+            "landed": "-0.001220703125, 2.6878950595855713, 8.981636047363281",
+            "from": "-0.001220703125, 2.6893579959869385, -3.3805086612701416"
+          },
+          "4": {
+            "rise": 4.134955406188965,
+            "landed": "-0.001220703125, 29.94158172607422, 15.311843872070312",
+            "from": "-0.001220703125, 18.657304763793945, 15.310640335083008"
+          }
+        },
+        "serverClear": true,
+        "waiting": true
+      }
+    }
+  },
+  "physicalDeath": {
+    "hazard": "CorruptedStrip1",
+    "healthAtContact": 0,
+    "respawned": true,
+    "healthAfterRespawn": 100
+  }
+}

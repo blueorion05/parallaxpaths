@@ -128,14 +128,11 @@ function Descent.build()
         end
     end end end
     foundation(Vector3.new(8,-10,46),56,40)
-    -- Reuse the established carved portal, vines and distant floating ruins.
+    -- Reuse the established vines and distant floating ruins.
     local source=require(script.Parent.FirstAlignment).build()
     local basis=CFrame.lookAt(Vector3.zero,Vector3.new(-.92,0,.392))
     for _,p in source.CelestialRuins:GetChildren() do
-        if string.sub(p.Name,1,6)=="Portal" then
-            p.CFrame=CFrame.new(0,-8,30)*basis:Inverse()*p.CFrame
-            p.Parent=decor
-        elseif string.sub(p.Name,1,7)=="Distant" or p.Name=="Cloudbank" then
+        if string.sub(p.Name,1,7)=="Distant" or p.Name=="Cloudbank" then
             p.Parent=decor
         end
     end
@@ -162,16 +159,11 @@ function Descent.build()
         end
     end
     source:Destroy()
-    local glow=part(decor,"PortalRadiance",Vector3.new(7,10,.15),CFrame.new(0,-2,60.5),gold,false,Enum.Material.Neon)
-    glow.Transparency=.4
-    local light=Instance.new("PointLight")
-    light.Color,light.Brightness,light.Range=gold,1,20
-    light.Parent=glow
-    diamond(CFrame.new(0,-2,59.5)*CFrame.Angles(math.pi/2,0,0),2.4)
     marker("StartPad",Vector3.new(6,.5,6),Vector3.new(-46,52.3,-24))
     marker("CameraFocus",Vector3.one,Vector3.new(0,24,10))
     marker("GoalPad",Vector3.new(7,6,3),Vector3.new(0,-5,59)).CanTouch=true
     marker("FallZone",Vector3.new(270,3,270),Vector3.new(0,-62,0)).CanTouch=true
+    require(game:GetService("ReplicatedStorage").ParallaxGateway).install(room)
     return room
 end
 return Descent

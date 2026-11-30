@@ -80,12 +80,11 @@ function Level.build()
     block(decor,"PedestalCapital",Vector3.new(6,1,6),-11,12.5,-43,gold)
     local sphere=block(decor,"GoldenObjectSphere",Vector3.one*3.5,-11,15,-43,gold,false,Enum.Material.Neon);sphere.Shape=Enum.PartType.Ball
     local light=Instance.new("PointLight");light.Color=gold;light.Range=15;light.Brightness=.6;light.Parent=sphere
-    -- Reuse established portal, distant ruins, clouds and vegetation assets.
+    -- Reuse established distant ruins, clouds and vegetation assets.
     local source=require(script.Parent.FirstAlignment).build()
     local basis=CFrame.lookAt(Vector3.zero,Vector3.new(-.92,0,.392))
     for _,p in source.CelestialRuins:GetChildren() do
-        if p.Name:sub(1,6)=="Portal" then p.CFrame=CFrame.new(16,32,97)*basis:Inverse()*p.CFrame;p.Parent=decor
-        elseif p.Name:sub(1,7)=="Distant" or p.Name=="Cloudbank" then p.Parent=decor end
+        if p.Name:sub(1,7)=="Distant" or p.Name=="Cloudbank" then p.Parent=decor end
     end
     local vine=source.CelestialRuins:FindFirstChild("HangingVine")
     local leaf=source.CelestialRuins:FindFirstChild("VineLeaf")
@@ -105,7 +104,6 @@ function Level.build()
     end
     block(decor,"EntranceLintel",Vector3.new(34,2,4),0,27,-56,ivory)
     block(decor,"LintelGoldCrest",Vector3.new(5,.35,4.2),0,28.2,-56,gold)
-    local glow=block(decor,"PortalRadiance",Vector3.new(7,10,.15),16,38,127.5,gold,false,Enum.Material.Neon);glow.Transparency=.35
     local function marker(name,size,x,y,z)
         local p=block(room,name,size,x,y,z);p.Transparency=1;return p
     end
@@ -113,6 +111,7 @@ function Level.build()
     marker("CameraFocus",Vector3.one,0,24,30)
     marker("GoalPad",Vector3.new(7,6,3),16,35,126).CanTouch=true
     marker("FallZone",Vector3.new(300,3,340),0,-52,35).CanTouch=true
+    require(game:GetService("ReplicatedStorage").ParallaxGateway).install(room)
     return room
 end
 return Level

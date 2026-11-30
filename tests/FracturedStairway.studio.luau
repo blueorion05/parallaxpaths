@@ -2,7 +2,7 @@
 assert(game:GetService("RunService"):IsStudio() and not game:GetService("RunService"):IsRunning())
 local registryCopy=game.ReplicatedStorage.ParallaxLevelRegistry:Clone();registryCopy.Parent=game.ReplicatedStorage
 local registry=require(registryCopy);registryCopy:Destroy()
-assert(#registry==8 and registry[8].objects[1].axes.pitch and not registry[8].objects[1].axes.yaw)
+assert(#registry>=8 and registry[8].objects[1].axes.pitch and not registry[8].objects[1].axes.yaw)
 for i=1,7 do assert(game.ServerStorage.ParallaxStages:FindFirstChild("Stage"..i)) end
 local room=game.ServerStorage.ParallaxStages.Stage8:Clone();room.Parent=workspace
 local ok,result=xpcall(function()

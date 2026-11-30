@@ -81,10 +81,11 @@ function Q.run()
     Q.phase="portal";walk(16,116);walk(16,126)
     waitFor("server completion",function() return Q.state.completed and Q.state.stage==8 end)
     Q.serverClear=true
-    waitFor("latest waiting",function() return Q.state.stage==0 end,7)
+    local successor=require(game.ReplicatedStorage.ParallaxLevelRegistry)[9] and 9 or 0
+    waitFor("successor transfer",function() return Q.state.stage==successor end,7)
     assert(not table.find(Q.state.progression.completed,0))
-    Q.waiting=true;Q.phase="passed"
-    return {serverClear=true,waiting=true,jumps=Q.jumps,personalFramePreserved=true}
+    Q.waiting=successor==0;Q.phase="passed"
+    return {serverClear=true,waiting=Q.waiting,successor=successor,jumps=Q.jumps,personalFramePreserved=true}
 end
 local function runAsync()
 task.spawn(function()

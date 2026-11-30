@@ -3,6 +3,7 @@ local T=game:GetService("StudioTestService")
 local RPC=game.ReplicatedStorage.FracturedStairwayQA
 local result={checks={}}
 local ready={}
+local successor=require(game.ReplicatedStorage.ParallaxLevelRegistry)[9] and 9 or 0
 RPC.OnServerInvoke=function(player,action) if action=="Ready" then ready[player]=true;return true end end
 local function check(name,value)
     table.insert(result.checks,{name=name,passed=value==true});assert(value,name)
@@ -33,12 +34,12 @@ local ok,err=xpcall(function()
     check("A actual pitch independent of B",afterA.pitch<.1 and afterB.pitch==55)
     check("personal frames retained",afterA.frame==aa.frame and afterB.frame==bb.frame)
     waitFor("A finish",function() local s=state(a);if s.result and not s.result.ok then error(s.result.result) end;return s.result and s.result.ok end,80)
-    check("A physical stairs jumps completion waiting",state(a).stage==0)
+    check("A physical stairs jumps completion successor",state(a).stage==successor)
     local independent=state(b)
     check("B retains object level and reward",independent.stage==8 and independent.pitch==55 and independent.iq==bb.iq)
     RPC:InvokeClient(b,"run")
     waitFor("B finish",function() local s=state(b);if s.result and not s.result.ok then error(s.result.result) end;return s.result and s.result.ok end,80)
-    check("B independently completes and waits",state(b).stage==0)
+    check("B independently completes and transfers",state(b).stage==successor)
 end,debug.traceback)
 result.ok=ok;result.error=not ok and err or nil
 T:EndTest(result)

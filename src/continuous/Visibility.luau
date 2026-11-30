@@ -54,6 +54,11 @@ function Visibility:update(camera,root,room,dt,visual)
         if p:IsA("BasePart") and p.Transparency<1 and #points<32 then table.insert(points,p.Position) end
     end
     local ignored=ObjectIsolation.exclude(root.Parent);table.insert(ignored,visual)
+    -- Intentional seated contact must retain the occupied furniture's appearance.
+    -- The server supplies an exact furniture reference; other blockers still fade.
+    local reference=root.Parent:FindFirstChild("ParallaxSeatFurniture")
+    local furniture=root.Parent:GetAttribute("ParallaxSeated") and reference and reference.Value
+    if furniture then table.insert(ignored,furniture) end
     local blockers=camera:GetPartsObscuringTarget(points,ignored)
     -- Nonqueryable facade decoration is intentionally absent from engine casts.
     -- Cache it and test a padded avatar sightline at 10 Hz without enabling queries.
@@ -62,10 +67,10 @@ function Visibility:update(camera,root,room,dt,visual)
         self.decorActive={}
         local from,to=camera.CFrame.Position,root.Position+up
         for _,p in self.decor do
-            if p.Parent and intersects(p,from,to) then table.insert(self.decorActive,p) end
+            if p.Parent and not (furniture and p:IsDescendantOf(furniture)) and intersects(p,from,to) then table.insert(self.decorActive,p) end
         end
     end
-    for _,p in self.decorActive or {} do table.insert(blockers,p) end
+    for _,p in self.decorActive or {} do if not (furniture and p:IsDescendantOf(furniture)) then table.insert(blockers,p) end end
     -- A fixed optical origin cannot be slid out of a wall without changing the
     -- puzzle rays. Fade camera-containing geometry locally as well as blockers.
     self.overlap.FilterDescendantsInstances=relevant

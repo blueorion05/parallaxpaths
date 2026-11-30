@@ -1,0 +1,379 @@
+{
+  "prompt": "PP-LV09-BUILD-001",
+  "date": "2026-11-29",
+  "savedDevelopmentVersion": 357,
+  "published": false,
+  "finalCleanup": {"templates": 9, "temporaryFixtures": 0, "profile": "Manual", "runtimeSourcesSynchronized": 4},
+  "singlePlayer": {
+    "phase": "passed",
+    "opticalOn": true,
+    "result": {
+      "ok": true,
+      "result": {
+        "jumps": {
+          "1": {
+            "rise": 5.546428680419922,
+            "landed": "0.011474609375, 2.6884775161743164, -39.32521438598633",
+            "from": "0.011474609375, 2.6933605670928955, -55.79920196533203"
+          },
+          "2": {
+            "rise": 5.569046974182129,
+            "landed": "-0.000244140625, 2.6884775161743164, -15.862312316894531",
+            "from": "-0.000244140625, 2.6894540786743164, -30.89717674255371"
+          },
+          "3": {
+            "rise": 5.560551643371582,
+            "landed": "-0.000244140625, 2.6884775161743164, 8.164066314697266",
+            "from": "-0.000244140625, 2.6894540786743164, -7.021330833435059"
+          },
+          "4": {
+            "rise": 5.587009429931641,
+            "landed": "-0.000244140625, 30.626968383789062, 15.311531066894531",
+            "from": "-0.000244140625, 14.105572700500488, 15.310554504394531"
+          }
+        },
+        "serverClear": true,
+        "waiting": true
+      }
+    },
+    "opticalOff": true
+  },
+  "contracts": [
+    {
+      "test": "ForbiddenCauseway",
+      "result": {
+        "levels": 9,
+        "maximumEmbersPerSecond": 12,
+        "hazards": 4,
+        "hazardGeometryChecks": 20,
+        "passed": true,
+        "parts": 1130
+      }
+    },
+    {
+      "test": "FirstAlignment",
+      "result": {
+        "bestScore": 0.7813559735522551,
+        "horizontalWindowDegrees": 24,
+        "checks": {
+          "1": "geometry-derived alignment",
+          "2": "spawn disabled",
+          "3": "walk-stable optics",
+          "4": "fixed world transforms",
+          "5": "matching edges and elevation",
+          "6": "level continuous route",
+          "7": "ordered supported crossing",
+          "8": "underside/air/hold/inactive rejection",
+          "9": "supported goal"
+        }
+      }
+    },
+    {
+      "test": "RisingPath",
+      "result": "PASS: IDs 1/2/3/4/5; continuous L; beginner clearance; portal faces approach with wall-relative up; only two colliders"
+    },
+    {
+      "test": "CelestialRing",
+      "result": "PASS: Levels 1–4 registered; four connected deep faces; continuous azure lane; eight corner ornaments; roll-oriented portal; four colliders only"
+    },
+    {
+      "test": "BrokenAqueduct",
+      "result": {
+        "archStones": 72,
+        "result": "PASS: stationary aqueduct, bounded horizontal alignment, depth rejection, three-span evidence, clear surfaces, wall-relative portal; decoration cannot support shortcuts",
+        "acceptedYawSamples": 51,
+        "colliders": 8
+      }
+    },
+    {
+      "test": "SealedObservatory",
+      "result": {
+        "sealedFloorAndRoofSamples": 301,
+        "exteriorRays": 32,
+        "yawSamples": 43,
+        "result": "PASS"
+      }
+    },
+    {
+      "test": "CelestialDescent",
+      "result": {
+        "blockedShortcutRays": 83,
+        "landingRays": 24,
+        "result": "PASS",
+        "solidParts": 13
+      }
+    },
+    {
+      "test": "TurningGate",
+      "result": {
+        "openDestination": true,
+        "initialYaw": 90,
+        "result": "PASS",
+        "alignedFloorSamples": 138
+      }
+    },
+    {
+      "test": "FracturedStairway",
+      "result": {
+        "solidColliders": 1,
+        "sweptPoses": 221,
+        "passed": true,
+        "levels": 8
+      }
+    },
+    {
+      "test": "StudioProgress",
+      "result": {
+        "result": "PASS",
+        "checks": {
+          "1": "published/wrong-place/default gates",
+          "2": "fixture precedence",
+          "3": "progress and active restoration",
+          "4": "session fence",
+          "5": "target isolation",
+          "6": "reset generation",
+          "7": "progress-only whitelist"
+        }
+      }
+    },
+    {
+      "test": "GatewayRefinement",
+      "result": {
+        "1": {
+          "level": 1,
+          "approvedPartsPreserved": 178,
+          "openingSamples": 215
+        },
+        "2": {
+          "level": 2,
+          "approvedPartsPreserved": 178,
+          "openingSamples": 215
+        },
+        "3": {
+          "level": 3,
+          "approvedPartsPreserved": 178,
+          "openingSamples": 215
+        },
+        "4": {
+          "level": 4,
+          "approvedPartsPreserved": 178,
+          "openingSamples": 215
+        },
+        "5": {
+          "level": 5,
+          "approvedPartsPreserved": 178,
+          "openingSamples": 215
+        },
+        "6": {
+          "level": 6,
+          "approvedPartsPreserved": 178,
+          "openingSamples": 215
+        },
+        "7": {
+          "level": 7,
+          "approvedPartsPreserved": 178,
+          "openingSamples": 215
+        },
+        "8": {
+          "level": 8,
+          "approvedPartsPreserved": 178,
+          "openingSamples": 215
+        }
+      }
+    }
+  ],
+  "physicalHazards": {
+    "passed": true,
+    "orientations": [
+      "normal",
+      "sideways",
+      "inverted",
+      "diagonal"
+    ],
+    "gravityDirectedFalls": [
+      10.617263793945312,
+      11.03625202178955,
+      11.036239624023438,
+      11.036243438720703
+    ]
+  },
+  "baselineDescendants": {
+    "Stage1": 509,
+    "Stage2": 583,
+    "Stage3": 1056,
+    "Stage4": 1120,
+    "Stage5": 1740,
+    "Stage6": 1308,
+    "Stage7": 741,
+    "Stage8": 710
+  },
+  "multiplayer": {
+    "ok": true,
+    "result": {
+      "ok": true,
+      "checks": [
+        {
+          "name": "both fresh Stage9; private bridges inactive",
+          "passed": true
+        },
+        {
+          "name": "walking hazard kills and respawns A",
+          "passed": true
+        },
+        {
+          "name": "B survives A death without changed frame or IQ",
+          "passed": true
+        },
+        {
+          "name": "A optical collision mask independent from B",
+          "passed": true
+        },
+        {
+          "name": "A physical route completion and waiting",
+          "passed": true
+        },
+        {
+          "name": "B retains Stage9 and score",
+          "passed": true
+        },
+        {
+          "name": "B independent physical route completion and waiting",
+          "passed": true
+        }
+      ],
+      "death": {
+        "state": {
+          "phase": "failed",
+          "mask": 0,
+          "iq": 0,
+          "character": "Player1",
+          "health": 100,
+          "position": "1.800048828125, 2.6499416828155518, -72.99998474121094",
+          "stage": 9,
+          "frame": null,
+          "result": {
+            "ok": false,
+            "result": "Players.Player1.PlayerScripts.PP_LV09_QA_Client:37: Traversal died\nPlayers.Player1.PlayerScripts.PP_LV09_QA_Client:37 function walk\nPlayers.Player1.PlayerScripts.PP_LV09_QA_Client:125\nPlayers.Player1.PlayerScripts.PP_LV09_QA_Client:115\n"
+          },
+          "spawn": true
+        },
+        "hazard": "CorruptedStrip1",
+        "respawned": true
+      },
+      "aligned": {
+        "a": {
+          "phase": "aligned",
+          "mask": 1,
+          "iq": 0,
+          "character": "Player1",
+          "health": 100,
+          "position": "-0.001220703125, 45.69303512573242, 33.461509704589844",
+          "frame": null,
+          "stage": 9,
+          "spawn": false
+        },
+        "b": {
+          "phase": "ready",
+          "mask": 0,
+          "iq": 0,
+          "character": "Player2",
+          "health": 100,
+          "position": "0.9000244140625, 2.649941921234131, -72.99996185302734",
+          "frame": null,
+          "stage": 9,
+          "spawn": true
+        }
+      },
+      "final": {
+        "a": {
+          "phase": "passed",
+          "mask": 0,
+          "iq": 100,
+          "character": "Player1",
+          "health": 100,
+          "position": "-718.2000122070312, 2.649941921234131, -0.0000014455290511250496",
+          "stage": 0,
+          "frame": null,
+          "result": {
+            "ok": true,
+            "result": {
+              "jumps": [
+                {
+                  "rise": 5.010241508483887,
+                  "landed": "0.069091796875, 2.688317060470581, -41.39083480834961",
+                  "from": "0.069091796875, 2.693255662918091, -51.43545913696289"
+                },
+                {
+                  "rise": 5.237210750579834,
+                  "landed": "0.005126953125, 2.688600778579712, -18.13602638244629",
+                  "from": "0.005126953125, 2.6893391609191895, -27.38056182861328"
+                },
+                {
+                  "rise": 4.729088306427002,
+                  "landed": "0.0013427734375, 2.6883647441864014, 6.736498832702637",
+                  "from": "0.0013427734375, 2.689359664916992, -3.3080832958221436"
+                },
+                {
+                  "rise": 5.010424613952637,
+                  "landed": "0.0013427734375, 28.295154571533203, 15.311620712280273",
+                  "from": "0.0013427734375, 18.544836044311523, 15.310676574707031"
+                }
+              ],
+              "serverClear": true,
+              "waiting": true
+            }
+          },
+          "spawn": false
+        },
+        "b": {
+          "phase": "passed",
+          "mask": 0,
+          "iq": 77,
+          "character": "Player2",
+          "health": 100,
+          "position": "-719.0999755859375, 2.649994373321533, -0.00003614358138293028",
+          "stage": 0,
+          "frame": null,
+          "result": {
+            "ok": true,
+            "result": {
+              "jumps": [
+                {
+                  "rise": 4.728944778442383,
+                  "landed": "0.038330078125, 2.688373327255249, -41.17770004272461",
+                  "from": "0.038330078125, 2.6939775943756104, -51.22232437133789"
+                },
+                {
+                  "rise": 4.729140281677246,
+                  "landed": "0.00341796875, 2.6885552406311035, -17.79854965209961",
+                  "from": "0.00341796875, 2.6893117427825928, -27.309823989868164"
+                },
+                {
+                  "rise": 4.7291154861450195,
+                  "landed": "0.0013427734375, 2.6885664463043213, 5.780715465545654",
+                  "from": "0.0013427734375, 2.6893131732940674, -3.4638609886169434"
+                },
+                {
+                  "rise": 5.2371826171875,
+                  "landed": "0.0013427734375, 28.029991149902344, 15.311564445495605",
+                  "from": "0.0013427734375, 18.54627227783203, 15.310640335083008"
+                }
+              ],
+              "serverClear": true,
+              "waiting": true
+            }
+          },
+          "spawn": false
+        }
+      }
+    }
+  },
+  "finalGeometry": {
+    "levels": 9,
+    "maximumEmbersPerSecond": 12,
+    "hazards": 4,
+    "hazardGeometryChecks": 20,
+    "passed": true,
+    "parts": 1134
+  }
+}

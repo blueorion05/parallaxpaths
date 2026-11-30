@@ -1,0 +1,56 @@
+{
+  "milestone": "PP-JOIN-001",
+  "date": "2026-11-29",
+  "placeId": 127176765363804,
+  "cloudVersion": 349,
+  "published": false,
+  "flow": {
+    "splash": "Parallax Paths / Rotate. Align. Discover.",
+    "splashMaximumBeforeFadeSeconds": 1.2,
+    "splashFadeInSeconds": 0.18,
+    "splashFadeOutSeconds": 0.16,
+    "loadingFadeInSeconds": 0.18,
+    "sceneryFadeInSeconds": 0.35,
+    "gameplayFadeOutSeconds": 0.3,
+    "progress": "indeterminate",
+    "orbitDegreesPerSecond": 19,
+    "hintIntervalSeconds": 6,
+    "artworkWaitMaximumSecondsFromStart": 3,
+    "presentationFailOpenSeconds": 30,
+    "readiness": ["game loaded", "accepted client state initialized", "saved preferences applied", "game camera rendered", "living character with root"],
+    "reduceMotion": "Opacity only; no orbit rotation, sphere drift or scenery motion. Conservative until preferences arrive.",
+    "audio": "No new sound. Existing audio and settings preserved."
+  },
+  "finalControlledClientRuns": [
+    {"name":"already ready", "durationSeconds":0.499624,"clean":true,"transitionReady":true},
+    {"name":"four second readiness delay", "durationSeconds":4.333120,"orbitMotionObserved":true,"clean":true,"transitionReady":true},
+    {"name":"reduced motion with three second delay", "durationSeconds":3.333880,"orbitMotionObserved":false,"clean":true,"transitionReady":true}
+  ],
+  "studioChecks": {
+    "firstSuccessfulJoin": "readiness attributes true, finished true, no join GUI, HUD present",
+    "repeatPlaySessions": "passed across desktop and device simulation, including final source",
+    "respawn": "living respawn, finished true, no join GUI, HUD present",
+    "desktop": "splash/loading/transition-ready presentation visually inspected",
+    "phone": "iPhone 17 Pro LandscapeLeft and LandscapeRight inspected; central content readable and unclipped",
+    "tablet": "iPad Pro M5 13in LandscapeLeft loading inspected; no clipping",
+    "console": "no join script errors after final changes; pre-existing plugin and asset 203785492 type warnings remain",
+    "rojoBuild": "passed",
+    "gitDiffCheck": "passed",
+    "finalState": "Edit, Manual, LandscapeSensor, simulator stopped; only production bootstrap and module in ReplicatedFirst"
+  },
+  "screenshots": {
+    "splash": "splash-desktop.png",
+    "loading": "loading-desktop.png",
+    "transitionReady": "transition-ready-desktop.png",
+    "captureMethod": "Held views using the production mount function in a disposable Studio client; not timed cold-network captures. Runtime transitions verified separately."
+  },
+  "limitations": [
+    "Physical phones/tablets and real cold-network join latency were not tested.",
+    "Slower readiness was injected locally; not a measured network/download percentage.",
+    "Screenshots cannot establish frame-perfect animation smoothness on physical hardware.",
+    "The existing attempt timer and gameplay continue beneath the presentation; scoring/timing rules are unchanged.",
+    "After 30 seconds the presentation fails open instead of permanently covering gameplay; underlying server or client failures are not repaired by this UI.",
+    "Roblox native CoreGui is preserved and may remain visible during a real join.",
+    "Saved Reduce Motion is unavailable before profile delivery, so pre-preference motion is opacity-only."
+  ]
+}

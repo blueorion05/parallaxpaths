@@ -116,21 +116,6 @@ function FirstAlignment.build()
     goal.CanTouch = true
     local fall = marker("FallZone", Vector3.new(0, -42, 0), Vector3.new(240, 3, 240))
     fall.CanTouch = true
-    -- Recognizable golden portal, with a clear, unobstructed walking opening.
-    for _, x in {-4.5, 4.5} do
-        part(decor, "PortalBase", Vector3.new(3.5, 1, 3), Vector3.new(x, 0.5, 30), sand, false)
-        part(decor, "PortalPillar", Vector3.new(2.5, 10, 2.3), Vector3.new(x, 5.7, 30), ivory, false)
-        part(decor, "PortalGold", Vector3.new(0.28, 9, 0.3), Vector3.new(x+(x<0 and 1.3 or -1.3), 5.7, 28.8), gold, false)
-    end
-    for i = -2, 2 do
-        local x = i * 1.75
-        local y = 11.4 + (2-math.abs(i))*0.95
-        part(decor, "PortalArch", Vector3.new(2.2, 2.1, 2.6), Vector3.new(x, y, 30), ivory, false, CFrame.Angles(0, 0, -i*0.23))
-        part(decor, "PortalArchGold", Vector3.new(1.8, 0.3, 0.15), Vector3.new(x, y-0.8, 28.65), gold, false, CFrame.Angles(0, 0, -i*0.23))
-    end
-    diamond(decor, Vector3.new(0, 7, 29), 2.1, gold, true)
-    local glow = part(decor, "PortalThreshold", Vector3.new(7, 0.09, 3), Vector3.new(0, 0.08, 29), gold, false)
-    glow.Material = Enum.Material.Neon
     -- Sparse distant ruins: no collision, queries, shadows, scripts or emitters.
     for i, pos in {Vector3.new(-155, -9, 160), Vector3.new(130, 8, 190), Vector3.new(-135, 13, -172), Vector3.new(170, -12, -146)} do
         part(decor, "DistantIsland", Vector3.new(16, 5, 14), pos, sand, false)
@@ -148,6 +133,7 @@ function FirstAlignment.build()
             mesh.MeshType,mesh.Parent=Enum.MeshType.Sphere,cloud
         end
     end
+    require(game:GetService("ReplicatedStorage").ParallaxGateway).install(room)
     return room
 end
 return FirstAlignment

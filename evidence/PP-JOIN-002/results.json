@@ -1,0 +1,71 @@
+{
+  "milestone": "PP-JOIN-002",
+  "date": "2026-11-29",
+  "placeId": 127176765363804,
+  "cloudVersion": 352,
+  "published": false,
+  "changes": {
+    "splash": "Bold Parallax Paths wordmark, warm gold Paths and alignment diamond; brighter tagline",
+    "loading": "Approved sphere, sky and ruins retained; brighter hint text; original segmented orbit; small depth-dependent island drift",
+    "architecture": "Existing ReplicatedFirst bootstrap and presentation module retained; server-only one-time JoinGate stages the initial avatar before creating the first scored attempt",
+    "progress": "indeterminate; no percentage",
+    "timeline": "Splash including fade through approximately 2.0s; sphere loading through 4.5s or actual readiness; 0.5s reveal; total minimum 5s",
+    "reducedMotion": "Same durations, opacity transitions, no sphere/orbit/scenery translation or rotation",
+    "failOpen": "Reveal starts by 29.5s and cover is removed around 30s"
+  },
+  "controlledClientTests": [
+    {"name":"Immediate readiness","durationSeconds":5.032195,"loadingAtSeconds":2.031618,"revealAtSeconds":4.515010,"motionObserved":true,"clean":true},
+    {"name":"Seven-second readiness delay","durationSeconds":7.537212,"loadingAtSeconds":2.032617,"revealAtSeconds":7.033357,"motionObserved":true,"clean":true},
+    {"name":"Reduced Motion immediate readiness","durationSeconds":5.031462,"loadingAtSeconds":2.029786,"revealAtSeconds":4.524344,"motionObserved":false,"clean":true}
+  ],
+  "fullJoinTests": {
+    "initialInstrumentedFreshJoinSeconds": 5.024254,
+    "delayedRealReadinessFixtureSeconds": 7.534437,
+    "neverReadyFailOpenSeconds": 30.021139,
+    "finalSourceWithoutFixturesFreshJoinSeconds": 5.055258,
+    "finalSourceClean": true,
+    "finalSourceHUDPresent": true,
+    "finalSourceAvatarReleased": true,
+    "respawn": "Living respawn, no join UI, no introduction replay, normal new scoring attempt",
+    "repeatJoins": "Fresh introduction on successive Play sessions"
+  },
+  "fairness": {
+    "authoritativeArchitecture": "Server teleportToStart calls Score.begin; Score.finish uses server os.clock elapsed time and validates character, stage and commerce attempt epoch",
+    "scoreRulesModified": false,
+    "performanceScoreAndLevelRewardsModified": false,
+    "beforeReveal": "Server anchors the root at the authored start, withholds Score.begin and the HUD start timestamp; gameplay actions, social/object control, touch evidence and completion/continuous updates are gated",
+    "afterReveal": "Client destroys the cover before requesting Finish. Server consumes that request only once, releases staging, resets motion/support/epoch through the existing teleportToStart path, and creates the first scored attempt",
+    "clientClockTrusted": false,
+    "clientTimeOffsetsOrRunningAttemptResets": false,
+    "probeResults": "Held root, nil attempt timestamp and zero Score.begin calls during loading. Exactly one begin after delayed join. Server score start timestamp was after client cover destruction; no timer-under-cover observation. Same result for 30s fail-open",
+    "duplicateMessages": "Four repeated Begin/Finish pairs after release left the attempt timestamp unchanged and begin count at one",
+    "serverSafeguards": "First accepted Begin cannot extend its deadline; Finish cannot release earlier than 5s after that Begin. A 30.75s server watchdog releases a failed presentation; a separate 45s missing-bootstrap recovery applies only when Begin never arrived. A stale bootstrap starting after server recovery skips covering an active scored attempt"
+  },
+  "deviceChecks": {
+    "gameOrientation": "LandscapeSensor",
+    "desktop": "Splash, loading and transition-ready visually inspected",
+    "phone": "iPhone 17 Pro LandscapeLeft splash and LandscapeRight loading inspected; no visible clipping",
+    "tablet": "iPad Pro M5 13in LandscapeLeft loading inspected; no visible clipping",
+    "finalState": "Edit, Manual restored/retained, simulator stopped, default viewport, no probes, backups or readiness fixtures"
+  },
+  "validation": {
+    "rojoBuild": "passed",
+    "gitDiffCheck": "passed",
+    "joinRuntimeErrors": "none in final source",
+    "existingWarnings": "Unrelated Studio plugin initialization warnings and asset 203785492 type mismatch remain",
+    "audioChanges": "none"
+  },
+  "screenshots": {
+    "splash": "splash-desktop.png",
+    "transitionReady": "transition-ready-desktop.png",
+    "method": "Held views of the production presentation in a disposable client; timing and fairness verified separately"
+  },
+  "limitations": [
+    "Device checks use Studio simulation, not physical hardware.",
+    "Delayed and never-ready conditions were controlled fixtures, not measured cold-network download conditions.",
+    "The server release handshake and minimum can briefly retain staging after the cover fades on a delayed connection; that held interval remains unscored.",
+    "A completely missing bootstrap uses the separate 45s server recovery; an introduction starting after that recovery is skipped to avoid covering an active scored run.",
+    "No real purchases, live player data, published servers or physical-device performance were tested.",
+    "Reward curves, seasons and elapsed-time calculation are unchanged; no real completion or reward was granted by the timing tests."
+  ]
+}

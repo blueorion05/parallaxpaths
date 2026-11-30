@@ -54,7 +54,7 @@ local ok,issue=xpcall(function()
     local room=workspace.ParallaxRooms.SharedStage4
     local root=player.Character.HumanoidRootPart
     local poses={}
-    for _,p in room:GetDescendants() do if p:IsA("BasePart") then poses[p]=p.CFrame end end
+    for _,p in room:GetDescendants() do if p:IsA("BasePart") and not p:IsDescendantOf(room.ParallaxGateway) then poses[p]=p.CFrame end end
     waitFor("spawn settle",function() return root.AssemblyLinearVelocity.Magnitude<.5 end)
     rotate(CFrame.Angles(0,-math.pi/2,0))
     assert(snapshot.active[1] and snapshot.mask==1,"Aqueduct did not align")

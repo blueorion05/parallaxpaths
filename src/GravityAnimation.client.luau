@@ -53,6 +53,11 @@ local function prepare()
     if not next(loaded) then return false end
 
     local function stopStock(track)
+        if track.Name=="ParallaxSocialSit" then return end
+        local sit=scriptToSuspend:FindFirstChild("sit")
+        local clip=sit and sit:FindFirstChildWhichIsA("Animation",true)
+        if character:GetAttribute("ParallaxSeated") and clip and track.Animation
+            and track.Animation.AnimationId==clip.AnimationId then return end
         if not owned[track] and track.Animation and stockIds[track.Animation.AnimationId] then
             track:Stop(0.1)
         end
@@ -71,6 +76,10 @@ local function update()
         return
     end
     if not tracks and not prepare() then return end
+    if character:GetAttribute("ParallaxSeated") then
+        if currentTrack then currentTrack:Stop(.15);currentTrack=nil end
+        return
+    end
 
     local state, speed = value:match("^(%a+):([%d.]+)$")
     local rate = tonumber(speed) or 1
@@ -103,6 +112,7 @@ local function watch(newCharacter)
     character = newCharacter
     if not character then return end
     table.insert(characterConnections, character:GetAttributeChangedSignal(attribute):Connect(update))
+    table.insert(characterConnections, character:GetAttributeChangedSignal("ParallaxSeated"):Connect(update))
     table.insert(characterConnections, character.DescendantAdded:Connect(function(instance)
         if not tracks and (instance:IsA("Animator") or instance:IsA("Animation") or instance.Name == "Animate") then
             update()

@@ -1,0 +1,105 @@
+{
+  "prompt": "PP-LOBBY-001",
+  "name": "The Celestial Nexus",
+  "status": "complete",
+  "developmentPlace": 127176765363804,
+  "published": false,
+  "architecture": {
+    "interiorAcrossOppositeFaces": 240,
+    "height": 200,
+    "enclosedFaces": 10,
+    "parts": 1268,
+    "colliders": 186,
+    "serverLights": 5,
+    "shadowedLights": 0,
+    "lounges": 10,
+    "optionalCourses": 5,
+    "seats": "Decorative Parts; arbitrary-gravity sitting is unsupported",
+    "gateway": "Canonical V2 at model scale 2.4; physical ambience radius remains 42"
+  },
+  "modifiedFiles": [
+    "src/CelestialNexus.luau",
+    "src/CompletionWaiting.luau",
+    "src/ServerMain.server.luau",
+    "src/ClientMain.client.luau",
+    "src/MovementGuard.luau",
+    "src/GatewayEffects.luau",
+    "default.project.json",
+    "tests/CelestialNexus.studio.luau",
+    "tests/CelestialNexus.client.studio.luau",
+    "tests/CelestialNexusMultiplayer.client.luau",
+    "tests/CelestialNexusMultiplayer.server.luau",
+    "AGENTS.md"
+  ],
+  "verification": {
+    "enclosureRays": 1088,
+    "tenSurfaceChecks": 31,
+    "twoClientChecks": 16,
+    "latestLevelPhysicalClear": true,
+    "allNineCompletedReturnToNexus": true,
+    "selectorReplayLevel1": true,
+    "nexusReturnButton": true,
+    "lockedAccessDenied": true,
+    "futureRegistryLevel10": "metadata simulation only; no level registered or built",
+    "sourceParity": "Six installed gameplay modules match workspace checksums",
+    "finalLayoutPhysicalChecks": 46,
+    "furnitureAisles": "Both sides of the floor lounge walked without jumping or damage",
+    "optionalObstacles": "Ceiling stepping stone jump and narrow-beam walk; Health100",
+    "highestUnlockedContinueLevel": 9,
+    "developerCommands": "Ephemeral status, no-grant Level2 target, resume to normal Level9",
+    "completedProfileContinueTo9": true,
+    "completedProfileContinueAndReturnGrantNoIQ": true,
+    "continueLabelReplicationRace": "Fixed and verified after actual Level9 completion",
+    "narrowSelector": {
+      "width": 340,
+      "nexusButtonWidth": 308,
+      "noOverlap": true
+    },
+    "templatePreservation": "All nine starting descendant counts and pivot positions matched"
+  },
+  "preserved": [
+    "Playable Levels1-9 and their geometry",
+    "Production gravity, sphere and collision policies",
+    "Sync, Watch and consent-based Guide/Drive policies",
+    "Progression, rewards and monetization contracts",
+    "Audio catalogue, gains and portal-exclusive traversal cue",
+    "Manual development persistence and developer commands"
+  ],
+  "limitations": [
+    "Furniture is decorative; no native sitting interaction",
+    "Physical phone/tablet/gamepad input and low-end mobile GPU tests remain outstanding",
+    "Desktop rendering measurements are view-specific, not a mobile guarantee",
+    "Only Level9 was physically cleared end-to-end in this task; Level1 replay entry and all registered templates were checked",
+    "New releases are resolved from the installed registry on server startup; this does not hot-load geometry into running servers"
+  ],
+  "performance": {
+    "frames": 120,
+    "meanMilliseconds": 16.575533337891102,
+    "p95Milliseconds": 19.12299916148186,
+    "quality": "Automatic",
+    "nonShadowDrawCalls": 33,
+    "nonShadowTriangles": 35565,
+    "context": "Desktop Studio floor traversal; includes UI and avatar effects; view-specific"
+  },
+  "visualEvidence": [
+    "nexus-overview.jpg",
+    "portal-approach.jpg",
+    "wall-gameplay.jpg",
+    "ceiling-gameplay.jpg"
+  ],
+  "savedDevelopmentVersion": 368,
+  "cleanup": {
+    "studioProfile": "Manual",
+    "ephemeralFixturesRemoved": true,
+    "runtimeRoomsInSavedEditPlace": 0,
+    "gateway8Scale": 1,
+    "gateway9Scale": 1
+  },
+  "visualNotes": "Wall and ceiling captures show physical traversal before the final chair/aisle refinement; final layout was subsequently verified by the 46-check run.",
+  "saveEvidence": {
+    "status": "Saved",
+    "location": "TeamCreate",
+    "version": 368,
+    "note": "save_place confirmed version 368; game.PlaceVersion continues to report the loaded revision until reopening"
+  }
+}

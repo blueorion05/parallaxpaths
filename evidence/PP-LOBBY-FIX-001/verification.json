@@ -1,0 +1,174 @@
+{
+  "prompt": "PP-LOBBY-FIX-001",
+  "date": "2026-11-30",
+  "status": "complete",
+  "savedDevelopmentVersion": 377,
+  "published": false,
+  "modifiedFiles": [
+    "src/ServerMain.server.luau",
+    "src/SocialSeating.luau",
+    "src/continuous/Physics.luau",
+    "src/ClientMain.client.luau",
+    "src/GravityAnimation.client.luau",
+    "src/NexusInterior.luau",
+    "src/NexusPresentation.luau",
+    "src/NexusSignage.luau",
+    "src/CelestialNexus.luau",
+    "src/Presentation.luau",
+    "src/continuous/Visibility.luau",
+    "default.project.json",
+    "AGENTS.md",
+    "CELESTIAL_NEXUS_REFINEMENT.md",
+    "tests/NexusRefinement.studio.luau",
+    "tests/NexusSeating.client.studio.luau",
+    "tests/NexusSeating.server.studio.luau",
+    "tests/NexusRecreation.client.studio.luau",
+    "tests/NexusRendering.client.studio.luau"
+  ],
+  "content": {
+    "unchangedEnclosure": true,
+    "unchangedContinueTrigger": true,
+    "seats": 24,
+    "softMeshes": 174,
+    "unchangedGateway": true,
+    "enclosureRays": 1088,
+    "distinctAreas": 10,
+    "colliders": 120,
+    "optionalCourses": 3,
+    "parts": 1507
+  },
+  "actualGameplay": [
+    "Floor royal sofa, armchair, sideways Aurora garden bench, ceiling Moonwake bench: native interaction seated; avatar sit clip weight 1; Space or interaction stands with original gravity/frame.",
+    "27 passing two-client checks: simultaneous independent seats, peer sit animation on floor/wall/ceiling, occupancy, visibility, jump exits, Watch and Guide standing restrictions/consent, seated death, Level1 selection cleanup, no IQ grants.",
+    "Production packets cleared an optional diagonal-wall constellation jump onto StarLanding1.",
+    "Full physical Level9 regression cleared four hazards, crest and optical path, completed server-authoritatively and returned to Nexus context0 with Level9 Continue destination.",
+    "Final Wisteria bench seated sideways with native E, health100, up +X and sit animation weight1. Occupied LoadCharacter replacement restored healthy floor spawn, collision and removed seat constraints.",
+    "All24 standing exits geometrically clear at tested body heights2.7 and3.2. All1088 enclosure rays passed."
+  ],
+  "motion": {
+    "maxMeasuredSeatStepStuds": 0.200043,
+    "maxMeasuredSeatSpeed": 6.00308,
+    "rootTeleportsForSeats": false,
+    "gravityResetForSeats": false
+  },
+  "performance": {
+    "view": "Matched automatic-quality spawn view,180 frames per old/new model",
+    "baseline": {
+      "meanFrameMs": 66.6624,
+      "p95FrameMs": 68.1382,
+      "nonShadowDrawCalls": 33,
+      "triangles": 34823
+    },
+    "refined": {
+      "meanFrameMs": 66.65655,
+      "p95FrameMs": 68.3272,
+      "nonShadowDrawCalls": 37,
+      "triangles": 33107
+    },
+    "limits": "Background Studio viewport capped near15Hz. View-specific workload comparison, not device FPS evidence. Final Wisteria change adds four tiny props outside measured view.",
+    "lights": "Three additional shadowless accent lights enabled only above minimum quality and within55 studs."
+  },
+  "preservation": {
+    "canonicalEnclosureGatewayAndContinueTrigger": true,
+    "registeredPlayableLevels": 9,
+    "templateDescendants": [
+      509,
+      583,
+      1056,
+      1120,
+      1740,
+      1308,
+      741,
+      710,
+      1252
+    ],
+    "sourceParity": {
+      "1": {
+        "match": true,
+        "file": "src/ServerMain.server.luau",
+        "expected": 3516770034,
+        "actual": 3516770034
+      },
+      "2": {
+        "match": true,
+        "file": "src/SocialSeating.luau",
+        "expected": 4019023878,
+        "actual": 4019023878
+      },
+      "3": {
+        "match": true,
+        "file": "src/continuous/Physics.luau",
+        "expected": 2970441608,
+        "actual": 2970441608
+      },
+      "4": {
+        "match": true,
+        "file": "src/ClientMain.client.luau",
+        "expected": 3366200171,
+        "actual": 3366200171
+      },
+      "5": {
+        "match": true,
+        "file": "src/GravityAnimation.client.luau",
+        "expected": 2414828022,
+        "actual": 2414828022
+      },
+      "6": {
+        "match": true,
+        "file": "src/NexusInterior.luau",
+        "expected": 3990326494,
+        "actual": 3990326494
+      },
+      "7": {
+        "match": true,
+        "file": "src/NexusPresentation.luau",
+        "expected": 2228863360,
+        "actual": 2228863360
+      },
+      "8": {
+        "match": true,
+        "file": "src/NexusSignage.luau",
+        "expected": 462416998,
+        "actual": 462416998
+      },
+      "9": {
+        "match": true,
+        "file": "src/CelestialNexus.luau",
+        "expected": 3096666529,
+        "actual": 3096666529
+      },
+      "10": {
+        "match": true,
+        "file": "src/Presentation.luau",
+        "expected": 4039132038,
+        "actual": 4039132038
+      },
+      "11": {
+        "match": true,
+        "file": "src/continuous/Visibility.luau",
+        "expected": 397213808,
+        "actual": 397213808
+      }
+    },
+    "studioProfile": "Manual",
+    "ephemeralEditFixtures": []
+  },
+  "limitations": [
+    "Physical mobile/tablet/gamepad and uncapped GPU profiling remain untested.",
+    "Full sitting animation and peer replication tested with the present R15 avatar; unusual rigs/scales are guarded by animation and clearance checks but not exhaustively tested.",
+    "Players must stand before Watch/Guide; gravity manipulation is unavailable while seated.",
+    "Not every one of24 slots was manually occupied; all anchors/exits passed structural clearance checks.",
+    "No new shops, currencies, rewards, numbered levels, purchases, asset uploads or publication."
+  ],
+  "evidence": [
+    "floor-seating.jpg",
+    "wall-seating.jpg",
+    "ceiling-seating.jpg",
+    "wisteria-seating.jpg",
+    "two-client-seating.json",
+    "optional-jump.json",
+    "level9-regression.json",
+    "rendering-comparison.json",
+    "content-audit.json"
+  ]
+}

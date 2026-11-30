@@ -1,6 +1,78 @@
 
 # Parallax Paths — Development Instructions
 
+## Nexus social refinement - PP-LOBBY-FIX-001, 30 November 2026
+
+CelestialNexus version2 preserves the exact16-part enclosure, canonical274-part
+Gateway at scale2.4 and Continue trigger. NexusInterior owns ten distinct areas,
+24 functional places and three optional nonlethal courses; NexusSignage owns
+framed navy/gold vector boards. NexusPresentation limits three shadowless accent
+lights by distance and preferences. Static decor remains visible at low quality.
+SocialSeating validates proximity, occupancy, gravity and exit clearance on the
+server. Physics uses a separate smooth seating constraint on the existing body;
+never use native Seats, root teleports, anchoring or gravity/frame resets for sitting.
+The server Animator reuses the character's existing sit clip. Jump or prompt
+stands at an authored clear apron before restoring collision. Death, respawn,
+level changes and player removal release claims and tracks. Stand before Watch
+or Guide. Preserve their existing consent, gravity and collision policies.
+Visibility ignores only the exact occupied furniture reference during seating;
+other obstruction handling remains active. New shops, currencies and numbered
+levels remain unauthorized. See evidence/PP-LOBBY-FIX-001 for actual seating,
+replication, motion, preservation and matched rendering results and device limits.
+Saved development version377, unpublished. Manual restored; ephemeral fixtures
+removed. Do not publish.
+
+## Official lobby - PP-LOBBY-001, 30 November 2026
+
+The Celestial Nexus replaces CompletionWaiting as shared unnumbered context0.
+Normal connections and latest-level completion arrive here; explicit ephemeral
+level fixtures retain their target. Continue resolves each player's highest
+released unlocked level from the current registry. Keep replay access through
+the existing selector and its Nexus return action. Never register or reward0.
+CelestialNexus owns the sealed 240-stud-across / 200-stud-high octagonal interior,
+ten independently oriented lounges and five optional nonlethal obstacle areas.
+Native sitting is unsupported; benches/chairs remain decorative. The canonical
+Gateway V2 is scaled2.4 here; scale-aware client effects retain the physical
+42-stud ambience radius. Playable gateways and Levels1-9 remain unchanged.
+The authored lobby movement radius is174 about its central focus; other rooms
+retain155. Preserve gravity, follow-camera obstruction handling, collision,
+Sync/Watch/Drive, progression/rewards, monetization and developer commands.
+See evidence/PP-LOBBY-001 for physical traversal, multiplayer, routing and visual
+evidence and remaining device limitations. Restore Manual; remove ephemeral
+fixtures before saving. Saved development version 368; do not publish.
+
+## Forbidden Causeway visuals — PP-LV09-FIX-001, 29 November 2026
+
+Level9 retains the identical274-part canonical Level8 Gateway V2. Shared
+VisualDistance accounts for optical lens zoom in cosmetic LOD; gateway ambience
+retains its physical42-stud radius. Never introduce a Level9 portal variant.
+HazardVisuals version1 owns reusable molten red-orange Neon, Basalt crust,
+luminous cracks/borders, four shadowless localized lights and preference-aware
+embers. Static danger remains visible at low quality/reduced motion. Preserve
+all original collision geometry, four hazard regions, jump spacing, optical
+alignment, gravity, audio, progression, goal frame and completion. See
+FORBIDDEN_CAUSEWAY_REFINEMENT.md for matched quality10 gameplay comparisons,
+focused preservation/physics results and evidence. Development version362 saved,
+unpublished. Manual restored;
+fixtures removed. Do not publish.
+
+## Active Level 9 — PP-LV09-BUILD-001, 29 November 2026
+
+The Forbidden Causeway is registered after Level8. Preserve Levels1–8 and the
+shared gravity, spheres, camera, private optics, audio, scoring and persistence.
+Three flush red-orange corrupted strips cross the lower azure causeway; a fourth
+crosses the perpendicular wall. A fixed crest bevel supports gravity rebasing.
+Two stationary diagonal fragments reuse the private optical bridge system; their
+landmarks coincide with actual golden cut edges. The open destination reuses
+Gateway V2. No golden object sphere, tutorial, moving hazard or timed obstacle.
+HazardService is server-only: ParallaxHazard=true anchored boxes detect swept
+contact against the actual spherical body and use existing Health0/respawn.
+See FORBIDDEN_CAUSEWAY.md for physical clears, four-frame hazard probes,
+seven passing two-client checks, evidence and device/testing limits. Development
+version357 saved, unpublished. Keep Manual mode,
+remove ephemeral fixtures, retain developer commands. IDs10–16 remain reserved.
+Do not publish or build further levels without a new request.
+
 ## Portal-exclusive cue - PP-AUDIO-006, 29 November 2026
 
 Reserve 9116395179 for confirmed successful portal traversal only, at gain .09,
@@ -12,7 +84,6 @@ keep 9116395179 exclusive. See AUDIO_PORTAL_EXCLUSIVE.md for real initial/replay
 clears, selection silence, death/respawn and limits. Manual restored; fixture
 removed. Development version347 saved, unpublished. Do not publish.
 
-
 ## Preferred portal arrival - PP-AUDIO-005, 29 November 2026
 
 Enter reuses Respawn's Chiming Hits 6 asset 9116395179 at gain .09/pitch .8.
@@ -23,7 +94,6 @@ all BGM, gravity/sphere/UI behavior and saved settings. See AUDIO_PORTAL.md for
 actual Level2 initial/replay portal transitions, death/respawn and listening limits.
 Manual restored; fixture removed. Development version345 saved, unpublished.
 Do not publish.
-
 
 ## Audio identity and motion timing - PP-AUDIO-004, 29 November 2026
 
@@ -37,7 +107,6 @@ See AUDIO_IDENTITY.md for assets/gains, actual gestures/Level7 clear, nine passi
 two-client checks and physical touch/gamepad/listening limits. Manual restored;
 fixtures removed. Development version343 saved, unpublished. Do not publish.
 
-
 ## Audible checkpoint feedback - PP-AUDIO-003, 29 November 2026
 
 Fresh SFX default is 75%; preserve saved preferences. Completion uses verified
@@ -49,7 +118,6 @@ See AUDIO_CHECKPOINT.md for gains, actual initial/replay clears with music,
 verification evidence and physical listening limits. Manual restored; fixtures
 removed. Development version339 saved, unpublished. Do not publish.
 
-
 ## Pleasant audio refinement - PP-AUDIO-002, 29 November 2026
 
 Preserve AudioController architecture and the cohesive eight-track piano/acoustic
@@ -59,7 +127,6 @@ global mute. Legacy SFX zero must not imply global mute. See AUDIO_REFINEMENT.md
 for IDs/durations/gains, 34 passing two-client checks and subjective listening
 limits: playback is not evidence of comfort. Manual restored, fixtures removed.
 Development version337 saved, unpublished. No uploads or publication authorized.
-
 
 ## Audio foundation — PP-AUDIO-001, 29 November 2026
 
@@ -74,7 +141,6 @@ clear, old monetization-suite mismatch and physical listening/device limits.
 Manual restored; fixtures removed. Development version335, not published.
 Do not publish or upload/create audio assets without a new request.
 
-
 ## Hint policy and authored guidance — PP-HINT-FIX-002, 29 November 2026
 
 Levels 1–3 retain free interactive tutorials; Level 4 onward requires one Hint
@@ -87,6 +153,28 @@ tiers. No geometry, mechanics, scoring or production checkout settings changed.
 Manual mode remains enabled; test fixtures removed. Saved development version328,
 not published. Do not publish.
 
+## Gateway luminosity refinement - PP-PORTAL-002, 29 November 2026
+
+The approved architecture is unchanged. Gateway.refine replaces only the field
+with a full arch-shaped white/gold Neon core; GatewayEffects owns localized glow,
+gold-white sparkles, ribbons and the ground halo. Keep effects portal-local,
+client-side, preference-aware and distance limited. Preserve audio, goal triggers,
+server-confirmed completion and existing rewards/transitions. Future builders use
+Gateway version2. See PARALLAX_GATEWAY_REFINEMENT.md for close/distant upright and
+sideways evidence, real Level2 completion, preservation checks and GPU/device QA
+limits. Manual restored; fixtures removed. Development version325, unpublished.
+
+## Parallax Gateway - PP-PORTAL-001, 29 November 2026
+
+Levels1-8 use the canonical Gateway builder and client GatewayEffects controller.
+Future goals must reuse it; retain authored GoalPad frames, triggers, support and
+server validation. All gateway geometry is cosmetic. Keep effects portal-local,
+distance-limited and driven by existing server-confirmed Presentation completion;
+retain the single audio cue and existing transition timing. Themes may customize
+materials/decorations while preserving the crown, silhouette and golden effects.
+See PARALLAX_GATEWAY.md for real catalogue clears, sideways mounting, probes and
+remaining physical-device/two-client/listening QA. Manual mode is restored; fixtures
+removed. Saved development version322, not published. IDs9-16 remain reserved.
 
 ## Active Level 8 — PP-LV08-BUILD-001, 29 November 2026
 

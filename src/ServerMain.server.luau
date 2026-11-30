@@ -27,6 +27,7 @@ local RewardRules = require(script.Parent:WaitForChild("ParallaxRewardRules"))
 local Score = require(script.Parent:WaitForChild("ParallaxPerformanceScore"))
 local StudioProgress = require(script.Parent:WaitForChild("ParallaxStudioProgress"))
 local ObjectService = require(script.Parent:WaitForChild("ParallaxObjectService"))
+local Hazards = require(script.Parent:WaitForChild("ParallaxHazardService"))
 local progressStore
 local templates = ServerStorage:FindFirstChild("ParallaxStages")
 local remoteFolder = ReplicatedStorage:WaitForChild("ParallaxRemotes")
@@ -219,11 +220,17 @@ local cameraRelay=require(script.Parent.ParallaxSyncCameraServer).new(cameraRemo
 cameraRemote.OnServerEvent:Connect(function(p,packet) cameraRelay:receive(p,packet,os.clock()) end)
 local objects=ObjectService.new(function(player)
     local data=playerStates[player]
-    return data,data and stages[data.stage],data and not data.finished and not data.skipPending
+    return data,data and stages[data.stage],data and not data.joinStaging and not data.finished and not data.skipPending
         and not data.isDriver and not controlledBy[player] and not controlling[player] and not cameraRelay.watching[player]
         and not (data.continuous and data.continuous.hold)
 end,remoteFolder)
+local seating=require(script.Parent:WaitForChild("ParallaxSocialSeating")).new(function(player)
+    local data=playerStates[player]
+    return data,data and stages[data.stage],data and not data.joinStaging and not data.skipPending
+        and not data.isDriver and not controlledBy[player] and not controlling[player] and not cameraRelay.watching[player]
+end)
 local nextGravityTicket = 0
+local joinGate=require(script.Parent:WaitForChild("ParallaxJoinGate")).new(remoteFolder)
 
 local function renewGravityTicket(data)
     if not data.gravityFrame then return end
@@ -592,8 +599,10 @@ local function teleportToStart(player, entered)
     end
     setCharacterGroup(player)
     MovementGuard.reset(data, root)
-    Score.begin(data, os.clock(), char)
-    player:SetAttribute("ParallaxAttemptStartedAt",data.stage>0 and workspace:GetServerTimeNow() or nil)
+    if not joinGate:hold(player,root) then
+        Score.begin(data, os.clock(), char)
+        player:SetAttribute("ParallaxAttemptStartedAt",data.stage>0 and workspace:GetServerTimeNow() or nil)
+    end
     if data.equippedCoil then Score.assist(data,"Coil: "..data.equippedCoil) end
     if controlledBy[player] then Score.assist(data,"Guide") end
     data.cameraReset = (data.cameraReset or 0) + 1
@@ -737,6 +746,7 @@ local function resolveInvite(owner, invite, ownerMessage, driverMessage)
 end
 
 local function clearConnections(player)
+    seating:clear(player)
     cameraRelay:clear(player)
     if controlledBy[player] then stopControl(player, "Sync ended: player changed or left.") end
     if controlling[player] then stopControl(controlling[player], "Sync ended: player changed or left.") end
@@ -783,7 +793,7 @@ local function enterLevel(player, id, resetView, restart)
     end
     clearConnections(player)
     if previous and not data.finished and not data.progress.completed[previous] then
-        operations:metric(player, "LevelAbandoned", previous)
+        if previous > 0 then operations:metric(player, "LevelAbandoned", previous) end
     end
     local stage = loadRoom(id)
     stage.players += 1
@@ -802,6 +812,7 @@ local function enterLevel(player, id, resetView, restart)
 end
 
 local function completeLevel(player, id)
+    if joinGate:blocked(player) then return end
     local data = playerStates[player]
     if not data or data.isDriver or cameraRelay.watching[player] or id == 0 or data.stage ~= id
         or data.finished or data.advance or data.skipPending or levelsById[id].placeholder then return end
@@ -922,6 +933,7 @@ enterWaiting = function(player)
     if not data then return end
     clearConnections(player)
     local previous = data.stage
+    if previous == 0 then teleportToStart(player, true); return end
     local stage = loadRoom(0)
     stage.players += 1
     data.stage, data.view, data.finished, data.advance = 0, 0, false, nil
@@ -943,6 +955,7 @@ loadRoom = function(id)
         local stage = { room = if emptyContent then Development.create(rooms) else Waiting.create(rooms), level = levelsById[0], players = 0,
             development = true, bridgeParts = {}, supportQueries = {}, continuousRoutes = {} }
         stages[0] = stage
+        if not emptyContent then seating:prepare(stage) end
         return stage
     end
     local level = levelsById[id]
@@ -967,7 +980,7 @@ loadRoom = function(id)
     if Continuous.enabled(level) then continuousRoutes,bridgeParts=Continuous.compile(room,level) end
     local stage = { room = room, slot = slot, players = 0, puzzle = puzzle,
         gravity = if Continuous.physicalLevel(level) then nil else level.gravity, level=level,
-        continuousRoutes=continuousRoutes,
+        continuousRoutes=continuousRoutes, hazards=Hazards.compile(room),
         bridgeParts = bridgeParts, supportQueries = {} }
     stages[id] = stage
 
@@ -977,7 +990,7 @@ loadRoom = function(id)
         local character = hit:FindFirstAncestorOfClass("Model")
         local player = character and Players:GetPlayerFromCharacter(character)
         local data = player and playerStates[player]
-        if stages[id] == stage and data and data.stage == id and isAlive(player) then
+        if stages[id] == stage and data and not data.joinStaging and data.stage == id and isAlive(player) then
             return player
         end
     end
@@ -1015,6 +1028,10 @@ loadRoom = function(id)
 end
 
 local function beginControl(owner, driver)
+    if seating:busy(owner) or seating:busy(driver) then
+        notify(driver,"Both players must stand before starting Guide.")
+        return
+    end
     if controlledBy[owner] or controlling[owner] or controlledBy[driver] or controlling[driver] then
         notify(driver, "One of you is already in a Control Sync session.")
         return
@@ -1087,6 +1104,7 @@ local function beginControl(owner, driver)
 end
 
 controlRemote.OnServerEvent:Connect(function(player, action, arg1, arg2, arg3, ...)
+    if joinGate:blocked(player) then return end
     local sender = playerStates[player]
     if not sender or type(action) ~= "string" or #action > 10 or select("#", ...) ~= 0 then return end
     if action ~= "Drive" then
@@ -1108,6 +1126,11 @@ controlRemote.OnServerEvent:Connect(function(player, action, arg1, arg2, arg3, .
         end
     end
     local targetData=type(arg1)=="number" and playerStates[Players:GetPlayerByUserId(arg1)]
+    if targetData and targetData.joinStaging then return end
+    if action=="Watch" and (seating:busy(player) or (type(arg1)=="number" and seating:busy(Players:GetPlayerByUserId(arg1)))) then
+        notify(player,"Both players must stand before starting Watch.")
+        return
+    end
     if action ~= "Stop" and action ~= "Decline" and action ~= "Cancel" and TutorialGate.socialBlocked(sender, targetData) then
         if action == "Accept" then
             local owner = Players:GetPlayerByUserId(arg1)
@@ -1236,10 +1259,15 @@ local nextMotionCheck = 0
 RunService.PreSimulation:Connect(function(dt)
     local now = os.clock()
     for player, data in playerStates do
+        seating:step(player)
         local controller = data.gravityController
         if not controller or controller.humanoid.Health <= 0 then continue end
         local root = controller.root
         if not root:IsDescendantOf(workspace) then continue end
+        local hazardStage=stages[data.stage]
+        if not data.joinStaging and hazardStage and hazardStage.hazards and #hazardStage.hazards>0 then
+            if Hazards.step(data,hazardStage,controller) then continue end
+        end
         if root.Anchored then
             data.gravityAnimation:update(now, Vector3.zero, controller.up, data.gravitySupport ~= nil, false)
             continue
@@ -1304,6 +1332,7 @@ RunService.PreSimulation:Connect(function()
         end
     end
     for player,data in playerStates do
+        if data.joinStaging then continue end
         local s=data.continuous
         local stage=stages[data.stage]
         local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
@@ -1330,10 +1359,25 @@ RunService.Heartbeat:Connect(function()
     if now >= nextMotionCheck then
         nextMotionCheck = now + 0.14
         for player, data in playerStates do
+            if data.joinStaging then continue end
             local alive, humanoid, root = isAlive(player)
             if alive then
                 operations:tick(player, data, humanoid)
                 local stage = stages[data.stage]
+                if data.stage == 0 and stage and stage.room:FindFirstChild("ContinueTrigger")
+                    and not data.isDriver and not controlledBy[player] and not controlling[player]
+                    and not cameraRelay.watching[player] and not data.skipPending
+                    and data.continuous and not data.continuous.hold
+                    and PuzzleRules.near(stage.room.ContinueTrigger,root.Position,Vector3.zero)
+                    and os.clock()-(data.lastSelect or -100)>.5 and verifyMovement(player,data,stage,root) then
+                    local target=Progress.resolve(data.progress,levels)
+                    if target and accessibleLevel(data,target) then
+                        data.lastSelect=os.clock()
+                        leaveStudioTarget(player,data)
+                        enterLevel(player,target,true)
+                        continue
+                    end
+                end
                 if data.continuous and not data.isDriver and stage then
                     if verifyMovement(player,data,stage,root) and not stage.development
                         and PuzzleRules.near(stage.room.GoalPad,root.Position,Vector3.new(3,7,3)) then completeLevel(player,data.stage) end
@@ -1413,6 +1457,7 @@ end)
 actionRemote.OnServerEvent:Connect(function(player, action, direction, ...)
     local requester = playerStates[player]
     if not requester or type(action) ~= "string" or #action > 16 or select("#", ...) ~= 0 then return end
+    if requester.joinStaging and action~="Sync" then return end
     if action=="TutorialMode" then
         if direction~=false and (type(direction)~="number" or direction~=requester.stage or direction<1 or direction>4) then return end
         local active=direction~=false
@@ -1514,6 +1559,7 @@ actionRemote.OnServerEvent:Connect(function(player, action, direction, ...)
         end
         local alive, _, root = isAlive(owner)
         if not alive or root.Anchored then return end
+        if seating:busy(owner) then seating:stand(owner,true);return end
         if data.continuous and data.continuous.hold then return end
         local now = os.clock()
         if now - (data.lastJumpRequest or -100) < MIN_JUMP_INTERVAL then
@@ -1583,12 +1629,22 @@ actionRemote.OnServerEvent:Connect(function(player, action, direction, ...)
         return
     end
     if action == "ReturnToStart" then
-        if direction ~= nil or requester.skipPending or requester.stage < 1
+        if direction ~= nil or requester.skipPending
             or os.clock() - (requester.lastSelect or -100) < 0.5 then return end
         local alive, _, root = isAlive(player)
         if not alive or (root.Anchored and not controlling[player]) then return end
         requester.lastSelect = os.clock()
         enterLevel(player, requester.stage, true, true)
+        return
+    end
+    if action == "ReturnToLobby" then
+        if direction ~= nil or requester.skipPending or controlledBy[player] or controlling[player]
+            or cameraRelay.watching[player] or os.clock()-(requester.lastSelect or -100)<.5 then return end
+        local alive, _, root = isAlive(player)
+        if not alive or root.Anchored then return end
+        requester.lastSelect=os.clock()
+        leaveStudioTarget(player,requester)
+        enterWaiting(player)
         return
     end
     if action == "SelectLevel" then
@@ -1680,12 +1736,12 @@ operations = LiveOperations.new({
     testOwner = studioFixture and ServerStorage:GetAttribute("ParallaxTestOwner"),
     saveDelta = function(delta) activeSaves += delta end,
     eligible = function(player)
-        return not cameraRelay.watching[player] and not controlling[player] and not controlledBy[player] and isAlive(player)
+        return not joinGate:blocked(player) and not cameraRelay.watching[player] and not controlling[player] and not controlledBy[player] and isAlive(player)
     end,
     canUseCoils = function(player)
-        return not cameraRelay.watching[player] and not controlling[player] and isAlive(player)
+        return not joinGate:blocked(player) and not cameraRelay.watching[player] and not controlling[player] and isAlive(player)
     end,
-    enter = function(player, id) enterLevel(player, id, true) end,
+    enter = function(player, id) if not joinGate:blocked(player) then enterLevel(player, id, true) end end,
 }, operationsRemote)
 
 -- Studio commands have no RemoteEvent and are never registered on live servers.
@@ -1767,12 +1823,11 @@ local function onPlayerAdded(player)
     welcomeBadge:join(player)
     local progress, canSave, profile, studioActive = loadProgress(player)
     if player.Parent ~= Players or playerStates[player] then return end
-    local stage = Progress.resolve(progress, levels) or levelIds[1] or 0
-    if studioPersistence and ((studioActive==0 and select(2,Progress.resolve(progress,levels)))
-        or (levelsById[studioActive] and studioActive~=0 and accessibleLevel({progress=progress},studioActive))) then
-        stage=studioActive
-    end
-    if stage ~= 0 then progress.highest = math.max(progress.highest, stage) end
+    -- Normal connections arrive in the shared Nexus. Explicit ephemeral level
+    -- fixtures retain their targeted start; saved unlocks and Manual data survive.
+    local resolved = Progress.resolve(progress, levels) or levelIds[1] or 0
+    local stage = (studioFixture and levelsById[studioFixture]) and resolved or 0
+    if resolved ~= 0 then progress.highest = math.max(progress.highest, resolved) end
     local room = loadRoom(stage)
     room.players += 1
     local stats = Instance.new("Folder")
@@ -1788,6 +1843,9 @@ local function onPlayerAdded(player)
         stage = stage, levelStat = levelStat, view = 0, progress = progress, canSave = canSave, lastRotate = 0,
         seamCrossed = false, lastTransfer = -100, finished = false,
     }
+    joinGate:attach(player,playerStates[player],function()
+        teleportToStart(player,true)
+    end)
     operations:join(player, playerStates[player], profile)
     operations:metric(player, "LevelEntered", stage)
     player.CharacterAdded:Connect(function(character)

@@ -3,6 +3,12 @@
   "tree": {
     "$className": "DataModel",
     "$ignoreUnknownInstances": true,
+    "ReplicatedFirst": {
+      "$className": "ReplicatedFirst",
+      "$ignoreUnknownInstances": true,
+      "ParallaxJoinBootstrap": { "$path": "src/JoinBootstrap.client.luau" },
+      "ParallaxJoinExperience": { "$path": "src/JoinExperience.luau" }
+    },
     "Workspace": {
       "$className": "Workspace",
       "$ignoreUnknownInstances": true,
@@ -28,6 +34,7 @@
         "CelestialDescent": { "$path": "src/levels/CelestialDescent.luau" },
         "TurningGate": { "$path": "src/levels/TurningGate.luau" },
         "FracturedStairway": { "$path": "src/levels/FracturedStairway.luau" },
+        "ForbiddenCauseway": { "$path": "src/levels/ForbiddenCauseway.luau" },
         "WelcomeIsland": { "$path": "src/levels/WelcomeIsland.luau" }
       }
     },
@@ -74,9 +81,12 @@
       "ParallaxWelcomeBadge": { "$path": "src/WelcomeBadge.luau" },
       "ParallaxBadgeRegistry": { "$path": "src/BadgeRegistry.luau" },
       "ParallaxPerformanceScore": { "$path": "src/PerformanceScore.luau" },
+      "ParallaxJoinGate": { "$path": "src/JoinGate.luau" },
       "ParallaxStudioCommerce": { "$path": "src/StudioCommerce.luau" },
       "ParallaxStudioProgress": { "$path": "src/StudioProgress.luau" },
       "ParallaxObjectService": { "$path": "src/ObjectService.luau" },
+      "ParallaxSocialSeating": { "$path": "src/SocialSeating.luau" },
+      "ParallaxHazardService": { "$path": "src/HazardService.luau" },
       "ParallaxCosmeticPresentation": { "$path": "src/CosmeticPresentation.luau" },
       "Continuous": {
         "$className": "Folder",
@@ -112,6 +122,10 @@
       "$ignoreUnknownInstances": true,
       "ParallaxAudioCatalogue": { "$path": "src/AudioCatalogue.luau" },
       "ParallaxAudioController": { "$path": "src/AudioController.luau" },
+      "ParallaxGateway": { "$path": "src/Gateway.luau" },
+      "ParallaxGatewayEffects": { "$path": "src/GatewayEffects.luau" },
+      "ParallaxVisualDistance": { "$path": "src/VisualDistance.luau" },
+      "ParallaxHazardVisuals": { "$path": "src/HazardVisuals.luau" },
       "ParallaxObjectMath": { "$path": "src/ObjectMath.luau" },
       "ParallaxObjectIsolation": { "$path": "src/ObjectIsolation.luau" },
       "ParallaxObjectNavigator": { "$path": "src/ObjectNavigator.luau" },
@@ -120,6 +134,10 @@
         "Action": { "$className": "RemoteEvent" },
         "State": { "$className": "RemoteEvent" }
       },
+      "ParallaxNexusInterior": { "$path": "src/NexusInterior.luau" },
+      "ParallaxNexusPresentation": { "$path": "src/NexusPresentation.luau" },
+      "ParallaxNexusSignage": { "$path": "src/NexusSignage.luau" },
+      "ParallaxCelestialNexus": { "$path": "src/CelestialNexus.luau" },
       "ParallaxCompletionWaiting": { "$path": "src/CompletionWaiting.luau" },
       "ParallaxGleamCatalogue": { "$path": "src/GleamCatalogue.luau" },
       "ParallaxLevelRewards": { "$path": "src/LevelRewards.luau" },

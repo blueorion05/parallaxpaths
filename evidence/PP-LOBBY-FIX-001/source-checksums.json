@@ -1,0 +1,57 @@
+[
+  {
+    "path": "game.ServerScriptService.ParallaxServer",
+    "file": "src/ServerMain.server.luau",
+    "checksum": 3516770034
+  },
+  {
+    "path": "game.ServerScriptService.ParallaxSocialSeating",
+    "file": "src/SocialSeating.luau",
+    "checksum": 4019023878
+  },
+  {
+    "path": "game.ServerScriptService.Continuous.Physics",
+    "file": "src/continuous/Physics.luau",
+    "checksum": 2970441608
+  },
+  {
+    "path": "game.StarterPlayer.StarterPlayerScripts.ParallaxClient",
+    "file": "src/ClientMain.client.luau",
+    "checksum": 3366200171
+  },
+  {
+    "path": "game.StarterPlayer.StarterPlayerScripts.ParallaxGravityAnimationClient",
+    "file": "src/GravityAnimation.client.luau",
+    "checksum": 2414828022
+  },
+  {
+    "path": "game.ReplicatedStorage.ParallaxNexusInterior",
+    "file": "src/NexusInterior.luau",
+    "checksum": 3990326494
+  },
+  {
+    "path": "game.ReplicatedStorage.ParallaxNexusPresentation",
+    "file": "src/NexusPresentation.luau",
+    "checksum": 2228863360
+  },
+  {
+    "path": "game.ReplicatedStorage.ParallaxNexusSignage",
+    "file": "src/NexusSignage.luau",
+    "checksum": 462416998
+  },
+  {
+    "path": "game.ReplicatedStorage.ParallaxCelestialNexus",
+    "file": "src/CelestialNexus.luau",
+    "checksum": 3096666529
+  },
+  {
+    "path": "game.ReplicatedStorage.ParallaxPresentation",
+    "file": "src/Presentation.luau",
+    "checksum": 4039132038
+  },
+  {
+    "path": "game.ReplicatedStorage.Continuous.Visibility",
+    "file": "src/continuous/Visibility.luau",
+    "checksum": 397213808
+  }
+]

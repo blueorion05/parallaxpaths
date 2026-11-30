@@ -176,9 +176,7 @@ function Observatory.build()
     local source=require(script.Parent.FirstAlignment).build()
     for _,p in source.CelestialRuins:GetChildren() do
         local cf=basis:Inverse()*p.CFrame
-        if string.sub(p.Name,1,6)=="Portal" or (p.Name=="DiamondInlay" and cf.Position.Y>3 and cf.Position.Z>28) then
-            p.CFrame=basis*CFrame.new(0,14,27)*cf;p.Parent=decor
-        elseif string.sub(p.Name,1,7)=="Distant" or p.Name=="Cloudbank" then
+        if string.sub(p.Name,1,7)=="Distant" or p.Name=="Cloudbank" then
             p.Parent=decor
         elseif p.Name=="HangingVine" or p.Name=="VineLeaf" then
             for i=0,7 do
@@ -189,15 +187,11 @@ function Observatory.build()
         end
     end
     source:Destroy()
-    local glow=part(decor,"PortalRadiance",Vector3.new(7,10,.15),CFrame.new(0,20,57.2),gold,false,Enum.Material.Neon)
-    glow.Transparency=.35
-    local light=Instance.new("PointLight")
-    light.Color,light.Brightness,light.Range=gold,.8,22
-    light.Parent=glow
     marker("StartPad",Vector3.new(6,.5,6),CFrame.new(0,.3,-78)*CFrame.Angles(0,math.pi,0))
     marker("CameraFocus",Vector3.one,CFrame.new(0,8,-60))
     marker("GoalPad",Vector3.new(7,6,3),CFrame.new(0,17,56)).CanTouch=true
     marker("FallZone",Vector3.new(310,3,310),CFrame.new(0,-55,0)).CanTouch=true
+    require(game:GetService("ReplicatedStorage").ParallaxGateway).install(room)
     return room
 end
 return Observatory

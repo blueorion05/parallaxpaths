@@ -1,4 +1,4 @@
--- PP-LV08-BUILD-001. IDs 1-8 registered; authored private object controls.
+-- PP-LV09-BUILD-001. IDs 1-9 registered; IDs 10-16 remain reserved.
 return {
     {
         id = 1, template = "Stage1", name = "First Alignment", available = true,
@@ -113,6 +113,17 @@ return {
                 actionText="Turn staircase",instruction="Raise the azure treads to meet both terraces",
                 axes={pitch={min=0,max=55}},initial={pitch=55,yaw=0,roll=0},rate=90,radius=14},
         },
+        environment={clock=13.2,ambient=Color3.fromRGB(155,161,172),density=.16},
+    },
+    {
+        id=9, template="Stage9", name="The Forbidden Causeway", available=true,
+        chapter="Celestial Ruins", difficulty="Medium-Hard", mechanic="Gravity",
+        description="Jump the corrupted strips, turn gravity onto the azure wall, and align the broken passage to the gateway.",
+        radius=195, height=48, yaw=-25, fov=62,
+        camera={lockOrigin=true,weight=0},
+        hint="Red-orange cracks are dangerous. Matching golden edges mark the broken passage.", optionalHint=true,
+        opticalBridges={{kind="Alignment",route="CausewayOpticalRoute",tolerance=.045,
+            pairs={{"NearLeft","FarLeft"},{"NearRight","FarRight"}}}},
         environment={clock=13.2,ambient=Color3.fromRGB(155,161,172),density=.16},
     },
 }

@@ -1,0 +1,51 @@
+{
+  "prompt": "PP-LOBBY-001",
+  "status": "verification in progress",
+  "physicalObservations": {
+    "surfaces": [
+      "Floor",
+      "Wall1",
+      "Wall2",
+      "Wall3",
+      "Wall4",
+      "Wall5",
+      "Wall6",
+      "Wall7",
+      "Wall8",
+      "Ceiling"
+    ],
+    "healthThroughout": 100,
+    "ceilingStoneLanding": {
+      "surface": "Step1",
+      "position": [
+        20,
+        194.51278686523438,
+        -8.086003303527832
+      ]
+    },
+    "ceilingBeamLanding": {
+      "surface": "BalanceBeam",
+      "position": [
+        27.9830322265625,
+        195.41380310058594,
+        19.48031234741211
+      ]
+    },
+    "freshContinueLevel": 1,
+    "lockedLevel9Denied": true
+  },
+  "desktopSample": {
+    "quality": "Automatic",
+    "frames": 120,
+    "meanMs": 16.48627914643536,
+    "p95Ms": 17.79250055551529,
+    "nonShadowDraws": 28,
+    "nonShadowTriangles": 30605,
+    "limitations": "Desktop Studio observation; no mobile GPU certification"
+  },
+  "notes": [
+    "Initial room-bound reset was fixed with a server-authored 174-stud lobby radius and centered focus; playable levels retain 155.",
+    "A direct ceiling line met a solid bench; the corrected route goes around it.",
+    "A stationary jump met the stone edge; a normal running jump landed on Step1."
+  ]
+}

@@ -110,9 +110,7 @@ function Gate.build()
     local source=require(script.Parent.FirstAlignment).build()
     local basis=CFrame.lookAt(Vector3.zero,Vector3.new(-.92,0,.392))
     for _,p in source.CelestialRuins:GetChildren() do
-        if p.Name:sub(1,6)=="Portal" then
-            p.CFrame=CFrame.new(0,8,50)*basis:Inverse()*p.CFrame;p.Parent=decor
-        elseif p.Name:sub(1,7)=="Distant" or p.Name=="Cloudbank" then p.Parent=decor end
+        if p.Name:sub(1,7)=="Distant" or p.Name=="Cloudbank" then p.Parent=decor end
     end
     local vine=source.CelestialRuins:FindFirstChild("HangingVine")
     local leaf=source.CelestialRuins:FindFirstChild("VineLeaf")
@@ -130,13 +128,11 @@ function Gate.build()
         end
     end
     source:Destroy()
-    local glow=part(decor,"PortalRadiance",Vector3.new(7,10,.15),CFrame.new(0,14,80.5),gold,false,Enum.Material.Neon)
-    glow.Transparency=.35
-    diamond(decor,CFrame.new(0,14,79.5)*CFrame.Angles(math.pi/2,0,0),2.4)
     marker("StartPad",Vector3.new(6,.5,6),6,8.3,-61)
     marker("CameraFocus",Vector3.one,0,16,6)
     marker("GoalPad",Vector3.new(7,6,3),0,11,79).CanTouch=true
     marker("FallZone",Vector3.new(280,3,280),0,-50,8).CanTouch=true
+    require(game:GetService("ReplicatedStorage").ParallaxGateway).install(room)
     return room
 end
 return Gate
