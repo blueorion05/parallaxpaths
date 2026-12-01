@@ -9,7 +9,7 @@ function Course.profile(section)
     if optical[section] then
         for index=1,(section==6 or section==8 or section==10) and 2 or 1 do
             local prefix=string.format("Duo%02d_%d",section,index)
-            table.insert(routes,{route=prefix,pairs={{prefix.."NearL",prefix.."FarL"},{prefix.."NearR",prefix.."FarR"}},tolerance=index==1 and .1 or .075})
+            table.insert(routes,{route=prefix,pairs={{prefix.."NearL",prefix.."FarL"},{prefix.."NearR",prefix.."FarR"}},tolerance=index==1 and .12 or .09})
         end
     end
     return {id=-1,name="Twin Paths",chapter=Course.names[section],mechanic="Duo",movementRadius=850,
@@ -19,9 +19,9 @@ function Course.profile(section)
 end
 function Course.focus(index) return Course.ORIGIN+Vector3.new((index-1)*120+44,4,0) end
 function Course.create(parent)
-    local room=Instance.new("Model");room.Name="SharedStage-1";room:SetAttribute("ParallaxDuoCourse",2)
-    local C={stone=Color3.fromRGB(232,221,199),sand=Color3.fromRGB(191,156,107),gold=Color3.fromRGB(219,174,77),
-        blue=Color3.fromRGB(46,112,149),cyan=Color3.fromRGB(92,207,222),navy=Color3.fromRGB(18,43,65),leaf=Color3.fromRGB(79,126,102)}
+    local room=Instance.new("Model");room.Name="SharedStage-1";room:SetAttribute("ParallaxDuoCourse",3)
+    local C={stone=Color3.fromRGB(199,187,160),sand=Color3.fromRGB(165,143,111),gold=Color3.fromRGB(193,157,83),
+        blue=Color3.fromRGB(118,143,142),cyan=Color3.fromRGB(92,177,188),navy=Color3.fromRGB(18,43,65),leaf=Color3.fromRGB(79,126,102)}
     local function part(target,name,size,cf,color,solid,material)
         local p=Instance.new("Part");p.Name,p.Size,p.CFrame=name,size,CFrame.new(Course.ORIGIN)*cf
         p.Anchored=true;p.CanCollide,p.CanQuery,p.CanTouch=solid==true,solid==true,false;p.Material=material or Enum.Material.Limestone
@@ -40,7 +40,7 @@ function Course.create(parent)
         local definition={index=i,nodes={},frame=f,profile=Course.profile(i)};definitions[i]=definition
         local function block(name,size,cf,color,solid,material) return part(model,name,size,f*cf,color,solid,material) end
         local function surface(name,a,b,y,z,width)
-            return block(name,Vector3.new(b-a,2,width or 12),CFrame.new((a+b)/2,y-1,z or 0),C.blue,true,Enum.Material.Slate)
+            return block(name,Vector3.new(b-a,2,width or 18),CFrame.new((a+b)/2,y-1,z or 0),C.blue,true,Enum.Material.Slate)
         end
         local function node(p,point,up,options)
             local value={part=p.Name,point=point or p.Position-Course.ORIGIN-Vector3.new(x,0,0),up=up or Vector3.yAxis}
@@ -51,9 +51,9 @@ function Course.create(parent)
             local prefix=string.format("Duo%02d_%d",i,index)
             local route=Instance.new("Model");route.Name=prefix;route.ModelStreamingMode=Enum.ModelStreamingMode.Atomic;route.Parent=room
             local d=b-a;local frame=CFrame.lookAt((a+b)/2,b)
-            local deck=part(route,"Deck",Vector3.new(8,2,d.Magnitude),f*frame*CFrame.new(0,-1,0),C.blue,true,Enum.Material.Slate)
+            local deck=part(route,"Deck",Vector3.new(10,2,d.Magnitude),f*frame*CFrame.new(0,-1,0),Color3.fromRGB(55,106,123),true,Enum.Material.Slate)
             deck:SetAttribute("DuoSection",i)
-            for _,edge in {{"L",-4},{"R",4}} do
+            for _,edge in {{"L",-5},{"R",5}} do
                 local near=frame*Vector3.new(edge[2],0,d.Magnitude/2)
                 local far=frame*Vector3.new(edge[2],0,-d.Magnitude/2)
                 marker(prefix.."Near"..edge[1],Vector3.one*.15,f*CFrame.new(near))
@@ -65,12 +65,12 @@ function Course.create(parent)
             return deck
         end
         local function wall(name,at,bottom,top)
-            return block(name,Vector3.new(2,top-bottom,16),CFrame.new(at,(bottom+top)/2,0),C.stone,true)
+            return block(name,Vector3.new(2,top-bottom,22),CFrame.new(at,(bottom+top)/2,0),C.stone,true)
         end
         local function ramp(a,b,top)
             local delta=Vector3.new(b-a,-top,0);local mid=Vector3.new((a+b)/2,top/2-1,0)
             local tangent=delta.Unit;local cf=CFrame.fromMatrix(mid,tangent,Vector3.new(-tangent.Y,tangent.X,0),Vector3.zAxis)
-            return block("DescentRamp",Vector3.new(delta.Magnitude,2,14),cf,C.stone,true)
+            return block("DescentRamp",Vector3.new(delta.Magnitude,2,20),cf,C.stone,true)
         end
         local function hazard(name,cf,size)
             local pit=name=="RecoveryMist"
@@ -82,8 +82,8 @@ function Course.create(parent)
         block("Undercroft",Vector3.new(118,3,66),CFrame.new(58,-18.5,0),C.sand,true)
         hazard("RecoveryMist",CFrame.new(58,-16.6,0),Vector3.new(118,.6,66))
         for _,side in {-1,1} do
-            block("GalleryWall",Vector3.new(118,30,2),CFrame.new(58,12,side*34),C.sand,true)
-            block("AzureFrieze",Vector3.new(118,1.6,.15),CFrame.new(58,25,side*32.9),C.blue,false)
+            block("GalleryParapet",Vector3.new(118,4,2),CFrame.new(58,1,side*34),C.sand,true)
+            block("CarvedFrieze",Vector3.new(118,.5,.3),CFrame.new(58,3.2,side*32.9),C.gold,false)
             for j=0,4 do
                 block("LimestonePier",Vector3.new(3,35,3),CFrame.new(j*24,14,side*31),C.stone,true)
                 block("GildedCapital",Vector3.new(4,.5,4),CFrame.new(j*24,31.5,side*31),C.gold,false,Enum.Material.Metal)
@@ -142,29 +142,28 @@ function Course.create(parent)
         elseif i==2 then
             bridge(1,Vector3.new(18,0,0),Vector3.new(34,0,0))
             local launch=surface("Launch",34,50,0);node(launch,Vector3.new(44,0,0))
-            local land=surface("JumpLanding",58,100,0);node(land,Vector3.new(64,0,0),nil,{jumpFrom="Launch"})
+            local land=surface("JumpLanding",56,100,0);node(land,Vector3.new(64,0,0),nil,{jumpFrom="Launch"})
         elseif i==3 or i==4 or i==7 then
             local at=i==4 and 56 or i==7 and 62 or 36
-            local launch=surface("Launch",18,i==4 and 38 or at-3,0)
+            local launch=surface("Launch",18,i==4 and 42 or at-3,0)
             if i==4 then node(launch,Vector3.new(33,0,0)) end
             if i==7 then
-                hazard("CorruptedFloorA",CFrame.new(28,.15,0),Vector3.new(2,.3,12))
-                hazard("CorruptedFloorB",CFrame.new(42,.15,0),Vector3.new(2,.3,12))
+                hazard("CorruptedFloorA",CFrame.new(28,.09,0),Vector3.new(1.2,.18,18))
+                hazard("CorruptedFloorB",CFrame.new(42,.09,0),Vector3.new(1.2,.18,18))
             end
             local w=wall("AscentWall",at,0,24)
             node(w,Vector3.new(at-1,19,0),-Vector3.xAxis,i==4 and {jumpFrom="Launch"} or nil)
             block("CrestBevel",Vector3.new(4,4,16),CFrame.new(at,22,0)*CFrame.Angles(0,0,math.pi/4),C.stone,true)
-            if i==7 then hazard("CorruptedWall",CFrame.new(at-1.15,12,0),Vector3.new(.3,2,16)) end
+            if i==7 then hazard("CorruptedWall",CFrame.new(at-1.1,12,0),Vector3.new(.2,1.2,22)) end
             local top=surface("UpperLanding",at,at+15,24);node(top,Vector3.new(at+8,24,0))
             ramp(at+15,100,24)
         elseif i==5 or i==9 then
             local first=wall("FirstWall",36,0,18)
             if i==9 then
-                entry.Size=Vector3.new(18,2,12)
-                local landing=surface("RelayLanding",26,33,0);node(landing,Vector3.new(29,0,0),nil,{jumpFrom="Entry"})
+                local landing=surface("RelayLanding",24,33,0);node(landing,Vector3.new(29,0,0),nil,{jumpFrom="Entry"})
             else surface("Approach",18,33,0) end
             node(first,Vector3.new(35,18,0),-Vector3.xAxis)
-            local ceiling=block("CeilingPath",Vector3.new(35,2,16),CFrame.new(52.5,25,0),C.blue,true,Enum.Material.Slate)
+            local ceiling=block("CeilingPath",Vector3.new(35,2,22),CFrame.new(52.5,25,0),C.blue,true,Enum.Material.Slate)
             node(ceiling,Vector3.new(54,24,0),-Vector3.yAxis)
             local second=wall("DescentWall",70,8,24);node(second,Vector3.new(69,11,0),-Vector3.xAxis)
             surface("ReturnFloor",64,i==9 and 82 or 100,0)
@@ -175,25 +174,25 @@ function Course.create(parent)
             bridge(1,Vector3.new(18,0,0),Vector3.new(32,0,0))
             local mid=surface("MiddleCourt",32,44,0);node(mid,Vector3.new(40,0,0))
             if i==8 then
-                local land=surface("HorizonLanding",50,60,0);node(land,Vector3.new(56,0,0),nil,{jumpFrom="MiddleCourt"})
-                block("TurningApron",Vector3.new(8,2,16),CFrame.new(56,-1,7),C.blue,true,Enum.Material.Slate)
-            else block("TurningApron",Vector3.new(10,2,22),CFrame.new(42,-1,8),C.blue,true,Enum.Material.Slate) end
+                local land=surface("HorizonLanding",50,62,0);node(land,Vector3.new(56,0,0),nil,{jumpFrom="MiddleCourt"})
+                block("TurningApron",Vector3.new(12,2,24),CFrame.new(56,-1,8),C.blue,true,Enum.Material.Slate)
+            else block("TurningApron",Vector3.new(12,2,26),CFrame.new(42,-1,8),C.blue,true,Enum.Material.Slate) end
             block("SightlineBaffle",Vector3.new(3,14,16),CFrame.new(48,6,i==8 and -14 or 0),C.stone,true)
             local a=i==8 and Vector3.new(60,0,14) or Vector3.new(44,0,18)
             local b=i==8 and Vector3.new(76,0,24) or Vector3.new(68,0,28)
             bridge(2,a,b)
-            block("HorizonGallery",Vector3.new(98-b.X,2,12),CFrame.new((98+b.X)/2,-1,26),C.blue,true,Enum.Material.Slate)
+            block("HorizonGallery",Vector3.new(98-b.X,2,18),CFrame.new((98+b.X)/2,-1,26),C.blue,true,Enum.Material.Slate)
             block("ReturnColonnade",Vector3.new(12,2,32),CFrame.new(94,-1,12),C.blue,true,Enum.Material.Slate)
         elseif i==10 then
             bridge(1,Vector3.new(18,0,0),Vector3.new(34,0,0))
             surface("Approach",34,43,0)
             local w=wall("TwinWall",46,0,24);node(w,Vector3.new(45,19,0),-Vector3.xAxis)
             block("CrestBevel",Vector3.new(4,4,16),CFrame.new(46,22,0)*CFrame.Angles(0,0,math.pi/4),C.stone,true)
-            local top=surface("TwinApron",46,62,24);node(top,Vector3.new(55,24,0))
+            local top=surface("TwinApron",46,62,24,0,22);node(top,Vector3.new(55,24,0))
             bridge(2,Vector3.new(62,24,0),Vector3.new(78,24,10))
-            surface("TwinCrown",78,85,24,8,24);ramp(85,105,24)
+            surface("TwinCrown",78,85,24,8,28);ramp(85,105,24)
         end
-        local exit=surface("CheckpointLanding",100,120,0,0,20)
+        local exit=surface("CheckpointLanding",100,120,0,0,24)
         node(exit,Vector3.new(110,0,0))
         local checkpoint=marker("Checkpoint"..i,Vector3.new(9,7,16),f*CFrame.new(111,3.5,0))
         checkpoint:SetAttribute("DuoCheckpoint",i)
@@ -209,6 +208,7 @@ function Course.create(parent)
         model:SetAttribute("DuoSection",i)
         room:SetAttribute("DuoNodeCount"..i,#definition.nodes)
     end
+    require(script.Parent.ParallaxDuoArchitecture).apply(room)
     room.Parent=parent
     return room,definitions
 end

@@ -1,6 +1,30 @@
 
 # Parallax Paths — Development Instructions
 
+## Twin Paths refinement — PP-DUO-003, 1 December 2026
+
+Twin Paths keeps its ten-section session-only course and split-control engine.
+Nexus role pods are rounded glass/stone chambers with automatic body occupancy.
+DuoCapture smoothly brings the existing physical assembly to the canonical upright
+frame using reversible constraints, then carries Exit Pod to a clear nearby apron
+before restoring collision. No reservation anchoring, entry prompt or gravity
+alignment gate. Both bodies must settle before countdown. Keep the 2.5-second pod
+re-entry guard separate from contact-seating rearm. Recovery allows an authorized
+Pathfinder character-replacement gap, retaining disconnect and bounded-time checks.
+Aqueduct dress, wider supports/catches, clearer hazards and modestly more forgiving
+Duo optical/jump geometry preserve ordered support, optical and real-jump proof.
+DuoUIMode owns Solo UI exclusion/restoration; retain unrelated notification keys
+and receipt state. Compact safe-topbar HUD, shared action cues and pooled numbered
+checkpoint effects respect reduced motion and quality. Solo levels, Nexus contact
+seating, Gateway, progression, commerce and persistence remain independent.
+See DUO_REFINEMENT.md and evidence/PP-DUO-003: two actual ten-section scripted-input
+clears (one clean, one with nine forced checkpoint respawns), 33 pod checks and
+18 lifecycle checks passed; native narrow-landscape Exit and Solo movement verified.
+Human no-voice balance and physical-device performance remain unvalidated. All 15
+changed runtime sources match Studio. Manual restored; fixtures removed, test
+player setting 0 and viewport reset. Saved development version 403, unpublished.
+Prior contact-seating working changes were preserved. Do not publish.
+
 ## Continuous Duo course — PP-DUO-002, 30 November 2026
 
 Twin Paths is an optional continuous ten-checkpoint Duo course in session context

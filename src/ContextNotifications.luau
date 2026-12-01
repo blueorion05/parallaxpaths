@@ -27,6 +27,17 @@ function Notice.new(parent,reduced)
 end
 -- Compatibility hook: HUDDock is the sole owner of notice position and size.
 function Notice:layout() end
+function Notice:dropTransient(prefixes)
+    local function discard(item)
+        for _,prefix in prefixes do if tostring(item.key):sub(1,#prefix)==prefix then return true end end
+        return false
+    end
+    local retained={};for _,item in self.queue do if not discard(item)then table.insert(retained,item)end end;self.queue=retained
+    if self.current and discard(self.current)then
+        self.generation=(self.generation or 0)+1;self.motion:play(0,1,nil)
+        self.current,self.exiting=nil,nil;self.root.Visible=false
+    end
+end
 function Notice:push(title,detail,kind,key,duration)
     kind=styles[kind] and kind or "information"
     key=key or title

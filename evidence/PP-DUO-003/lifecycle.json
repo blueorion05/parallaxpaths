@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "Both leave to Nexus with no run foci",
+      "passed": true
+    },
+    {
+      "name": "Player1 Solo body restored",
+      "passed": true
+    },
+    {
+      "name": "Player1 Solo Sync availability restored",
+      "passed": true
+    },
+    {
+      "name": "Player2 Solo body restored",
+      "passed": true
+    },
+    {
+      "name": "Player2 Solo Sync availability restored",
+      "passed": true
+    },
+    {
+      "name": "Waiting death immediately releases role and containment",
+      "passed": true
+    },
+    {
+      "name": "Waiting death restores a stable live Solo body",
+      "passed": true
+    },
+    {
+      "name": "A new pair starts at zero",
+      "passed": true
+    },
+    {
+      "name": "Ordered checkpoint skip rejected",
+      "passed": true
+    },
+    {
+      "name": "Wrong-role inputs rejected",
+      "passed": true
+    },
+    {
+      "name": "Stale epoch rejected",
+      "passed": true
+    },
+    {
+      "name": "Guide and Watch conflict requests rejected",
+      "passed": true
+    },
+    {
+      "name": "Both active clients hide Solo controls",
+      "passed": true
+    },
+    {
+      "name": "Disconnect revokes both grants and removes foci",
+      "passed": true
+    },
+    {
+      "name": "Remaining Pilot restored to independent Solo physics",
+      "passed": true
+    },
+    {
+      "name": "Remaining client clears Duo UI and stale popups",
+      "passed": true
+    },
+    {
+      "name": "Duo grants no Solo IQ or progression",
+      "passed": true
+    },
+    {
+      "name": "Personal entitlements retained",
+      "passed": true
+    }
+  ]
+}

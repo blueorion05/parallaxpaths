@@ -24,6 +24,7 @@ function HUD:discard(ownerId, token)
 end
 
 function HUD:receive(event, payload)
+    if self.suppressed then return end
     if event == "Invite" then
         self:discard(payload.ownerId)
         table.insert(self.queue, payload)
@@ -55,6 +56,16 @@ function HUD:cancel()
 end
 
 local height, gutter = 56, 6
+function HUD:setSuppressed(value)
+    self.suppressed=value;self.queue={};self.outgoing=nil
+    for _,key in {"incoming","exiting","pending"}do
+        local item=self[key];if item and item.object then item.object:Destroy()end;self[key]=nil
+    end
+    if self.active then self.active:Destroy();self.active=nil;self.stopButton=nil end
+    if self.pendingCard then self.pendingCard:Destroy();self.pendingCard=nil end
+    self.pendingItem=nil
+    self.sessionKey=nil
+end
 
 local function visible(object)
     while object and object:IsA("GuiObject") do
@@ -203,6 +214,7 @@ end
 local statuses = { DuoPilot="Sphere Pilot", DuoPathfinder="Pathfinder", DuoWaiting="Walk-in role reserved", Driver = "You are guiding", Owner = "Guiding you", Watch = "Watching", Audience = "Watching you" }
 
 function HUD:session(mode, name, expires, userId)
+    if self.suppressed then mode=nil end
     local key = mode and (mode .. ":" .. tostring(userId) .. ":" .. name) or nil
     if key == self.sessionKey then return end
     self.sessionKey, self.sessionExpires = key, expires
@@ -219,6 +231,7 @@ function HUD:session(mode, name, expires, userId)
 end
 
 function HUD:update(blocked)
+    if self.suppressed then return end
     local now = workspace:GetServerTimeNow()
     local item = self:first()
     local position, width, travel

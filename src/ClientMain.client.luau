@@ -151,6 +151,7 @@ local ops = OperationsUI.new(dialogs, operationsRemote, presentation)
 
 local topGui = Instance.new("ScreenGui")
 topGui.Name = "ParallaxTopbar"
+topGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 topGui.ResetOnSpawn = false
 topGui.DisplayOrder = gui.DisplayOrder
 topGui.SafeAreaCompatibility = Enum.SafeAreaCompatibility.None
@@ -804,6 +805,7 @@ local function updateControls()
     syncHUD:update(modal or GuiService.MenuIsOpen or (tutorial and tutorial.active ~= nil and tutorial.active ~= false))
     seamPill.Visible = levelsById[currentStage].mechanic == "Seam" and watchingId == nil
     if refreshNavigation then refreshNavigation() end
+    if duo.uiMode then duo.uiMode:set(duo.session~=nil or duo.reserved~=nil)end
 end
 ops.onModal = updateControls
 
@@ -1242,7 +1244,7 @@ presentation.audio.subject = function()
 end
 local function sphereState(continuous)
     local usesContinuous=true
-    local visible = usesContinuous==continuous and not (duo.session and duo.session.role=="Pathfinder") and not watchingId and role ~= "Owner"
+    local visible = usesContinuous==continuous and not duo.reserved and not (duo.session and duo.session.role=="Pathfinder") and not watchingId and role ~= "Owner"
         and not player:GetAttribute("ParallaxObjectControlActive")
     local config = levelsById[currentStage].gravity
     local subject = Players:GetPlayerByUserId(controlledSubjectId()) or player
@@ -1482,10 +1484,17 @@ UserInputService.InputBegan:Connect(function(input, processed)
     end
 end)
 
-duo.ui=require(ReplicatedStorage.ParallaxDuoHUD).new(safeRoot,function()return not scrim.Enabled and duo.session or nil end,
-    function()if duo.session then duo.remote:FireServer("Leave",duo:packet())end end,
-    function()if duo.session then duo.remote:FireServer("Replay",duo:packet())end end)
-gui.Destroying:Once(function()duo.ui:destroy()end)
+duo.uiMode=require(ReplicatedStorage.ParallaxDuoUIMode).new({roots={dock,overflow,currency,hintArea,seamPill,shortcutTooltip,completionPanel,arrival.root,completionBanner.root},
+    settings=settingsButton,settingsRoot=topArea,social=syncHUD,onEnter=function()
+        arrival:cancel();completionBanner:cancel();pendingArrival=nil;ops:close(true);setSelectorOpen(false)
+        notifications:dropTransient({"completion:","path-aligned:"})
+        gravity.sphere:reset();ContinuousHold:clear()
+    end})
+duo.ui=require(ReplicatedStorage.ParallaxDuoHUD).new(safeRoot,function()return not scrim.Enabled and (duo.session or duo.reserved)or nil end,
+    function()if duo.session then duo.remote:FireServer("Leave",duo:packet())elseif duo.reserved then duo.remote:FireServer("Cancel")end end,
+    function()if duo.session then duo.remote:FireServer("Replay",duo:packet())end end,topArea)
+duo.effects=require(ReplicatedStorage.ParallaxDuoEffects).new(function()return duo.session end,function()return duo.cue end,presentation,roomsFolder)
+gui.Destroying:Once(function()duo.effects:destroy();duo.ui:destroy();duo.uiMode:destroy()end)
 duo.remote.OnClientEvent:Connect(function(event,payload)
     if type(payload)~="table" then return end
     if event=="Notice" then announce(payload.message or "");return end
@@ -1504,12 +1513,13 @@ duo.remote.OnClientEvent:Connect(function(event,payload)
         if not previous or payload.epoch~=previous.epoch then
             gravity.sphere:reset();sharedCamera:clear();ContinuousHold:clear();cameraRig.reset();duo.sequence=0;duo.readySent=nil
         end
-        if previous and payload.checkpoint>(previous.checkpoint or 0) then announce("Checkpoint "..payload.checkpoint.." / 10",2) end
         duo.session=payload
+    elseif event=="Cue" then
+        if duo.session and payload.id==duo.session.id and payload.epoch==duo.session.epoch then duo.cue=payload end
     elseif event=="Ended" then
         if duo.session and payload.id~=duo.session.id then return end
         gravity.sphere:reset();sharedCamera:clear();ContinuousHold:clear();ContinuousVisibility:clear();CameraView:clearNearAvatar()
-        duo.session=nil;duo.reserved=nil;gravity.sentMove,gravity.desiredMove=nil,nil
+        duo.session=nil;duo.reserved=nil;duo.cue=nil;gravity.sentMove,gravity.desiredMove=nil,nil
         cameraRig.reset();actionRemote:FireServer("Sync")
         announce(payload.message or "Back to Solo.")
     end
@@ -1697,7 +1707,7 @@ stateRemote.OnClientEvent:Connect(function(data)
         displayHint()
     end
     if dialChanged then presentation:cue("Tower") end
-    if discovered then
+    if discovered and not (duo.uiMode and duo.uiMode.active) then
         presentation:clearHintOutlines()
         highlightRoute(level, roomsFolder:FindFirstChild("SharedStage" .. currentStage))
         presentation:wash(P.mint, 0.94, 0.22)
@@ -1730,6 +1740,7 @@ stateRemote.OnClientEvent:Connect(function(data)
     end
     -- Paid guidance is opened deliberately; future levels never auto-offer hints.
     local completionKey = data.completion and (tostring(data.completion.id) .. ":" .. tostring(data.cameraReset))
+    if data.completion and duo.uiMode and duo.uiMode.active then lastCompletionKey=completionKey end
     if data.completion and levelsById[data.completion.id] and completionKey ~= lastCompletionKey then
         lastCompletionKey = completionKey
         completionId = data.completion.id
@@ -1760,7 +1771,7 @@ stateRemote.OnClientEvent:Connect(function(data)
             data.completion.resultText=resultText
             notifications:push("Level complete",resultText or "Puzzle solved","rewards","completion:"..completionKey,4)
         end
-    elseif newlyCompletedAll then
+    elseif newlyCompletedAll and not (duo.uiMode and duo.uiMode.active) then
         announce(allCompletedMessage)
     end
     if changed or firstState or data.entered then updateControls() else refreshNavigation() end
@@ -1817,7 +1828,26 @@ function cameraRig.paintRoutes(room,level,pose,snapshot,dt)
             local score=ContinuousCatalogue.evaluate(puzzle,level,pose,snapshot.dialTurned,false,false)
             previews[index]=math.clamp(1-score/4,0,1)
         end
-        for _,p in room:GetDescendants() do
+        local parts
+        if room:GetAttribute("DuoArchitecture")then
+            -- Streaming may add route fragments later. Scan on membership changes,
+            -- rather than walking the decorative aqueduct every rendered frame.
+            if cameraRig.routePartsRoom~=room then
+                if cameraRig.routeAdded then cameraRig.routeAdded:Disconnect();cameraRig.routeRemoved:Disconnect()end
+                cameraRig.routePartsRoom=room;cameraRig.routePartsDirty=true
+                cameraRig.routeAdded=room.DescendantAdded:Connect(function()cameraRig.routePartsDirty=true end)
+                cameraRig.routeRemoved=room.DescendantRemoving:Connect(function()cameraRig.routePartsDirty=true end)
+            end
+            if cameraRig.routePartsDirty then
+                cameraRig.routeParts={}
+                for _,p in room:GetDescendants()do
+                    if p:IsA("BasePart")and p:GetAttribute("ContinuousRoute")then table.insert(cameraRig.routeParts,p)end
+                end
+                cameraRig.routePartsDirty=false
+            end
+            parts=cameraRig.routeParts
+        else parts=room:GetDescendants()end
+        for _,p in parts do
             local index=p:IsA("BasePart") and p:GetAttribute("ContinuousRoute")
             if index then
                 local relevant=not duo.session or p:GetAttribute("DuoSection")==duo.section
@@ -2055,6 +2085,7 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
 end)
 
 script.Destroying:Once(function()
+    if cameraRig.routeAdded then cameraRig.routeAdded:Disconnect();cameraRig.routeRemoved:Disconnect()end
     clearCameraPresentation()
     ContinuousHold:destroy()
     RunService:UnbindFromRenderStep("ParallaxCamera")

@@ -17,8 +17,8 @@ function Presentation.new(presentation,rooms)
             local active=p:GetAttribute("DuoOccupant")~=nil
             local motion=near and not presentation.reduceMotion and presentation.quality>1
             if entry.light then entry.light.Enabled=near and presentation.quality>1;entry.light.Brightness=active and (motion and .5+math.sin(now*2)*.08 or .5) or .15 end
-            if entry.field then entry.field.Transparency=active and .82 or .96 end
-            if entry.orbit and motion then
+            if entry.field then entry.field.Transparency=active and .82 or 1 end
+            if entry.orbit and motion and p:GetAttribute("DuoPod")=="Pilot" then
                 local base=entry.orbit:GetAttribute("DuoOrbitBase")
                 if base then entry.orbit:PivotTo(base*CFrame.Angles(0,now*.22,0)) end
             end

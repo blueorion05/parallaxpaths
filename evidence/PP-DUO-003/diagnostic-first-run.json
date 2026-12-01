@@ -1,0 +1,1389 @@
+{
+    "sections":  [
+                     {
+                         "completed":  true,
+                         "index":  1,
+                         "pilotUI":  {
+                                         "socialSuppressed":  true,
+                                         "partner":  "PILOT · Player2",
+                                         "leave":  {
+                                                       "y":  -51,
+                                                       "x":  746.2000122070313,
+                                                       "visible":  true,
+                                                       "w":  82,
+                                                       "h":  44
+                                                   },
+                                         "incoming":  false,
+                                         "settings":  {
+                                                          "y":  -51,
+                                                          "x":  902.4000244140625,
+                                                          "visible":  true,
+                                                          "w":  44,
+                                                          "h":  44
+                                                      },
+                                         "cue":  {
+                                                     "normal":  null,
+                                                     "point":  null,
+                                                     "key":  "2/1/PATH · MOVE TO MARK",
+                                                     "safe":  false,
+                                                     "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                                     "epoch":  "79838afe-a751-4cb7-aba4-c958f502f657",
+                                                     "aligned":  false,
+                                                     "message":  "PATH · MOVE TO MARK"
+                                                 },
+                                         "mode":  true,
+                                         "light":  false,
+                                         "proxy":  false,
+                                         "time":  "00:25.758",
+                                         "pending":  false,
+                                         "hidden":  {
+                                                        "Sync":  {
+                                                                     "visible":  true,
+                                                                     "effective":  false,
+                                                                     "interactable":  false,
+                                                                     "selectable":  false
+                                                                 },
+                                                        "Hint":  {
+                                                                     "visible":  true,
+                                                                     "effective":  false,
+                                                                     "interactable":  false,
+                                                                     "selectable":  false
+                                                                 },
+                                                        "Gleams":  {
+                                                                       "visible":  false,
+                                                                       "effective":  false,
+                                                                       "interactable":  false,
+                                                                       "selectable":  false
+                                                                   },
+                                                        "NextLevel":  {
+                                                                          "visible":  true,
+                                                                          "effective":  false,
+                                                                          "interactable":  false,
+                                                                          "selectable":  false
+                                                                      },
+                                                        "CurrentLevel":  {
+                                                                             "visible":  true,
+                                                                             "effective":  false,
+                                                                             "interactable":  false,
+                                                                             "selectable":  false
+                                                                         },
+                                                        "PreviousLevel":  {
+                                                                              "visible":  true,
+                                                                              "effective":  false,
+                                                                              "interactable":  false,
+                                                                              "selectable":  false
+                                                                          },
+                                                        "Hints":  {
+                                                                      "visible":  false,
+                                                                      "effective":  false,
+                                                                      "interactable":  false,
+                                                                      "selectable":  false
+                                                                  },
+                                                        "QuickSkip":  {
+                                                                          "visible":  true,
+                                                                          "effective":  false,
+                                                                          "interactable":  false,
+                                                                          "selectable":  false
+                                                                      }
+                                                    },
+                                         "effects":  1,
+                                         "quality":  2,
+                                         "sphere":  {
+                                                        "y":  183.18402099609376,
+                                                        "x":  844.4000244140625,
+                                                        "visible":  true,
+                                                        "w":  94,
+                                                        "h":  94
+                                                    },
+                                         "reduceMotion":  false,
+                                         "card":  {
+                                                      "y":  -53,
+                                                      "x":  271.20001220703127,
+                                                      "visible":  true,
+                                                      "w":  560,
+                                                      "h":  48
+                                                  },
+                                         "viewport":  null,
+                                         "checkpoint":  "1/10",
+                                         "session":  {
+                                                         "replayPartner":  false,
+                                                         "partnerId":  -2,
+                                                         "partnerName":  "Player2",
+                                                         "pilotName":  "Player1",
+                                                         "epoch":  "79838afe-a751-4cb7-aba4-c958f502f657",
+                                                         "replayMine":  false,
+                                                         "subjectId":  -2,
+                                                         "role":  "Pilot",
+                                                         "character":  null,
+                                                         "pathfinderName":  "Player2",
+                                                         "checkpoint":  1,
+                                                         "phase":  "Playing",
+                                                         "startTime":  1796101026.711716,
+                                                         "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                                         "deaths":  0
+                                                     },
+                                         "queue":  0
+                                     },
+                         "member":  {
+                                        "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                        "deaths":  0,
+                                        "elapsed":  25.73418116569519,
+                                        "checkpoint":  1,
+                                        "phase":  "Playing",
+                                        "epoch":  "79838afe-a751-4cb7-aba4-c958f502f657",
+                                        "node":  1,
+                                        "proof":  [
+                                                      {
+                                                          "at":  24.9173641204834,
+                                                          "nodes":  3
+                                                      }
+                                                  ]
+                                    },
+                         "recovery":  {
+                                          "epochChanged":  true,
+                                          "foci":  1,
+                                          "sameGUID":  true,
+                                          "up":  "0, 1, 0",
+                                          "position":  "6112.89990234375, 62.649993896484375, -0.000027022440917789936",
+                                          "clockContinued":  true,
+                                          "checkpoint":  1
+                                      },
+                         "pathUI":  {
+                                        "socialSuppressed":  true,
+                                        "partner":  "PATH · Player1",
+                                        "leave":  {
+                                                      "y":  -51,
+                                                      "x":  746.2000122070313,
+                                                      "visible":  true,
+                                                      "w":  82,
+                                                      "h":  44
+                                                  },
+                                        "incoming":  false,
+                                        "settings":  {
+                                                         "y":  -51,
+                                                         "x":  902.4000244140625,
+                                                         "visible":  true,
+                                                         "w":  44,
+                                                         "h":  44
+                                                     },
+                                        "cue":  {
+                                                    "normal":  null,
+                                                    "point":  null,
+                                                    "key":  "2/1/PATH · MOVE TO MARK",
+                                                    "safe":  false,
+                                                    "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                                    "epoch":  "79838afe-a751-4cb7-aba4-c958f502f657",
+                                                    "aligned":  false,
+                                                    "message":  "PATH · MOVE TO MARK"
+                                                },
+                                        "mode":  true,
+                                        "light":  false,
+                                        "proxy":  false,
+                                        "time":  "00:25.794",
+                                        "pending":  false,
+                                        "hidden":  {
+                                                       "Sync":  {
+                                                                    "visible":  true,
+                                                                    "effective":  false,
+                                                                    "interactable":  false,
+                                                                    "selectable":  false
+                                                                },
+                                                       "Hint":  {
+                                                                    "visible":  true,
+                                                                    "effective":  false,
+                                                                    "interactable":  false,
+                                                                    "selectable":  false
+                                                                },
+                                                       "Gleams":  {
+                                                                      "visible":  false,
+                                                                      "effective":  false,
+                                                                      "interactable":  false,
+                                                                      "selectable":  false
+                                                                  },
+                                                       "NextLevel":  {
+                                                                         "visible":  true,
+                                                                         "effective":  false,
+                                                                         "interactable":  false,
+                                                                         "selectable":  false
+                                                                     },
+                                                       "CurrentLevel":  {
+                                                                            "visible":  true,
+                                                                            "effective":  false,
+                                                                            "interactable":  false,
+                                                                            "selectable":  false
+                                                                        },
+                                                       "PreviousLevel":  {
+                                                                             "visible":  true,
+                                                                             "effective":  false,
+                                                                             "interactable":  false,
+                                                                             "selectable":  false
+                                                                         },
+                                                       "Hints":  {
+                                                                     "visible":  false,
+                                                                     "effective":  false,
+                                                                     "interactable":  false,
+                                                                     "selectable":  false
+                                                                 },
+                                                       "QuickSkip":  {
+                                                                         "visible":  true,
+                                                                         "effective":  false,
+                                                                         "interactable":  false,
+                                                                         "selectable":  false
+                                                                     }
+                                                   },
+                                        "effects":  1,
+                                        "quality":  2,
+                                        "sphere":  {
+                                                       "y":  183.18402099609376,
+                                                       "x":  844.4000244140625,
+                                                       "visible":  true,
+                                                       "w":  94,
+                                                       "h":  94
+                                                   },
+                                        "reduceMotion":  false,
+                                        "card":  {
+                                                     "y":  -53,
+                                                     "x":  271.20001220703127,
+                                                     "visible":  true,
+                                                     "w":  560,
+                                                     "h":  48
+                                                 },
+                                        "viewport":  null,
+                                        "checkpoint":  "1/10",
+                                        "session":  {
+                                                        "replayPartner":  false,
+                                                        "partnerId":  -1,
+                                                        "partnerName":  "Player1",
+                                                        "pilotName":  "Player1",
+                                                        "epoch":  "79838afe-a751-4cb7-aba4-c958f502f657",
+                                                        "replayMine":  false,
+                                                        "subjectId":  -2,
+                                                        "role":  "Pathfinder",
+                                                        "character":  null,
+                                                        "pathfinderName":  "Player2",
+                                                        "checkpoint":  1,
+                                                        "phase":  "Playing",
+                                                        "startTime":  1796101026.711716,
+                                                        "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                                        "deaths":  0
+                                                    },
+                                        "queue":  0
+                                    }
+                     },
+                     {
+                         "completed":  true,
+                         "index":  2,
+                         "pilotUI":  {
+                                         "socialSuppressed":  true,
+                                         "partner":  "PILOT · Player2",
+                                         "leave":  {
+                                                       "y":  -51,
+                                                       "x":  746.2000122070313,
+                                                       "visible":  true,
+                                                       "w":  82,
+                                                       "h":  44
+                                                   },
+                                         "incoming":  false,
+                                         "settings":  {
+                                                          "y":  -51,
+                                                          "x":  902.4000244140625,
+                                                          "visible":  true,
+                                                          "w":  44,
+                                                          "h":  44
+                                                      },
+                                         "cue":  {
+                                                     "normal":  null,
+                                                     "point":  null,
+                                                     "key":  "3/1/PATH · MOVE TO MARK",
+                                                     "safe":  false,
+                                                     "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                                     "epoch":  "27827a2a-a5b2-4c48-9981-41c54d7391c5",
+                                                     "aligned":  false,
+                                                     "message":  "PATH · MOVE TO MARK"
+                                                 },
+                                         "mode":  true,
+                                         "light":  false,
+                                         "proxy":  false,
+                                         "time":  "00:39.350",
+                                         "pending":  false,
+                                         "hidden":  {
+                                                        "Sync":  {
+                                                                     "visible":  true,
+                                                                     "effective":  false,
+                                                                     "interactable":  false,
+                                                                     "selectable":  false
+                                                                 },
+                                                        "Hint":  {
+                                                                     "visible":  true,
+                                                                     "effective":  false,
+                                                                     "interactable":  false,
+                                                                     "selectable":  false
+                                                                 },
+                                                        "Gleams":  {
+                                                                       "visible":  false,
+                                                                       "effective":  false,
+                                                                       "interactable":  false,
+                                                                       "selectable":  false
+                                                                   },
+                                                        "NextLevel":  {
+                                                                          "visible":  true,
+                                                                          "effective":  false,
+                                                                          "interactable":  false,
+                                                                          "selectable":  false
+                                                                      },
+                                                        "CurrentLevel":  {
+                                                                             "visible":  true,
+                                                                             "effective":  false,
+                                                                             "interactable":  false,
+                                                                             "selectable":  false
+                                                                         },
+                                                        "PreviousLevel":  {
+                                                                              "visible":  true,
+                                                                              "effective":  false,
+                                                                              "interactable":  false,
+                                                                              "selectable":  false
+                                                                          },
+                                                        "Hints":  {
+                                                                      "visible":  false,
+                                                                      "effective":  false,
+                                                                      "interactable":  false,
+                                                                      "selectable":  false
+                                                                  },
+                                                        "QuickSkip":  {
+                                                                          "visible":  true,
+                                                                          "effective":  false,
+                                                                          "interactable":  false,
+                                                                          "selectable":  false
+                                                                      }
+                                                    },
+                                         "effects":  2,
+                                         "quality":  2,
+                                         "sphere":  {
+                                                        "y":  183.18402099609376,
+                                                        "x":  844.4000244140625,
+                                                        "visible":  true,
+                                                        "w":  94,
+                                                        "h":  94
+                                                    },
+                                         "reduceMotion":  false,
+                                         "card":  {
+                                                      "y":  -53,
+                                                      "x":  271.20001220703127,
+                                                      "visible":  true,
+                                                      "w":  560,
+                                                      "h":  48
+                                                  },
+                                         "viewport":  null,
+                                         "checkpoint":  "2/10",
+                                         "session":  {
+                                                         "replayPartner":  false,
+                                                         "partnerId":  -2,
+                                                         "partnerName":  "Player2",
+                                                         "pilotName":  "Player1",
+                                                         "epoch":  "27827a2a-a5b2-4c48-9981-41c54d7391c5",
+                                                         "replayMine":  false,
+                                                         "subjectId":  -2,
+                                                         "role":  "Pilot",
+                                                         "character":  null,
+                                                         "pathfinderName":  "Player2",
+                                                         "checkpoint":  2,
+                                                         "phase":  "Playing",
+                                                         "startTime":  1796101026.711716,
+                                                         "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                                         "deaths":  1
+                                                     },
+                                         "queue":  0
+                                     },
+                         "member":  {
+                                        "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                        "deaths":  1,
+                                        "elapsed":  39.31690502166748,
+                                        "checkpoint":  2,
+                                        "phase":  "Playing",
+                                        "epoch":  "27827a2a-a5b2-4c48-9981-41c54d7391c5",
+                                        "node":  1,
+                                        "proof":  [
+                                                      {
+                                                          "at":  24.9173641204834,
+                                                          "nodes":  3
+                                                      },
+                                                      {
+                                                          "at":  38.51864194869995,
+                                                          "nodes":  5
+                                                      }
+                                                  ]
+                                    },
+                         "recovery":  {
+                                          "epochChanged":  true,
+                                          "foci":  1,
+                                          "sameGUID":  true,
+                                          "up":  "0, 1, 0",
+                                          "position":  "6232.89990234375, 62.649993896484375, -0.000013615586794912815",
+                                          "clockContinued":  true,
+                                          "checkpoint":  2
+                                      },
+                         "pathUI":  {
+                                        "socialSuppressed":  true,
+                                        "partner":  "PATH · Player1",
+                                        "leave":  {
+                                                      "y":  -51,
+                                                      "x":  746.2000122070313,
+                                                      "visible":  true,
+                                                      "w":  82,
+                                                      "h":  44
+                                                  },
+                                        "incoming":  false,
+                                        "settings":  {
+                                                         "y":  -51,
+                                                         "x":  902.4000244140625,
+                                                         "visible":  true,
+                                                         "w":  44,
+                                                         "h":  44
+                                                     },
+                                        "cue":  {
+                                                    "normal":  null,
+                                                    "point":  null,
+                                                    "key":  "3/1/PATH · MOVE TO MARK",
+                                                    "safe":  false,
+                                                    "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                                    "epoch":  "27827a2a-a5b2-4c48-9981-41c54d7391c5",
+                                                    "aligned":  false,
+                                                    "message":  "PATH · MOVE TO MARK"
+                                                },
+                                        "mode":  true,
+                                        "light":  false,
+                                        "proxy":  false,
+                                        "time":  "00:39.394",
+                                        "pending":  false,
+                                        "hidden":  {
+                                                       "Sync":  {
+                                                                    "visible":  true,
+                                                                    "effective":  false,
+                                                                    "interactable":  false,
+                                                                    "selectable":  false
+                                                                },
+                                                       "Hint":  {
+                                                                    "visible":  true,
+                                                                    "effective":  false,
+                                                                    "interactable":  false,
+                                                                    "selectable":  false
+                                                                },
+                                                       "Gleams":  {
+                                                                      "visible":  false,
+                                                                      "effective":  false,
+                                                                      "interactable":  false,
+                                                                      "selectable":  false
+                                                                  },
+                                                       "NextLevel":  {
+                                                                         "visible":  true,
+                                                                         "effective":  false,
+                                                                         "interactable":  false,
+                                                                         "selectable":  false
+                                                                     },
+                                                       "CurrentLevel":  {
+                                                                            "visible":  true,
+                                                                            "effective":  false,
+                                                                            "interactable":  false,
+                                                                            "selectable":  false
+                                                                        },
+                                                       "PreviousLevel":  {
+                                                                             "visible":  true,
+                                                                             "effective":  false,
+                                                                             "interactable":  false,
+                                                                             "selectable":  false
+                                                                         },
+                                                       "Hints":  {
+                                                                     "visible":  false,
+                                                                     "effective":  false,
+                                                                     "interactable":  false,
+                                                                     "selectable":  false
+                                                                 },
+                                                       "QuickSkip":  {
+                                                                         "visible":  true,
+                                                                         "effective":  false,
+                                                                         "interactable":  false,
+                                                                         "selectable":  false
+                                                                     }
+                                                   },
+                                        "effects":  2,
+                                        "quality":  2,
+                                        "sphere":  {
+                                                       "y":  183.18402099609376,
+                                                       "x":  844.4000244140625,
+                                                       "visible":  true,
+                                                       "w":  94,
+                                                       "h":  94
+                                                   },
+                                        "reduceMotion":  false,
+                                        "card":  {
+                                                     "y":  -53,
+                                                     "x":  271.20001220703127,
+                                                     "visible":  true,
+                                                     "w":  560,
+                                                     "h":  48
+                                                 },
+                                        "viewport":  null,
+                                        "checkpoint":  "2/10",
+                                        "session":  {
+                                                        "replayPartner":  false,
+                                                        "partnerId":  -1,
+                                                        "partnerName":  "Player1",
+                                                        "pilotName":  "Player1",
+                                                        "epoch":  "27827a2a-a5b2-4c48-9981-41c54d7391c5",
+                                                        "replayMine":  false,
+                                                        "subjectId":  -2,
+                                                        "role":  "Pathfinder",
+                                                        "character":  null,
+                                                        "pathfinderName":  "Player2",
+                                                        "checkpoint":  2,
+                                                        "phase":  "Playing",
+                                                        "startTime":  1796101026.711716,
+                                                        "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                                        "deaths":  1
+                                                    },
+                                        "queue":  0
+                                    }
+                     },
+                     {
+                         "completed":  true,
+                         "index":  3,
+                         "pilotUI":  {
+                                         "socialSuppressed":  true,
+                                         "partner":  "PILOT · Player2",
+                                         "leave":  {
+                                                       "y":  -51,
+                                                       "x":  746.2000122070313,
+                                                       "visible":  true,
+                                                       "w":  82,
+                                                       "h":  44
+                                                   },
+                                         "incoming":  false,
+                                         "settings":  {
+                                                          "y":  -51,
+                                                          "x":  902.4000244140625,
+                                                          "visible":  true,
+                                                          "w":  44,
+                                                          "h":  44
+                                                      },
+                                         "cue":  {
+                                                     "normal":  null,
+                                                     "point":  null,
+                                                     "key":  "4/1/PATH · MOVE TO MARK",
+                                                     "safe":  false,
+                                                     "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                                     "epoch":  "a9978e7b-a796-4ff5-a00f-251440bfd8c8",
+                                                     "aligned":  false,
+                                                     "message":  "PATH · MOVE TO MARK"
+                                                 },
+                                         "mode":  true,
+                                         "light":  false,
+                                         "proxy":  false,
+                                         "time":  "00:55.456",
+                                         "pending":  false,
+                                         "hidden":  {
+                                                        "Sync":  {
+                                                                     "visible":  true,
+                                                                     "effective":  false,
+                                                                     "interactable":  false,
+                                                                     "selectable":  false
+                                                                 },
+                                                        "Hint":  {
+                                                                     "visible":  true,
+                                                                     "effective":  false,
+                                                                     "interactable":  false,
+                                                                     "selectable":  false
+                                                                 },
+                                                        "Gleams":  {
+                                                                       "visible":  false,
+                                                                       "effective":  false,
+                                                                       "interactable":  false,
+                                                                       "selectable":  false
+                                                                   },
+                                                        "NextLevel":  {
+                                                                          "visible":  true,
+                                                                          "effective":  false,
+                                                                          "interactable":  false,
+                                                                          "selectable":  false
+                                                                      },
+                                                        "CurrentLevel":  {
+                                                                             "visible":  true,
+                                                                             "effective":  false,
+                                                                             "interactable":  false,
+                                                                             "selectable":  false
+                                                                         },
+                                                        "PreviousLevel":  {
+                                                                              "visible":  true,
+                                                                              "effective":  false,
+                                                                              "interactable":  false,
+                                                                              "selectable":  false
+                                                                          },
+                                                        "Hints":  {
+                                                                      "visible":  false,
+                                                                      "effective":  false,
+                                                                      "interactable":  false,
+                                                                      "selectable":  false
+                                                                  },
+                                                        "QuickSkip":  {
+                                                                          "visible":  true,
+                                                                          "effective":  false,
+                                                                          "interactable":  false,
+                                                                          "selectable":  false
+                                                                      }
+                                                    },
+                                         "effects":  3,
+                                         "quality":  2,
+                                         "sphere":  {
+                                                        "y":  183.18402099609376,
+                                                        "x":  844.4000244140625,
+                                                        "visible":  true,
+                                                        "w":  94,
+                                                        "h":  94
+                                                    },
+                                         "reduceMotion":  false,
+                                         "card":  {
+                                                      "y":  -53,
+                                                      "x":  271.20001220703127,
+                                                      "visible":  true,
+                                                      "w":  560,
+                                                      "h":  48
+                                                  },
+                                         "viewport":  null,
+                                         "checkpoint":  "3/10",
+                                         "session":  {
+                                                         "replayPartner":  false,
+                                                         "partnerId":  -2,
+                                                         "partnerName":  "Player2",
+                                                         "pilotName":  "Player1",
+                                                         "epoch":  "a9978e7b-a796-4ff5-a00f-251440bfd8c8",
+                                                         "replayMine":  false,
+                                                         "subjectId":  -2,
+                                                         "role":  "Pilot",
+                                                         "character":  null,
+                                                         "pathfinderName":  "Player2",
+                                                         "checkpoint":  3,
+                                                         "phase":  "Playing",
+                                                         "startTime":  1796101026.711716,
+                                                         "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                                         "deaths":  2
+                                                     },
+                                         "queue":  0
+                                     },
+                         "member":  {
+                                        "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                        "deaths":  2,
+                                        "elapsed":  55.4166259765625,
+                                        "checkpoint":  3,
+                                        "phase":  "Playing",
+                                        "epoch":  "a9978e7b-a796-4ff5-a00f-251440bfd8c8",
+                                        "node":  1,
+                                        "proof":  [
+                                                      {
+                                                          "at":  24.9173641204834,
+                                                          "nodes":  3
+                                                      },
+                                                      {
+                                                          "at":  38.51864194869995,
+                                                          "nodes":  5
+                                                      },
+                                                      {
+                                                          "at":  54.516042947769168,
+                                                          "nodes":  4
+                                                      }
+                                                  ]
+                                    },
+                         "recovery":  {
+                                          "epochChanged":  true,
+                                          "foci":  1,
+                                          "sameGUID":  true,
+                                          "up":  "0, 1, 0",
+                                          "position":  "6352.89990234375, 62.649993896484375, -0.0000136176822707057",
+                                          "clockContinued":  true,
+                                          "checkpoint":  3
+                                      },
+                         "pathUI":  {
+                                        "socialSuppressed":  true,
+                                        "partner":  "PATH · Player1",
+                                        "leave":  {
+                                                      "y":  -51,
+                                                      "x":  604,
+                                                      "visible":  true,
+                                                      "w":  82,
+                                                      "h":  44
+                                                  },
+                                        "incoming":  false,
+                                        "settings":  {
+                                                         "y":  -51,
+                                                         "x":  701,
+                                                         "visible":  true,
+                                                         "w":  44,
+                                                         "h":  44
+                                                     },
+                                        "cue":  {
+                                                    "normal":  null,
+                                                    "point":  null,
+                                                    "key":  "4/1/PATH · MOVE TO MARK",
+                                                    "safe":  false,
+                                                    "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                                    "epoch":  "a9978e7b-a796-4ff5-a00f-251440bfd8c8",
+                                                    "aligned":  false,
+                                                    "message":  "PATH · MOVE TO MARK"
+                                                },
+                                        "mode":  true,
+                                        "light":  false,
+                                        "proxy":  false,
+                                        "time":  "00:55.515",
+                                        "pending":  false,
+                                        "hidden":  {
+                                                       "Sync":  {
+                                                                    "visible":  true,
+                                                                    "effective":  false,
+                                                                    "interactable":  false,
+                                                                    "selectable":  false
+                                                                },
+                                                       "Hint":  {
+                                                                    "visible":  true,
+                                                                    "effective":  false,
+                                                                    "interactable":  false,
+                                                                    "selectable":  false
+                                                                },
+                                                       "Gleams":  {
+                                                                      "visible":  false,
+                                                                      "effective":  false,
+                                                                      "interactable":  false,
+                                                                      "selectable":  false
+                                                                  },
+                                                       "NextLevel":  {
+                                                                         "visible":  true,
+                                                                         "effective":  false,
+                                                                         "interactable":  false,
+                                                                         "selectable":  false
+                                                                     },
+                                                       "CurrentLevel":  {
+                                                                            "visible":  true,
+                                                                            "effective":  false,
+                                                                            "interactable":  false,
+                                                                            "selectable":  false
+                                                                        },
+                                                       "PreviousLevel":  {
+                                                                             "visible":  true,
+                                                                             "effective":  false,
+                                                                             "interactable":  false,
+                                                                             "selectable":  false
+                                                                         },
+                                                       "Hints":  {
+                                                                     "visible":  false,
+                                                                     "effective":  false,
+                                                                     "interactable":  false,
+                                                                     "selectable":  false
+                                                                 },
+                                                       "QuickSkip":  {
+                                                                         "visible":  true,
+                                                                         "effective":  false,
+                                                                         "interactable":  false,
+                                                                         "selectable":  false
+                                                                     }
+                                                   },
+                                        "effects":  3,
+                                        "quality":  2,
+                                        "sphere":  {
+                                                       "y":  83.97000122070313,
+                                                       "x":  653,
+                                                       "visible":  true,
+                                                       "w":  84,
+                                                       "h":  84
+                                                   },
+                                        "reduceMotion":  false,
+                                        "card":  {
+                                                     "y":  -53,
+                                                     "x":  212,
+                                                     "visible":  true,
+                                                     "w":  477,
+                                                     "h":  48
+                                                 },
+                                        "viewport":  null,
+                                        "checkpoint":  "3/10",
+                                        "session":  {
+                                                        "replayPartner":  false,
+                                                        "partnerId":  -1,
+                                                        "partnerName":  "Player1",
+                                                        "pilotName":  "Player1",
+                                                        "epoch":  "a9978e7b-a796-4ff5-a00f-251440bfd8c8",
+                                                        "replayMine":  false,
+                                                        "subjectId":  -2,
+                                                        "role":  "Pathfinder",
+                                                        "character":  null,
+                                                        "pathfinderName":  "Player2",
+                                                        "checkpoint":  3,
+                                                        "phase":  "Playing",
+                                                        "startTime":  1796101026.711716,
+                                                        "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                                        "deaths":  2
+                                                    },
+                                        "queue":  0
+                                    }
+                     },
+                     {
+                         "completed":  true,
+                         "index":  4,
+                         "pilotUI":  {
+                                         "socialSuppressed":  true,
+                                         "partner":  "PILOT · Player2",
+                                         "leave":  {
+                                                       "y":  -51,
+                                                       "x":  746.2000122070313,
+                                                       "visible":  true,
+                                                       "w":  82,
+                                                       "h":  44
+                                                   },
+                                         "incoming":  false,
+                                         "settings":  {
+                                                          "y":  -51,
+                                                          "x":  902.4000244140625,
+                                                          "visible":  true,
+                                                          "w":  44,
+                                                          "h":  44
+                                                      },
+                                         "cue":  {
+                                                     "normal":  null,
+                                                     "point":  null,
+                                                     "key":  "5/1/PATH · MOVE TO MARK",
+                                                     "safe":  false,
+                                                     "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                                     "epoch":  "33b27a8b-19ea-4197-abe8-61fcbc2844fe",
+                                                     "aligned":  false,
+                                                     "message":  "PATH · MOVE TO MARK"
+                                                 },
+                                         "mode":  true,
+                                         "light":  false,
+                                         "proxy":  false,
+                                         "time":  "01:10.589",
+                                         "pending":  false,
+                                         "hidden":  {
+                                                        "Sync":  {
+                                                                     "visible":  true,
+                                                                     "effective":  false,
+                                                                     "interactable":  false,
+                                                                     "selectable":  false
+                                                                 },
+                                                        "Hint":  {
+                                                                     "visible":  true,
+                                                                     "effective":  false,
+                                                                     "interactable":  false,
+                                                                     "selectable":  false
+                                                                 },
+                                                        "Gleams":  {
+                                                                       "visible":  false,
+                                                                       "effective":  false,
+                                                                       "interactable":  false,
+                                                                       "selectable":  false
+                                                                   },
+                                                        "NextLevel":  {
+                                                                          "visible":  true,
+                                                                          "effective":  false,
+                                                                          "interactable":  false,
+                                                                          "selectable":  false
+                                                                      },
+                                                        "CurrentLevel":  {
+                                                                             "visible":  true,
+                                                                             "effective":  false,
+                                                                             "interactable":  false,
+                                                                             "selectable":  false
+                                                                         },
+                                                        "PreviousLevel":  {
+                                                                              "visible":  true,
+                                                                              "effective":  false,
+                                                                              "interactable":  false,
+                                                                              "selectable":  false
+                                                                          },
+                                                        "Hints":  {
+                                                                      "visible":  false,
+                                                                      "effective":  false,
+                                                                      "interactable":  false,
+                                                                      "selectable":  false
+                                                                  },
+                                                        "QuickSkip":  {
+                                                                          "visible":  true,
+                                                                          "effective":  false,
+                                                                          "interactable":  false,
+                                                                          "selectable":  false
+                                                                      }
+                                                    },
+                                         "effects":  4,
+                                         "quality":  2,
+                                         "sphere":  {
+                                                        "y":  183.18402099609376,
+                                                        "x":  844.4000244140625,
+                                                        "visible":  true,
+                                                        "w":  94,
+                                                        "h":  94
+                                                    },
+                                         "reduceMotion":  false,
+                                         "card":  {
+                                                      "y":  -53,
+                                                      "x":  271.20001220703127,
+                                                      "visible":  true,
+                                                      "w":  560,
+                                                      "h":  48
+                                                  },
+                                         "viewport":  null,
+                                         "checkpoint":  "4/10",
+                                         "session":  {
+                                                         "replayPartner":  false,
+                                                         "partnerId":  -2,
+                                                         "partnerName":  "Player2",
+                                                         "pilotName":  "Player1",
+                                                         "epoch":  "33b27a8b-19ea-4197-abe8-61fcbc2844fe",
+                                                         "replayMine":  false,
+                                                         "subjectId":  -2,
+                                                         "role":  "Pilot",
+                                                         "character":  null,
+                                                         "pathfinderName":  "Player2",
+                                                         "checkpoint":  4,
+                                                         "phase":  "Playing",
+                                                         "startTime":  1796101026.711716,
+                                                         "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                                         "deaths":  3
+                                                     },
+                                         "queue":  0
+                                     },
+                         "member":  {
+                                        "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                        "deaths":  3,
+                                        "elapsed":  70.54941415786743,
+                                        "checkpoint":  4,
+                                        "phase":  "Playing",
+                                        "epoch":  "33b27a8b-19ea-4197-abe8-61fcbc2844fe",
+                                        "node":  1,
+                                        "proof":  [
+                                                      {
+                                                          "at":  24.9173641204834,
+                                                          "nodes":  3
+                                                      },
+                                                      {
+                                                          "at":  38.51864194869995,
+                                                          "nodes":  5
+                                                      },
+                                                      {
+                                                          "at":  54.516042947769168,
+                                                          "nodes":  4
+                                                      },
+                                                      {
+                                                          "at":  69.71643400192261,
+                                                          "nodes":  5
+                                                      }
+                                                  ]
+                                    },
+                         "recovery":  {
+                                          "epochChanged":  true,
+                                          "foci":  1,
+                                          "sameGUID":  true,
+                                          "up":  "0, 1, 0",
+                                          "position":  "6472.89990234375, 62.649993896484375, -0.000013604527339339256",
+                                          "clockContinued":  true,
+                                          "checkpoint":  4
+                                      },
+                         "pathUI":  {
+                                        "socialSuppressed":  true,
+                                        "partner":  "PATH · Player1",
+                                        "leave":  {
+                                                      "y":  -51,
+                                                      "x":  604,
+                                                      "visible":  true,
+                                                      "w":  82,
+                                                      "h":  44
+                                                  },
+                                        "incoming":  false,
+                                        "settings":  {
+                                                         "y":  -51,
+                                                         "x":  701,
+                                                         "visible":  true,
+                                                         "w":  44,
+                                                         "h":  44
+                                                     },
+                                        "cue":  {
+                                                    "normal":  null,
+                                                    "point":  null,
+                                                    "key":  "5/1/PATH · MOVE TO MARK",
+                                                    "safe":  false,
+                                                    "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                                    "epoch":  "33b27a8b-19ea-4197-abe8-61fcbc2844fe",
+                                                    "aligned":  false,
+                                                    "message":  "PATH · MOVE TO MARK"
+                                                },
+                                        "mode":  true,
+                                        "light":  false,
+                                        "proxy":  false,
+                                        "time":  "01:10.643",
+                                        "pending":  false,
+                                        "hidden":  {
+                                                       "Sync":  {
+                                                                    "visible":  true,
+                                                                    "effective":  false,
+                                                                    "interactable":  false,
+                                                                    "selectable":  false
+                                                                },
+                                                       "Hint":  {
+                                                                    "visible":  true,
+                                                                    "effective":  false,
+                                                                    "interactable":  false,
+                                                                    "selectable":  false
+                                                                },
+                                                       "Gleams":  {
+                                                                      "visible":  false,
+                                                                      "effective":  false,
+                                                                      "interactable":  false,
+                                                                      "selectable":  false
+                                                                  },
+                                                       "NextLevel":  {
+                                                                         "visible":  true,
+                                                                         "effective":  false,
+                                                                         "interactable":  false,
+                                                                         "selectable":  false
+                                                                     },
+                                                       "CurrentLevel":  {
+                                                                            "visible":  true,
+                                                                            "effective":  false,
+                                                                            "interactable":  false,
+                                                                            "selectable":  false
+                                                                        },
+                                                       "PreviousLevel":  {
+                                                                             "visible":  true,
+                                                                             "effective":  false,
+                                                                             "interactable":  false,
+                                                                             "selectable":  false
+                                                                         },
+                                                       "Hints":  {
+                                                                     "visible":  false,
+                                                                     "effective":  false,
+                                                                     "interactable":  false,
+                                                                     "selectable":  false
+                                                                 },
+                                                       "QuickSkip":  {
+                                                                         "visible":  true,
+                                                                         "effective":  false,
+                                                                         "interactable":  false,
+                                                                         "selectable":  false
+                                                                     }
+                                                   },
+                                        "effects":  4,
+                                        "quality":  2,
+                                        "sphere":  {
+                                                       "y":  83.97000122070313,
+                                                       "x":  653,
+                                                       "visible":  true,
+                                                       "w":  84,
+                                                       "h":  84
+                                                   },
+                                        "reduceMotion":  false,
+                                        "card":  {
+                                                     "y":  -53,
+                                                     "x":  212,
+                                                     "visible":  true,
+                                                     "w":  477,
+                                                     "h":  48
+                                                 },
+                                        "viewport":  null,
+                                        "checkpoint":  "4/10",
+                                        "session":  {
+                                                        "replayPartner":  false,
+                                                        "partnerId":  -1,
+                                                        "partnerName":  "Player1",
+                                                        "pilotName":  "Player1",
+                                                        "epoch":  "33b27a8b-19ea-4197-abe8-61fcbc2844fe",
+                                                        "replayMine":  false,
+                                                        "subjectId":  -2,
+                                                        "role":  "Pathfinder",
+                                                        "character":  null,
+                                                        "pathfinderName":  "Player2",
+                                                        "checkpoint":  4,
+                                                        "phase":  "Playing",
+                                                        "startTime":  1796101026.711716,
+                                                        "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                                        "deaths":  3
+                                                    },
+                                        "queue":  0
+                                    }
+                     },
+                     {
+                         "completed":  true,
+                         "index":  5,
+                         "pilotUI":  {
+                                         "socialSuppressed":  true,
+                                         "partner":  "PILOT · Player2",
+                                         "leave":  {
+                                                       "y":  -51,
+                                                       "x":  746.2000122070313,
+                                                       "visible":  true,
+                                                       "w":  82,
+                                                       "h":  44
+                                                   },
+                                         "incoming":  false,
+                                         "settings":  {
+                                                          "y":  -51,
+                                                          "x":  902.4000244140625,
+                                                          "visible":  true,
+                                                          "w":  44,
+                                                          "h":  44
+                                                      },
+                                         "cue":  {
+                                                     "normal":  null,
+                                                     "point":  null,
+                                                     "key":  "6/1/PATH · MOVE TO MARK",
+                                                     "safe":  false,
+                                                     "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                                     "epoch":  "40d4951f-a896-42d4-bda9-86fbbecfe1f2",
+                                                     "aligned":  false,
+                                                     "message":  "PATH · MOVE TO MARK"
+                                                 },
+                                         "mode":  true,
+                                         "light":  true,
+                                         "proxy":  false,
+                                         "time":  "01:31.025",
+                                         "pending":  false,
+                                         "hidden":  {
+                                                        "Sync":  {
+                                                                     "visible":  true,
+                                                                     "effective":  false,
+                                                                     "interactable":  false,
+                                                                     "selectable":  false
+                                                                 },
+                                                        "Hint":  {
+                                                                     "visible":  true,
+                                                                     "effective":  false,
+                                                                     "interactable":  false,
+                                                                     "selectable":  false
+                                                                 },
+                                                        "Gleams":  {
+                                                                       "visible":  false,
+                                                                       "effective":  false,
+                                                                       "interactable":  false,
+                                                                       "selectable":  false
+                                                                   },
+                                                        "NextLevel":  {
+                                                                          "visible":  true,
+                                                                          "effective":  false,
+                                                                          "interactable":  false,
+                                                                          "selectable":  false
+                                                                      },
+                                                        "CurrentLevel":  {
+                                                                             "visible":  true,
+                                                                             "effective":  false,
+                                                                             "interactable":  false,
+                                                                             "selectable":  false
+                                                                         },
+                                                        "PreviousLevel":  {
+                                                                              "visible":  true,
+                                                                              "effective":  false,
+                                                                              "interactable":  false,
+                                                                              "selectable":  false
+                                                                          },
+                                                        "Hints":  {
+                                                                      "visible":  false,
+                                                                      "effective":  false,
+                                                                      "interactable":  false,
+                                                                      "selectable":  false
+                                                                  },
+                                                        "QuickSkip":  {
+                                                                          "visible":  true,
+                                                                          "effective":  false,
+                                                                          "interactable":  false,
+                                                                          "selectable":  false
+                                                                      }
+                                                    },
+                                         "effects":  5,
+                                         "quality":  2,
+                                         "sphere":  {
+                                                        "y":  183.18402099609376,
+                                                        "x":  844.4000244140625,
+                                                        "visible":  true,
+                                                        "w":  94,
+                                                        "h":  94
+                                                    },
+                                         "reduceMotion":  false,
+                                         "card":  {
+                                                      "y":  -53,
+                                                      "x":  271.20001220703127,
+                                                      "visible":  true,
+                                                      "w":  560,
+                                                      "h":  48
+                                                  },
+                                         "viewport":  null,
+                                         "checkpoint":  "5/10",
+                                         "session":  {
+                                                         "replayPartner":  false,
+                                                         "partnerId":  -2,
+                                                         "partnerName":  "Player2",
+                                                         "pilotName":  "Player1",
+                                                         "epoch":  "40d4951f-a896-42d4-bda9-86fbbecfe1f2",
+                                                         "replayMine":  false,
+                                                         "subjectId":  -2,
+                                                         "role":  "Pilot",
+                                                         "character":  null,
+                                                         "pathfinderName":  "Player2",
+                                                         "checkpoint":  5,
+                                                         "phase":  "Playing",
+                                                         "startTime":  1796101026.711716,
+                                                         "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                                         "deaths":  4
+                                                     },
+                                         "queue":  0
+                                     },
+                         "member":  {
+                                        "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                        "deaths":  4,
+                                        "elapsed":  91.01504707336426,
+                                        "checkpoint":  5,
+                                        "phase":  "Playing",
+                                        "epoch":  "40d4951f-a896-42d4-bda9-86fbbecfe1f2",
+                                        "node":  1,
+                                        "proof":  [
+                                                      {
+                                                          "at":  24.9173641204834,
+                                                          "nodes":  3
+                                                      },
+                                                      {
+                                                          "at":  38.51864194869995,
+                                                          "nodes":  5
+                                                      },
+                                                      {
+                                                          "at":  54.516042947769168,
+                                                          "nodes":  4
+                                                      },
+                                                      {
+                                                          "at":  69.71643400192261,
+                                                          "nodes":  5
+                                                      },
+                                                      {
+                                                          "at":  90.29719114303589,
+                                                          "nodes":  5
+                                                      }
+                                                  ]
+                                    },
+                         "pathUI":  {
+                                        "socialSuppressed":  true,
+                                        "partner":  "PATH · Player1",
+                                        "leave":  {
+                                                      "y":  -51,
+                                                      "x":  604,
+                                                      "visible":  true,
+                                                      "w":  82,
+                                                      "h":  44
+                                                  },
+                                        "incoming":  false,
+                                        "settings":  {
+                                                         "y":  -51,
+                                                         "x":  701,
+                                                         "visible":  true,
+                                                         "w":  44,
+                                                         "h":  44
+                                                     },
+                                        "cue":  {
+                                                    "normal":  null,
+                                                    "point":  null,
+                                                    "key":  "6/1/PATH · MOVE TO MARK",
+                                                    "safe":  false,
+                                                    "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                                    "epoch":  "40d4951f-a896-42d4-bda9-86fbbecfe1f2",
+                                                    "aligned":  false,
+                                                    "message":  "PATH · MOVE TO MARK"
+                                                },
+                                        "mode":  true,
+                                        "light":  false,
+                                        "proxy":  false,
+                                        "time":  "01:31.076",
+                                        "pending":  false,
+                                        "hidden":  {
+                                                       "Sync":  {
+                                                                    "visible":  true,
+                                                                    "effective":  false,
+                                                                    "interactable":  false,
+                                                                    "selectable":  false
+                                                                },
+                                                       "Hint":  {
+                                                                    "visible":  true,
+                                                                    "effective":  false,
+                                                                    "interactable":  false,
+                                                                    "selectable":  false
+                                                                },
+                                                       "Gleams":  {
+                                                                      "visible":  false,
+                                                                      "effective":  false,
+                                                                      "interactable":  false,
+                                                                      "selectable":  false
+                                                                  },
+                                                       "NextLevel":  {
+                                                                         "visible":  true,
+                                                                         "effective":  false,
+                                                                         "interactable":  false,
+                                                                         "selectable":  false
+                                                                     },
+                                                       "CurrentLevel":  {
+                                                                            "visible":  true,
+                                                                            "effective":  false,
+                                                                            "interactable":  false,
+                                                                            "selectable":  false
+                                                                        },
+                                                       "PreviousLevel":  {
+                                                                             "visible":  true,
+                                                                             "effective":  false,
+                                                                             "interactable":  false,
+                                                                             "selectable":  false
+                                                                         },
+                                                       "Hints":  {
+                                                                     "visible":  false,
+                                                                     "effective":  false,
+                                                                     "interactable":  false,
+                                                                     "selectable":  false
+                                                                 },
+                                                       "QuickSkip":  {
+                                                                         "visible":  true,
+                                                                         "effective":  false,
+                                                                         "interactable":  false,
+                                                                         "selectable":  false
+                                                                     }
+                                                   },
+                                        "effects":  5,
+                                        "quality":  2,
+                                        "sphere":  {
+                                                       "y":  83.97000122070313,
+                                                       "x":  653,
+                                                       "visible":  true,
+                                                       "w":  84,
+                                                       "h":  84
+                                                   },
+                                        "reduceMotion":  false,
+                                        "card":  {
+                                                     "y":  -53,
+                                                     "x":  212,
+                                                     "visible":  true,
+                                                     "w":  477,
+                                                     "h":  48
+                                                 },
+                                        "viewport":  null,
+                                        "checkpoint":  "5/10",
+                                        "session":  {
+                                                        "replayPartner":  false,
+                                                        "partnerId":  -1,
+                                                        "partnerName":  "Player1",
+                                                        "pilotName":  "Player1",
+                                                        "epoch":  "40d4951f-a896-42d4-bda9-86fbbecfe1f2",
+                                                        "replayMine":  false,
+                                                        "subjectId":  -2,
+                                                        "role":  "Pathfinder",
+                                                        "character":  null,
+                                                        "pathfinderName":  "Player2",
+                                                        "checkpoint":  5,
+                                                        "phase":  "Playing",
+                                                        "startTime":  1796101026.711716,
+                                                        "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+                                                        "deaths":  4
+                                                    },
+                                        "queue":  0
+                                    }
+                     }
+                 ],
+    "id":  "49498253-6f31-45a1-861a-8169c10d4c54",
+    "kind":  "Two-client production input, forced checkpoint recovery after 1-9",
+    "passed":  false,
+    "error":  "AssistantCommand:14: Recovery did not finish\nAssistantCommand:14\nAssistantCommand:4\n"
+}

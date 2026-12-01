@@ -98,6 +98,7 @@ function Runtime.release(data,now,commit)
 end
 
 function Runtime.destroy(data)
+    if data.duoCapture then data.duoCapture:destroy() end
     local s=data.continuous
     Runtime.release(data,os.clock())
     if s and s.physics then
@@ -214,7 +215,9 @@ end
 function Runtime.motion(data,dt,direction,jump,now,speed)
     local s=data.continuous
     assert(s and s.physics,"Continuous physics was not authorized at entry")
-    local support,launched=s.physics:step(dt,direction,jump,now,speed,data.allowedJump or 1)
+    local support,launched
+    if data.duoCapture then support,launched=data.duoCapture:step(dt,now)
+    else support,launched=s.physics:step(dt,direction,jump,now,speed,data.allowedJump or 1)end
     -- Cosmetic evidence only: the audio client never infers contact from world Y.
     local audioRoot=s.physics.base.root
     local grounded=support~=nil

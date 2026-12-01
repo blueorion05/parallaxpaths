@@ -19,6 +19,7 @@ local Continuous = require(script.Parent.Continuous.Runtime)
 local ContinuousCamera = require(ReplicatedStorage.Continuous.Camera)
 local DuoCourse=require(ReplicatedStorage.ParallaxDuoCourse)
 local DuoRun=require(script.Parent.ParallaxDuoRun)
+local DuoCapture=require(script.Parent.ParallaxDuoCapture)
 local Development = require(ReplicatedStorage.Continuous.Development)
 local Waiting = require(ReplicatedStorage:WaitForChild("ParallaxCompletionWaiting"))
 local InputTrace = require(ReplicatedStorage:WaitForChild("ParallaxInputTrace"))
@@ -228,7 +229,7 @@ end)
 local objects=ObjectService.new(function(player)
     local data=playerStates[player]
     return data,data and stages[data.stage],data and not data.joinStaging and not data.finished and not data.skipPending
-        and not (duo and duo:busy(player))
+        and not (duo and duo:busy(player)) and not data.duoCapture
         and not data.isDriver and not controlledBy[player] and not controlling[player] and not cameraRelay.watching[player]
         and not (data.continuous and data.continuous.hold)
 end,remoteFolder)
@@ -1800,32 +1801,31 @@ duo=require(script.Parent.ParallaxDuoService).new({
         if not d or d.stage~=0 or not alive or root.Anchored or d.joinStaging or d.advance or d.tutorialMode
             or d.opsBusy or d.skipPending or d.skipIntent or d.isDriver or controlledBy[p] or controlling[p]
             or cameraRelay.watching[p] or seating:busy(p) or objects:active(p)
-            or not d.continuous or d.continuous.hold or operations.flagged[p.UserId] then return false end
-        for owner,invite in pending do if owner==p or invite.driver==p then return false end end
+            or not d.continuous or (d.duoCapture and not duo.reservations[p]) or operations.flagged[p.UserId] then return false end
         return true
     end,
+    canQueue=function(p,pod)return DuoCapture.canEnter(playerStates[p],pod)end,
+    ready=function(p)local d=playerStates[p];return d and d.duoCapture and d.duoCapture:ready()end,
     queue=function(p,pod)
-        local d=playerStates[p];local root=p.Character.HumanoidRootPart
-        local at=pod.Position+Vector3.yAxis*2.65
+        local d=playerStates[p]
+        for owner,invite in pending do if owner==p or invite.driver==p then resolveInvite(owner,invite,"Duo entry ended this Guide request.")end end
         d.duoQueued=true;d.gravityInput=nil;d.jumpUntil=nil
-        local anchor=Instance.new("Attachment");anchor.Name="DuoPodHold";anchor.Parent=root
-        local hold=Instance.new("AlignPosition");hold.Mode=Enum.PositionAlignmentMode.OneAttachment;hold.Attachment0=anchor
-        hold.Position=at;hold.MaxForce=root.AssemblyMass*workspace.Gravity*12;hold.MaxVelocity=12;hold.Responsiveness=35;hold.ApplyAtCenterOfMass=true;hold.Parent=anchor
-        d.duoPodHold=anchor;d.duoPodTarget=at;root.AssemblyLinearVelocity=Vector3.zero
-        MovementGuard.reset(d,root)
+        Continuous.reticket(d)
+        DuoCapture.new(d,pod,function()if playerStates[p]==d and d.stage==0 and isAlive(p)then teleportToStart(p,true)end end)
+        MovementGuard.reset(d,p.Character.HumanoidRootPart);sendState(p)
     end,
     contain=function(p,pod)
-        local d=playerStates[p];local root=p.Character.HumanoidRootPart
+        local d=playerStates[p];local root=p.Character.HumanoidRootPart;local capture=d.duoCapture
         d.gravityInput=nil;d.jumpUntil=nil
-        if (root.Position-d.duoPodTarget).Magnitude>2.5 then root.CFrame=CFrame.new(d.duoPodTarget);root.AssemblyLinearVelocity=Vector3.zero;MovementGuard.reset(d,root) end
+        return capture and not capture.destroyed and capture.phase~="Exiting" and (root.Position-pod.Position).Magnitude<13
     end,
     dequeue=function(p,starting)
         local d=playerStates[p];if not d then return end
-        if d.duoPodHold then d.duoPodHold:Destroy();d.duoPodHold=nil end
         d.duoQueued=nil;d.gravityInput=nil;d.jumpUntil=nil
-        local root=p.Character and p.Character:FindFirstChild("HumanoidRootPart")
-        if root and not starting and d.duoPodTarget then root.CFrame=CFrame.new(d.duoPodTarget+Vector3.new(0,0,-10));root.AssemblyLinearVelocity=Vector3.zero;MovementGuard.reset(d,root) end
-        d.duoPodTarget=nil
+        if d.duoCapture then
+            if starting or not isAlive(p) then d.duoCapture:destroy()else d.duoCapture:exit()end
+        end
+        sendState(p)
     end,
     start=function(s)
         local a,b=s.pilot,s.pathfinder;local pd,fd=playerStates[a],playerStates[b]

@@ -29,17 +29,16 @@ function Duo:near(p,pod)
     local c=p.Character;local root=c and c:FindFirstChild("HumanoidRootPart")
     if not root or root.Anchored then return false end
     local at=pod.CFrame:PointToObjectSpace(root.Position)
-    local up=root:GetAttribute("ParallaxContinuousUp")
-    return math.abs(at.X)<=4.5 and math.abs(at.Z)<=4.5 and at.Y>=0 and at.Y<=8
-        and (not up or up:Dot(pod.CFrame.UpVector)>.95)
+    return Vector2.new(at.X,at.Z).Magnitude<=3.2 and at.Y>=1 and at.Y<=9.3
 end
 function Duo:refresh(pair)
     for _,role in roles do
         local pod=pair.pods[role];local p=pair[role]
         pod:SetAttribute("DuoOccupant",p and p.UserId or nil)
-        pod:SetAttribute("DuoStatus",p and (pair.readyAt and "Starting shortly" or "Waiting for Partner") or "Available")
+        local statusText=not p and "AVAILABLE" or pair.readyAt and "STARTING" or self.context.ready(p) and "WAITING" or "OCCUPIED"
+        pod:SetAttribute("DuoStatus",statusText)
         local status=pod.Parent:FindFirstChild("Status",true)
-        if status then status.Text=p and "Occupied" or "Available" end
+        if status then status.Text=statusText end
     end
 end
 function Duo:release(p,reason)
@@ -51,7 +50,7 @@ function Duo:release(p,reason)
     if p.Parent==Players then p:SetAttribute("ParallaxDuoBusy",nil);self.remote:FireClient(p,"Idle",{message=reason}) end
     for _,role in roles do
         local other=r.pair[role]
-        if other then self.remote:FireClient(other,"Reserved",{role=role,message="Waiting for Partner"}) end
+        if other then self.remote:FireClient(other,"Reserved",{role=role,phase="Waiting",message="Waiting for Partner"}) end
     end
     self:refresh(r.pair)
 end
@@ -60,10 +59,11 @@ function Duo:reserve(p,pair,role)
     if self:busy(p) then self:record("duplicateRejected");self:notice(p,"Cancel your current role first.");return false end
     if pair[role] then self:record("occupiedRejected");self:notice(p,"That pod is occupied.");return false end
     if not self:eligible(p) or not self:near(p,pair.pods[role]) then self:record("eligibilityRejected");self:notice(p,"Stand inside the pod and finish other actions first.");return false end
+    if self.context.canQueue and not self.context.canQueue(p,pair.pods[role])then self:record("captureBlocked");return false end
     pair[role]=p;self.reservations[p]={pair=pair,role=role,at=os.clock()}
     self.context.queue(p,pair.pods[role])
     p:SetAttribute("ParallaxDuoBusy","Waiting")
-    self.remote:FireClient(p,"Reserved",{role=role,message="Waiting for Partner"})
+    self.remote:FireClient(p,"Reserved",{role=role,phase="Entering",message="Entering pod"})
     self:record("reserved");self:refresh(pair);return true
 end
 function Duo:prepare(room,definition)
@@ -80,7 +80,7 @@ function Duo:start(pair)
     if not a or not b or a==b then return end
     for _,role in roles do
         local p=pair[role];local r=self.reservations[p]
-        if not r or r.pair~=pair or r.role~=role or not self:eligible(p) or not self:near(p,pair.pods[role]) then return end
+        if not r or r.pair~=pair or r.role~=role or not self:eligible(p) or not self:near(p,pair.pods[role]) or not self.context.ready(p) then return end
     end
     local s={id=Http:GenerateGUID(false),pilot=a,pathfinder=b,characters={[a]=a.Character,[b]=b.Character},
         started=os.clock(),transition=true,sequences={},phase="Loading",ready={},replay={}}
@@ -219,7 +219,10 @@ function Duo:step(now)
             local p=pair[role]
             if p then
                 if not pair.pods[role]:IsDescendantOf(workspace) or not self:eligible(p) or now-self.reservations[p].at>120 then self:release(p,"Pod released. Walk in again when ready.")
-                else self.context.contain(p,pair.pods[role]) end
+                elseif not self.context.contain(p,pair.pods[role])then self:release(p,"Pod entry ended safely.")
+                elseif self.context.ready(p) and not self.reservations[p].ready then
+                    self.reservations[p].ready=true;self.remote:FireClient(p,"Reserved",{role=role,phase="Waiting",message="Waiting for Partner"});self:refresh(pair)
+                end
             elseif pair.pods[role]:IsDescendantOf(workspace) then
                 for _,candidate in Players:GetPlayers() do
                     if not self:busy(candidate) and now>=(self.cooldowns[candidate] or 0) and self:near(candidate,pair.pods[role]) and self:eligible(candidate) then
@@ -228,15 +231,19 @@ function Duo:step(now)
                 end
             end
         end
-        if pair.Pilot and pair.Pathfinder then
-            if not pair.readyAt then pair.readyAt=now+3;self:record("countdown") end
+        if pair.Pilot and pair.Pathfinder and self.context.ready(pair.Pilot) and self.context.ready(pair.Pathfinder) then
+            if not pair.readyAt then pair.readyAt=now+3;self:record("countdown");self:refresh(pair) end
             local seconds=math.max(1,math.ceil(pair.readyAt-now))
             if seconds~=pair.lastSeconds then
                 pair.lastSeconds=seconds
-                for _,role in roles do self.remote:FireClient(pair[role],"Reserved",{role=role,message="Starting in "..seconds.." — stay in your pod"}) end
+                for _,role in roles do local other=role=="Pilot"and pair.Pathfinder or pair.Pilot
+                    self.remote:FireClient(pair[role],"Reserved",{role=role,phase="Starting",countdown=seconds,partnerName=other.DisplayName,message="Starting in "..seconds})end
             end
             if now>=pair.readyAt then pair.lastSeconds=nil;self:start(pair) end
-        else pair.lastSeconds=nil end
+        else
+            if pair.readyAt then pair.readyAt=nil;self:refresh(pair)end
+            pair.lastSeconds=nil
+        end
     end
     local seen={}
     for p,s in self.members do
@@ -245,7 +252,10 @@ function Duo:step(now)
         local valid=true
         for _,member in {s.pilot,s.pathfinder} do
             local c=member.Character;local h=c and c:FindFirstChildOfClass("Humanoid")
-            if member.Parent~=Players or c~=s.characters[member] or not h or (h.Health<=0 and not (member==s.pathfinder and s.recovering)) then valid=false end
+            if member.Parent~=Players then valid=false
+            elseif not (member==s.pathfinder and s.recovering)then
+                if c~=s.characters[member] or not h or h.Health<=0 then valid=false end
+            end
         end
         local d=self.context.state(s.pathfinder)
         if not d or d.stage~=-1 then valid=false end
@@ -256,6 +266,13 @@ function Duo:step(now)
         elseif s.phase=="Playing" then
             local root=s.pathfinder.Character:FindFirstChild("HumanoidRootPart")
             if root and self.context.validate(s,d,root) then
+                if now>(s.nextCue or 0)then
+                    s.nextCue=now+.2;local cue=s.run:cue(d,root)
+                    if cue.key~=s.cueKey or now>(s.cueAt or 0)+2 then
+                        s.cueKey,s.cueAt=cue.key,now;cue.id,cue.epoch=s.id,s.epoch
+                        for _,member in {s.pilot,s.pathfinder}do self.remote:FireClient(member,"Cue",cue)end
+                    end
+                end
                 local checkpoint=s.run:step(d,root,workspace:GetServerTimeNow())
                 if checkpoint then
                     self:record("checkpoint")

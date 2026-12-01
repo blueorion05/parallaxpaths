@@ -1,0 +1,1679 @@
+{
+  "sections": [
+    {
+      "completed": true,
+      "path": {
+        "hidden": {
+          "QuickSkip": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Gleams": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Sync": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "NextLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "CurrentLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "PreviousLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hints": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hint": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          }
+        },
+        "effects": 1,
+        "queue": 0,
+        "role": "Pathfinder",
+        "reduceMotion": true,
+        "checkpoint": "1/10",
+        "incoming": false,
+        "mode": true,
+        "light": false,
+        "quality": 1
+      },
+      "index": 1,
+      "recovery": {
+        "epochChanged": true,
+        "checkpoint": 1,
+        "foci": 1,
+        "clockContinued": true,
+        "position": "6112.89990234375, 62.649993896484375, -0.00004048261325806379",
+        "up": "0, 1, 0",
+        "sameGUID": true
+      },
+      "member": {
+        "elapsed": 9.14886999130249,
+        "deaths": 0,
+        "phase": "Playing",
+        "checkpoint": 1,
+        "id": "03ef89ce-c939-4fec-b242-5ffe7028c6d7",
+        "epoch": "c261638b-de85-4b6e-a743-2dbbd244d34d",
+        "node": 1,
+        "proof": [
+          {
+            "at": 8.38290786743164,
+            "nodes": 3
+          }
+        ]
+      },
+      "pilot": {
+        "hidden": {
+          "QuickSkip": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Gleams": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Sync": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "NextLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "CurrentLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "PreviousLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hints": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hint": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          }
+        },
+        "effects": 1,
+        "queue": 0,
+        "role": "Pilot",
+        "reduceMotion": false,
+        "checkpoint": "1/10",
+        "incoming": false,
+        "mode": true,
+        "light": true,
+        "quality": 2
+      }
+    },
+    {
+      "completed": true,
+      "path": {
+        "hidden": {
+          "QuickSkip": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Gleams": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Sync": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "NextLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "CurrentLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "PreviousLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hints": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hint": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          }
+        },
+        "effects": 2,
+        "queue": 0,
+        "role": "Pathfinder",
+        "reduceMotion": true,
+        "checkpoint": "2/10",
+        "incoming": false,
+        "mode": true,
+        "light": false,
+        "quality": 1
+      },
+      "index": 2,
+      "recovery": {
+        "epochChanged": true,
+        "checkpoint": 2,
+        "foci": 1,
+        "clockContinued": true,
+        "position": "6232.89990234375, 62.66761779785156, -5.5530108511447906e-08",
+        "up": "0, 1, 0",
+        "sameGUID": true
+      },
+      "member": {
+        "elapsed": 21.48274302482605,
+        "deaths": 1,
+        "phase": "Playing",
+        "checkpoint": 2,
+        "id": "03ef89ce-c939-4fec-b242-5ffe7028c6d7",
+        "epoch": "25874f20-77d4-40dc-aabd-f5c1df426db5",
+        "node": 1,
+        "proof": [
+          {
+            "at": 8.38290786743164,
+            "nodes": 3
+          },
+          {
+            "at": 20.664875984191895,
+            "nodes": 5
+          }
+        ]
+      },
+      "pilot": {
+        "hidden": {
+          "QuickSkip": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Gleams": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Sync": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "NextLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "CurrentLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "PreviousLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hints": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hint": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          }
+        },
+        "effects": 2,
+        "queue": 0,
+        "role": "Pilot",
+        "reduceMotion": false,
+        "checkpoint": "2/10",
+        "incoming": false,
+        "mode": true,
+        "light": false,
+        "quality": 2
+      }
+    },
+    {
+      "completed": true,
+      "path": {
+        "hidden": {
+          "QuickSkip": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Gleams": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Sync": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "NextLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "CurrentLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "PreviousLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hints": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hint": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          }
+        },
+        "effects": 3,
+        "queue": 0,
+        "role": "Pathfinder",
+        "reduceMotion": true,
+        "checkpoint": "3/10",
+        "incoming": false,
+        "mode": true,
+        "light": false,
+        "quality": 1
+      },
+      "index": 3,
+      "recovery": {
+        "epochChanged": true,
+        "checkpoint": 3,
+        "foci": 1,
+        "clockContinued": true,
+        "position": "6352.89990234375, 62.649993896484375, -0.000013617216609418392",
+        "up": "0, 1, 0",
+        "sameGUID": true
+      },
+      "member": {
+        "elapsed": 38.04862999916077,
+        "deaths": 2,
+        "phase": "Playing",
+        "checkpoint": 3,
+        "id": "03ef89ce-c939-4fec-b242-5ffe7028c6d7",
+        "epoch": "559703f6-8693-4f0f-bac8-5cc7200b99eb",
+        "node": 1,
+        "proof": [
+          {
+            "at": 8.38290786743164,
+            "nodes": 3
+          },
+          {
+            "at": 20.664875984191895,
+            "nodes": 5
+          },
+          {
+            "at": 37.14801001548767,
+            "nodes": 4
+          }
+        ]
+      },
+      "pilot": {
+        "hidden": {
+          "QuickSkip": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Gleams": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Sync": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "NextLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "CurrentLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "PreviousLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hints": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hint": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          }
+        },
+        "effects": 3,
+        "queue": 0,
+        "role": "Pilot",
+        "reduceMotion": false,
+        "checkpoint": "3/10",
+        "incoming": false,
+        "mode": true,
+        "light": false,
+        "quality": 2
+      }
+    },
+    {
+      "completed": true,
+      "path": {
+        "hidden": {
+          "QuickSkip": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Gleams": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Sync": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "NextLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "CurrentLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "PreviousLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hints": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hint": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          }
+        },
+        "effects": 4,
+        "queue": 0,
+        "role": "Pathfinder",
+        "reduceMotion": true,
+        "checkpoint": "4/10",
+        "incoming": false,
+        "mode": true,
+        "light": false,
+        "quality": 1
+      },
+      "index": 4,
+      "recovery": {
+        "epochChanged": true,
+        "checkpoint": 4,
+        "foci": 1,
+        "clockContinued": true,
+        "position": "6472.89990234375, 62.649993896484375, -0.000027017551474273205",
+        "up": "0, 1, 0",
+        "sameGUID": true
+      },
+      "member": {
+        "elapsed": 54.347235918045044,
+        "deaths": 3,
+        "phase": "Playing",
+        "checkpoint": 4,
+        "id": "03ef89ce-c939-4fec-b242-5ffe7028c6d7",
+        "epoch": "08eed590-d9c0-4c35-935c-7460323a474f",
+        "node": 1,
+        "proof": [
+          {
+            "at": 8.38290786743164,
+            "nodes": 3
+          },
+          {
+            "at": 20.664875984191895,
+            "nodes": 5
+          },
+          {
+            "at": 37.14801001548767,
+            "nodes": 4
+          },
+          {
+            "at": 53.463353872299194,
+            "nodes": 5
+          }
+        ]
+      },
+      "pilot": {
+        "hidden": {
+          "QuickSkip": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Gleams": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Sync": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "NextLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "CurrentLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "PreviousLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hints": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hint": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          }
+        },
+        "effects": 4,
+        "queue": 0,
+        "role": "Pilot",
+        "reduceMotion": false,
+        "checkpoint": "4/10",
+        "incoming": false,
+        "mode": true,
+        "light": false,
+        "quality": 2
+      }
+    },
+    {
+      "completed": true,
+      "path": {
+        "hidden": {
+          "QuickSkip": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Gleams": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Sync": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "NextLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "CurrentLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "PreviousLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hints": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hint": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          }
+        },
+        "effects": 5,
+        "queue": 0,
+        "role": "Pathfinder",
+        "reduceMotion": true,
+        "checkpoint": "5/10",
+        "incoming": false,
+        "mode": true,
+        "light": false,
+        "quality": 1
+      },
+      "index": 5,
+      "recovery": {
+        "epochChanged": true,
+        "checkpoint": 5,
+        "foci": 1,
+        "clockContinued": true,
+        "position": "6592.89990234375, 62.649993896484375, -0.000027033383958041668",
+        "up": "0, 1, 0",
+        "sameGUID": true
+      },
+      "member": {
+        "elapsed": 72.29829907417297,
+        "deaths": 4,
+        "phase": "Playing",
+        "checkpoint": 5,
+        "id": "03ef89ce-c939-4fec-b242-5ffe7028c6d7",
+        "epoch": "7ce3f365-ab12-439f-a477-a89aaf09fdaf",
+        "node": 1,
+        "proof": [
+          {
+            "at": 8.38290786743164,
+            "nodes": 3
+          },
+          {
+            "at": 20.664875984191895,
+            "nodes": 5
+          },
+          {
+            "at": 37.14801001548767,
+            "nodes": 4
+          },
+          {
+            "at": 53.463353872299194,
+            "nodes": 5
+          },
+          {
+            "at": 71.47971296310425,
+            "nodes": 5
+          }
+        ]
+      },
+      "pilot": {
+        "hidden": {
+          "QuickSkip": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Gleams": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Sync": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "NextLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "CurrentLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "PreviousLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hints": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hint": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          }
+        },
+        "effects": 5,
+        "queue": 0,
+        "role": "Pilot",
+        "reduceMotion": false,
+        "checkpoint": "5/10",
+        "incoming": false,
+        "mode": true,
+        "light": false,
+        "quality": 2
+      }
+    },
+    {
+      "completed": true,
+      "path": {
+        "hidden": {
+          "QuickSkip": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Gleams": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Sync": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "NextLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "CurrentLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "PreviousLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hints": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hint": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          }
+        },
+        "effects": 6,
+        "queue": 0,
+        "role": "Pathfinder",
+        "reduceMotion": true,
+        "checkpoint": "6/10",
+        "incoming": false,
+        "mode": true,
+        "light": false,
+        "quality": 1
+      },
+      "index": 6,
+      "recovery": {
+        "epochChanged": true,
+        "checkpoint": 6,
+        "foci": 1,
+        "clockContinued": true,
+        "position": "6712.89990234375, 62.649993896484375, -0.000027026981115341187",
+        "up": "0, 1, 0",
+        "sameGUID": true
+      },
+      "member": {
+        "elapsed": 102.59711694717407,
+        "deaths": 5,
+        "phase": "Playing",
+        "checkpoint": 6,
+        "id": "03ef89ce-c939-4fec-b242-5ffe7028c6d7",
+        "epoch": "87127626-39a5-4e46-9a8a-3b98b13ca7dc",
+        "node": 1,
+        "proof": [
+          {
+            "at": 8.38290786743164,
+            "nodes": 3
+          },
+          {
+            "at": 20.664875984191895,
+            "nodes": 5
+          },
+          {
+            "at": 37.14801001548767,
+            "nodes": 4
+          },
+          {
+            "at": 53.463353872299194,
+            "nodes": 5
+          },
+          {
+            "at": 71.47971296310425,
+            "nodes": 5
+          },
+          {
+            "at": 101.74473285675049,
+            "nodes": 5
+          }
+        ]
+      },
+      "pilot": {
+        "hidden": {
+          "QuickSkip": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Gleams": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Sync": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "NextLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "CurrentLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "PreviousLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hints": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hint": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          }
+        },
+        "effects": 6,
+        "queue": 0,
+        "role": "Pilot",
+        "reduceMotion": false,
+        "checkpoint": "6/10",
+        "incoming": false,
+        "mode": true,
+        "light": false,
+        "quality": 2
+      }
+    },
+    {
+      "completed": true,
+      "path": {
+        "hidden": {
+          "QuickSkip": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Gleams": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Sync": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "NextLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "CurrentLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "PreviousLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hints": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hint": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          }
+        },
+        "effects": 7,
+        "queue": 0,
+        "role": "Pathfinder",
+        "reduceMotion": true,
+        "checkpoint": "7/10",
+        "incoming": false,
+        "mode": true,
+        "light": false,
+        "quality": 1
+      },
+      "index": 7,
+      "recovery": {
+        "epochChanged": true,
+        "checkpoint": 7,
+        "foci": 1,
+        "clockContinued": true,
+        "position": "6832.89990234375, 62.649993896484375, -0.000027006957679986954",
+        "up": "0, 1, 0",
+        "sameGUID": true
+      },
+      "member": {
+        "elapsed": 120.59469890594482,
+        "deaths": 6,
+        "phase": "Playing",
+        "checkpoint": 7,
+        "id": "03ef89ce-c939-4fec-b242-5ffe7028c6d7",
+        "epoch": "13615b3c-cdba-4072-81f1-07aa9b550f5d",
+        "node": 1,
+        "proof": [
+          {
+            "at": 8.38290786743164,
+            "nodes": 3
+          },
+          {
+            "at": 20.664875984191895,
+            "nodes": 5
+          },
+          {
+            "at": 37.14801001548767,
+            "nodes": 4
+          },
+          {
+            "at": 53.463353872299194,
+            "nodes": 5
+          },
+          {
+            "at": 71.47971296310425,
+            "nodes": 5
+          },
+          {
+            "at": 101.74473285675049,
+            "nodes": 5
+          },
+          {
+            "at": 119.69404196739197,
+            "nodes": 4
+          }
+        ]
+      },
+      "pilot": {
+        "hidden": {
+          "QuickSkip": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Gleams": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Sync": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "NextLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "CurrentLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "PreviousLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hints": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hint": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          }
+        },
+        "effects": 7,
+        "queue": 0,
+        "role": "Pilot",
+        "reduceMotion": false,
+        "checkpoint": "7/10",
+        "incoming": false,
+        "mode": true,
+        "light": false,
+        "quality": 2
+      }
+    },
+    {
+      "completed": true,
+      "path": {
+        "hidden": {
+          "QuickSkip": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Gleams": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Sync": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "NextLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "CurrentLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "PreviousLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hints": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hint": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          }
+        },
+        "effects": 8,
+        "queue": 0,
+        "role": "Pathfinder",
+        "reduceMotion": true,
+        "checkpoint": "8/10",
+        "incoming": false,
+        "mode": true,
+        "light": false,
+        "quality": 1
+      },
+      "index": 8,
+      "recovery": {
+        "epochChanged": true,
+        "checkpoint": 8,
+        "foci": 1,
+        "clockContinued": true,
+        "position": "6952.89990234375, 62.64994430541992, -0.000027046073228120804",
+        "up": "0, 1, 0",
+        "sameGUID": true
+      },
+      "member": {
+        "elapsed": 151.12712693214417,
+        "deaths": 7,
+        "phase": "Playing",
+        "checkpoint": 8,
+        "id": "03ef89ce-c939-4fec-b242-5ffe7028c6d7",
+        "epoch": "fde9379c-00ca-4b02-a942-e29c7826ce98",
+        "node": 1,
+        "proof": [
+          {
+            "at": 8.38290786743164,
+            "nodes": 3
+          },
+          {
+            "at": 20.664875984191895,
+            "nodes": 5
+          },
+          {
+            "at": 37.14801001548767,
+            "nodes": 4
+          },
+          {
+            "at": 53.463353872299194,
+            "nodes": 5
+          },
+          {
+            "at": 71.47971296310425,
+            "nodes": 5
+          },
+          {
+            "at": 101.74473285675049,
+            "nodes": 5
+          },
+          {
+            "at": 119.69404196739197,
+            "nodes": 4
+          },
+          {
+            "at": 150.2926468849182,
+            "nodes": 6
+          }
+        ]
+      },
+      "pilot": {
+        "hidden": {
+          "QuickSkip": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Gleams": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Sync": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "NextLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "CurrentLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "PreviousLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hints": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hint": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          }
+        },
+        "effects": 8,
+        "queue": 0,
+        "role": "Pilot",
+        "reduceMotion": false,
+        "checkpoint": "8/10",
+        "incoming": false,
+        "mode": true,
+        "light": false,
+        "quality": 2
+      }
+    },
+    {
+      "completed": true,
+      "path": {
+        "hidden": {
+          "QuickSkip": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Gleams": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Sync": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "NextLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "CurrentLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "PreviousLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hints": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hint": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          }
+        },
+        "effects": 9,
+        "queue": 0,
+        "role": "Pathfinder",
+        "reduceMotion": true,
+        "checkpoint": "9/10",
+        "incoming": false,
+        "mode": true,
+        "light": false,
+        "quality": 1
+      },
+      "index": 9,
+      "recovery": {
+        "epochChanged": true,
+        "checkpoint": 9,
+        "foci": 1,
+        "clockContinued": true,
+        "position": "7072.89990234375, 62.649993896484375, -0.00002701999619603157",
+        "up": "0, 1, 0",
+        "sameGUID": true
+      },
+      "member": {
+        "elapsed": 170.46020197868347,
+        "deaths": 8,
+        "phase": "Playing",
+        "checkpoint": 9,
+        "id": "03ef89ce-c939-4fec-b242-5ffe7028c6d7",
+        "epoch": "6e5417d0-c01c-4a0b-af62-f8d55790c5cb",
+        "node": 1,
+        "proof": [
+          {
+            "at": 8.38290786743164,
+            "nodes": 3
+          },
+          {
+            "at": 20.664875984191895,
+            "nodes": 5
+          },
+          {
+            "at": 37.14801001548767,
+            "nodes": 4
+          },
+          {
+            "at": 53.463353872299194,
+            "nodes": 5
+          },
+          {
+            "at": 71.47971296310425,
+            "nodes": 5
+          },
+          {
+            "at": 101.74473285675049,
+            "nodes": 5
+          },
+          {
+            "at": 119.69404196739197,
+            "nodes": 4
+          },
+          {
+            "at": 150.2926468849182,
+            "nodes": 6
+          },
+          {
+            "at": 169.6422848701477,
+            "nodes": 7
+          }
+        ]
+      },
+      "pilot": {
+        "hidden": {
+          "QuickSkip": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Gleams": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Sync": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "NextLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "CurrentLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "PreviousLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hints": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hint": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          }
+        },
+        "effects": 9,
+        "queue": 0,
+        "role": "Pilot",
+        "reduceMotion": false,
+        "checkpoint": "9/10",
+        "incoming": false,
+        "mode": true,
+        "light": false,
+        "quality": 2
+      }
+    },
+    {
+      "completed": true,
+      "path": {
+        "hidden": {
+          "QuickSkip": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Gleams": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Sync": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "NextLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "CurrentLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "PreviousLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hints": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hint": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          }
+        },
+        "effects": 10,
+        "queue": 0,
+        "role": "Pathfinder",
+        "reduceMotion": true,
+        "checkpoint": "10/10",
+        "incoming": false,
+        "mode": true,
+        "light": false,
+        "quality": 1
+      },
+      "index": 10,
+      "member": {
+        "deaths": 9,
+        "id": "03ef89ce-c939-4fec-b242-5ffe7028c6d7",
+        "epoch": "ba48ab0d-d107-49e0-8536-2c246c4ce544",
+        "phase": "Complete",
+        "checkpoint": 10,
+        "duration": 187.875,
+        "elapsed": 187.875,
+        "node": 1,
+        "proof": [
+          {
+            "at": 8.38290786743164,
+            "nodes": 3
+          },
+          {
+            "at": 20.664875984191895,
+            "nodes": 5
+          },
+          {
+            "at": 37.14801001548767,
+            "nodes": 4
+          },
+          {
+            "at": 53.463353872299194,
+            "nodes": 5
+          },
+          {
+            "at": 71.47971296310425,
+            "nodes": 5
+          },
+          {
+            "at": 101.74473285675049,
+            "nodes": 5
+          },
+          {
+            "at": 119.69404196739197,
+            "nodes": 4
+          },
+          {
+            "at": 150.2926468849182,
+            "nodes": 6
+          },
+          {
+            "at": 169.6422848701477,
+            "nodes": 7
+          },
+          {
+            "at": 187.87522101402283,
+            "nodes": 6
+          }
+        ]
+      },
+      "pilot": {
+        "hidden": {
+          "QuickSkip": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Gleams": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Sync": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "NextLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "CurrentLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "PreviousLevel": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hints": {
+            "visible": false,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          },
+          "Hint": {
+            "visible": true,
+            "effective": false,
+            "selectable": false,
+            "interactable": false
+          }
+        },
+        "effects": 10,
+        "queue": 0,
+        "role": "Pilot",
+        "reduceMotion": false,
+        "checkpoint": "10/10",
+        "incoming": false,
+        "mode": true,
+        "light": false,
+        "quality": 2
+      }
+    }
+  ],
+  "id": "03ef89ce-c939-4fec-b242-5ffe7028c6d7",
+  "kind": "Final sources; two clients; all ten authored sections; forced recovery after checkpoints 1-9",
+  "passed": true
+}

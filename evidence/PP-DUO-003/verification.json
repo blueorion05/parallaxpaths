@@ -1,0 +1,269 @@
+{
+  "prompt": "PP-DUO-003",
+  "date": "2026-12-01",
+  "placeId": 127176765363804,
+  "developmentVersion": 403,
+  "published": false,
+  "baseline": {
+    "git": "00bb4ab",
+    "latestWorkingDevelopmentVersion": 395,
+    "preExistingContactSeatingEdits": "preserved and left uncommitted"
+  },
+  "verification": {
+    "podChecks": 33,
+    "podChecksPassed": 33,
+    "lifecycleChecks": 18,
+    "lifecycleChecksPassed": 18,
+    "fullCourseTraversals": 2,
+    "cleanTraversalDeaths": 0,
+    "finalRunForcedCheckpointRespawns": 9,
+    "allCheckpointRecognitionBothClients": true,
+    "mutualReplay": {
+      "oneConsentRetainedComplete": true,
+      "bothConsentNewGUIDCheckpointZero": true
+    },
+    "negativeChecks": [
+      "ordered checkpoint skipping",
+      "wrong role input",
+      "stale epoch",
+      "Guide/Watch conflicts"
+    ],
+    "nativeSoloMovement": {
+      "up": "0, 1, 0",
+      "stage": 0,
+      "distance": 10.323686599731445,
+      "motor": true,
+      "body": true
+    },
+    "queuedUI": {
+      "leave": {
+        "visible": true,
+        "h": 44,
+        "x": 370,
+        "w": 82,
+        "y": -51
+      },
+      "incoming": false,
+      "hidden": {
+        "Hint": {
+          "visible": true,
+          "effective": false,
+          "interactable": false,
+          "selectable": false
+        },
+        "Sync": {
+          "visible": true,
+          "effective": false,
+          "interactable": false,
+          "selectable": false
+        },
+        "Gleams": {
+          "visible": false,
+          "effective": false,
+          "interactable": false,
+          "selectable": false
+        },
+        "CurrentLevel": {
+          "visible": true,
+          "effective": false,
+          "interactable": false,
+          "selectable": false
+        },
+        "NextLevel": {
+          "visible": true,
+          "effective": false,
+          "interactable": false,
+          "selectable": false
+        },
+        "PreviousLevel": {
+          "visible": true,
+          "effective": false,
+          "interactable": false,
+          "selectable": false
+        },
+        "Hints": {
+          "visible": false,
+          "effective": false,
+          "interactable": false,
+          "selectable": false
+        },
+        "QuickSkip": {
+          "visible": true,
+          "effective": false,
+          "interactable": false,
+          "selectable": false
+        }
+      },
+      "card": {
+        "visible": true,
+        "h": 56,
+        "x": 212,
+        "w": 243,
+        "y": -57
+      },
+      "viewport": "515, 339",
+      "mode": true,
+      "receiptFixtureOnly": true,
+      "queue": 0
+    },
+    "frameSample": {
+      "maxMs": 169.60810124874115,
+      "viewport": "950.400024, 558.400024",
+      "samples": 180,
+      "caveat": "Studio two-client sample, not a physical-device benchmark",
+      "meanMs": 68.70336280100875
+    },
+    "runtimeSources": [
+      {
+        "file": "src/DuoCapture.luau",
+        "matched": true
+      },
+      {
+        "file": "src/DuoArchitecture.luau",
+        "matched": true
+      },
+      {
+        "file": "src/DuoEffects.luau",
+        "matched": true
+      },
+      {
+        "file": "src/DuoUIMode.luau",
+        "matched": true
+      },
+      {
+        "file": "src/DuoPods.luau",
+        "matched": true
+      },
+      {
+        "file": "src/DuoPresentation.luau",
+        "matched": true
+      },
+      {
+        "file": "src/DuoHUD.luau",
+        "matched": true
+      },
+      {
+        "file": "src/DuoRun.luau",
+        "matched": true
+      },
+      {
+        "file": "src/DuoService.luau",
+        "matched": true
+      },
+      {
+        "file": "src/continuous/Runtime.luau",
+        "matched": true
+      },
+      {
+        "file": "src/SyncHUD.luau",
+        "matched": true
+      },
+      {
+        "file": "src/ServerMain.server.luau",
+        "matched": true
+      },
+      {
+        "file": "src/ClientMain.client.luau",
+        "matched": true
+      },
+      {
+        "file": "src/DuoCourse.luau",
+        "matched": true
+      },
+      {
+        "file": "src/ContextNotifications.luau",
+        "matched": true
+      }
+    ],
+    "preservedSources": [
+      {
+        "file": "src/levels/FirstAlignment.luau",
+        "matched": true
+      },
+      {
+        "file": "src/levels/RisingPath.luau",
+        "matched": true
+      },
+      {
+        "file": "src/levels/CelestialRing.luau",
+        "matched": true
+      },
+      {
+        "file": "src/levels/BrokenAqueduct.luau",
+        "matched": true
+      },
+      {
+        "file": "src/levels/SealedObservatory.luau",
+        "matched": true
+      },
+      {
+        "file": "src/levels/CelestialDescent.luau",
+        "matched": true
+      },
+      {
+        "file": "src/levels/TurningGate.luau",
+        "matched": true
+      },
+      {
+        "file": "src/levels/FracturedStairway.luau",
+        "matched": true
+      },
+      {
+        "file": "src/levels/ForbiddenCauseway.luau",
+        "matched": true
+      },
+      {
+        "file": "src/levels/WelcomeIsland.luau",
+        "matched": true
+      },
+      {
+        "file": "src/GravityController.luau",
+        "matched": true,
+        "note": "Equivalent apart from terminal newline; source unchanged by PP-DUO-003"
+      },
+      {
+        "file": "src/SocialSeating.luau",
+        "matched": true
+      },
+      {
+        "file": "src/continuous/Physics.luau",
+        "matched": true
+      },
+      {
+        "file": "src/Gateway.luau",
+        "matched": true
+      },
+      {
+        "file": "src/NexusInterior.luau",
+        "matched": true
+      },
+      {
+        "file": "src/NexusPresentation.luau",
+        "matched": true
+      },
+      {
+        "file": "src/LevelRegistry.luau",
+        "matched": true
+      }
+    ]
+  },
+  "cleanup": {
+    "profile": "Manual",
+    "testPlayerSetting": 0,
+    "activeTestCharacters": 0,
+    "fixtureAttributes": 0,
+    "fixtureRemotesAndHooks": 0,
+    "previewModels": 0,
+    "deviceSimulation": "default",
+    "incomingReplicationLag": 0,
+    "networkEmulation": "not changed during this task"
+  },
+  "limits": [
+    "Scripted intent is not human no-voice validation",
+    "Staged approach poses are not naturally authored floor/wall/ceiling access routes",
+    "Studio frame sample is not a mobile GPU benchmark; physical-device profiling remains necessary",
+    "No adverse-network simulation in this task",
+    "Receipt visual fixture is not a purchase or receipt settlement test"
+  ],
+  "git": "PP-DUO-003 checkpoint; pre-existing seating edits left in working tree"
+}

@@ -9,6 +9,29 @@ function Run.new(room,definitions)
 end
 function Run:begin(now) self.started=now end
 function Run:elapsed(now) return self.duration or (self.started and math.max(0,now-self.started) or 0) end
+function Run:cue(data,root)
+    local section=math.min(10,self.checkpoint+1);local definition=self.definitions[section]
+    if section==7 then
+        local origin=require(game.ReplicatedStorage.ParallaxDuoCourse).ORIGIN+Vector3.new(720,0,0)
+        local p=root.Position-origin
+        if p.X<52 and data.gravityController.up.Y>.8 then
+            local target=p.X<33 and 34 or 49
+            return {point=origin+Vector3.new(target,2.65,0),normal=Vector3.yAxis,message="PATH · JUMP THE STRIP",safe=data.gravitySupport~=nil,key="7/strip/"..target}
+        elseif p.X>54 and p.Y<16 and data.gravityController.up:Dot(-Vector3.xAxis)>.8 then
+            return {point=origin+Vector3.new(58.35,19,0),normal=-Vector3.xAxis,message="PATH · JUMP WALL STRIP",safe=data.gravitySupport~=nil,key="7/walljump"}
+        end
+    end
+    local node=definition.nodes[self.node]
+    if not node then return {point=self.room[definition.checkpoint].Position,normal=Vector3.yAxis,message="STEP ON THE SEAL",safe=true,key=section.."/seal"}end
+    local normal=node.up;local aligned=node.route and data.continuous.active[node.route]==true
+    local safe=data.gravitySupport~=nil and root.AssemblyLinearVelocity.Magnitude<2 and not data.continuous.hold
+    local plane=data.gravityController.up:Dot(normal)>.8
+    local orientation=normal.Y<-.7 and "CEILING"or normal.Y>.7 and "FLOOR"or "WALL"
+    local message=data.continuous.hold and "WAIT · TURNING"or not plane and (node.jumpFrom and "JUMP · THEN "..orientation or (safe and "SAFE · "or "STAGE · ")..orientation)
+        or node.route and (aligned and "ALIGNED · CROSS"or "WAIT · ALIGN GOLD EDGES")or node.jumpFrom and "PATH · JUMP"or "PATH · MOVE TO MARK"
+    return {point=require(game.ReplicatedStorage.ParallaxDuoCourse).ORIGIN+Vector3.new((section-1)*120,0,0)+node.point+normal*2.65,
+        normal=normal,message=message,safe=safe,aligned=aligned==true,key=section.."/"..self.node.."/"..message}
+end
 function Run:resetSection()
     self.node=1;self.crossing=nil;self.jump=nil;self.lastSupport=nil;self.lastJump=nil
 end

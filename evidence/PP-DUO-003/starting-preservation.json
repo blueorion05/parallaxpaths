@@ -1,0 +1,38 @@
+﻿[
+    {
+        "file":  "src/NexusInterior.luau",
+        "sha256":  "C0C5257386906B4B4EFC16110886586C2669371C6FF127DE959505698A9C750F"
+    },
+    {
+        "file":  "src/NexusPresentation.luau",
+        "sha256":  "3B3BB0CE726C263BD4A9AF62D1F3D765C41BF80D8E02E67321C4064CC7AB27D5"
+    },
+    {
+        "file":  "src/SocialSeating.luau",
+        "sha256":  "F2E2D91DA0FDEB265F8A6B988083A3C855DC949C49AF35DCED3620872D6D784E"
+    },
+    {
+        "file":  "src/continuous/Physics.luau",
+        "sha256":  "AE3FC65566233A005802377D88532387A12BEAF1D517C27058B511FE92543DA2"
+    },
+    {
+        "file":  "src/continuous/Runtime.luau",
+        "sha256":  "1BFC649F6F03EBF3C5483B8315BDA8DBDCCA06762E12E2570B553C4578C9CC15"
+    },
+    {
+        "file":  "src/LevelRegistry.luau",
+        "sha256":  "EEC09D934548A3A6A4A91144756F362F68AA6135E52DEB96293D05CDF62E635E"
+    },
+    {
+        "file":  "src/GravityController.luau",
+        "sha256":  "8E4860D8C4E892CFBEA95F26DC29EE520978788A6CD67FB09E665A170097E01A"
+    },
+    {
+        "file":  "src/levels/FirstAlignment.luau",
+        "sha256":  "F227A88E7B1F546EEDDAE9C9DECFC85E79771FEFCC08A1DE0A9D9F62632855E7"
+    },
+    {
+        "file":  "src/levels/ForbiddenCauseway.luau",
+        "sha256":  "D408AEE40EE858BEC2836610B218C55D009E466F1C7BFEAF7D3D7E249E7FD1C8"
+    }
+]

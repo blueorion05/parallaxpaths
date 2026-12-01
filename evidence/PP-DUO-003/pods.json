@@ -1,0 +1,138 @@
+{
+    "kind":  "Two real clients; staged approach poses plus production movement",
+    "passed":  true,
+    "checks":  {
+                   "29":  {
+                              "passed":  true,
+                              "name":  "passing above the roof never reserves"
+                          },
+                   "1":  {
+                             "passed":  true,
+                             "name":  "floor physical entry reserves role"
+                         },
+                   "3":  {
+                             "passed":  true,
+                             "name":  "floor Duo UI mode owns hidden Solo controls"
+                         },
+                   "2":  {
+                             "passed":  true,
+                             "name":  "floor upright constrained waiting pose"
+                         },
+                   "5":  {
+                             "passed":  true,
+                             "name":  "floor Exit restores upright Solo body"
+                         },
+                   "4":  {
+                             "passed":  true,
+                             "name":  "floor incoming invitation discarded"
+                         },
+                   "7":  {
+                             "passed":  true,
+                             "name":  "floor normal UI restored without stale invitations"
+                         },
+                   "6":  {
+                             "passed":  true,
+                             "name":  "floor Exit uses the nearby apron without fallback"
+                         },
+                   "9":  {
+                             "passed":  true,
+                             "name":  "wall upright constrained waiting pose"
+                         },
+                   "8":  {
+                             "passed":  true,
+                             "name":  "wall physical entry reserves role"
+                         },
+                   "27":  {
+                              "passed":  true,
+                              "name":  "diagonal Exit uses the nearby apron without fallback"
+                          },
+                   "17":  {
+                              "passed":  true,
+                              "name":  "ceiling Duo UI mode owns hidden Solo controls"
+                          },
+                   "13":  {
+                              "passed":  true,
+                              "name":  "wall Exit uses the nearby apron without fallback"
+                          },
+                   "21":  {
+                              "passed":  true,
+                              "name":  "ceiling normal UI restored without stale invitations"
+                          },
+                   "11":  {
+                              "passed":  true,
+                              "name":  "wall incoming invitation discarded"
+                          },
+                   "23":  {
+                              "passed":  true,
+                              "name":  "diagonal upright constrained waiting pose"
+                          },
+                   "28":  {
+                              "passed":  true,
+                              "name":  "diagonal normal UI restored without stale invitations"
+                          },
+                   "33":  {
+                              "passed":  true,
+                              "name":  "death during entry releases containment"
+                          },
+                   "32":  {
+                              "passed":  true,
+                              "name":  "Exit cancels the countdown"
+                          },
+                   "31":  {
+                              "passed":  true,
+                              "name":  "same-pod contention preserves first occupant"
+                          },
+                   "30":  {
+                              "passed":  true,
+                              "name":  "proximity outside the doorway never reserves"
+                          },
+                   "15":  {
+                              "passed":  true,
+                              "name":  "ceiling physical entry reserves role"
+                          },
+                   "18":  {
+                              "passed":  true,
+                              "name":  "ceiling incoming invitation discarded"
+                          },
+                   "19":  {
+                              "passed":  true,
+                              "name":  "ceiling Exit restores upright Solo body"
+                          },
+                   "25":  {
+                              "passed":  true,
+                              "name":  "diagonal incoming invitation discarded"
+                          },
+                   "14":  {
+                              "passed":  true,
+                              "name":  "wall normal UI restored without stale invitations"
+                          },
+                   "24":  {
+                              "passed":  true,
+                              "name":  "diagonal Duo UI mode owns hidden Solo controls"
+                          },
+                   "16":  {
+                              "passed":  true,
+                              "name":  "ceiling upright constrained waiting pose"
+                          },
+                   "26":  {
+                              "passed":  true,
+                              "name":  "diagonal Exit restores upright Solo body"
+                          },
+                   "20":  {
+                              "passed":  true,
+                              "name":  "ceiling Exit uses the nearby apron without fallback"
+                          },
+                   "12":  {
+                              "passed":  true,
+                              "name":  "wall Exit restores upright Solo body"
+                          },
+                   "22":  {
+                              "passed":  true,
+                              "name":  "diagonal physical entry reserves role"
+                          },
+                   "10":  {
+                              "passed":  true,
+                              "name":  "wall Duo UI mode owns hidden Solo controls"
+                          }
+               }
+}
