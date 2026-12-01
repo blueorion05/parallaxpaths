@@ -1,0 +1,232 @@
+{
+    "VIPCrown":  {
+                     "file":  "VIPCrown.png",
+                     "source":  "Cute Game UI Icon Sheet.png",
+                     "sourceCell":  [
+                                        20,
+                                        90,
+                                        380,
+                                        435
+                                    ],
+                     "contentBounds":  [
+                                           14,
+                                           22,
+                                           360,
+                                           329
+                                       ],
+                     "size":  512,
+                     "padding":  32,
+                     "sha256":  "be61b571aecc48ba11a39917b8efdd883c13f66cccea44fd56a1d322dbe1a722",
+                     "opticalScale":  1,
+                     "assetId":  "rbxassetid://120832468153421",
+                     "decalId":  "76803774488157",
+                     "moderation":  "Approved"
+                 },
+    "SpeedCoil":  {
+                      "file":  "SpeedCoil.png",
+                      "source":  "Cute Game UI Icon Sheet.png",
+                      "sourceCell":  [
+                                         380,
+                                         90,
+                                         720,
+                                         435
+                                     ],
+                      "contentBounds":  [
+                                            1,
+                                            27,
+                                            330,
+                                            321
+                                        ],
+                      "size":  512,
+                      "padding":  32,
+                      "sha256":  "3df8089402fe3319b911eb3106c5b7fdbf236d6c3b2a68267c6d36e7f55bc447",
+                      "opticalScale":  1.08,
+                      "assetId":  "rbxassetid://73041759254171",
+                      "decalId":  "88609114343842",
+                      "moderation":  "Approved"
+                  },
+    "JumpCoil":  {
+                     "file":  "JumpCoil.png",
+                     "source":  "Cute Game UI Icon Sheet.png",
+                     "sourceCell":  [
+                                        725,
+                                        95,
+                                        1060,
+                                        435
+                                    ],
+                     "contentBounds":  [
+                                           7,
+                                           21,
+                                           327,
+                                           324
+                                       ],
+                     "size":  512,
+                     "padding":  32,
+                     "sha256":  "00d8b7472adc300b7c3d14add3612d47ca78fea125fef3e6822902a705527a94",
+                     "opticalScale":  1.08,
+                     "assetId":  "rbxassetid://73173018622966",
+                     "decalId":  "133666301733099",
+                     "moderation":  "Approved"
+                 },
+    "DualCoil":  {
+                     "file":  "DualCoil.png",
+                     "source":  "Cute Game UI Icon Sheet.png",
+                     "sourceCell":  [
+                                        1060,
+                                        85,
+                                        1405,
+                                        435
+                                    ],
+                     "contentBounds":  [
+                                           0,
+                                           14,
+                                           340,
+                                           337
+                                       ],
+                     "size":  512,
+                     "padding":  32,
+                     "sha256":  "acce7fd31753177c5ac043eddc5b0084ac1ca5199267c8b16b94f362cee0e126",
+                     "opticalScale":  1.08,
+                     "assetId":  "rbxassetid://79330270226509",
+                     "decalId":  "104374474421743",
+                     "moderation":  "Approved"
+                 },
+    "HintTicket":  {
+                       "file":  "HintTicket.png",
+                       "source":  "Cute Game UI Icon Sheet.png",
+                       "sourceCell":  [
+                                          1405,
+                                          95,
+                                          1774,
+                                          435
+                                      ],
+                       "contentBounds":  [
+                                             0,
+                                             25,
+                                             354,
+                                             308
+                                         ],
+                       "size":  512,
+                       "padding":  32,
+                       "sha256":  "125a72b03cded250197e7e1de8adf81181ae89d7f5fe41126c5579bac7fbf812",
+                       "opticalScale":  1,
+                       "assetId":  "rbxassetid://88547067653182",
+                       "decalId":  "107457133887357",
+                       "moderation":  "Approved"
+                   },
+    "SkipTicket":  {
+                       "file":  "SkipTicket.png",
+                       "source":  "Cute Game UI Icon Sheet.png",
+                       "sourceCell":  [
+                                          10,
+                                          470,
+                                          385,
+                                          815
+                                      ],
+                       "contentBounds":  [
+                                             10,
+                                             25,
+                                             370,
+                                             323
+                                         ],
+                       "size":  512,
+                       "padding":  32,
+                       "sha256":  "2ad3983764e40458bd9d8a5bec015e6c46d7f0d58cd28ab8a7e026f52bbfaaa1",
+                       "opticalScale":  1,
+                       "assetId":  "rbxassetid://105316065766967",
+                       "decalId":  "122166244854563",
+                       "moderation":  "Approved"
+                   },
+    "Watch":  {
+                  "file":  "Watch.png",
+                  "source":  "Cute Game UI Icon Sheet.png",
+                  "sourceCell":  [
+                                     385,
+                                     475,
+                                     720,
+                                     815
+                                 ],
+                  "contentBounds":  [
+                                        3,
+                                        28,
+                                        321,
+                                        310
+                                    ],
+                  "size":  512,
+                  "padding":  32,
+                  "sha256":  "79a6654e964bf786abbbed1b1142d27b8856de03876e1031909a74b741e8509e",
+                  "opticalScale":  1.06,
+                  "assetId":  "rbxassetid://103987222540017",
+                  "decalId":  "134984462811859",
+                  "moderation":  "Approved"
+              },
+    "Drive":  {
+                  "file":  "Drive.png",
+                  "source":  "Cute Game UI Icon Sheet.png",
+                  "sourceCell":  [
+                                     725,
+                                     475,
+                                     1055,
+                                     815
+                                 ],
+                  "contentBounds":  [
+                                        6,
+                                        14,
+                                        317,
+                                        316
+                                    ],
+                  "size":  512,
+                  "padding":  32,
+                  "sha256":  "d5885664275e9bb1933d8e365b7613644efd3623840bfa6708b73a13976ac803",
+                  "opticalScale":  1.1,
+                  "assetId":  "rbxassetid://134974613461062",
+                  "decalId":  "113702635927708",
+                  "moderation":  "Approved"
+              },
+    "CompletionTrophy":  {
+                             "file":  "CompletionTrophy.png",
+                             "source":  "Cute Game UI Icon Sheet.png",
+                             "sourceCell":  [
+                                                1055,
+                                                470,
+                                                1405,
+                                                815
+                                            ],
+                             "contentBounds":  [
+                                                   5,
+                                                   11,
+                                                   350,
+                                                   323
+                                               ],
+                             "size":  512,
+                             "padding":  32,
+                             "sha256":  "8424ff8cb117b622cb466dde42653bb4bc199d314293bd6ea390c8ed4f6e5583",
+                             "opticalScale":  1.12,
+                             "assetId":  "rbxassetid://115628813469594",
+                             "decalId":  "83604738559793",
+                             "moderation":  "Approved"
+                         },
+    "AuroraSphere":  {
+                         "file":  "AuroraSphere.png",
+                         "source":  "Cute Game UI Icon Sheet.png",
+                         "sourceCell":  [
+                                            1405,
+                                            470,
+                                            1774,
+                                            815
+                                        ],
+                         "contentBounds":  [
+                                               0,
+                                               19,
+                                               351,
+                                               325
+                                           ],
+                         "size":  512,
+                         "padding":  32,
+                         "sha256":  "6b1b08eaa0f07160ab79ede24cc2b89ab61fc07e0d6e2c734527072de83350d9",
+                         "opticalScale":  1.2,
+                         "assetId":  "rbxassetid://107321491679500",
+                         "decalId":  "108923741488453",
+                         "moderation":  "Approved"
+                     }
+}

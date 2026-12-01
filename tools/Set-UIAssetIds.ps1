@@ -4,7 +4,7 @@ $manifest = Get-Content (Join-Path $projectRoot 'assets/ui/manifest.json') -Raw 
 $mapping = [ordered]@{
     Gift='DailyRewards'; Shop='Shop'; Friends='Sync'; Left='PreviousLevel'
     Right='NextLevel'; Settings='Settings'; Hint='Hint'; Skip='Skip'
-    Gem='Gleams'; StarterSphere='StarterBlueSphere'
+    IQ='IQBrain'; StarterSphere='StarterBlueSphere'
 }
 $sourcePath = Join-Path $projectRoot 'src/UIAssets.luau'
 $source = [System.IO.File]::ReadAllText($sourcePath)

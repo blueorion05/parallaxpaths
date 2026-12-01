@@ -1,6 +1,7 @@
 -- PP-CAMERA-002. Local presentation only: never sends gameplay/sphere requests.
 -- Optical cameras retain their exact authored ray origin. Lens/framing changes
 -- are deliberately excluded from both the server evaluator and route previews.
+local Theme=require(game.ReplicatedStorage.ParallaxTheme)
 local Camera=require(script.Parent.Camera)
 local ObjectIsolation=require(game.ReplicatedStorage.ParallaxObjectIsolation)
 local Framing=require(script.Parent.Framing)
@@ -98,8 +99,8 @@ function View:bind(parent,getState)
     end,false,4000,Enum.KeyCode.DPadUp,Enum.KeyCode.DPadDown)
     local marker=Instance.new("TextLabel")
     marker.Name,marker.Size,marker.AnchorPoint="CharacterLocation",UDim2.fromOffset(58,20),Vector2.one/2
-    marker.BackgroundColor3,marker.BackgroundTransparency=Color3.fromRGB(19,32,57),.25
-    marker.TextColor3,marker.TextSize,marker.Font=Color3.fromRGB(103,247,225),11,Enum.Font.GothamBold
+    marker.BackgroundColor3,marker.BackgroundTransparency=Theme.colors.surface,0
+    marker.TextColor3,marker.TextSize,marker.Font=Theme.colors.text,11,Theme.fonts.bodyEnum
     marker.BorderSizePixel,marker.Visible,marker.Active=0,false,false
     marker.Parent=parent
     local corner=Instance.new("UICorner");corner.CornerRadius=UDim.new(0,8);corner.Parent=marker

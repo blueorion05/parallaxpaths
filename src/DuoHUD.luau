@@ -1,20 +1,20 @@
+local Theme=require(game:GetService("ReplicatedStorage").ParallaxTheme)
 -- Compact mode-specific UI. The display never supplies server timing or proof.
+local Kit=require(script.Parent.ParallaxMenuKit)
 local HUD={};HUD.__index=HUD
 local GuiService=game:GetService("GuiService")
 local function text(parent,name,size,pos,bold)
     local p=Instance.new("TextLabel");p.Name=name;p.Size=size;p.Position=pos;p.BackgroundTransparency=1
-    p.Font=bold and Enum.Font.GothamBold or Enum.Font.Gotham;p.TextSize=12;p.TextColor3=Color3.fromRGB(239,233,215)
+    Theme.typography(p,12,bold);p.TextColor3=Theme.colors.onPanel
     p.TextXAlignment=Enum.TextXAlignment.Left;p.TextTruncate=Enum.TextTruncate.AtEnd;p.Parent=parent;return p
 end
 local function panel(parent,name)
-    local p=Instance.new("Frame");p.Name=name;p.BackgroundColor3=Color3.fromRGB(18,35,47);p.BackgroundTransparency=.06;p.BorderSizePixel=0;p.ZIndex=35;p.Visible=false;p.Parent=parent
+    local p=Instance.new("Frame");p.Name=name;p.BackgroundColor3=Theme.colors.base;p.BackgroundTransparency=.06;p.BorderSizePixel=0;p.ZIndex=35;p.Visible=false;p.Parent=parent
     local c=Instance.new("UICorner");c.CornerRadius=UDim.new(0,10);c.Parent=p
-    local border=Instance.new("UIStroke");border.Color=Color3.fromRGB(149,133,96);border.Transparency=.45;border.Thickness=1;border.Parent=p;return p
+    local border=Instance.new("UIStroke");border.Color=Theme.colors.outline;border.Transparency=0;border.Thickness=1;border.Parent=p;return p
 end
 local function button(parent,name,value,callback)
-    local b=Instance.new("TextButton");b.Name=name;b.Text=value;b.BackgroundColor3=Color3.fromRGB(48,76,87)
-    b.TextColor3=Color3.fromRGB(246,233,202);b.TextSize=12;b.Font=Enum.Font.GothamBold;b.BorderSizePixel=0;b.Selectable=true;b.Parent=parent
-    local c=Instance.new("UICorner");c.CornerRadius=UDim.new(0,8);c.Parent=b;b.Activated:Connect(callback);return b
+    return Kit.action(parent,name,value,UDim2.new(),UDim2.new(),callback,"primary")
 end
 local function clock(t)
     t=math.max(0,t or 0);return string.format("%02d:%06.3f",math.floor(t/60),t%60)
@@ -27,7 +27,7 @@ function HUD.new(root,read,leave,replay,top)
     self.names=text(self.card,"Partner",UDim2.fromOffset(200,20),UDim2.fromOffset(180,5))
     self.exit=button(self.card,"LeaveDuo","Leave Duo",leave);self.exit.Size=UDim2.fromOffset(82,44);self.exit.AnchorPoint=Vector2.new(1,.5);self.exit.Position=UDim2.new(1,-3,.5,0)
     self.victory=panel(root,"DuoVictory");self.victory.AnchorPoint=Vector2.one/2;self.victory.Position=UDim2.fromScale(.5,.5)
-    local title=text(self.victory,"Title",UDim2.new(1,-28,0,26),UDim2.fromOffset(14,12),true);title.Text="TWIN PATHS COMPLETE";title.TextSize=18
+    local title=text(self.victory,"Title",UDim2.new(1,-28,0,26),UDim2.fromOffset(14,12),true);title.Text="TWIN PATHS COMPLETE";title.TextSize=18;title.FontFace=Theme.fonts.heading
     self.result=text(self.victory,"Result",UDim2.new(1,-28,0,156),UDim2.fromOffset(14,43));self.result.TextWrapped=true;self.result.TextTruncate=Enum.TextTruncate.None;self.result.TextSize=13
     self.result.TextYAlignment=Enum.TextYAlignment.Top
     self.returnButton=button(self.victory,"ReturnToNexus","Return to Nexus",leave)

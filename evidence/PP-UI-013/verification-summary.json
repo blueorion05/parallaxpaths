@@ -1,0 +1,50 @@
+[
+  {
+    "device": "desktop",
+    "cases": 14,
+    "viewport": "888, 587.200012",
+    "textFitFailures": 0,
+    "missingVisibleImages": 0,
+    "stableSphere": true
+  },
+  {
+    "device": "gamepad",
+    "cases": 14,
+    "viewport": "1920, 1078",
+    "textFitFailures": 0,
+    "missingVisibleImages": 0,
+    "stableSphere": true
+  },
+  {
+    "device": "narrow",
+    "cases": 14,
+    "viewport": "355, 299",
+    "textFitFailures": 0,
+    "missingVisibleImages": 0,
+    "stableSphere": true
+  },
+  {
+    "device": "phone-left",
+    "cases": 14,
+    "viewport": "749, 381",
+    "textFitFailures": 0,
+    "missingVisibleImages": 0,
+    "stableSphere": true
+  },
+  {
+    "device": "phone-right",
+    "cases": 14,
+    "viewport": "749, 381",
+    "textFitFailures": 0,
+    "missingVisibleImages": 0,
+    "stableSphere": true
+  },
+  {
+    "device": "tablet",
+    "cases": 14,
+    "viewport": "1375, 1031",
+    "textFitFailures": 0,
+    "missingVisibleImages": 0,
+    "stableSphere": true
+  }
+]

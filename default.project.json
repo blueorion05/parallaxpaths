@@ -7,7 +7,9 @@
       "$className": "ReplicatedFirst",
       "$ignoreUnknownInstances": true,
       "ParallaxJoinBootstrap": { "$path": "src/JoinBootstrap.client.luau" },
-      "ParallaxJoinExperience": { "$path": "src/JoinExperience.luau" }
+      "ParallaxJoinExperience": { "$path": "src/JoinExperience.luau" },
+      "ParallaxTheme": { "$path": "src/Theme.luau" },
+      "ParallaxUIAssets": { "$path": "src/UIAssets.luau" }
     },
     "Workspace": {
       "$className": "Workspace",
@@ -197,6 +199,7 @@
       "ParallaxMessagePresentation": {
         "$path": "src/MessagePresentation.luau"
       },
+      "ParallaxTheme": { "$path": "src/Theme.luau" },
       "ParallaxMenuKit": { "$path": "src/MenuKit.luau" },
       "ParallaxHUDDock": { "$path": "src/HUDDock.luau" },
       "ParallaxModalBackpack": { "$path": "src/ModalBackpack.luau" },

@@ -1,3 +1,4 @@
+local Theme=require(game:GetService("ReplicatedStorage").ParallaxTheme)
 -- Dimensional architectural boards. Typography/icons are vectors, no uploads.
 local Signage={}
 local gold=Color3.fromRGB(216,177,86)
@@ -22,8 +23,8 @@ function Signage.build(parent,frame,name,title,subtitle,kind,size)
         l.BackgroundTransparency=1;l.Font=font;l.TextColor3=color;l.TextScaled=true;l.TextWrapped=true
         l.TextXAlignment=Enum.TextXAlignment.Left;l.Parent=gui;return l
     end
-    text("Text",title,UDim2.fromScale(.27,.12),UDim2.fromScale(.67,.32),Enum.Font.GothamBold,ivory)
-    text("Destination",subtitle,UDim2.fromScale(.27,.5),UDim2.fromScale(.67,.35),Enum.Font.GothamMedium,Color3.fromRGB(221,188,117))
+    text("Text",title,UDim2.fromScale(.27,.12),UDim2.fromScale(.67,.32),Theme.fonts.headingEnum,ivory)
+    text("Destination",subtitle,UDim2.fromScale(.27,.5),UDim2.fromScale(.67,.35),Theme.fonts.bodyEnum,Color3.fromRGB(221,188,117))
     local icon=Instance.new("Frame");icon.Name="Insignia";icon.BackgroundTransparency=1
     icon.Size=UDim2.fromScale(.19,.7);icon.Position=UDim2.fromScale(.045,.15);icon.Parent=gui
     local ratio=Instance.new("UIAspectRatioConstraint");ratio.AspectRatio=1;ratio.Parent=icon

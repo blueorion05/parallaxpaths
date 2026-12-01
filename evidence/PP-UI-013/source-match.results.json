@@ -1,0 +1,798 @@
+{
+  "normalization": "CRLF to LF; trim leading/trailing whitespace; Unicode hash131 modulo2^32",
+  "total": 113,
+  "matched": 113,
+  "entries": [
+    {
+      "hash": 3889028298,
+      "path": "game.ReplicatedFirst.ParallaxJoinBootstrap",
+      "expected": 3889028298,
+      "file": "src\\JoinBootstrap.client.luau",
+      "match": true
+    },
+    {
+      "hash": 4153207537,
+      "path": "game.ReplicatedFirst.ParallaxJoinExperience",
+      "expected": 4153207537,
+      "file": "src\\JoinExperience.luau",
+      "match": true
+    },
+    {
+      "hash": 2725284129,
+      "path": "game.ReplicatedFirst.ParallaxTheme",
+      "expected": 2725284129,
+      "file": "src\\Theme.luau",
+      "match": true
+    },
+    {
+      "hash": 736045321,
+      "path": "game.ReplicatedFirst.ParallaxUIAssets",
+      "expected": 736045321,
+      "file": "src\\UIAssets.luau",
+      "match": true
+    },
+    {
+      "hash": 1835922741,
+      "path": "game.ServerStorage.ParallaxLevelBuilders.FirstAlignment",
+      "expected": 1835922741,
+      "file": "src\\levels\\FirstAlignment.luau",
+      "match": true
+    },
+    {
+      "hash": 3912071541,
+      "path": "game.ServerStorage.ParallaxLevelBuilders.RisingPath",
+      "expected": 3912071541,
+      "file": "src\\levels\\RisingPath.luau",
+      "match": true
+    },
+    {
+      "hash": 3890786558,
+      "path": "game.ServerStorage.ParallaxLevelBuilders.CelestialRing",
+      "expected": 3890786558,
+      "file": "src\\levels\\CelestialRing.luau",
+      "match": true
+    },
+    {
+      "hash": 1857971842,
+      "path": "game.ServerStorage.ParallaxLevelBuilders.BrokenAqueduct",
+      "expected": 1857971842,
+      "file": "src\\levels\\BrokenAqueduct.luau",
+      "match": true
+    },
+    {
+      "hash": 1598442516,
+      "path": "game.ServerStorage.ParallaxLevelBuilders.SealedObservatory",
+      "expected": 1598442516,
+      "file": "src\\levels\\SealedObservatory.luau",
+      "match": true
+    },
+    {
+      "hash": 1179938507,
+      "path": "game.ServerStorage.ParallaxLevelBuilders.CelestialDescent",
+      "expected": 1179938507,
+      "file": "src\\levels\\CelestialDescent.luau",
+      "match": true
+    },
+    {
+      "hash": 641947166,
+      "path": "game.ServerStorage.ParallaxLevelBuilders.TurningGate",
+      "expected": 641947166,
+      "file": "src\\levels\\TurningGate.luau",
+      "match": true
+    },
+    {
+      "hash": 1290919877,
+      "path": "game.ServerStorage.ParallaxLevelBuilders.FracturedStairway",
+      "expected": 1290919877,
+      "file": "src\\levels\\FracturedStairway.luau",
+      "match": true
+    },
+    {
+      "hash": 211934539,
+      "path": "game.ServerStorage.ParallaxLevelBuilders.ForbiddenCauseway",
+      "expected": 211934539,
+      "file": "src\\levels\\ForbiddenCauseway.luau",
+      "match": true
+    },
+    {
+      "hash": 3574622174,
+      "path": "game.ServerStorage.ParallaxLevelBuilders.WelcomeIsland",
+      "expected": 3574622174,
+      "file": "src\\levels\\WelcomeIsland.luau",
+      "match": true
+    },
+    {
+      "hash": 699591159,
+      "path": "game.ServerScriptService.ParallaxDuoRecords",
+      "expected": 699591159,
+      "file": "src\\DuoRecords.luau",
+      "match": true
+    },
+    {
+      "hash": 2564787492,
+      "path": "game.ServerScriptService.ParallaxDuoStorage",
+      "expected": 2564787492,
+      "file": "src\\DuoStorage.luau",
+      "match": true
+    },
+    {
+      "hash": 3368736860,
+      "path": "game.ServerScriptService.ParallaxDuoCompetition",
+      "expected": 3368736860,
+      "file": "src\\DuoCompetition.luau",
+      "match": true
+    },
+    {
+      "hash": 3131471657,
+      "path": "game.ServerScriptService.ParallaxDuoCompetitionService",
+      "expected": 3131471657,
+      "file": "src\\DuoCompetitionService.luau",
+      "match": true
+    },
+    {
+      "hash": 2284862596,
+      "path": "game.ServerScriptService.ParallaxDuoRun",
+      "expected": 2284862596,
+      "file": "src\\DuoRun.luau",
+      "match": true
+    },
+    {
+      "hash": 2427171129,
+      "path": "game.ServerScriptService.ParallaxDuoCapture",
+      "expected": 2427171129,
+      "file": "src\\DuoCapture.luau",
+      "match": true
+    },
+    {
+      "hash": 1710669630,
+      "path": "game.ServerScriptService.ParallaxDuoService",
+      "expected": 1710669630,
+      "file": "src\\DuoService.luau",
+      "match": true
+    },
+    {
+      "hash": 2862673137,
+      "path": "game.ServerScriptService.ParallaxSyncCameraServer",
+      "expected": 2862673137,
+      "file": "src\\SyncCameraServer.luau",
+      "match": true
+    },
+    {
+      "hash": 2685519077,
+      "path": "game.ServerScriptService.ParallaxServer",
+      "expected": 2685519077,
+      "file": "src\\ServerMain.server.luau",
+      "match": true
+    },
+    {
+      "hash": 3840712200,
+      "path": "game.ServerScriptService.ParallaxProgression",
+      "expected": 3840712200,
+      "file": "src\\Progression.luau",
+      "match": true
+    },
+    {
+      "hash": 2445762479,
+      "path": "game.ServerScriptService.ParallaxPuzzleRules",
+      "expected": 2445762479,
+      "file": "src\\PuzzleRules.luau",
+      "match": true
+    },
+    {
+      "hash": 2206678247,
+      "path": "game.ServerScriptService.ParallaxMovementGuard",
+      "expected": 2206678247,
+      "file": "src\\MovementGuard.luau",
+      "match": true
+    },
+    {
+      "hash": 3010392253,
+      "path": "game.ServerScriptService.ParallaxGravityController",
+      "expected": 3010392253,
+      "file": "src\\GravityController.luau",
+      "match": true
+    },
+    {
+      "hash": 3043088419,
+      "path": "game.ServerScriptService.ParallaxGravityAnimation",
+      "expected": 3043088419,
+      "file": "src\\GravityAnimation.luau",
+      "match": true
+    },
+    {
+      "hash": 1042652682,
+      "path": "game.ServerScriptService.ParallaxProductRegistry",
+      "expected": 1042652682,
+      "file": "src\\ProductRegistry.luau",
+      "match": true
+    },
+    {
+      "hash": 405324804,
+      "path": "game.ServerScriptService.ParallaxRewardRules",
+      "expected": 405324804,
+      "file": "src\\RewardRules.luau",
+      "match": true
+    },
+    {
+      "hash": 3765402225,
+      "path": "game.ServerScriptService.ParallaxReceiptJournal",
+      "expected": 3765402225,
+      "file": "src\\ReceiptJournal.luau",
+      "match": true
+    },
+    {
+      "hash": 3211479395,
+      "path": "game.ServerScriptService.ParallaxPuzzleHints",
+      "expected": 3211479395,
+      "file": "src\\PuzzleHints.luau",
+      "match": true
+    },
+    {
+      "hash": 2434436732,
+      "path": "game.ServerScriptService.ParallaxLiveOperations",
+      "expected": 2434436732,
+      "file": "src\\LiveOperations.luau",
+      "match": true
+    },
+    {
+      "hash": 3174369560,
+      "path": "game.ServerScriptService.ParallaxCoilTools",
+      "expected": 3174369560,
+      "file": "src\\CoilTools.luau",
+      "match": true
+    },
+    {
+      "hash": 635468889,
+      "path": "game.ServerScriptService.ParallaxWelcomeBadge",
+      "expected": 635468889,
+      "file": "src\\WelcomeBadge.luau",
+      "match": true
+    },
+    {
+      "hash": 698104498,
+      "path": "game.ServerScriptService.ParallaxBadgeRegistry",
+      "expected": 698104498,
+      "file": "src\\BadgeRegistry.luau",
+      "match": true
+    },
+    {
+      "hash": 2061369998,
+      "path": "game.ServerScriptService.ParallaxPerformanceScore",
+      "expected": 2061369998,
+      "file": "src\\PerformanceScore.luau",
+      "match": true
+    },
+    {
+      "hash": 3446691777,
+      "path": "game.ServerScriptService.ParallaxJoinGate",
+      "expected": 3446691777,
+      "file": "src\\JoinGate.luau",
+      "match": true
+    },
+    {
+      "hash": 764151788,
+      "path": "game.ServerScriptService.ParallaxStudioCommerce",
+      "expected": 764151788,
+      "file": "src\\StudioCommerce.luau",
+      "match": true
+    },
+    {
+      "hash": 3559728307,
+      "path": "game.ServerScriptService.ParallaxStudioProgress",
+      "expected": 3559728307,
+      "file": "src\\StudioProgress.luau",
+      "match": true
+    },
+    {
+      "hash": 2289074551,
+      "path": "game.ServerScriptService.ParallaxObjectService",
+      "expected": 2289074551,
+      "file": "src\\ObjectService.luau",
+      "match": true
+    },
+    {
+      "hash": 3018991910,
+      "path": "game.ServerScriptService.ParallaxSocialSeating",
+      "expected": 3018991910,
+      "file": "src\\SocialSeating.luau",
+      "match": true
+    },
+    {
+      "hash": 2123097826,
+      "path": "game.ServerScriptService.ParallaxHazardService",
+      "expected": 2123097826,
+      "file": "src\\HazardService.luau",
+      "match": true
+    },
+    {
+      "hash": 2291228149,
+      "path": "game.ServerScriptService.ParallaxCosmeticPresentation",
+      "expected": 2291228149,
+      "file": "src\\CosmeticPresentation.luau",
+      "match": true
+    },
+    {
+      "hash": 4191967806,
+      "path": "game.ServerScriptService.Continuous.Runtime",
+      "expected": 4191967806,
+      "file": "src\\continuous\\Runtime.luau",
+      "match": true
+    },
+    {
+      "hash": 3055737829,
+      "path": "game.ServerScriptService.Continuous.Physics",
+      "expected": 3055737829,
+      "file": "src\\continuous\\Physics.luau",
+      "match": true
+    },
+    {
+      "hash": 86851441,
+      "path": "game.ServerScriptService.Continuous.Session",
+      "expected": 86851441,
+      "file": "src\\continuous\\Session.luau",
+      "match": true
+    },
+    {
+      "hash": 814592606,
+      "path": "game.StarterPlayer.StarterPlayerScripts.ParallaxDuoRecordsClient",
+      "expected": 814592606,
+      "file": "src\\DuoRecords.client.luau",
+      "match": true
+    },
+    {
+      "hash": 2034350921,
+      "path": "game.StarterPlayer.StarterPlayerScripts.ParallaxObjectControl",
+      "expected": 2034350921,
+      "file": "src\\ObjectControl.client.luau",
+      "match": true
+    },
+    {
+      "hash": 3901772699,
+      "path": "game.StarterPlayer.StarterPlayerScripts.ParallaxMonetizationPresentation",
+      "expected": 3901772699,
+      "file": "src\\MonetizationPresentation.client.luau",
+      "match": true
+    },
+    {
+      "hash": 4127635949,
+      "path": "game.StarterPlayer.StarterPlayerScripts.ParallaxAvatarPresentationLifecycle",
+      "expected": 4127635949,
+      "file": "src\\AvatarPresentationLifecycle.client.luau",
+      "match": true
+    },
+    {
+      "hash": 1320335071,
+      "path": "game.StarterPlayer.StarterPlayerScripts.ParallaxClient",
+      "expected": 1320335071,
+      "file": "src\\ClientMain.client.luau",
+      "match": true
+    },
+    {
+      "hash": 4229566053,
+      "path": "game.StarterPlayer.StarterPlayerScripts.ParallaxGravityAnimationClient",
+      "expected": 4229566053,
+      "file": "src\\GravityAnimation.client.luau",
+      "match": true
+    },
+    {
+      "hash": 3882431300,
+      "path": "game.ReplicatedStorage.ParallaxAudioCatalogue",
+      "expected": 3882431300,
+      "file": "src\\AudioCatalogue.luau",
+      "match": true
+    },
+    {
+      "hash": 1488923791,
+      "path": "game.ReplicatedStorage.ParallaxAudioController",
+      "expected": 1488923791,
+      "file": "src\\AudioController.luau",
+      "match": true
+    },
+    {
+      "hash": 1827341709,
+      "path": "game.ReplicatedStorage.ParallaxGateway",
+      "expected": 1827341709,
+      "file": "src\\Gateway.luau",
+      "match": true
+    },
+    {
+      "hash": 1702630257,
+      "path": "game.ReplicatedStorage.ParallaxGatewayEffects",
+      "expected": 1702630257,
+      "file": "src\\GatewayEffects.luau",
+      "match": true
+    },
+    {
+      "hash": 2925201181,
+      "path": "game.ReplicatedStorage.ParallaxVisualDistance",
+      "expected": 2925201181,
+      "file": "src\\VisualDistance.luau",
+      "match": true
+    },
+    {
+      "hash": 3681717460,
+      "path": "game.ReplicatedStorage.ParallaxHazardVisuals",
+      "expected": 3681717460,
+      "file": "src\\HazardVisuals.luau",
+      "match": true
+    },
+    {
+      "hash": 368269245,
+      "path": "game.ReplicatedStorage.ParallaxObjectMath",
+      "expected": 368269245,
+      "file": "src\\ObjectMath.luau",
+      "match": true
+    },
+    {
+      "hash": 974439483,
+      "path": "game.ReplicatedStorage.ParallaxObjectIsolation",
+      "expected": 974439483,
+      "file": "src\\ObjectIsolation.luau",
+      "match": true
+    },
+    {
+      "hash": 3269288840,
+      "path": "game.ReplicatedStorage.ParallaxObjectNavigator",
+      "expected": 3269288840,
+      "file": "src\\ObjectNavigator.luau",
+      "match": true
+    },
+    {
+      "hash": 1154656028,
+      "path": "game.ReplicatedStorage.ParallaxDuoRecordsBoard",
+      "expected": 1154656028,
+      "file": "src\\DuoRecordsBoard.luau",
+      "match": true
+    },
+    {
+      "hash": 3918241475,
+      "path": "game.ReplicatedStorage.ParallaxDuoCourse",
+      "expected": 3918241475,
+      "file": "src\\DuoCourse.luau",
+      "match": true
+    },
+    {
+      "hash": 613697334,
+      "path": "game.ReplicatedStorage.ParallaxDuoArchitecture",
+      "expected": 613697334,
+      "file": "src\\DuoArchitecture.luau",
+      "match": true
+    },
+    {
+      "hash": 3859290056,
+      "path": "game.ReplicatedStorage.ParallaxDuoEffects",
+      "expected": 3859290056,
+      "file": "src\\DuoEffects.luau",
+      "match": true
+    },
+    {
+      "hash": 1420694866,
+      "path": "game.ReplicatedStorage.ParallaxDuoUIMode",
+      "expected": 1420694866,
+      "file": "src\\DuoUIMode.luau",
+      "match": true
+    },
+    {
+      "hash": 140593720,
+      "path": "game.ReplicatedStorage.ParallaxDuoPresentation",
+      "expected": 140593720,
+      "file": "src\\DuoPresentation.luau",
+      "match": true
+    },
+    {
+      "hash": 3344122080,
+      "path": "game.ReplicatedStorage.ParallaxDuoHUD",
+      "expected": 3344122080,
+      "file": "src\\DuoHUD.luau",
+      "match": true
+    },
+    {
+      "hash": 3024005215,
+      "path": "game.ReplicatedStorage.ParallaxDuoPods",
+      "expected": 3024005215,
+      "file": "src\\DuoPods.luau",
+      "match": true
+    },
+    {
+      "hash": 2403870892,
+      "path": "game.ReplicatedStorage.ParallaxNexusInterior",
+      "expected": 2403870892,
+      "file": "src\\NexusInterior.luau",
+      "match": true
+    },
+    {
+      "hash": 1008572329,
+      "path": "game.ReplicatedStorage.ParallaxNexusPresentation",
+      "expected": 1008572329,
+      "file": "src\\NexusPresentation.luau",
+      "match": true
+    },
+    {
+      "hash": 4226297911,
+      "path": "game.ReplicatedStorage.ParallaxNexusSignage",
+      "expected": 4226297911,
+      "file": "src\\NexusSignage.luau",
+      "match": true
+    },
+    {
+      "hash": 1595882907,
+      "path": "game.ReplicatedStorage.ParallaxCelestialNexus",
+      "expected": 1595882907,
+      "file": "src\\CelestialNexus.luau",
+      "match": true
+    },
+    {
+      "hash": 526029142,
+      "path": "game.ReplicatedStorage.ParallaxCompletionWaiting",
+      "expected": 526029142,
+      "file": "src\\CompletionWaiting.luau",
+      "match": true
+    },
+    {
+      "hash": 4166394276,
+      "path": "game.ReplicatedStorage.ParallaxGleamCatalogue",
+      "expected": 4166394276,
+      "file": "src\\GleamCatalogue.luau",
+      "match": true
+    },
+    {
+      "hash": 4261688626,
+      "path": "game.ReplicatedStorage.ParallaxLevelRewards",
+      "expected": 4261688626,
+      "file": "src\\LevelRewards.luau",
+      "match": true
+    },
+    {
+      "hash": 1957189767,
+      "path": "game.ReplicatedStorage.ParallaxSphereCatalogue",
+      "expected": 1957189767,
+      "file": "src\\SphereCatalogue.luau",
+      "match": true
+    },
+    {
+      "hash": 347174508,
+      "path": "game.ReplicatedStorage.ParallaxTutorialGate",
+      "expected": 347174508,
+      "file": "src\\TutorialGate.luau",
+      "match": true
+    },
+    {
+      "hash": 3876461054,
+      "path": "game.ReplicatedStorage.ParallaxTutorial",
+      "expected": 3876461054,
+      "file": "src\\Tutorial.luau",
+      "match": true
+    },
+    {
+      "hash": 1635726740,
+      "path": "game.ReplicatedStorage.ParallaxSyncCamera",
+      "expected": 1635726740,
+      "file": "src\\SyncCamera.luau",
+      "match": true
+    },
+    {
+      "hash": 4169959415,
+      "path": "game.ReplicatedStorage.ParallaxPresentation",
+      "expected": 4169959415,
+      "file": "src\\Presentation.luau",
+      "match": true
+    },
+    {
+      "hash": 1081184886,
+      "path": "game.ReplicatedStorage.ParallaxLevelRegistry",
+      "expected": 1081184886,
+      "file": "src\\LevelRegistry.luau",
+      "match": true
+    },
+    {
+      "hash": 4175179887,
+      "path": "game.ReplicatedStorage.ParallaxCameraProfile",
+      "expected": 4175179887,
+      "file": "src\\CameraProfile.luau",
+      "match": true
+    },
+    {
+      "hash": 2353985947,
+      "path": "game.ReplicatedStorage.ParallaxGravityShift",
+      "expected": 2353985947,
+      "file": "src\\GravityShift.luau",
+      "match": true
+    },
+    {
+      "hash": 1068999861,
+      "path": "game.ReplicatedStorage.ParallaxGravityOrientation",
+      "expected": 1068999861,
+      "file": "src\\GravityOrientation.luau",
+      "match": true
+    },
+    {
+      "hash": 2391226038,
+      "path": "game.ReplicatedStorage.ParallaxSphereGesture",
+      "expected": 2391226038,
+      "file": "src\\SphereGesture.luau",
+      "match": true
+    },
+    {
+      "hash": 2680751069,
+      "path": "game.ReplicatedStorage.ParallaxGravityNavigator",
+      "expected": 2680751069,
+      "file": "src\\GravityNavigator.luau",
+      "match": true
+    },
+    {
+      "hash": 4268945219,
+      "path": "game.ReplicatedStorage.ParallaxInputTrace",
+      "expected": 4268945219,
+      "file": "src\\InputTrace.luau",
+      "match": true
+    },
+    {
+      "hash": 271198330,
+      "path": "game.ReplicatedStorage.ParallaxInterface",
+      "expected": 271198330,
+      "file": "src\\Interface.luau",
+      "match": true
+    },
+    {
+      "hash": 736045321,
+      "path": "game.ReplicatedStorage.ParallaxUIAssets",
+      "expected": 736045321,
+      "file": "src\\UIAssets.luau",
+      "match": true
+    },
+    {
+      "hash": 2702864590,
+      "path": "game.ReplicatedStorage.ParallaxLevelArrival",
+      "expected": 2702864590,
+      "file": "src\\LevelArrival.luau",
+      "match": true
+    },
+    {
+      "hash": 1299291212,
+      "path": "game.ReplicatedStorage.ParallaxMessagePresentation",
+      "expected": 1299291212,
+      "file": "src\\MessagePresentation.luau",
+      "match": true
+    },
+    {
+      "hash": 2725284129,
+      "path": "game.ReplicatedStorage.ParallaxTheme",
+      "expected": 2725284129,
+      "file": "src\\Theme.luau",
+      "match": true
+    },
+    {
+      "hash": 76257938,
+      "path": "game.ReplicatedStorage.ParallaxMenuKit",
+      "expected": 76257938,
+      "file": "src\\MenuKit.luau",
+      "match": true
+    },
+    {
+      "hash": 3429930653,
+      "path": "game.ReplicatedStorage.ParallaxHUDDock",
+      "expected": 3429930653,
+      "file": "src\\HUDDock.luau",
+      "match": true
+    },
+    {
+      "hash": 4246700721,
+      "path": "game.ReplicatedStorage.ParallaxModalBackpack",
+      "expected": 4246700721,
+      "file": "src\\ModalBackpack.luau",
+      "match": true
+    },
+    {
+      "hash": 4199613212,
+      "path": "game.ReplicatedStorage.ParallaxContextNotifications",
+      "expected": 4199613212,
+      "file": "src\\ContextNotifications.luau",
+      "match": true
+    },
+    {
+      "hash": 2535309049,
+      "path": "game.ReplicatedStorage.ParallaxSyncHUD",
+      "expected": 2535309049,
+      "file": "src\\SyncHUD.luau",
+      "match": true
+    },
+    {
+      "hash": 1881224877,
+      "path": "game.ReplicatedStorage.ParallaxOperationsUI",
+      "expected": 1881224877,
+      "file": "src\\OperationsUI.luau",
+      "match": true
+    },
+    {
+      "hash": 1208685121,
+      "path": "game.ReplicatedStorage.Continuous.Orientation",
+      "expected": 1208685121,
+      "file": "src\\continuous\\Orientation.luau",
+      "match": true
+    },
+    {
+      "hash": 3430277438,
+      "path": "game.ReplicatedStorage.Continuous.Camera",
+      "expected": 3430277438,
+      "file": "src\\continuous\\Camera.luau",
+      "match": true
+    },
+    {
+      "hash": 1798947783,
+      "path": "game.ReplicatedStorage.Continuous.CameraView",
+      "expected": 1798947783,
+      "file": "src\\continuous\\CameraView.luau",
+      "match": true
+    },
+    {
+      "hash": 1636238271,
+      "path": "game.ReplicatedStorage.Continuous.Framing",
+      "expected": 1636238271,
+      "file": "src\\continuous\\Framing.luau",
+      "match": true
+    },
+    {
+      "hash": 317313322,
+      "path": "game.ReplicatedStorage.Continuous.Optics",
+      "expected": 317313322,
+      "file": "src\\continuous\\Optics.luau",
+      "match": true
+    },
+    {
+      "hash": 2605284867,
+      "path": "game.ReplicatedStorage.Continuous.OpticalCatalogue",
+      "expected": 2605284867,
+      "file": "src\\continuous\\OpticalCatalogue.luau",
+      "match": true
+    },
+    {
+      "hash": 905381763,
+      "path": "game.ReplicatedStorage.Continuous.Renderer",
+      "expected": 905381763,
+      "file": "src\\continuous\\Renderer.luau",
+      "match": true
+    },
+    {
+      "hash": 3134302499,
+      "path": "game.ReplicatedStorage.Continuous.HoldPresentation",
+      "expected": 3134302499,
+      "file": "src\\continuous\\HoldPresentation.luau",
+      "match": true
+    },
+    {
+      "hash": 272053683,
+      "path": "game.ReplicatedStorage.Continuous.GravityPolicy",
+      "expected": 272053683,
+      "file": "src\\continuous\\GravityPolicy.luau",
+      "match": true
+    },
+    {
+      "hash": 116082661,
+      "path": "game.ReplicatedStorage.Continuous.Development",
+      "expected": 116082661,
+      "file": "src\\continuous\\Development.luau",
+      "match": true
+    },
+    {
+      "hash": 2991751945,
+      "path": "game.ReplicatedStorage.Continuous.Skins",
+      "expected": 2991751945,
+      "file": "src\\continuous\\Skins.luau",
+      "match": true
+    },
+    {
+      "hash": 1437994234,
+      "path": "game.ReplicatedStorage.Continuous.Navigator",
+      "expected": 1437994234,
+      "file": "src\\continuous\\Navigator.luau",
+      "match": true
+    },
+    {
+      "hash": 2138778458,
+      "path": "game.ReplicatedStorage.Continuous.Visibility",
+      "expected": 2138778458,
+      "file": "src\\continuous\\Visibility.luau",
+      "match": true
+    }
+  ]
+}

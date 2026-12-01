@@ -1,5 +1,6 @@
 local Interface = {}
 local Assets = require(script.Parent.ParallaxUIAssets)
+local Theme = require(script.Parent.ParallaxTheme)
 local marks = {
     TrailMark = { {3,6,9,6,14,10,21,10}, {3,12,8,12,13,16,21,16}, {3,18,7,18,11,21,17,21} },
     TitleMark = { {4,6,20,6}, {12,6,12,20}, {8,20,16,20}, {4,6,4,10}, {20,6,20,10} },
@@ -34,25 +35,7 @@ local marks = {
 }
 
 function Interface.icon(parent, kind, color, size, position)
-    if kind=="Gem" or kind=="IQ" or kind=="Brain" then
-        local root=Instance.new("Frame")
-        root.Name,root.BackgroundTransparency,root.Size,root.Position,root.Parent="Icon",1,UDim2.fromOffset(size,size),position,parent
-        root:SetAttribute("Artwork","PuzzleIQBrain")
-        local function lobe(x,y,w,h,c,outline)
-            local f=Instance.new("Frame");f.BorderSizePixel=0
-            f.Size,f.Position,f.BackgroundColor3,f.Parent=UDim2.fromScale(w,h),UDim2.fromScale(x,y),c,root
-            local corner=Instance.new("UICorner");corner.CornerRadius,corner.Parent=UDim.new(.5,0),f
-            if outline then local stroke=Instance.new("UIStroke");stroke.Color,stroke.Thickness,stroke.Parent=Color3.fromRGB(47,31,64),math.max(1,size*.045),f end
-        end
-        local pink=Color3.fromRGB(242,137,182)
-        for _,p in {{.14,.30,.38,.48},{.25,.16,.32,.46},{.49,.16,.30,.46},{.58,.30,.30,.48},{.32,.48,.38,.35}}do lobe(p[1],p[2],p[3],p[4],pink,true)end
-        lobe(.30,.35,.38,.36,pink,false)
-        lobe(.49,.26,.045,.48,Color3.fromRGB(152,67,124),false)
-        lobe(.23,.40,.19,.045,Color3.fromRGB(152,67,124),false)
-        lobe(.63,.48,.17,.045,Color3.fromRGB(152,67,124),false)
-        lobe(.31,.22,.12,.08,Color3.fromRGB(255,215,230),false)
-        return root
-    end
+    if kind=="Gem" or kind=="Brain" then kind="IQ" end
     local configured=Assets.slot(kind)
     if configured and configured.image=="" then kind=configured.fallback end
     local approved=configured and configured.image~="" and configured.image
@@ -97,6 +80,7 @@ function Interface.icon(parent, kind, color, size, position)
 end
 
 function Interface.buttonFeedback(button, presentation)
+    Theme.buttonDepth(button)
     local scale = Instance.new("UIScale")
     scale.Parent = button
     local outline = button:FindFirstChildOfClass("UIStroke")
@@ -107,22 +91,21 @@ function Interface.buttonFeedback(button, presentation)
         local state = button.GuiState
         local ready = button.Interactable
         local locked = button:GetAttribute("Locked") == true
-        local amount = not ready and 1 or state == Enum.GuiState.Press and 0.96
-            or (state == Enum.GuiState.Hover or focused) and 1.035 or 1
+        local amount = (not ready or presentation.reduceMotion) and 1 or state == Enum.GuiState.Press and 0.96
+            or (state == Enum.GuiState.Hover or focused) and Theme.motion.focus or 1
         presentation:animate(scale, 0.1, { Scale = amount })
-        if outline then outline.Transparency = focused and ready and 0.12 or 0.65 end
+        if outline then outline.Color=Theme.colors.outline;outline.Transparency=0;outline.Thickness=focused and ready and 3 or 2 end
         local artwork = button:FindFirstChild("Icon")
         if artwork and artwork:IsA("Frame") then artwork = artwork:FindFirstChild("Artwork") end
         if artwork and artwork:IsA("ImageLabel") then
             presentation:animate(artwork, 0.1, { ImageTransparency = not ready and 0.56 or locked and 0.3 or 0 })
         end
         if button:GetAttribute("IconOnly") or button:GetAttribute("HUDControl") then
-            presentation:animate(button, 0.1, { BackgroundTransparency = not ready and 0.88
-                or state == Enum.GuiState.Press and 0.35 or (focused or state == Enum.GuiState.Hover) and 0.48 or 0.76 })
+            presentation:animate(button, 0.1, { BackgroundTransparency = not ready and 0.3 or 0 })
         end
         local showLock = (locked or not ready) and button:GetAttribute("ShowLock") ~= false
         if showLock and not unavailable then
-            unavailable = Interface.icon(button, "Lock", Color3.fromRGB(195, 215, 224), 11,
+            unavailable = Interface.icon(button, "Lock", Theme.colors.muted, 11,
                 UDim2.new(1, -4, 0, 4))
             unavailable.Name, unavailable.AnchorPoint = "Unavailable", Vector2.new(1, 0)
             unavailable.ZIndex = button.ZIndex + 2
@@ -144,6 +127,11 @@ function Interface.buttonFeedback(button, presentation)
     button:GetAttributeChangedSignal("HUDControl"):Connect(refresh)
     button:GetAttributeChangedSignal("ShowLock"):Connect(refresh)
     button:GetAttributeChangedSignal("Locked"):Connect(refresh)
+    local player=game:GetService("Players").LocalPlayer
+    if player then
+        local preference=player:GetAttributeChangedSignal("ParallaxJoinReduceMotion"):Connect(function()task.defer(refresh)end)
+        button.Destroying:Once(function()preference:Disconnect()end)
+    end
     refresh()
 end
 
@@ -156,7 +144,7 @@ function Interface.scrim(gui)
     screen.ClipToDeviceSafeArea = false
     local dim = Instance.new("Frame")
     dim.Name, dim.Size = "Dim", UDim2.fromScale(1, 1)
-    dim.BackgroundColor3, dim.BackgroundTransparency = Color3.fromRGB(5, 12, 27), 0.53
+    dim.BackgroundColor3, dim.BackgroundTransparency = Theme.colors.outline, 0.55
     dim.BorderSizePixel, dim.Active = 0, false
     dim.Parent = screen
     local old = gui.Parent:FindFirstChild(screen.Name)

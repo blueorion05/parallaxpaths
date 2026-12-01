@@ -1,10 +1,11 @@
 -- Shared message palette and cancellable motion, independent of level themes.
 local TweenService = game:GetService("TweenService")
 local Message = {}
+local C=require(script.Parent.ParallaxTheme).colors
 Message.colors = table.freeze({
-    navy = Color3.fromRGB(5, 14, 25), cyan = Color3.fromRGB(110, 226, 247),
-    gold = Color3.fromRGB(255, 207, 123), white = Color3.fromRGB(247, 251, 255),
-    muted = Color3.fromRGB(207, 225, 235),
+    navy = C.base, cyan = C.sky,
+    gold = C.reward, white = C.onPanel,
+    muted = C.panelMuted,
 })
 local Motion = {}
 Motion.__index = Motion

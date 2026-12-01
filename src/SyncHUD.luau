@@ -143,7 +143,7 @@ function HUD:position(preferred, minimum)
 end
 
 local function compactCard(layer, id, name, status, actions, userId, icon, incoming)
-    local card = Kit.surface(layer, id, UDim2.fromOffset(234, height), nil, C.base,
+    local card = Kit.surface(layer, id, UDim2.fromOffset(234, height), nil, C.surface,
         incoming and "CanvasGroup" or "Frame")
     card.AnchorPoint, card.Active = Vector2.new(1, 0), false
     Kit.round(card, 12)

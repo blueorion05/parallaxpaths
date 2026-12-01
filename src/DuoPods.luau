@@ -1,3 +1,4 @@
+local Theme=require(game:GetService("ReplicatedStorage").ParallaxTheme)
 -- Faceted walk-in chambers; glass is architecture, reservation is server-owned.
 local Pods={}
 function Pods.camera(pod)
@@ -57,7 +58,7 @@ function Pods.build(room,definition)
         local status=part(pod,"StatusPlaque",Vector3.new(5.4,.65,.12),CFrame.new(x,8.95,-5.15),navy,false)
         local gui=Instance.new("SurfaceGui");gui.Face=Enum.NormalId.Front;gui.CanvasSize=Vector2.new(540,65);gui.LightInfluence=0;gui.MaxDistance=45;gui.Parent=status
         local label=Instance.new("TextLabel");label.Name="Status";label.Size=UDim2.fromScale(1,1);label.BackgroundTransparency=1
-        label.Text="AVAILABLE";label.TextColor3=accent;label.Font=Enum.Font.GothamBold;label.TextSize=34;label.Parent=gui
+        label.Text="AVAILABLE";label.TextColor3=accent;label.Font=Theme.fonts.headingEnum;label.TextSize=34;label.Parent=gui
         local orbit=Instance.new("Model");orbit.Name="OrbitMotif";orbit.Parent=pod
         for j=0,19 do
             local a=j*math.pi/10;local b=a+math.pi/11

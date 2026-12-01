@@ -8,12 +8,13 @@ local Skins = require(script.Parent.Continuous.Skins)
 local SphereRenderer = require(script.Parent.Continuous.Renderer)
 local AudioCatalogue = require(script.Parent.ParallaxAudioCatalogue)
 local C = Kit.colors
+local Theme=require(script.Parent.ParallaxTheme)
 local categories = { "Gamepasses", "Collection", "Owned cosmetics" }
 local products = {
     Speed = { "Gamepasses", "SpeedCoil", "Permanent movement boost while equipped." },
     Jump = { "Gamepasses", "JumpCoil", "Permanent jump boost while equipped." },
     Dual = { "Gamepasses", "DualCoil", "Permanent speed and jump boosts while equipped." },
-    VIP = { "VIP", "VIP", "Permanent VIP benefits." },
+    VIP = { "VIP", "VIP", "VIP chat tag, nameplate and aura." },
     Hints = { "Hint Tickets", "Ticket", "Unlock optional clues in Levels 4 and later." },
     Skip = { "Skip Level", "Credit", "Unlock the immediate next eligible level." },
     Pranks = { "Social", "ConfettiCharges", "Send confetti to opted-in players in the Plaza replay." },
@@ -128,6 +129,10 @@ function Panel:hintCopy(name, value)
     local text = Kit.text(row, "Text", value, UDim2.new(1,-12,0,0), UDim2.fromOffset(6,0),16,C.text)
     text.AutomaticSize, text.TextTruncate = Enum.AutomaticSize.Y, Enum.TextTruncate.None
     text.TextYAlignment = Enum.TextYAlignment.Top
+    if name=="Policy"then
+        Kit.art(row,"Ticket",50,UDim2.fromOffset(4,4))
+        text.Position,text.Size=UDim2.fromOffset(64,0),UDim2.new(1,-70,0,0)
+    end
 end
 function Panel:showHints()
     local s = self.state
@@ -253,37 +258,51 @@ end
 function Panel:grid(entries, maxColumns)
     if #entries == 0 then self:copy("Empty", "No offers are available here."); return end
     local height, gap = 250, 10
+    local cards={}
     local grid = self:row("Collectibles", height)
     grid.BackgroundTransparency = 1
     local layout = Instance.new("UIGridLayout")
     layout.CellPadding, layout.SortOrder, layout.Parent = UDim2.fromOffset(gap, gap), Enum.SortOrder.LayoutOrder, grid
+    layout.HorizontalAlignment=Enum.HorizontalAlignment.Center
     local function resize()
         local width = math.max(1, self.list.AbsoluteSize.X - 7)
-        local columns = math.min(#entries,math.clamp(math.floor((width + gap) / 184), 1, maxColumns or 3))
+        local compact=self.overlay.AbsoluteSize.Y<300
+        height=compact and 136 or 250
+        local columns = math.min(#entries,math.clamp(math.floor((width + gap) / (compact and 280 or 184)), 1, math.min(maxColumns or 3,compact and 2 or 3)))
         layout.FillDirectionMaxCells = columns
-        layout.CellSize = UDim2.fromOffset(math.max(1, math.min(250,math.floor((width - gap * (columns - 1)) / columns))), height)
+        layout.CellSize = UDim2.fromOffset(math.max(1, math.min(compact and 400 or 250,math.floor((width - gap * (columns - 1)) / columns))), height)
         grid.Size = UDim2.new(1, -7, 0, math.ceil(#entries / columns) * (height + gap) - gap)
+        for _,card in cards do
+            local well,name,detail,status=card.Artwork,card.NameLabel,card:FindFirstChild("Description"),card:FindFirstChild("Status")
+            well.Position=UDim2.fromOffset(8,compact and 8 or 34)
+            well.Size=compact and UDim2.fromOffset(82,72)or UDim2.new(1,-16,0,94)
+            if well:FindFirstChild("Icon")then well.Icon.Size=UDim2.fromOffset(compact and 72 or 86,compact and 72 or 86)end
+            name.Position=UDim2.fromOffset(compact and 100 or 6,4)
+            name.Size=compact and UDim2.new(1,-108,0,22)or UDim2.new(1,-12,0,26)
+            if detail then detail.Position=UDim2.fromOffset(compact and 100 or 8,compact and 28 or 132);detail.Size=UDim2.new(1,compact and -108 or -16,0,34)end
+            if status then status.Position=UDim2.fromOffset(compact and 100 or 8,compact and 65 or 168);status.Size=UDim2.new(1,compact and -108 or -16,0,20)end
+        end
     end
     self.resizeGrid = resize
     resize()
     for index, item in entries do
-        local card = Kit.surface(grid, item.key, UDim2.fromScale(1, 1))
+        local card = Kit.surface(grid, item.key, UDim2.fromScale(1, 1),nil,item.key=="VIP" and C.reward or C.card)
         card.LayoutOrder = index
         Kit.round(card)
-        local well = Kit.surface(card, "Artwork", UDim2.new(1, -16, 0, 84), UDim2.fromOffset(8, 8), C.inset)
+        local name = Kit.text(card, "NameLabel", item.name, UDim2.new(1, -12, 0, 26), UDim2.fromOffset(6, 4), 16, C.text, true)
+        name.TextXAlignment=Enum.TextXAlignment.Center
+        local well = Kit.surface(card, "Artwork", UDim2.new(1, -16, 0, 94), UDim2.fromOffset(8, 34), item.key=="VIP" and C.cream or C.inset)
         Kit.round(well, 9)
-        if item.skinId then
+        if item.skinId and item.skinId ~= Skins.defaultId and item.skinId ~= Skins.auroraId then
             local preview=SphereRenderer.new(well,item.skinId)
             preview.model:PivotTo(CFrame.Angles(0,0.35,0))
         else
-            local art = Kit.art(well, item.icon, item.size or 76, UDim2.fromScale(0.5, 0.5))
+            local art = Kit.art(well, item.skinId == Skins.defaultId and "StarterSphere" or item.skinId==Skins.auroraId and "Aurora" or item.icon, item.size or 86, UDim2.fromScale(0.5, 0.5))
             art.AnchorPoint = Vector2.one / 2
         end
-        local name = Kit.text(card, "Name", item.name, UDim2.new(1, -12, 0, 29), UDim2.fromOffset(8, 96), 15, C.text, true)
-        name.TextXAlignment = Enum.TextXAlignment.Center
         if item.detail then
             Kit.text(card, "Description", item.detail, UDim2.new(1, -16, 0, 38),
-                UDim2.fromOffset(8, 125), 12, C.muted).TextXAlignment = Enum.TextXAlignment.Center
+                UDim2.fromOffset(8, 132), 12, C.muted).TextXAlignment = Enum.TextXAlignment.Center
         end
         if item.status ~= item.caption then
             local status=Kit.text(card, "Status", item.status, UDim2.new(1, -16, 0, 20),
@@ -292,9 +311,11 @@ function Panel:grid(entries, maxColumns)
             if item.expires then table.insert(self.trialTimers,{label=status,expires=item.expires}) end
         end
         local button = Kit.action(card, "Action", item.caption or item.status, UDim2.new(1, -16, 0, 44),
-            UDim2.new(0, 8, 1, -50), item.callback, item.callback and "primary" or "inset")
+            UDim2.new(0, 8, 1, -50), item.callback, item.callback and "primary" or item.caption=="Equipped" and "syncAccept" or "inset")
         button.TextSize = 13
+        table.insert(cards,card)
     end
+    resize()
 end
 
 function Panel:purchase(item, label)
@@ -309,7 +330,6 @@ end
 
 function Panel:showShop()
     local s = self.state
-    self:balance("Gem", "Score", s.save == false and "Score unavailable" or ((s.gleams or 0) .. " performance IQ"))
     local tabs = self:row("Categories", 44)
     tabs.BackgroundTransparency = 1
     for index, category in categories do
@@ -325,13 +345,6 @@ function Panel:showShop()
     end
     if self.category == "Collection" then self:showCollection(); return end
     if self.category == "Owned cosmetics" then self:showOwnedCosmetics();return end
-    self:copy("Permanent",string.format("Coils: %sx speed / %sx jump strength. Boosted runs have separate records. VIP retains its chat tag, nameplate and aura; all performance scores use the same rules.",tostring(s.speedMultiplier or 1),tostring(s.jumpMultiplier or 1)),80)
-    if s.vip then self:button("VIPAura", s.vipAura and "Disable VIP aura" or "Enable VIP aura",
-        self:call("VIPAura", not s.vipAura), "inset") end
-    for _, offer in s.catalogue or {} do
-        if offer.equipped then self:button("UnequipCoil", "Unequip coil", self:call("EquipCoil", "None"), "inset"); break end
-    end
-    if s.canSkip then self:button("SkipLevel", "Skip Level", function() self:skip(s.stage) end, "inset") end
     local entries = {}
     for _, offer in s.catalogue or {} do
         if not offer.pass or offer.sphere then continue end
@@ -352,6 +365,13 @@ function Panel:showShop()
             available=offer.owned or price ~= nil,status=status,caption=caption,callback=callback})
     end
     self:grid(entries)
+    self:copy("Permanent",string.format("Coils: %sx speed / %sx jump. Boosted runs have separate records. VIP adds cosmetic benefits; IQ rules are the same.",tostring(s.speedMultiplier or 1),tostring(s.jumpMultiplier or 1)),48)
+    if s.vip then self:button("VIPAura", s.vipAura and "Disable VIP aura" or "Enable VIP aura",
+        self:call("VIPAura", not s.vipAura), "inset") end
+    for _, offer in s.catalogue or {} do
+        if offer.equipped then self:button("UnequipCoil", "Unequip coil", self:call("EquipCoil", "None"), "inset"); break end
+    end
+    if s.canSkip then self:button("SkipLevel", "Skip Level", function() self:skip(s.stage) end, "inset") end
 end
 
 function Panel:showOwnedCosmetics()
@@ -376,15 +396,7 @@ function Panel:showOwnedCosmetics()
 end
 function Panel:showCollection()
     local s=self.state
-    local achievements=s.duoAchievements or {}
-    self:copy("DuoAchievements","Twin Paths · "..(achievements.perfect and "Perfect Synchrony earned"or "Perfect Synchrony: finish with zero team deaths"),36)
-    if achievements.linked then
-        self:button("LinkedMinds","Linked Minds · "..(s.equippedCosmetics.Title=="title.linkedminds"and "Unequip"or "Equip"),
-            self:call("EquipCosmetic",s.equippedCosmetics.Title=="title.linkedminds"and ""or "title.linkedminds","Title"),"inset")
-    end
     local summary=s.performance or {}
-    self:copy("SkillScore",string.format("%d permanent IQ · %.1f%% overall mastery",s.gleams or 0,(summary.mastery or 0)*100),42,true)
-    if s.nextSphere then self:copy("NextSphere",string.format("Next: %s · %d / %d IQ · %d available to earn",s.nextSphere.name,s.nextSphere.progress,s.nextSphere.total,summary.remaining or 0),40) end
     local entries={}
     for _,item in s.collection or {} do
         local callback=item.owned and not item.equipped and s.save and self:call("EquipSphere",item.key) or nil
@@ -401,11 +413,22 @@ function Panel:showCollection()
             available=item.owned,caption=item.equipped and "Equipped" or (item.owned and "Equip" or (callback and "Robux cosmetic" or "Locked")),callback=callback})
     end
     self:grid(entries,2)
+    local achievements=s.duoAchievements or {}
+    self:copy("DuoAchievements","Twin Paths · "..(achievements.perfect and "Perfect Synchrony earned"or "Perfect Synchrony: finish with zero team deaths"),36)
+    if achievements.linked then
+        self:button("LinkedMinds","Linked Minds · "..(s.equippedCosmetics.Title=="title.linkedminds"and "Unequip"or "Equip"),
+            self:call("EquipCosmetic",s.equippedCosmetics.Title=="title.linkedminds"and ""or "title.linkedminds","Title"),"inset")
+    end
+    self:copy("SkillScore",string.format("%d permanent IQ · %.1f%% overall mastery",s.gleams or 0,(summary.mastery or 0)*100),42,true)
+    if s.nextSphere then self:copy("NextSphere",string.format("Next: %s · %d / %d IQ · %d available to earn",s.nextSphere.name,s.nextSphere.progress,s.nextSphere.total,summary.remaining or 0),40) end
     self:copy("ReplayProgress",string.format("%d IQ available through replay and new clears. Eligible-clear efficiency: %.1f%% across %d levels.",summary.remaining or 0,(summary.efficiency or 0)*100,summary.eligibleClears or 0),58)
     self:copy("Fairness","Only unassisted runs earn IQ. Coils and Guide use separate times. Hints are allowed. Skips earn no score. Restart without assistance for a competitive run.",68)
 end
 function Panel:showRewards() self:showCollection() end
-function Panel:showGleams() self:showCollection() end
+function Panel:showGleams()
+    self:balance("IQ","Score",(self.state.gleams or 0).." performance IQ")
+    self:showCollection()
+end
 
 function Panel:showSkip()
     local s = self.state

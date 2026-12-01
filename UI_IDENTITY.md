@@ -1,5 +1,7 @@
 # Official UI identity — 26 November 2026
 
+> Historical glossy-artwork record. Superseded by [PP-UI-013 arcade cartoon identity](ARCADE_UI_IDENTITY.md), saved unpublished as development version 431. Use that report and the current manifests for active asset mappings.
+
 The official icon sheet is integrated into the main development place
 **127176765363804** (universe **10772215833**). All ten images were uploaded to
 the verified experience owner, group **33848393**, and approved by Roblox

@@ -1,3 +1,4 @@
+local Theme=require(game:GetService("ReplicatedStorage").ParallaxTheme)
 local Analytics = game:GetService("AnalyticsService")
 local Badges = game:GetService("BadgeService")
 local DataStore = game:GetService("DataStoreService")
@@ -700,13 +701,24 @@ function Operations:tick(player, data, humanoid)
         local text = Instance.new("TextLabel")
         text.Size, text.BackgroundTransparency = UDim2.fromScale(1, 1), 1
         text.TextColor3, text.TextStrokeTransparency = Color3.fromRGB(255, 211, 146), 0.45
-        text.Font, text.TextSize = Enum.Font.GothamBold, 11
+        text.Font, text.TextSize = Theme.fonts.headingEnum, 11
         text.Text = title
         text.Parent, label.Parent = label, head
     elseif label and not title then
         label:Destroy()
     elseif label and label.TextLabel.Text ~= title then
         label.TextLabel.Text = title
+    end
+    if label and label.Parent then
+        local crown=label:FindFirstChild("VIPCrown")
+        if vip and not crown then
+            crown=Instance.new("ImageLabel");crown.Name="VIPCrown";crown.BackgroundTransparency=1
+            crown.Size,crown.Position=UDim2.fromOffset(18,18),UDim2.fromOffset(0,0)
+            crown.Image=require(game.ReplicatedStorage.ParallaxUIAssets).slot("VIP").image
+            crown.ScaleType,crown.Parent=Enum.ScaleType.Fit,label
+        elseif crown and not vip then crown:Destroy()end
+        label.TextLabel.Position=UDim2.fromOffset(vip and 20 or 0,0)
+        label.TextLabel.Size=UDim2.new(1,vip and -20 or 0,1,0)
     end
     local now = os.time()
     local visual = self.event and self.event.expires > now and self.flags.Events and data.wallet.optIn

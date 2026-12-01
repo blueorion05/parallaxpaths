@@ -1,3 +1,4 @@
+local Theme=require(game:GetService("ReplicatedStorage").ParallaxTheme)
 -- Reusable aqueduct dress. Decoration never supplies support or camera queries.
 local Architecture={}
 local stone=Color3.fromRGB(185,173,146);local sand=Color3.fromRGB(145,124,94)
@@ -52,7 +53,7 @@ function Architecture.apply(room)
         local plaque=decor(cp,"NumberPlaque",Vector3.new(3,.03,3),center*CFrame.new(0,.09,0),stone)
         local gui=Instance.new("SurfaceGui");gui.Face=Enum.NormalId.Top;gui.CanvasSize=Vector2.new(160,160);gui.LightInfluence=.2;gui.MaxDistance=100;gui.Parent=plaque
         local number=Instance.new("TextLabel");number.Name="CheckpointNumber";number.Size=UDim2.fromScale(1,1);number.BackgroundTransparency=1
-        number.Text=string.format("%02d",index);number.TextScaled=true;number.Font=Enum.Font.GothamBold;number.TextColor3=Color3.fromRGB(34,54,65);number.Parent=gui
+        number.Text=string.format("%02d",index);number.TextScaled=true;number.Font=Theme.fonts.headingEnum;number.TextColor3=Color3.fromRGB(34,54,65);number.Parent=gui
         -- Small staging chevrons explain local actions without broad instruction UI.
         local stages=index==7 and {Vector3.new(20,.08,0),Vector3.new(35,.08,0)}or (index==5 or index==9)and {Vector3.new(30,.08,0)}or {Vector3.new(12,.08,0)}
         for _,position in stages do

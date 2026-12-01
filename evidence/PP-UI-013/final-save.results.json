@@ -1,0 +1,15 @@
+{
+  "placeId": 127176765363804,
+  "universeId": 10772215833,
+  "cloudVersion": 431,
+  "status": "Saved",
+  "published": false,
+  "studioMode": "Edit",
+  "profile": "Manual",
+  "device": "default",
+  "testHooks": [],
+  "mappedSourcesVerified": 113,
+  "cleanSourceJoinSeconds": 5.010988600000019,
+  "cleanSourceNativeBackpackEnabled": true,
+  "cleanSourceGateReleased": true
+}

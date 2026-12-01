@@ -1,0 +1,29 @@
+{
+  "equipment": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"tools\":{\"Dual Coil\":{\"parent\":\"Backpack\",\"image\":\"rbxassetid://79330270226509\",\"enabled\":true},\"Jump Coil\":{\"parent\":\"Backpack\",\"image\":\"rbxassetid://73173018622966\",\"enabled\":true},\"Speed Coil\":{\"parent\":\"blueorion05\",\"image\":\"rbxassetid://73041759254171\",\"enabled\":true}},\"backpackEnabled\":true}"
+      }
+    ],
+    "isError": false
+  },
+  "settings": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"selectedColor\":\"74e249\",\"ack\":{\"Memory\":true,\"Ack\":1,\"Quality\":3}}"
+      }
+    ],
+    "isError": false
+  },
+  "restored": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"Memory\":true,\"Ack\":2,\"Quality\":2}"
+      }
+    ],
+    "isError": false
+  }
+}

@@ -29,11 +29,11 @@ end
 function Dock.new(parent,player,read)
     local Kit=require(script.Parent.ParallaxMenuKit)
     local root=Kit.surface(parent,'AttemptTimer',UDim2.fromOffset(112,28),nil,Kit.colors.surface)
-    root.BackgroundTransparency=.48
+    root.BackgroundTransparency=0
     Kit.round(root,8)
-    Kit.wash(root,Color3.fromRGB(53,81,110),Color3.fromRGB(28,47,76))
-    local stroke=Instance.new("UIStroke")
-    stroke.Color,stroke.Transparency,stroke.Thickness,stroke.Parent=Kit.colors.cyan,.76,1,root
+    root.BackgroundColor3=Kit.colors.surface
+    local stroke=root:FindFirstChildOfClass("UIStroke")
+    stroke.Color,stroke.Transparency,stroke.Thickness,stroke.Parent=Kit.colors.outline,0,2,root
     local text=Kit.text(root,'Time','00:00.00',UDim2.fromScale(1,1),nil,14,Kit.colors.text,true)
     text.TextXAlignment=Enum.TextXAlignment.Center
     root.Active=false
@@ -50,6 +50,7 @@ function Dock.new(parent,player,read)
                 table.insert(reserved,{X=p.X,Y=p.Y,W=v.AbsoluteSize.X,H=v.AbsoluteSize.Y})
             end
         end
+        local noticeReserved=table.clone(reserved)
         local feedbackArea=parent.AbsoluteSize
         local phone=game:GetService("UserInputService").TouchEnabled and feedbackArea.X<800
         local inventory=Dock.inventory(feedbackArea,phone)
@@ -87,10 +88,17 @@ function Dock.new(parent,player,read)
             if slot then a:dock(slot.X,slot.Y,slot.W);if not entrySlot then table.insert(reserved,slot)end end
         end
         local function toast()
-            local slot=Dock.find(area,math.min(316,area.X-16),notice.cardHeight or 80,reserved,context.top or 6)
-            if not slot and phone then
-                local width=math.max(140,math.min(240,inventory.X-16))
-                slot=Dock.find(area,width,notice.cardHeight or 80,reserved,context.top or 6)
+            -- Context feedback stays at the lower left, above the native movement
+            -- and Backpack lanes. Upper-right Sync keeps its independent owner.
+            local slot
+            local width=math.min(phone and 240 or 316,area.X-16)
+            local height=notice.cardHeight or 80
+            local bottomLane=phone and math.min(142,math.floor(area.Y*.37)) or 102
+            for y=math.floor(area.Y-height-bottomLane),6,-8 do
+                local candidate={X=8,Y=y,W=width,H=height}
+                local free=true
+                for _,r in noticeReserved do if intersects(candidate,r)then free=false;break end end
+                if free then slot=candidate;break end
             end
             notice:suppress(context.blocked or context.tutorial or not slot)
             if slot then notice:dock(slot.X,slot.Y,slot.W);if notice.current then table.insert(reserved,slot)end end

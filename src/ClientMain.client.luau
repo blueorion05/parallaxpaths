@@ -51,16 +51,10 @@ local cameraBroadcast=false
 local cameraSequence=0
 local watchedBy=""
 
+local Theme=require(ReplicatedStorage.ParallaxTheme)
 local interactionGate
-local P = {
-    navy = Color3.fromRGB(19, 32, 57),
-    navyLight = Color3.fromRGB(31, 51, 80),
-    mint = Color3.fromRGB(103, 247, 225),
-    peach = Color3.fromRGB(255, 199, 141),
-    white = Color3.fromRGB(243, 249, 255),
-    muted = Color3.fromRGB(190, 208, 222),
-    red = Color3.fromRGB(255, 141, 149),
-}
+local P = {navy=Theme.colors.surface,navyLight=Theme.colors.inset,mint=Theme.colors.cyan,
+    peach=Theme.colors.gold,white=Theme.colors.text,muted=Theme.colors.muted,red=Theme.colors.danger}
 local gui = Instance.new("ScreenGui")
 gui.Name = "ParallaxHUD"
 gui.ResetOnSpawn = false
@@ -84,9 +78,9 @@ local function rounded(parent, radius, stroke)
     corner.Parent = parent
     if stroke then
         local border = Instance.new("UIStroke")
-        border.Color = stroke
-        border.Transparency = 0.65
-        border.Thickness = 1
+        border.Color = Theme.colors.outline
+        border.Transparency = 0
+        border.Thickness = 2
         border.Parent = parent
     end
 end
@@ -108,7 +102,7 @@ local function label(parent, name, text, size, pos, textSize, color, bold)
     obj.TextXAlignment = Enum.TextXAlignment.Left
     obj.TextYAlignment = Enum.TextYAlignment.Center
     obj.TextTruncate = Enum.TextTruncate.AtEnd
-    obj.Font = bold and Enum.Font.GothamBold or Enum.Font.Gotham
+    Theme.typography(obj,textSize,bold)
     obj.Parent = parent
     return obj
 end
@@ -118,7 +112,7 @@ local function button(parent, name, text, size, pos, color)
     b.BackgroundColor3 = color or P.navyLight
     b.BorderSizePixel = 0
     b.TextColor3 = P.white
-    b.Font = Enum.Font.GothamBold
+    Theme.typography(b,Theme.sizes.action,true)
     b.TextSize = 14
     b.AutoButtonColor, b.Selectable = true, true
     rounded(b, 10, P.mint)
@@ -136,10 +130,7 @@ local function button(parent, name, text, size, pos, color)
 end
 
 local function gradient(panel)
-    local wash = Instance.new("UIGradient")
-    wash.Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(161, 183, 224))
-    wash.Rotation = 90
-    wash.Parent = panel
+    panel.BackgroundColor3=Theme.colors.surface
 end
 
 local safeRoot = frame(gui, "SafeArea", UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), P.navy, 1)
@@ -188,8 +179,14 @@ local function shortcut(group, name, caption, iconKind)
     action:SetAttribute("IconOnly", true)
     action:SetAttribute("Tooltip", caption)
     action.AutoButtonColor = false
-    local icon = Interface.icon(action, iconKind, P.mint, 36, UDim2.fromScale(0.5, 0.5))
+    action.BackgroundColor3=Theme.context(iconKind)
+    local icon = Interface.icon(action, iconKind, P.mint, 28, UDim2.new(.5,0,0,16))
     icon.AnchorPoint = Vector2.one / 2
+    local short=name=="SphereCollection" and "SPHERES" or name=="QuickSkip" and "SKIP" or string.upper(name)
+    local captionLabel=label(action,"Caption",short,UDim2.new(1,-2,0,12),UDim2.new(0,1,1,-14),10,Theme.colors.onPanel,true)
+    captionLabel.FontFace=Theme.fonts.strong
+    captionLabel.TextXAlignment=Enum.TextXAlignment.Center
+    captionLabel.TextStrokeColor3,captionLabel.TextStrokeTransparency=Theme.colors.outline,.1
     table.insert(shortcuts, { button = action, icon = icon })
     local function showTooltip()
         if gui:GetAttribute("HoverTooltips") == false or UserInputService.PreferredInput == Enum.PreferredInput.Touch then return end
@@ -225,6 +222,7 @@ currency.AnchorPoint = Vector2.new(1, 0)
 currency:SetAttribute("ShowLock", false)
 currency:SetAttribute("HUDControl", true)
 currency.AutoButtonColor = false
+currency.BackgroundColor3=Theme.colors.pink
 local currencyIcon = Interface.icon(currency, "Gem", P.peach, 32, UDim2.new(0, 3, 0.5, 0))
 currencyIcon.AnchorPoint = Vector2.new(0, 0.5)
 local currencyText = label(currency, "Score", "Loading", UDim2.new(1, -63, 1, 0), UDim2.fromOffset(39, 0), 14, P.white, true)
@@ -238,6 +236,11 @@ rounded(levelNav, 10)
 local prevStage = button(levelNav, "PreviousLevel", "", UDim2.fromOffset(32, 40), UDim2.fromOffset(0, 0))
 local levelsButton = button(levelNav, "CurrentLevel", "Level 1", UDim2.new(1, -64, 1, 0), UDim2.fromOffset(32, 0))
 local nextStage = button(levelNav, "NextLevel", "", UDim2.fromOffset(32, 40), UDim2.new(1, -32, 0, 0))
+prevStage.BackgroundColor3,nextStage.BackgroundColor3=Theme.colors.sky,Theme.colors.sky
+levelsButton.BackgroundColor3=Theme.colors.cream
+levelsButton.TextScaled=true
+local levelTextLimit=Instance.new("UITextSizeConstraint")
+levelTextLimit.MinTextSize,levelTextLimit.MaxTextSize,levelTextLimit.Parent=11,14,levelsButton
 levelsButton:SetAttribute("HUDControl", true)
 levelsButton.AutoButtonColor = false
 for index, arrow in { prevStage, nextStage } do
@@ -298,25 +301,36 @@ local sizeLimit = Instance.new("UISizeConstraint")
 sizeLimit.MaxSize = Vector2.new(500, 560)
 sizeLimit.Parent = selector
 rounded(selector, 15, P.mint)
-gradient(selector)
+selector.BackgroundColor3=Theme.colors.base
 local selectorScale = Instance.new("UIScale")
 selectorScale.Parent = selector
-label(selector, "Title", "Levels", UDim2.new(1, -108, 0, 36), UDim2.fromOffset(16, 10), 22, P.white, true)
-local closeLevels = button(selector, "Close", "Close", UDim2.fromOffset(66, 44), UDim2.new(1, -80, 0, 7))
+do
+    local header=frame(selector,"TitleRibbon",UDim2.new(1,-104,0,44),UDim2.fromOffset(8,8),Theme.colors.blue)
+    rounded(header,12,Theme.colors.outline)
+    Theme.buttonDepth(header)
+    Interface.icon(header,"Level",Theme.colors.onPanel,30,UDim2.fromOffset(7,7))
+    local title=label(header,"Title","Levels",UDim2.new(1,-52,1,0),UDim2.fromOffset(44,0),23,Theme.colors.onPanel,true)
+    title.TextStrokeColor3,title.TextStrokeTransparency=Theme.colors.outline,.15
+end
+local closeLevels = button(selector, "Close", "Close", UDim2.fromOffset(66, 44), UDim2.new(1, -80, 0, 7),Theme.colors.danger)
 local levelSummary = label(selector, "Progress", "Loading progress…",
     UDim2.new(1, -32, 0, 35), UDim2.fromOffset(16, 47), 13, P.muted)
+levelSummary.TextColor3=Theme.colors.panelMuted
 levelSummary.TextWrapped = true
 levelSummary.TextTruncate = Enum.TextTruncate.None
 local levelRows = Instance.new("ScrollingFrame")
 levelRows.Name = "LevelRows"
 levelRows.Size = UDim2.new(1, -32, 1, -151)
 levelRows.Position = UDim2.fromOffset(16, 84)
-levelRows.BackgroundTransparency = 1
+levelRows.BackgroundTransparency = 0
+levelRows.BackgroundColor3=Theme.colors.surface
+rounded(levelRows,12)
 levelRows.BorderSizePixel = 0
 levelRows.ScrollBarThickness = 5
 levelRows.CanvasSize = UDim2.fromOffset(0, 0)
 levelRows.AutomaticCanvasSize = Enum.AutomaticSize.Y
 levelRows.Parent = selector
+Theme.focus(levelRows)
 local levelLayout = Instance.new("UIListLayout")
 levelLayout.Padding = UDim.new(0, 6)
 levelLayout.SortOrder = Enum.SortOrder.LayoutOrder
@@ -324,9 +338,10 @@ levelLayout.Parent = levelRows
 local previousPage = button(selector, "Previous", "‹", UDim2.fromOffset(34, 34), UDim2.new(0, 16, 1, -48))
 local nextPage = button(selector, "Next", "›", UDim2.fromOffset(34, 34), UDim2.new(0, 96, 1, -48))
 local pageLabel = label(selector, "Page", "", UDim2.fromOffset(46, 34), UDim2.new(0, 50, 1, -48), 11, P.muted)
+pageLabel.TextColor3=Theme.colors.panelMuted
 pageLabel.TextXAlignment = Enum.TextXAlignment.Center
 local continueLevel = button(selector, "Continue", "Continue", UDim2.fromOffset(108, 34),
-    UDim2.new(1, -124, 1, -48), Color3.fromRGB(33, 115, 102))
+    UDim2.new(1, -124, 1, -48), Theme.colors.syncAccept)
 
 
 
@@ -337,18 +352,24 @@ local completionLimit = Instance.new("UISizeConstraint")
 completionLimit.MaxSize = Vector2.new(400, 152)
 completionLimit.Parent = completionPanel
 rounded(completionPanel, 15, P.peach)
-gradient(completionPanel)
+completionPanel.BackgroundColor3=Theme.colors.base
 local completionScale = Instance.new("UIScale")
 completionScale.Parent = completionPanel
 local completionTitle = label(completionPanel, "Title", "LEVEL COMPLETE", UDim2.new(1, -72, 0, 20),
     UDim2.fromOffset(12, 8), 12, P.peach, true)
+Interface.icon(completionPanel,"Completion",Theme.colors.reward,32,UDim2.fromOffset(8,2)).Name="CompletionTrophy"
+completionTitle.Position,completionTitle.Size=UDim2.fromOffset(46,8),UDim2.new(1,-114,0,20)
+Interface.icon(completionPanel,"IQ",Theme.colors.pink,24,UDim2.new(1,-36,0,55)).Name="CompletionIQ"
+completionPanel.CompletionIQ.Visible=false
 local completionName = label(completionPanel, "Level", "", UDim2.new(1, -24, 0, 54), UDim2.fromOffset(12, 34), 15, P.white, true)
+completionTitle.TextColor3=Theme.colors.reward
+completionName.TextColor3=Theme.colors.onPanel
 completionName.TextWrapped = true
 completionName.TextTruncate = Enum.TextTruncate.None
 local dismissCompletion = button(completionPanel, "Dismiss", "Close", UDim2.fromOffset(58, 44), UDim2.new(1, -68, 0, 3))
 local replay = button(completionPanel, "Replay", "Replay", UDim2.fromOffset(104, 44), UDim2.fromOffset(12, 96))
 local completionLevels = button(completionPanel, "Levels", "Levels", UDim2.fromOffset(104, 44),
-    UDim2.new(1, -116, 0, 96), Color3.fromRGB(101, 69, 38))
+    UDim2.new(1, -116, 0, 96), Theme.colors.reward)
 
 local notifications=require(ReplicatedStorage:WaitForChild("ParallaxContextNotifications")).new(safeRoot,
     function() return presentation.reduceMotion end)
@@ -821,7 +842,7 @@ ops.onEffect = function(kind, visual)
     if interactionGate and interactionGate.key then return end
     if kind == "Confetti" then
         local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
-        presentation:celebrate(root, P.peach)
+        presentation:celebrate(root, Theme.colors.reward)
         presentation:wash(P.peach, 0.92, 0.25)
         announce("Plaza confetti")
         return
@@ -832,7 +853,7 @@ ops.onEffect = function(kind, visual)
     local room = roomsFolder:FindFirstChild("SharedStage" .. currentStage)
     if not room or presentation.quality == 1 then return end
     if visual == "Celebrate" then
-        presentation:celebrate(room:FindFirstChild("GoalPad"), P.peach)
+        presentation:celebrate(room:FindFirstChild("GoalPad"), Theme.colors.reward)
         return
     end
     local focusPart = room:FindFirstChild("CameraFocus")
@@ -953,7 +974,7 @@ local function refreshLevels(resetScroll)
         local scoreText=score and string.format("%d / %d IQ · %d remaining",score.gleams,score.maximum,score.maximum-score.gleams) or "Performance record unavailable"
         if score and score.bestMs then scoreText..=string.format(" · PB %.2fs",score.bestMs/1000) end
         local row = button(levelRows, "Level" .. id, "", UDim2.new(1, -9, 0, 73), UDim2.fromOffset(0, 0),
-            current and Color3.fromRGB(33, 79, 85) or P.navyLight)
+            current and Theme.colors.primary or P.navyLight)
         row.LayoutOrder = index
         row.AutoButtonColor, row.Interactable = unlocked, unlocked
         label(row, "Name", id .. "  " .. level.name, UDim2.new(1, -20, 0, 22),
@@ -1758,13 +1779,14 @@ stateRemote.OnClientEvent:Connect(function(data)
         presentation.audio:completion(completionKey)
         presentation.audio:portal(completionKey)
         local room = roomsFolder:FindFirstChild("SharedStage" .. completionId)
-        presentation:celebrate(room and room:FindFirstChild("GoalPad"), P.peach, true)
+        presentation:celebrate(room and room:FindFirstChild("GoalPad"), Theme.colors.reward, true)
         if data.completion.releaseComplete or data.completion.caughtUp then
             closeOtherModals(completionPanel)
             completionTitle.Text = data.completion.releaseComplete and "RELEASE COMPLETE" or "LATEST LEVEL COMPLETE"
             completionName.Text = data.completion.releaseComplete
                 and "You've completed all available levels! More puzzles coming soon."
                 or "You've reached the latest level. Revisit skipped puzzles from Levels."
+            completionPanel.CompletionIQ.Visible=resultText~=nil
             if resultText then completionName.Text..="\n"..resultText end
             revealPanel(completionPanel, completionScale)
             updateControls()
@@ -2305,9 +2327,10 @@ local function updateSizes()
     local barMax = Vector2.new(math.min(areaMax.X, insetMax.X), math.min(areaMax.Y, insetMax.Y))
     local available = barMax - barMin
     local target = toolbarTarget
-    local levelWidth = target * 2 + 72
+    local measuredLevel=game:GetService("TextService"):GetTextSize(levelsButton.Text,14,Theme.fonts.bodyEnum,Vector2.new(1000,100)).X
+    local levelWidth = target * 2 + math.clamp(math.ceil(measuredLevel*1.12)+20,72,164)
     local balanceWidth = game:GetService("TextService"):GetTextSize(currencyText.Text,
-        currencyText.TextSize, currencyText.Font, Vector2.new(1000, 100)).X
+        currencyText.TextSize, Theme.fonts.bodyEnum, Vector2.new(1000, 100)).X * 1.12
     local currencyWidth = math.max(84, math.ceil(balanceWidth) + 64)
     local usable = available.X - barPadding * 2
     local canUseBar = available.Y >= target and usable >= levelWidth
@@ -2347,8 +2370,8 @@ local function updateSizes()
     beforeLayout.Padding, afterLayout.Padding = UDim.new(0, gap), UDim.new(0, gap)
     for _, entry in shortcuts do
         entry.button.Size = UDim2.fromOffset(target, target)
-        entry.icon.Size = UDim2.fromOffset(target - 4, target - 4)
-        entry.icon.Position = UDim2.fromScale(0.5, 0.5)
+        entry.icon.Size = UDim2.fromOffset(target - 14, target - 14)
+        entry.icon.Position = UDim2.new(.5,0,0,16)
     end
 
     local screenCenter = width / 2
@@ -2423,6 +2446,7 @@ end
 topArea:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateSizes)
 topArea:GetPropertyChangedSignal("AbsolutePosition"):Connect(updateSizes)
 currencyText:GetPropertyChangedSignal("Text"):Connect(updateSizes)
+levelsButton:GetPropertyChangedSignal("Text"):Connect(updateSizes)
 GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(updateSizes)
 task.spawn(function()
     while gui.Parent do

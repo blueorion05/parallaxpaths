@@ -46,7 +46,7 @@ function Tutorial.new(gui, topGui, ui, targets, context, done, cancelGesture)
     self.card.BackgroundColor3, self.card.BorderSizePixel = Message.colors.navy, 0
     self.card.ZIndex=5
     self.card.AnchorPoint = Vector2.new(.5,0)
-    self.card.BackgroundTransparency = .16
+    self.card.BackgroundTransparency = 0
     self.cardShift:GetPropertyChangedSignal("Value"):Connect(function()
         if self.cardRest then
             self.card.Position = UDim2.fromOffset(self.cardRest.X+self.cardShift.Value.X,self.cardRest.Y+self.cardShift.Value.Y)
@@ -54,16 +54,16 @@ function Tutorial.new(gui, topGui, ui, targets, context, done, cancelGesture)
     end)
     ui.rounded(self.card, 12, Message.colors.cyan)
     local border = self.card:FindFirstChildOfClass("UIStroke")
-    if border then border.Transparency = .78 end
+    if border then border.Transparency = 0 end
     self.title = ui.label(self.card, "Step", "", UDim2.new(1,-32,0,14), UDim2.fromOffset(16,12), 10, Message.colors.cyan, false)
     self.heading = ui.label(self.card, "Title", "", UDim2.new(1,-32,0,26), UDim2.fromOffset(16,31), 20, Message.colors.white, true)
     self.heading.TextScaled = true
     local headingLimit = Instance.new("UITextSizeConstraint")
     headingLimit.MinTextSize, headingLimit.MaxTextSize, headingLimit.Parent = 16, 20, self.heading
     self.copy = ui.label(self.card, "Instruction", "", UDim2.new(1,-32,0,50), UDim2.fromOffset(16,63), 14, Message.colors.muted)
-    self.copy.TextStrokeTransparency = .65
+    self.copy.TextStrokeTransparency = 1
     self.copy.TextStrokeColor3 = Color3.fromRGB(12,22,32)
-    self.title.TextStrokeTransparency = .3
+    self.title.TextStrokeTransparency = 1
     self.copy.TextWrapped, self.copy.TextTruncate = true, Enum.TextTruncate.None
     self.copy.TextScaled = true
     self.copyLimit = Instance.new("UITextSizeConstraint")
@@ -89,7 +89,7 @@ function Tutorial.new(gui, topGui, ui, targets, context, done, cancelGesture)
     self.actions.DisplayOrder, self.actions.Parent = topGui.DisplayOrder + 2, topGui.Parent
     self.skip = ui.button(self.actions, "SkipTutorial", "Skip Tutorial", UDim2.fromOffset(140,44), UDim2.new(1,-12,0,96))
     self.skip.AnchorPoint, self.skip.ZIndex = Vector2.new(1,0), 30
-    self.skip.TextSize, self.skip.TextColor3, self.skip.AutoButtonColor = 12, Message.colors.muted, false
+    self.skip.TextSize, self.skip.TextColor3, self.skip.AutoButtonColor = 12, require(script.Parent.ParallaxTheme).colors.text, false
     self.skip:SetAttribute("HUDControl", true)
     self.skip.Activated:Connect(function() self:finish(true) end)
     self.demo=ui.frame(self.root,"GestureDemo",UDim2.fromOffset(10,10),UDim2.new(),Color3.new(1,1,1),.1)
@@ -151,7 +151,7 @@ function Tutorial:updateSpotlight(target,circle,enabled)
         local p=self.dimParts[count]
         if not p then
             p=Instance.new("Frame");p.Name="PassiveDim";p.BorderSizePixel=0
-            p.BackgroundColor3=Message.colors.navy;p.BackgroundTransparency=.55
+            p.BackgroundColor3=require(script.Parent.ParallaxTheme).colors.outline;p.BackgroundTransparency=.55
             p.Active=false;p.ZIndex=1;p.Parent=self.root;self.dimParts[count]=p
         end
         p.Position,p.Size,p.Visible=UDim2.fromOffset(x,y),UDim2.fromOffset(w,h),true

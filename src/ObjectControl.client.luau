@@ -1,3 +1,4 @@
+local Theme=require(game:GetService("ReplicatedStorage").ParallaxTheme)
 local Players=game:GetService("Players")
 local Run=game:GetService("RunService")
 local Input=game:GetService("UserInputService")
@@ -14,13 +15,13 @@ screen.ScreenInsets=Enum.ScreenInsets.CoreUISafeInsets;screen.ZIndexBehavior=Enu
 screen.Parent=player:WaitForChild("PlayerGui")
 local panel=Instance.new("Frame")
 panel.Name="ObjectPanel";panel.AnchorPoint=Vector2.new(1,.5);panel.Position=UDim2.new(1,-14,.5,0)
-panel.Size=UDim2.fromOffset(180,258);panel.BackgroundColor3=Color3.fromRGB(22,37,56);panel.BackgroundTransparency=.08
+panel.Size=UDim2.fromOffset(180,258);panel.BackgroundColor3=Theme.colors.surface;panel.BackgroundTransparency=.08
 panel.Visible=false;panel.Parent=screen
 local corner=Instance.new("UICorner");corner.CornerRadius=UDim.new(0,14);corner.Parent=panel
 local function label(parent,name,text,size,position,fontSize,color,bold)
     local p=Instance.new("TextLabel");p.Name=name;p.Text=text;p.Size=size;p.Position=position
-    p.BackgroundTransparency=1;p.TextColor3=color or Color3.fromRGB(245,225,178)
-    p.Font=bold and Enum.Font.GothamBold or Enum.Font.Gotham;p.TextSize=fontSize or 13;p.Parent=parent;return p
+    p.BackgroundTransparency=1;p.TextColor3=color or Theme.colors.text
+    Theme.typography(p,fontSize or 13,bold);p.Parent=parent;return p
 end
 local title=label(panel,"ObjectTitle","TURNING GATE",UDim2.new(1,0,0,28),UDim2.new(),13,nil,true)
 local holder=Instance.new("Frame");holder.Name="GoldenSphere";holder.Size=UDim2.fromOffset(124,124)
@@ -53,7 +54,7 @@ navigator=Navigator.new(holder,label,function()
 end,function(packet) remote:FireServer(packet) end,finish)
 local function button(name,text,x,fn)
     local p=Instance.new("TextButton");p.Name=name;p.Text=text;p.Position=UDim2.fromOffset(x,222);p.Size=UDim2.fromOffset(76,28)
-    p.BackgroundColor3=Color3.fromRGB(72,92,110);p.TextColor3=Color3.new(1,1,1);p.Font=Enum.Font.GothamBold;p.TextSize=12;p.Parent=panel
+    p.BackgroundColor3=Theme.colors.primary;p.TextColor3=Theme.colors.text;p.FontFace=Theme.fonts.strong;p.TextSize=12;p.Parent=panel
     local c=Instance.new("UICorner");c.CornerRadius=UDim.new(0,7);c.Parent=p;p.Activated:Connect(fn)
 end
 button("Done","Done",10,finish)
@@ -78,7 +79,7 @@ remote.OnClientEvent:Connect(function(s)
     end
     session=s;navigator:sync(s)
     status.Text=s.notice or (s.connected and "Passage connected" or s.instruction or "Drag the sphere to turn the object")
-    status.TextColor3=s.connected and Color3.fromRGB(129,245,213) or Color3.fromRGB(245,225,178)
+    status.TextColor3=s.connected and Theme.colors.cyan or Theme.colors.text
 end)
 Input.InputBegan:Connect(function(input,processed)
     if session and not processed and input.KeyCode==Enum.KeyCode.ButtonY then navigator:focus() end
