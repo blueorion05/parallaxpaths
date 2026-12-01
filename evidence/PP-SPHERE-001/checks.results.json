@@ -1,0 +1,40 @@
+{
+  "core": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"53\":\"uniform region sphere.premium2.v2\",\"43\":\"uniform region sphere.aurora.v1\",\"51\":\"uniform region sphere.blue.v1\",\"41\":\"truecircular packet lifecycle\",\"47\":\"uniform region sphere.twinorbit.v1\",\"37\":\"truecircular begin\",\"45\":\"uniform region sphere.premium1.v2\",\"35\":\"truevertical packet lifecycle\",\"49\":\"uniform region sphere.verdant.v1\",\"39\":\"truecircular unchanged rotation math\",\"29\":\"truehorizontal packet lifecycle\",\"1\":\"mouse inner body\",\"3\":\"mouse outward tolerance\",\"2\":\"mouse circumference\",\"5\":\"touch outward tolerance\",\"4\":\"mouse outer rejection\",\"7\":\"falsehorizontal begin\",\"6\":\"touch outer rejection\",\"9\":\"falsehorizontal unchanged rotation math\",\"8\":\"falsehorizontal selection\",\"27\":\"truehorizontal unchanged rotation math\",\"17\":\"falsevertical packet lifecycle\",\"13\":\"falsevertical begin\",\"21\":\"falsecircular unchanged rotation math\",\"11\":\"falsehorizontal packet lifecycle\",\"23\":\"falsecircular packet lifecycle\",\"42\":\"truecircular caption removed\",\"52\":\"uniform region sphere.amber.v1\",\"40\":\"truecircular mode lock\",\"50\":\"uniform region sphere.mastery3.v2\",\"36\":\"truevertical caption removed\",\"46\":\"uniform region sphere.mastery1.v2\",\"34\":\"truevertical mode lock\",\"44\":\"uniform region sphere.starlight.v1\",\"48\":\"uniform region sphere.mastery2.v2\",\"28\":\"truehorizontal mode lock\",\"38\":\"truecircular selection\",\"33\":\"truevertical unchanged rotation math\",\"32\":\"truevertical selection\",\"31\":\"truevertical begin\",\"30\":\"truehorizontal caption removed\",\"15\":\"falsevertical unchanged rotation math\",\"18\":\"falsevertical caption removed\",\"19\":\"falsecircular begin\",\"25\":\"truehorizontal begin\",\"14\":\"falsevertical selection\",\"24\":\"falsecircular caption removed\",\"16\":\"falsevertical mode lock\",\"26\":\"truehorizontal selection\",\"20\":\"falsecircular selection\",\"12\":\"falsehorizontal caption removed\",\"22\":\"falsecircular mode lock\",\"10\":\"falsehorizontal mode lock\"}"
+      }
+    ],
+    "isError": false
+  },
+  "native": {
+    "horizontal": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"ReviewRejected\":false,\"SphereGripMode\":\"Center\",\"ReviewHolding\":true,\"ReviewSequence\":40,\"ReviewFrame\":{\"Rotation\":\"0.9522530436515808, 0.24374589323997498, -0.1838534027338028, -0.27682891488075256, 0.9432865381240845, -0.1832381784915924, 0.128762885928154, 0.22538504004478455, 0.9657233953475952\",\"Position\":\"0, 0, 0\"}}"
+        }
+      ],
+      "isError": false
+    },
+    "vertical": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"ReviewRejected\":false,\"SphereGripMode\":\"Center\",\"ReviewHolding\":true,\"ReviewSequence\":60,\"ReviewFrame\":{\"Rotation\":\"0.9125972986221313, 0.3739098012447357, -0.16540154814720154, -0.3957628905773163, 0.9094243049621582, -0.12774647772312164, 0.10265453904867172, 0.18204088509082794, 0.9779177904129028\",\"Position\":\"0, 0, 0\"}}"
+        }
+      ],
+      "isError": false
+    },
+    "circular": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"ReviewRejected\":false,\"SphereGripMode\":\"Rim\",\"ReviewHolding\":true,\"ReviewSequence\":81,\"ReviewFrame\":{\"Rotation\":\"0.7925804853439331, 0.5379056334495544, -0.2871825695037842, -0.608044445514679, 0.7325783967971802, -0.3059591054916382, 0.04580666869878769, 0.4171169400215149, 0.9076977372169495\",\"Position\":\"0, 0, 0\"}}"
+        }
+      ],
+      "isError": false
+    }
+  }
+}

@@ -89,7 +89,7 @@ function Navigator:tick(dt)
         end
     end
     if self.start and os.clock()-(self.sentAt or -100)>=.05 then self.sentAt=os.clock();self:packet("Update") end
-    self.renderer:paint(O.sphere(self.frame,Camera.base(state.profile)),self.start~=nil,self.freeGrab)
+    self.renderer:paint(O.sphere(self.frame,Camera.base(state.profile)),self.start~=nil,self.freeGrab,state.enabled)
     self:refresh()
 end
 return Navigator

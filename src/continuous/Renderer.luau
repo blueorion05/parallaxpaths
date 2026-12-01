@@ -1,13 +1,15 @@
 local Skins = require(script.Parent.Skins)
+local Hit=require(game.ReplicatedStorage.ParallaxGravityNavigator)
 local Input = game:GetService("UserInputService")
 local Renderer = {}
 Renderer.__index = Renderer
 
 function Renderer.new(parent, id, appearance)
     local skin = appearance or Skins.definitions[id] or Skins.definitions[Skins.defaultId]
+    local blue=not appearance and (id==Skins.defaultId or not Skins.definitions[id])
     local viewport = Instance.new("ViewportFrame")
     viewport.Size, viewport.BackgroundTransparency = UDim2.fromScale(1,1), 1
-    viewport.Ambient, viewport.LightColor = Color3.fromRGB(95,110,145), Color3.new(1,1,1)
+    viewport.Ambient, viewport.LightColor = blue and Color3.fromRGB(120,140,180)or Color3.fromRGB(95,110,145), Color3.new(1,1,1)
     viewport.LightDirection = Vector3.new(-1,-1,-2)
     viewport.Parent = parent
     local camera = Instance.new("Camera")
@@ -23,10 +25,19 @@ function Renderer.new(parent, id, appearance)
         p.Parent = model
         return p
     end
-    model.PrimaryPart = part(Vector3.one*2, CFrame.identity, skin.color, true)
+    model.PrimaryPart = part(Vector3.one*2, CFrame.identity, blue and Color3.fromRGB(18,123,244)or skin.color, true)
     -- The official artwork's blue body, pearl highlights and cyan tilted orbit.
     -- All visual geometry remains noninteractive; input still uses the same grip.
-    part(Vector3.one*0.065,CFrame.new(0,0,1.01),Color3.new(0.85,0.95,1),true)
+    if blue then
+        -- Camera-facing cartoon highlight; crisp at the smallest gameplay size.
+        local glint=Instance.new("Frame")
+        glint.Name,glint.BorderSizePixel,glint.BackgroundColor3="PearlHighlight",0,Color3.fromRGB(210,247,255)
+        glint.Size,glint.Position,glint.Rotation=UDim2.fromScale(.18,.10),UDim2.fromScale(.31,.29),-28
+        glint.Active,glint.Parent=false,viewport
+        Instance.new("UICorner",glint).CornerRadius=UDim.new(1,0)
+    else
+        part(Vector3.one*.065,CFrame.new(0,0,1.01),Color3.new(.85,.95,1),true)
+    end
     if skin.bands then
         for index, color in skin.bands do
             local tilt = CFrame.Angles(0, 0, math.rad(-32))
@@ -50,28 +61,31 @@ function Renderer.new(parent, id, appearance)
             local angle = i * math.pi / 32
             local point = tilt * Vector3.new(math.cos(angle) * radius, math.sin(angle) * radius, 0)
             local segment = part(Vector3.new(0.075, 0.075, (point-previous).Magnitude + 0.012),
-                CFrame.lookAt((point+previous)/2,point), skin.ringColor, false)
-            segment.Material = skin.twinOrbit and Enum.Material.Metal or Enum.Material.Neon
+                CFrame.lookAt((point+previous)/2,point), blue and skin.ringColor:Lerp((point.Z+previous.Z)>0 and Color3.new(1,1,1)or Color3.fromRGB(25,94,185),.22)or skin.ringColor, false)
+            segment.Material = blue and Enum.Material.SmoothPlastic or (skin.twinOrbit and Enum.Material.Metal or Enum.Material.Neon)
             previous = point
         end
         end
     end
     local rim=Instance.new("Frame")
     rim.Name,rim.AnchorPoint,rim.Position="RollRim",Vector2.one/2,UDim2.fromScale(0.5,0.5)
-    rim.Size,rim.BackgroundTransparency,rim.Parent=UDim2.fromScale(0.7,0.7),1,parent
+    rim.Size,rim.BackgroundTransparency,rim.Parent=UDim2.fromScale(.84,.84),1,parent
     local corner=Instance.new("UICorner");corner.CornerRadius,corner.Parent=UDim.new(0.5,0),rim
     local stroke=Instance.new("UIStroke")
-    stroke.Color,stroke.Thickness,stroke.Transparency,stroke.Parent=skin.guides,1,0.86,rim
-    return setmetatable({model=model,viewport=viewport,rim=rim,stroke=stroke,parent=parent},Renderer)
+    stroke.Color,stroke.Thickness,stroke.Transparency,stroke.Parent=skin.guides,1.5,1,rim
+    return setmetatable({blue=blue,ambient=viewport.Ambient,model=model,viewport=viewport,rim=rim,stroke=stroke,parent=parent},Renderer)
 end
 
-function Renderer:paint(frame,dragging,freeGrab)
+function Renderer:paint(frame,dragging,freeGrab,enabled)
     self.model:PivotTo(frame)
     local pointer=Input:GetMouseLocation()-game:GetService("GuiService"):GetGuiInset()
     local p=(pointer-self.parent.AbsolutePosition-self.parent.AbsoluteSize/2)/(self.parent.AbsoluteSize.X/2)
-    local hover=p.Magnitude<=0.84 and p.Magnitude>=0.7
-    local mode=if dragging then (freeGrab and "Rim" or "Center") elseif hover then "Rim" else "Idle"
-    self.stroke.Transparency=if mode=="Rim" then 0.32 elseif mode=="Center" then 0.72 else 0.86
+    local hover=enabled~=false and Input.PreferredInput==Enum.PreferredInput.KeyboardAndMouse and Hit.classify(p,false)or nil
+    local mode=if dragging then (freeGrab and "Rim"or "Center")elseif hover then hover else "Idle"
+    self.stroke.Transparency=mode=="Rim"and (dragging and .12 or .3)or 1
+    self.stroke.Thickness=dragging and 2 or 1.5
+    self.viewport.LightColor=mode=="Center"and Color3.fromRGB(225,245,255)or Color3.new(1,1,1)
+    self.viewport.Ambient=mode=="Center"and self.ambient:Lerp(Color3.new(1,1,1),.14)or self.ambient
     self.parent:SetAttribute("SphereGripMode",mode)
 end
 function Renderer:destroy() self.viewport:Destroy();self.rim:Destroy() end

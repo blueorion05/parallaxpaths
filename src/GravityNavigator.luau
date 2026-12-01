@@ -32,6 +32,14 @@ local function vector(input)
     return Vector2.new(input.Position.X, input.Position.Y)
 end
 
+-- Normalized by the existing control radius; independent of cosmetics.
+Sphere.pointerRegions=table.freeze({inner=.72,mouseOuter=1.22,touchOuter=1.38})
+function Sphere.classify(point,touch)
+    local r=point.Magnitude
+    if r>(touch and Sphere.pointerRegions.touchOuter or Sphere.pointerRegions.mouseOuter)then return nil end
+    return r>=Sphere.pointerRegions.inner and "Rim"or "Center"
+end
+
 function Sphere.new(parent, label, getState, send, suspend)
     local self = setmetatable({getState = getState, send = send, suspend = suspend, links = {}}, Sphere)
     local grip = Instance.new("ImageButton")
@@ -68,15 +76,26 @@ function Sphere.new(parent, label, getState, send, suspend)
     self.caption.AnchorPoint, self.caption.TextXAlignment = Vector2.new(1,0), Enum.TextXAlignment.Right
     self.caption.TextWrapped, self.caption.TextStrokeTransparency = true, 0.25
     local function connect(signal, fn) table.insert(self.links, signal:Connect(fn)) end
-    connect(grip.InputBegan, function(input)
-        local mouse = input.UserInputType == Enum.UserInputType.MouseButton1
-        if not mouse and input.UserInputType ~= Enum.UserInputType.Touch then return end
-        local radius = grip.AbsoluteSize.X / 2
-        local offset = vector(input) - grip.AbsolutePosition - Vector2.one * radius
-        if self.pointer or offset.Magnitude > radius then return end
-        if self:begin(offset / radius) then
-            self.pointer, self.center, self.radius = input, grip.AbsolutePosition + Vector2.one * radius, radius
+    local function capture(input, outside)
+        local mouse=input.UserInputType==Enum.UserInputType.MouseButton1
+        local touch=input.UserInputType==Enum.UserInputType.Touch
+        if not mouse and not touch then return end
+        local state=self.getState()
+        if not state.enabled or state.visible==false or not grip.Visible then return end
+        local radius=grip.AbsoluteSize.X/2
+        if radius<=0 then return end
+        local offset=vector(input)-grip.AbsolutePosition-Vector2.one*radius
+        local point=offset/radius
+        if self.pointer or (outside and point.Magnitude<=1) or not Sphere.classify(point,touch) then return end
+        self.captureTouch=touch
+        if self:begin(point)then
+            self.pointer,self.center,self.radius=input,grip.AbsolutePosition+Vector2.one*radius,radius
         end
+    end
+    connect(grip.InputBegan,function(input)capture(input,false)end)
+    -- Only the outward tolerance uses global input. Processed/native UI wins.
+    connect(Input.InputBegan,function(input,processed)
+        if not processed and not Input:GetFocusedTextBox()then capture(input,true)end
     end)
     connect(Input.InputChanged, function(input)
         if self.pointer and (input == self.pointer or (self.pointer.UserInputType == Enum.UserInputType.MouseButton1

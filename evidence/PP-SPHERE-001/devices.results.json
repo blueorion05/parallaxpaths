@@ -1,0 +1,29 @@
+{
+  "phone-left": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"position\":\"653, 83.9700012\",\"native\":{\"1\":{\"clear\":true,\"name\":\"JumpButton\",\"position\":\"654, 233\",\"distance\":107.02999877929688,\"size\":\"70, 70\"},\"2\":{\"clear\":true,\"name\":\"DynamicThumbstickFrame\",\"position\":\"-100, 107.666672\",\"distance\":395.3999938964844,\"size\":\"399.600006, 315.333344\"}},\"radius\":57.959999999999997,\"size\":\"84, 84\"}"
+      }
+    ],
+    "isError": false
+  },
+  "phone-right": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"position\":\"653, 83.9700012\",\"native\":{\"1\":{\"clear\":true,\"name\":\"JumpButton\",\"position\":\"654, 233\",\"distance\":107.02999877929688,\"size\":\"70, 70\"},\"2\":{\"clear\":true,\"name\":\"DynamicThumbstickFrame\",\"position\":\"-100, 107.666672\",\"distance\":395.3999938964844,\"size\":\"399.600006, 315.333344\"}},\"radius\":57.959999999999997,\"size\":\"84, 84\"}"
+      }
+    ],
+    "isError": false
+  },
+  "tablet": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"position\":\"1279, 337.470001\",\"native\":{\"1\":{\"clear\":true,\"name\":\"JumpButton\",\"position\":\"1205, 763\",\"distance\":383.5299987792969,\"size\":\"120, 120\"},\"2\":{\"clear\":true,\"name\":\"DynamicThumbstickFrame\",\"position\":\"-100, 324.333344\",\"distance\":771,\"size\":\"650, 748.666687\"}},\"radius\":57.959999999999997,\"size\":\"84, 84\"}"
+      }
+    ],
+    "isError": false
+  }
+}

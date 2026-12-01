@@ -4,12 +4,14 @@ local Camera=require(script.Parent.Camera)
 local O=require(script.Parent.Orientation)
 local Renderer=require(script.Parent.Renderer)
 local Skins=require(script.Parent.Skins)
+local Hit=require(game.ReplicatedStorage.ParallaxGravityNavigator)
 local Audio=require(game.ReplicatedStorage.ParallaxAudioController)
 local Navigator={}
 
 function Navigator.new(parent,label,getState,send,suspend,Legacy,appearance)
     local self=Legacy.new(parent,label,getState,send,suspend)
     setmetatable(self,{__index=function(_,key) return Navigator[key] or Legacy[key] end})
+    self.baseRefresh=Legacy.refresh
     self.viewport:Destroy()
     local gradient=self.grip:FindFirstChildOfClass("UIGradient")
     if gradient then gradient:Destroy() end
@@ -20,6 +22,13 @@ function Navigator.new(parent,label,getState,send,suspend,Legacy,appearance)
     self.frame,self.target=CFrame.identity,CFrame.identity
     self.sequence=0
     return self
+end
+
+function Navigator:refresh()
+    self.baseRefresh(self)
+    if not self.pad and game:GetService("UserInputService").PreferredInput~=Enum.PreferredInput.Gamepad then
+        self.caption.Text,self.caption.Visible="",false
+    end
 end
 
 function Navigator:setSkin(id, owned)
@@ -84,7 +93,7 @@ function Navigator:begin(point)
     if self.guide=="rim" and point.Magnitude<0.7 then
         if game:GetService("UserInputService").PreferredInput~=Enum.PreferredInput.Gamepad then self.start=nil;return false end
     end
-    self.freeGrab=point.Magnitude>=O.freeGrabRadius
+    self.freeGrab=if game:GetService("UserInputService").PreferredInput==Enum.PreferredInput.Gamepad or self.guide then point.Magnitude>=O.freeGrabRadius else Hit.classify(point,self.captureTouch)=="Rim"
     if self.guide=="horizontal" or self.guide=="vertical" then self.freeGrab=false end
     if workspace:GetAttribute("ParallaxTraceInput") then self.grip:SetAttribute("ArcBegin",point) end
     self:packet("Begin",self.session.frame)
@@ -161,7 +170,7 @@ function Navigator:tick(dt)
         self.frame=O.smooth(self.frame,self.returnTarget,dt)
         if O.angle(self.frame,self.returnTarget)<0.001 then self.frame=self.returnTarget;self.returnTarget=nil end
     end
-    self.renderer:paint(O.sphere(self.frame,Camera.base(state.profile)),self.start~=nil,self.freeGrab)
+    self.renderer:paint(O.sphere(self.frame,Camera.base(state.profile)),self.start~=nil,self.freeGrab,state.enabled)
     local audio=Audio.get()
     if audio then audio:rotation("Gravity",self.frame,self.session and not self.audioCancelled and not self.session.rejected and (self.session.holding or not self.start),self.session and self.session.epoch,dt) end
     return self.frame
