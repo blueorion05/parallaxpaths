@@ -1,5 +1,11 @@
 -- Faceted walk-in chambers; glass is architecture, reservation is server-owned.
 local Pods={}
+function Pods.camera(pod)
+    -- Local -Z is the authored entrance, independent of incoming personal gravity.
+    local frame=pod.CFrame
+    local aim=frame:PointToWorldSpace(Vector3.new(0,7.2,0))
+    return CFrame.lookAt(frame:PointToWorldSpace(Vector3.new(0,8.2,-22)),aim,frame.UpVector),aim,55
+end
 function Pods.build(room,definition)
     definition=definition or {id="NexusA"}
     local name=definition.id=="NexusA" and "DuoStaging" or "DuoStaging_"..definition.id

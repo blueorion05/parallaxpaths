@@ -1,0 +1,190 @@
+{
+  "prompt": "PP-DUO-FIX-001",
+  "date": "2026-12-01",
+  "placeId": 127176765363804,
+  "startingRequestedVersion": 403,
+  "savedDevelopmentVersion": 413,
+  "published": false,
+  "stats": {
+    "physicsDriven": 20,
+    "stagedBoundary": 1,
+    "axisCases": 6,
+    "diagonalCases": 8,
+    "boundaryDetectionSeconds": {
+      "min": 0.05428829999993923,
+      "max": 0.40294059999996534
+    },
+    "unsupportedFallbackAfterStaging": 3.399762600000031,
+    "maxCameraDifference": 0,
+    "sampledGravityDirections": [
+      {
+        "name": "Principal 1, 0, 0",
+        "dot": 0.9999999999917861
+      },
+      {
+        "name": "Principal -1, -0, -0",
+        "dot": 0.9999999999929496
+      },
+      {
+        "name": "Principal 0, 1, 0",
+        "dot": 0.9999999999692049
+      },
+      {
+        "name": "Principal -0, -1, -0",
+        "dot": 1
+      },
+      {
+        "name": "Principal 0, 0, 1",
+        "dot": 0.9999999289947145
+      },
+      {
+        "name": "Principal -0, -0, -1",
+        "dot": 0.999999999984758
+      },
+      {
+        "name": "Diagonal -1/-1/-1",
+        "dot": 0.9999999996713349
+      },
+      {
+        "name": "Diagonal -1/-1/1",
+        "dot": 0.9999999996680333
+      },
+      {
+        "name": "Diagonal -1/1/-1",
+        "dot": 0.9999999995829598
+      },
+      {
+        "name": "Diagonal -1/1/1",
+        "dot": 0.9999999995841939
+      },
+      {
+        "name": "Diagonal 1/-1/-1",
+        "dot": 0.9999999996713349
+      },
+      {
+        "name": "Diagonal 1/-1/1",
+        "dot": 0.9999999996670599
+      },
+      {
+        "name": "Diagonal 1/1/-1",
+        "dot": 0.9999999995829598
+      },
+      {
+        "name": "Diagonal 1/1/1",
+        "dot": 0.9999999995829598
+      },
+      {
+        "name": "During sphere hold",
+        "dot": 0.9999999999475537
+      },
+      {
+        "name": "Immediately after sphere hold",
+        "dot": 0.9999999999999338
+      },
+      {
+        "name": "Long unsupported in-bounds motion",
+        "dot": 0.9999999999929496
+      },
+      {
+        "name": "After checkpoint 1",
+        "dot": 0.9999999993871644
+      },
+      {
+        "name": "After checkpoint 5",
+        "dot": 0.9999999992045754
+      }
+    ],
+    "allSameGUID": true,
+    "allClockContinuity": true,
+    "allCompletedProofRetained": true,
+    "allOneCharacter": true,
+    "allCorrectFloorSpawn": true,
+    "allCameraReady": true,
+    "allGuidanceAbsent": true,
+    "fullCourseSections": 10,
+    "noFalseRecovery": true,
+    "driverRetries": []
+  },
+  "podCases": 8,
+  "podCasesPassed": true,
+  "regressionChecks": 23,
+  "regressionPassed": true,
+  "replay": {
+    "oneConsentWaited": true,
+    "newGUID": true,
+    "checkpointZero": true,
+    "timeReset": true,
+    "guidanceAbsent": true
+  },
+  "nativeExit": {
+    "passed": true,
+    "fov": 75,
+    "viewport": "515, 339",
+    "mode": false,
+    "motor": true,
+    "body": true
+  },
+  "sources": [
+    {
+      "file": "src/DuoCourse.luau",
+      "matched": true
+    },
+    {
+      "file": "src/DuoService.luau",
+      "matched": true
+    },
+    {
+      "file": "src/DuoRun.luau",
+      "matched": true
+    },
+    {
+      "file": "src/DuoEffects.luau",
+      "matched": true
+    },
+    {
+      "file": "src/DuoPods.luau",
+      "matched": true
+    },
+    {
+      "file": "src/ServerMain.server.luau",
+      "matched": true
+    },
+    {
+      "file": "src/ClientMain.client.luau",
+      "matched": true
+    }
+  ],
+  "preservedSources": {
+    "src/continuous/Runtime.luau": true,
+    "src/GravityController.luau": true,
+    "src/levels/TurningGate.luau": true,
+    "src/LevelRegistry.luau": true,
+    "src/levels/ForbiddenCauseway.luau": true,
+    "src/levels/FracturedStairway.luau": true,
+    "src/SocialSeating.luau": true,
+    "src/levels/WelcomeIsland.luau": true,
+    "src/NexusPresentation.luau": true,
+    "src/levels/SealedObservatory.luau": true,
+    "src/levels/CelestialRing.luau": true,
+    "src/levels/BrokenAqueduct.luau": true,
+    "src/levels/FirstAlignment.luau": true,
+    "src/NexusInterior.luau": true,
+    "src/levels/CelestialDescent.luau": true,
+    "src/continuous/Physics.luau": true,
+    "src/levels/RisingPath.luau": true,
+    "src/Gateway.luau": true
+  },
+  "cleanup": {
+    "profile": "Manual",
+    "device": "default",
+    "testPlayers": 0,
+    "fixtures": 0,
+    "incomingReplicationLag": 0
+  },
+  "limits": [
+    "Directional starts and gravity setup were staged, followed by recorded server physics; they are not human traversal routes.",
+    "Checkpoint 10 was a static boundary probe and is excluded from physics-driven count.",
+    "Physical phone/gamepad comfort, adverse network conditions and unaided human balance remain unvalidated."
+  ],
+  "preExistingContactSeatingChanges": "Preserved and left uncommitted"
+}

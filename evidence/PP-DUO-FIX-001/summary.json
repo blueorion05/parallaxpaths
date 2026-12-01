@@ -1,0 +1,100 @@
+{
+  "physicsDriven": 20,
+  "stagedBoundary": 1,
+  "axisCases": 6,
+  "diagonalCases": 8,
+  "boundaryDetectionSeconds": {
+    "min": 0.05428829999993923,
+    "max": 0.40294059999996534
+  },
+  "unsupportedFallbackAfterStaging": 3.399762600000031,
+  "maxCameraDifference": 0,
+  "sampledGravityDirections": [
+    {
+      "name": "Principal 1, 0, 0",
+      "dot": 0.9999999999917861
+    },
+    {
+      "name": "Principal -1, -0, -0",
+      "dot": 0.9999999999929496
+    },
+    {
+      "name": "Principal 0, 1, 0",
+      "dot": 0.9999999999692049
+    },
+    {
+      "name": "Principal -0, -1, -0",
+      "dot": 1
+    },
+    {
+      "name": "Principal 0, 0, 1",
+      "dot": 0.9999999289947145
+    },
+    {
+      "name": "Principal -0, -0, -1",
+      "dot": 0.999999999984758
+    },
+    {
+      "name": "Diagonal -1/-1/-1",
+      "dot": 0.9999999996713349
+    },
+    {
+      "name": "Diagonal -1/-1/1",
+      "dot": 0.9999999996680333
+    },
+    {
+      "name": "Diagonal -1/1/-1",
+      "dot": 0.9999999995829598
+    },
+    {
+      "name": "Diagonal -1/1/1",
+      "dot": 0.9999999995841939
+    },
+    {
+      "name": "Diagonal 1/-1/-1",
+      "dot": 0.9999999996713349
+    },
+    {
+      "name": "Diagonal 1/-1/1",
+      "dot": 0.9999999996670599
+    },
+    {
+      "name": "Diagonal 1/1/-1",
+      "dot": 0.9999999995829598
+    },
+    {
+      "name": "Diagonal 1/1/1",
+      "dot": 0.9999999995829598
+    },
+    {
+      "name": "During sphere hold",
+      "dot": 0.9999999999475537
+    },
+    {
+      "name": "Immediately after sphere hold",
+      "dot": 0.9999999999999338
+    },
+    {
+      "name": "Long unsupported in-bounds motion",
+      "dot": 0.9999999999929496
+    },
+    {
+      "name": "After checkpoint 1",
+      "dot": 0.9999999993871644
+    },
+    {
+      "name": "After checkpoint 5",
+      "dot": 0.9999999992045754
+    }
+  ],
+  "allSameGUID": true,
+  "allClockContinuity": true,
+  "allCompletedProofRetained": true,
+  "allOneCharacter": true,
+  "allCorrectFloorSpawn": true,
+  "allCameraReady": true,
+  "allGuidanceAbsent": true,
+  "fullCourseSections": 10,
+  "noFalseRecovery": true,
+  "driverRetries": []
+}

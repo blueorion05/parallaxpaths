@@ -1,0 +1,98 @@
+{
+  "checks": {
+    "1": {
+      "name": "Intentional Leave returns both to Nexus",
+      "passed": true
+    },
+    "2": {
+      "name": "Player1 restores Solo body and UI",
+      "passed": true
+    },
+    "3": {
+      "name": "Player2 restores Solo body and UI",
+      "passed": true
+    },
+    "4": {
+      "name": "Solo Guide invitation arrives",
+      "passed": true
+    },
+    "5": {
+      "name": "Consented Guide starts",
+      "passed": true
+    },
+    "6": {
+      "name": "Native Guide movement drives the owner",
+      "passed": true
+    },
+    "7": {
+      "name": "Guide releases both bodies",
+      "passed": true
+    },
+    "8": {
+      "name": "Solo gravity rotation accepts",
+      "passed": true
+    },
+    "9": {
+      "name": "Solo personal gravity changes direction",
+      "passed": true
+    },
+    "10": {
+      "name": "Solo gravity restores floor",
+      "passed": true
+    },
+    "11": {
+      "name": "Solo floor frame restored",
+      "passed": true
+    },
+    "12": {
+      "name": "Solo Watch starts",
+      "passed": true
+    },
+    "13": {
+      "name": "Watch follows the shared camera",
+      "passed": true
+    },
+    "14": {
+      "name": "Watch releases cleanly",
+      "passed": true
+    },
+    "15": {
+      "name": "Native Solo movement restored",
+      "passed": true
+    },
+    "16": {
+      "name": "Player1 Solo IQ and progression remain independent",
+      "passed": true
+    },
+    "17": {
+      "name": "Player1 entitlements retained",
+      "passed": true
+    },
+    "18": {
+      "name": "Player2 Solo IQ and progression remain independent",
+      "passed": true
+    },
+    "19": {
+      "name": "Player2 entitlements retained",
+      "passed": true
+    },
+    "20": {
+      "name": "Native pod Exit restores Solo camera",
+      "passed": true
+    },
+    "21": {
+      "name": "Fresh Duo launch after social modes",
+      "passed": true
+    },
+    "22": {
+      "name": "Actual disconnect revokes grants and restores survivor",
+      "passed": true
+    },
+    "23": {
+      "name": "Survivor has no pod or guidance camera owner",
+      "passed": true
+    }
+  },
+  "passed": true,
+  "watchCameraDifference": 0
+}

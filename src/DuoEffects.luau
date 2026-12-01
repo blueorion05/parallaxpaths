@@ -1,8 +1,8 @@
--- Team-local checkpoint state and one reusable target/burst. Never affects physics.
+-- Team-local checkpoint state and one reusable burst. Never affects physics.
 local Effects={};Effects.__index=Effects
 local gold=Color3.fromRGB(217,180,96);local cyan=Color3.fromRGB(113,201,204);local inactive=Color3.fromRGB(168,140,83)
-function Effects.new(read,readCue,presentation,rooms)
-    local self=setmetatable({read=read,readCue=readCue,presentation=presentation,rooms=rooms,checkpoints={},elapsed=0},Effects)
+function Effects.new(read,presentation,rooms)
+    local self=setmetatable({read=read,presentation=presentation,rooms=rooms,checkpoints={},elapsed=0},Effects)
     self.link=game:GetService("RunService").Heartbeat:Connect(function(dt)
         self.elapsed+=dt;if self.elapsed<.08 then return end;self.elapsed=0;self:step()
     end)
@@ -15,7 +15,7 @@ function Effects:clear()
     end
     self.checkpoints={};self.room=nil;self.id=nil;self.cp=0
     if self.folder then self.folder:Destroy();self.folder=nil end
-    self.target,self.burst,self.emitter,self.light,self.board,self.label=nil,nil,nil,nil,nil,nil
+    self.burst,self.emitter,self.light=nil,nil,nil
 end
 function Effects:create()
     local folder=Instance.new("Folder");folder.Name="ParallaxDuoEffects";folder.Parent=workspace;self.folder=folder
@@ -23,12 +23,7 @@ function Effects:create()
         local p=Instance.new("Part");p.Name=name;p.Size=Vector3.one*.1;p.Anchored=true;p.Transparency=1
         p.CanCollide=false;p.CanQuery=false;p.CanTouch=false;p.Parent=folder;return p
     end
-    self.target=anchor("NextTeamTarget");self.burst=anchor("CheckpointBurst")
-    local board=Instance.new("BillboardGui");board.Name="TeamCue";board.Size=UDim2.fromOffset(186,34);board.StudsOffset=Vector3.new(0,2,0)
-    board.AlwaysOnTop=true;board.MaxDistance=160;board.Parent=self.target;self.board=board
-    local label=Instance.new("TextLabel");label.Size=UDim2.fromScale(1,1);label.BackgroundColor3=Color3.fromRGB(20,40,51);label.BackgroundTransparency=.18
-    label.TextColor3=gold;label.Font=Enum.Font.GothamBold;label.TextSize=11;label.BorderSizePixel=0;label.Parent=board;self.label=label
-    local corner=Instance.new("UICorner");corner.CornerRadius=UDim.new(0,7);corner.Parent=label
+    self.burst=anchor("CheckpointBurst")
     local a=Instance.new("Attachment");a.Parent=self.burst
     local emitter=Instance.new("ParticleEmitter");emitter.Texture="rbxasset://textures/particles/sparkles_main.dds";emitter.Rate=0
     emitter.Lifetime=NumberRange.new(.35,.55);emitter.Speed=NumberRange.new(1,3);emitter.SpreadAngle=Vector2.new(45,45)
@@ -71,9 +66,6 @@ function Effects:step()
     end
     self.light.Enabled=motion and age<.7 and cpPart~=nil
     if self.light.Enabled then self.light.Brightness=.4*math.max(0,1-age/.7)end
-    local cue=self.readCue();local valid=cue and cue.id==s.id and cue.epoch==s.epoch and s.phase=="Playing"
-    self.board.Enabled=valid==true
-    if valid then self.target.Position=cue.point;self.label.Text=cue.message;self.label.TextColor3=cue.aligned and cyan or gold end
 end
 function Effects:destroy()self.link:Disconnect();self:clear()end
 return Effects

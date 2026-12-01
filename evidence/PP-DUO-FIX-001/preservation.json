@@ -1,0 +1,20 @@
+{
+  "src/continuous/Runtime.luau": true,
+  "src/GravityController.luau": true,
+  "src/levels/TurningGate.luau": true,
+  "src/LevelRegistry.luau": true,
+  "src/levels/ForbiddenCauseway.luau": true,
+  "src/levels/FracturedStairway.luau": true,
+  "src/SocialSeating.luau": true,
+  "src/levels/WelcomeIsland.luau": true,
+  "src/NexusPresentation.luau": true,
+  "src/levels/SealedObservatory.luau": true,
+  "src/levels/CelestialRing.luau": true,
+  "src/levels/BrokenAqueduct.luau": true,
+  "src/levels/FirstAlignment.luau": true,
+  "src/NexusInterior.luau": true,
+  "src/levels/CelestialDescent.luau": true,
+  "src/continuous/Physics.luau": true,
+  "src/levels/RisingPath.luau": true,
+  "src/Gateway.luau": true
+}

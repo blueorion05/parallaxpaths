@@ -1,0 +1,126 @@
+{
+  "kind": "Staged approach orientations, actual production walk-in/capture and live camera",
+  "cases": [
+    {
+      "exit": true,
+      "restoredFov": 75,
+      "gravity": "floor",
+      "restored": true,
+      "role": "Pilot",
+      "front": true,
+      "fov": 55.000003814697266,
+      "viewport": "515, 339",
+      "localCamera": [
+        0,
+        8.200000762939453,
+        -22.000003814697266
+      ]
+    },
+    {
+      "exit": true,
+      "restoredFov": 75,
+      "gravity": "wall",
+      "restored": true,
+      "role": "Pilot",
+      "front": true,
+      "fov": 55.000003814697266,
+      "viewport": "515, 339",
+      "localCamera": [
+        -0.00006103515625,
+        8.19999885559082,
+        -21.999996185302734
+      ]
+    },
+    {
+      "exit": true,
+      "restoredFov": 75,
+      "gravity": "ceiling",
+      "restored": true,
+      "role": "Pilot",
+      "front": true,
+      "fov": 55.000003814697266,
+      "viewport": "515, 339",
+      "localCamera": [
+        -0.00006103515625,
+        8.19999885559082,
+        -21.999996185302734
+      ]
+    },
+    {
+      "exit": true,
+      "restoredFov": 75,
+      "gravity": "diagonal",
+      "restored": true,
+      "role": "Pilot",
+      "front": true,
+      "fov": 55.000003814697266,
+      "viewport": "515, 339",
+      "localCamera": [
+        0.00006103515625,
+        8.19999885559082,
+        -21.999996185302734
+      ]
+    },
+    {
+      "exit": true,
+      "restoredFov": 75,
+      "gravity": "floor",
+      "restored": true,
+      "role": "Pathfinder",
+      "front": true,
+      "fov": 55.00001525878906,
+      "viewport": "950.400024, 558.400024",
+      "localCamera": [
+        0,
+        8.20000171661377,
+        -22.00000762939453
+      ]
+    },
+    {
+      "exit": true,
+      "restoredFov": 75,
+      "gravity": "wall",
+      "restored": true,
+      "role": "Pathfinder",
+      "front": true,
+      "fov": 55.00001525878906,
+      "viewport": "950.400024, 558.400024",
+      "localCamera": [
+        0.0001220703125,
+        8.199997901916504,
+        -21.99999237060547
+      ]
+    },
+    {
+      "exit": true,
+      "restoredFov": 75,
+      "gravity": "ceiling",
+      "restored": true,
+      "role": "Pathfinder",
+      "front": true,
+      "fov": 55.00001525878906,
+      "viewport": "950.400024, 558.400024",
+      "localCamera": [
+        -0.0001220703125,
+        8.199997901916504,
+        -21.999988555908203
+      ]
+    },
+    {
+      "exit": true,
+      "restoredFov": 75,
+      "gravity": "diagonal",
+      "restored": true,
+      "role": "Pathfinder",
+      "front": true,
+      "fov": 55.00001525878906,
+      "viewport": "950.400024, 558.400024",
+      "localCamera": [
+        -0.0001220703125,
+        8.199997901916504,
+        -21.99999237060547
+      ]
+    }
+  ],
+  "passed": true
+}

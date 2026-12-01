@@ -1,6 +1,32 @@
 
 # Parallax Paths — Development Instructions
 
+## Twin Paths recovery and pod camera — PP-DUO-FIX-001, 1 December 2026
+
+DuoCourse owns one three-dimensional recovery envelope and a four-second
+unsupported-motion fallback, independent of gravity direction. Ordinary falls
+enter the idempotent checkpoint death/respawn lifecycle before killing the body.
+Keep the pair, roles, GUID, running clock and completed proof; reset only unfinished
+section evidence and restore a safe floor frame with a fresh epoch. Retry
+authoritative loading/recovery state and epoch-bound Ready acknowledgements.
+Disconnect, invalid authorization/controller state and bounded initialization
+failure still end safely. Completed checkpoint 10 retains its finalized time.
+Remove DuoRun:cue and all automatic solution-marker networking/UI. Keep optical
+alignment state, hazards, checkpoint effects, timer and role feedback.
+The existing camera owner frames captured avatars through each authored pod
+entrance. Restrict the override and exit blend to a nearby Nexus character; pass
+its explicit up axis to obstruction handling. Preserve global Solo camera policy.
+See DUO_RECOVERY_FIX.md and evidence/PP-DUO-FIX-001: final two-client traversal
+cleared all ten sections without false recovery or driver retries. Twenty
+physics-driven probes from staged starts covered six axes, eight diagonals,
+holds, launch and checkpoint failures; the completed-checkpoint probe was staged.
+Eight pod camera cases and 23 Solo/social/lifecycle checks passed, including
+native Guide/Solo movement, gravity, Watch, mobile Exit and actual disconnect.
+All seven changed runtime sources match Studio; Solo builders, Gateway, gravity
+and newer contact-seating sources are preserved. Manual/default viewport and
+test-player setting 0 restored; fixtures removed. Saved development version 413,
+unpublished. Prior contact-seating edits remain uncommitted. Do not publish.
+
 ## Twin Paths refinement — PP-DUO-003, 1 December 2026
 
 Twin Paths keeps its ten-section session-only course and split-control engine.

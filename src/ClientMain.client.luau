@@ -11,6 +11,7 @@ local CameraProfile = require(ReplicatedStorage:WaitForChild("ParallaxCameraProf
 local GravityShift = require(ReplicatedStorage:WaitForChild("ParallaxGravityShift"))
 local ContinuousCamera=require(ReplicatedStorage.Continuous.Camera)
 local DuoCourse=require(ReplicatedStorage.ParallaxDuoCourse)
+local DuoPods=require(ReplicatedStorage.ParallaxDuoPods)
 local CameraView=require(ReplicatedStorage.Continuous.CameraView).new()
 local ContinuousCatalogue=require(ReplicatedStorage.Continuous.OpticalCatalogue)
 local ContinuousVisibility=require(ReplicatedStorage.Continuous.Visibility).new()
@@ -1493,7 +1494,7 @@ duo.uiMode=require(ReplicatedStorage.ParallaxDuoUIMode).new({roots={dock,overflo
 duo.ui=require(ReplicatedStorage.ParallaxDuoHUD).new(safeRoot,function()return not scrim.Enabled and (duo.session or duo.reserved)or nil end,
     function()if duo.session then duo.remote:FireServer("Leave",duo:packet())elseif duo.reserved then duo.remote:FireServer("Cancel")end end,
     function()if duo.session then duo.remote:FireServer("Replay",duo:packet())end end,topArea)
-duo.effects=require(ReplicatedStorage.ParallaxDuoEffects).new(function()return duo.session end,function()return duo.cue end,presentation,roomsFolder)
+duo.effects=require(ReplicatedStorage.ParallaxDuoEffects).new(function()return duo.session end,presentation,roomsFolder)
 gui.Destroying:Once(function()duo.effects:destroy();duo.ui:destroy();duo.uiMode:destroy()end)
 duo.remote.OnClientEvent:Connect(function(event,payload)
     if type(payload)~="table" then return end
@@ -1514,12 +1515,10 @@ duo.remote.OnClientEvent:Connect(function(event,payload)
             gravity.sphere:reset();sharedCamera:clear();ContinuousHold:clear();cameraRig.reset();duo.sequence=0;duo.readySent=nil
         end
         duo.session=payload
-    elseif event=="Cue" then
-        if duo.session and payload.id==duo.session.id and payload.epoch==duo.session.epoch then duo.cue=payload end
     elseif event=="Ended" then
         if duo.session and payload.id~=duo.session.id then return end
         gravity.sphere:reset();sharedCamera:clear();ContinuousHold:clear();ContinuousVisibility:clear();CameraView:clearNearAvatar()
-        duo.session=nil;duo.reserved=nil;duo.cue=nil;gravity.sentMove,gravity.desiredMove=nil,nil
+        duo.session=nil;duo.reserved=nil;gravity.sentMove,gravity.desiredMove=nil,nil
         cameraRig.reset();actionRemote:FireServer("Sync")
         announce(payload.message or "Back to Solo.")
     end
@@ -1792,7 +1791,7 @@ function cameraRig.avoidObstacles(pose, aim, room, root, config, dt, snap)
         cameraRig.obstacles.FilterDescendantsInstances = { room }
     end
     cameraRig.obstacles.CollisionGroup = root.CollisionGroup
-    local up = cameraRig.roll.UpVector
+    local up = config.up or cameraRig.roll.UpVector
     local target = root.Position + up * 0.6
     local arm = pose.Position - target
     local hit = workspace:Spherecast(target, 0.75, arm, cameraRig.obstacles)
@@ -1916,6 +1915,26 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
     local level = levelsById[currentStage]
     local profile, view, orientation = level, currentView, gravity.orientation
     local subject = Players:GetPlayerByUserId(controlledSubjectId()) or player
+    local pod=duo.reserved and duo.reserved.pod
+    local podRoot=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+    local podRoom=roomsFolder:FindFirstChild("SharedStage0")
+    if currentStage==0 and not duo.session and pod and pod.Parent and podRoot and podRoom
+        and (podRoot.Position-pod.Position).Magnitude<20 then
+        local target,aim,fov=DuoPods.camera(pod)
+        cameraRig.pod=pod;cameraRig.podRelease=nil
+        local pose=presentation.reduceMotion and target or camera.CFrame:Lerp(target,1-math.exp(-dt*9))
+        pose=cameraRig.avoidObstacles(pose,aim,podRoom,podRoot,{collision=true,collisionLift=0,up=pod.CFrame.UpVector},dt,presentation.reduceMotion)
+        camera.CFrame,camera.Focus=pose,CFrame.new(aim)
+        camera.FieldOfView=presentation.reduceMotion and fov or camera.FieldOfView+(fov-camera.FieldOfView)*(1-math.exp(-dt*9))
+        ContinuousHold:clear();ContinuousVisibility:update(camera,podRoot,podRoom,dt,player.Character)
+        CameraView:avatarClearance(camera,player.Character,player.Character)
+        return
+    elseif cameraRig.pod then
+        local previousPod=cameraRig.pod
+        cameraRig.pod=nil;cameraRig.reset()
+        cameraRig.podRelease=currentStage==0 and not duo.session and podRoot and (podRoot.Position-previousPod.Position).Magnitude<24
+            and {pose=camera.CFrame,aim=camera.Focus.Position,fov=camera.FieldOfView,at=os.clock()}or nil
+    end
     if (duo.session and duo.session.role=="Pathfinder") or watchingId or role == "Owner" then
         local target=watchingId and Players:GetPlayerByUserId(watchingId) or player
         local sample=sharedCamera:sample(os.clock())
@@ -1965,6 +1984,14 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
         -- Hold cosmetics use the final displayed camera; gameplay is untouched.
         if not CameraView.last.optical then
             pose=ContinuousHold:cameraPose(character,pose,held,proposedDown,dt)
+        end
+        local release=cameraRig.podRelease
+        if release then
+            local alpha=presentation.reduceMotion and 1 or math.clamp((os.clock()-release.at)/.5,0,1)
+            local blend=alpha*alpha*(3-2*alpha)
+            pose=release.pose:Lerp(pose,blend);aim=release.aim:Lerp(aim,blend);viewFov=release.fov+(viewFov-release.fov)*blend
+            pose=cameraRig.avoidObstacles(pose,aim,room,root,{collision=true,collisionLift=0,up=frame.UpVector},dt,presentation.reduceMotion)
+            if alpha==1 then cameraRig.podRelease=nil end
         end
         camera.CFrame,camera.Focus=pose,CFrame.new(aim)
         camera.FieldOfView=viewFov
@@ -2104,12 +2131,15 @@ RunService.Heartbeat:Connect(function()
         local subject=Players:GetPlayerByUserId(session.subjectId)
         if currentStage==-1 and room and room:FindFirstChild(string.format("Gallery%02d",math.min(10,(session.checkpoint or 0)+1)))
             and subject and subject.Character==session.character and subject.Character:FindFirstChild("HumanoidRootPart")
-            and duo.readySent~=key and duo.readyPending~=key then
+            and (duo.readySent~=key or now-(duo.readySentAt or 0)>1)and duo.readyPending~=key then
             duo.readyPending=key
             task.spawn(function()
                 pcall(function()player:RequestStreamAroundAsync(focus,5)end)
-                if duo.session==session then duo.readySent=key;duo.remote:FireServer("Ready",duo:packet())end
-                duo.readyPending=nil
+                local live=duo.session
+                if live and live.id==session.id and live.epoch==session.epoch and live.character==session.character then
+                    duo.readySent=key;duo.readySentAt=os.clock();duo.remote:FireServer("Ready",duo:packet())
+                end
+                if duo.readyPending==key then duo.readyPending=nil end
             end)
         end
     end

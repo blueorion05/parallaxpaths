@@ -1,5 +1,14 @@
 -- PP-DUO-002. One continuous authored environment; never part of Solo registry.
 local Course={ID=-1,ORIGIN=Vector3.new(6000,60,0),LENGTH=120}
+-- One authored envelope for the entire aqueduct, including wall/ceiling jumps.
+-- Local centre limits leave clearance around the highest supports and side piers.
+Course.recoveryMin=Vector3.new(-20,-26,-48)
+Course.recoveryMax=Vector3.new(1220,58,48)
+Course.unsupportedSeconds=4
+function Course.outside(position)
+    local p=position-Course.ORIGIN;local a,b=Course.recoveryMin,Course.recoveryMax
+    return p.X<a.X or p.X>b.X or p.Y<a.Y or p.Y>b.Y or p.Z<a.Z or p.Z>b.Z
+end
 Course.names={"Linked Beginning","The Broken Walkway","Rising Together","The Suspended Gap","Rotating Corridor",
     "Shifting Perspective","Hazard Passage","The Split Horizon","Gravity Relay","Twin Alignment"}
 local optical={[1]=true,[2]=true,[6]=true,[8]=true,[10]=true}

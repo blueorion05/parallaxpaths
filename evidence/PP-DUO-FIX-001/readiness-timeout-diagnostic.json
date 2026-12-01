@@ -1,0 +1,164 @@
+{
+  "result": {
+    "flights": {
+      "1": {
+        "initial": "1212, 35, 40",
+        "direction": "1, 0, 0",
+        "unfinishedRejected": true,
+        "passed": true,
+        "guidanceAbsent": true,
+        "physicsObserved": true,
+        "correctSpawn": true,
+        "clockContinued": true,
+        "detectedSeconds": 0.3022024000001693,
+        "completedProof": true,
+        "floor": true,
+        "cameraReady": true,
+        "oneCharacter": true,
+        "samples": {
+          "1": {
+            "at": 0.05245389999981853,
+            "up": "-0.9999999403953552, 0.00044220685958862305, 0",
+            "speed": 9.810001373291016,
+            "phase": "Playing",
+            "position": "1212.2666015625, 34.99986267089844, 40"
+          },
+          "2": {
+            "at": 0.10313789999963774,
+            "up": "-1, 0.00017958879470825195, 0",
+            "speed": 19.619997024536133,
+            "phase": "Playing",
+            "position": "1213.0234375, 34.99967956542969, 40"
+          },
+          "3": {
+            "at": 0.15153900000041176,
+            "up": "-1, 0.00007301569712581113, 0",
+            "speed": 29.42998695373535,
+            "phase": "Playing",
+            "position": "1214.2685546875, 34.99956512451172, 40"
+          },
+          "4": {
+            "at": 0.2016124999991007,
+            "up": "-1, 0.000029683118555112742, 0",
+            "speed": 39.239994049072266,
+            "phase": "Playing",
+            "position": "1216.005859375, 34.999473571777344, 40"
+          },
+          "5": {
+            "at": 0.25198099999943224,
+            "up": "-1, 0.00001186132703878684, 0",
+            "speed": 49.05000686645508,
+            "phase": "Playing",
+            "position": "1218.2353515625, 34.99946594238281, 40"
+          },
+          "6": {
+            "at": 0.3021982999998727,
+            "up": "nil",
+            "speed": 56.502235412597656,
+            "phase": "Recovering",
+            "position": "1221.20849609375, 34.96537780761719, 40"
+          }
+        },
+        "travel": 9.208560943603516,
+        "peakSpeed": 56.502235412597656,
+        "cameraDifference": 0,
+        "position": "6.89990234375, 2.649993896484375, -0.000013599754311144352",
+        "name": "Principal 1, 0, 0",
+        "checkpoint": 0,
+        "sameCheckpoint": true,
+        "kind": "Staged start followed by physics-driven fall",
+        "freshEpoch": true,
+        "sameGUID": true
+      },
+      "2": {
+        "initial": "-12, 35, 40",
+        "direction": "-1, -0, -0",
+        "unfinishedRejected": true,
+        "passed": true,
+        "guidanceAbsent": true,
+        "physicsObserved": true,
+        "correctSpawn": true,
+        "clockContinued": true,
+        "detectedSeconds": 0.300853200000347,
+        "completedProof": true,
+        "floor": true,
+        "cameraReady": true,
+        "oneCharacter": true,
+        "samples": {
+          "1": {
+            "at": 0.05056669999976293,
+            "up": "0.9999998807907104, 0.0004765986814163625, 0",
+            "speed": 9.810002326965332,
+            "phase": "Playing",
+            "position": "-12.2666015625, 34.999847412109375, 40"
+          },
+          "2": {
+            "at": 0.10033020000082615,
+            "up": "1, 0.00019353628158569336, 0",
+            "speed": 19.619998931884766,
+            "phase": "Playing",
+            "position": "-13.0234375, 34.999656677246094, 40"
+          },
+          "3": {
+            "at": 0.15054830000008224,
+            "up": "1, 0.00007873774302424863, 0",
+            "speed": 29.429988861083984,
+            "phase": "Playing",
+            "position": "-14.2685546875, 34.99952697753906, 40"
+          },
+          "4": {
+            "at": 0.20134189999953378,
+            "up": "1, 0.000031888484954833984, 0",
+            "speed": 39.239994049072266,
+            "phase": "Playing",
+            "position": "-16.005859375, 34.99943542480469, 40"
+          },
+          "5": {
+            "at": 0.250497600000017,
+            "up": "1, 0.000013172629223845433, 0",
+            "speed": 49.05000686645508,
+            "phase": "Playing",
+            "position": "-18.2353515625, 34.99940490722656, 40"
+          },
+          "6": {
+            "at": 0.3008446999992884,
+            "up": "nil",
+            "speed": 56.502235412597656,
+            "phase": "Recovering",
+            "position": "-21.20849609375, 34.96531677246094, 40"
+          }
+        },
+        "travel": 9.208561897277832,
+        "peakSpeed": 56.502235412597656,
+        "cameraDifference": 0,
+        "position": "6.89990234375, 2.649993896484375, -0.00001359183806926012",
+        "name": "Principal -1, -0, -0",
+        "checkpoint": 0,
+        "sameCheckpoint": true,
+        "kind": "Staged start followed by physics-driven fall",
+        "freshEpoch": true,
+        "sameGUID": true
+      }
+    },
+    "sections": [],
+    "checks": [],
+    "error": "ServerScriptService.DuoFix001FlightQA:57: Recovery did not finish\nServerScriptService.DuoFix001CourseQA:10\nServerScriptService.DuoFix001CourseQA:12\n",
+    "passed": false,
+    "initial": {
+      "id": "733d064c-afee-4c7c-95a0-008ffd0dbde5",
+      "deaths": 0,
+      "elapsed": 0.05293107032775879,
+      "checkpoint": 0,
+      "phase": "Playing",
+      "epoch": "61e1356b-a4cb-4470-aa1a-715c868d62f0",
+      "node": 2,
+      "proof": []
+    }
+  },
+  "lastEnd": {
+    "reason": "Duo ended safely after a player or camera interruption.",
+    "seconds": 22.618370800000775,
+    "pathfinder": -2,
+    "pilot": -1
+  }
+}

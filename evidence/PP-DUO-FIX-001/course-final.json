@@ -1,0 +1,4133 @@
+{
+  "initial": {
+    "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+    "deaths": 0,
+    "elapsed": 0.03005385398864746,
+    "checkpoint": 0,
+    "phase": "Playing",
+    "epoch": "d3735707-5ed4-4e0c-9e1f-96545828afab",
+    "node": 2,
+    "proof": []
+  },
+  "sections": [
+    {
+      "scriptedRetry": false,
+      "section": 1,
+      "checkpoint": 1,
+      "noFalseRecovery": true,
+      "proof": {
+        "at": 97.96216487884521,
+        "nodes": 3
+      }
+    },
+    {
+      "scriptedRetry": false,
+      "section": 2,
+      "checkpoint": 2,
+      "noFalseRecovery": true,
+      "proof": {
+        "at": 112.69466280937195,
+        "nodes": 5
+      }
+    },
+    {
+      "scriptedRetry": false,
+      "section": 3,
+      "checkpoint": 3,
+      "noFalseRecovery": true,
+      "proof": {
+        "at": 125.47836589813232,
+        "nodes": 4
+      }
+    },
+    {
+      "scriptedRetry": false,
+      "section": 4,
+      "checkpoint": 4,
+      "noFalseRecovery": true,
+      "proof": {
+        "at": 138.04408979415894,
+        "nodes": 5
+      }
+    },
+    {
+      "scriptedRetry": false,
+      "section": 5,
+      "checkpoint": 5,
+      "noFalseRecovery": true,
+      "proof": {
+        "at": 153.34318089485168,
+        "nodes": 5
+      }
+    },
+    {
+      "scriptedRetry": false,
+      "section": 6,
+      "checkpoint": 6,
+      "noFalseRecovery": true,
+      "proof": {
+        "at": 182.311283826828,
+        "nodes": 5
+      }
+    },
+    {
+      "scriptedRetry": false,
+      "section": 7,
+      "checkpoint": 7,
+      "noFalseRecovery": true,
+      "proof": {
+        "at": 197.29283499717712,
+        "nodes": 4
+      }
+    },
+    {
+      "scriptedRetry": false,
+      "section": 8,
+      "checkpoint": 8,
+      "noFalseRecovery": true,
+      "proof": {
+        "at": 220.37431597709656,
+        "nodes": 6
+      }
+    },
+    {
+      "scriptedRetry": false,
+      "section": 9,
+      "checkpoint": 9,
+      "noFalseRecovery": true,
+      "proof": {
+        "at": 236.3564488887787,
+        "nodes": 7
+      }
+    },
+    {
+      "scriptedRetry": false,
+      "section": 10,
+      "checkpoint": 10,
+      "noFalseRecovery": true,
+      "proof": {
+        "at": 251.5232129096985,
+        "nodes": 6
+      }
+    }
+  ],
+  "flights": [
+    {
+      "initial": "1212, 35, 40",
+      "direction": "1, 0, 0",
+      "readiness": [
+        {
+          "at": 0.3828234000000066,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/d3735707-5ed4-4e0c-9e1f-96545828afab",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/d3735707-5ed4-4e0c-9e1f-96545828afab",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 1,
+              "elapsed": 1.88240385055542,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "d3735707-5ed4-4e0c-9e1f-96545828afab",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 1,
+              "elapsed": 1.882408857345581,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "d3735707-5ed4-4e0c-9e1f-96545828afab",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/d3735707-5ed4-4e0c-9e1f-96545828afab"
+        },
+        {
+          "at": 1.3991093000000205,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/d3735707-5ed4-4e0c-9e1f-96545828afab",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/d3735707-5ed4-4e0c-9e1f-96545828afab",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 1,
+              "elapsed": 2.8986778259277344,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "d3735707-5ed4-4e0c-9e1f-96545828afab",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 1,
+              "elapsed": 2.898684024810791,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "d3735707-5ed4-4e0c-9e1f-96545828afab",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/d3735707-5ed4-4e0c-9e1f-96545828afab"
+        },
+        {
+          "at": 2.399194799999975,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/d3735707-5ed4-4e0c-9e1f-96545828afab",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 1,
+              "elapsed": 3.8987619876861572,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "d3735707-5ed4-4e0c-9e1f-96545828afab",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 1,
+              "elapsed": 3.8987669944763184,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "d3735707-5ed4-4e0c-9e1f-96545828afab",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/d3735707-5ed4-4e0c-9e1f-96545828afab"
+        }
+      ],
+      "unfinishedRejected": true,
+      "passed": true,
+      "guidanceAbsent": true,
+      "physicsObserved": true,
+      "correctSpawn": true,
+      "freshEpoch": true,
+      "detectedSeconds": 0.302088700000013,
+      "completedProof": true,
+      "floor": true,
+      "sameGUID": true,
+      "checkpoint": 0,
+      "samples": [
+        {
+          "at": 0.05231259999999338,
+          "up": "-1, 0.000004053116299473913, 0",
+          "phase": "Playing",
+          "position": "1212.2666015625, 35, 40",
+          "speed": 9.8100004196167
+        },
+        {
+          "at": 0.10125570000002426,
+          "up": "-1, 0.0000017285350395468413, 0",
+          "phase": "Playing",
+          "position": "1213.0234375, 35, 40",
+          "speed": 19.619997024536133
+        },
+        {
+          "at": 0.15189470000001393,
+          "up": "-1, 5.364417461350968e-07, 0",
+          "phase": "Playing",
+          "position": "1214.2685546875, 35, 40",
+          "speed": 29.42998695373535
+        },
+        {
+          "at": 0.20082330000002457,
+          "up": "-1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "1216.005859375, 35, 40",
+          "speed": 39.239994049072266
+        },
+        {
+          "at": 0.251166899999987,
+          "up": "-1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "1218.2353515625, 35, 40",
+          "speed": 49.05000686645508
+        },
+        {
+          "at": 0.3020846000000006,
+          "up": "nil",
+          "phase": "Recovering",
+          "position": "1221.71630859375, 34.9659423828125, 40",
+          "speed": 58.134552001953125
+        }
+      ],
+      "travel": 9.716368675231934,
+      "position": "6.89990234375, 2.6682586669921875, -2.2118911147117615e-09",
+      "peakSpeed": 58.134552001953125,
+      "oneCharacter": true,
+      "name": "Principal 1, 0, 0",
+      "clockContinued": true,
+      "sameCheckpoint": true,
+      "kind": "Staged start followed by physics-driven fall",
+      "cameraReady": true,
+      "cameraDifference": 0
+    },
+    {
+      "initial": "-12, 35, 40",
+      "direction": "-1, -0, -0",
+      "readiness": [
+        {
+          "at": 0.38165099999997665,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/ddfdb07c-a663-47e0-b36c-ad71a8a644d6",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/ddfdb07c-a663-47e0-b36c-ad71a8a644d6",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 2,
+              "elapsed": 6.632529973983765,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "ddfdb07c-a663-47e0-b36c-ad71a8a644d6",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 2,
+              "elapsed": 6.632535934448242,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "ddfdb07c-a663-47e0-b36c-ad71a8a644d6",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/ddfdb07c-a663-47e0-b36c-ad71a8a644d6"
+        },
+        {
+          "at": 1.398651799999982,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/ddfdb07c-a663-47e0-b36c-ad71a8a644d6",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/ddfdb07c-a663-47e0-b36c-ad71a8a644d6",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 2,
+              "elapsed": 7.649570941925049,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "ddfdb07c-a663-47e0-b36c-ad71a8a644d6",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 2,
+              "elapsed": 7.6495749950408936,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "ddfdb07c-a663-47e0-b36c-ad71a8a644d6",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/ddfdb07c-a663-47e0-b36c-ad71a8a644d6"
+        },
+        {
+          "at": 2.413934299999994,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/ddfdb07c-a663-47e0-b36c-ad71a8a644d6",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/ddfdb07c-a663-47e0-b36c-ad71a8a644d6",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 2,
+              "elapsed": 8.664801836013794,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "ddfdb07c-a663-47e0-b36c-ad71a8a644d6",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 2,
+              "elapsed": 8.664805889129639,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "ddfdb07c-a663-47e0-b36c-ad71a8a644d6",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/ddfdb07c-a663-47e0-b36c-ad71a8a644d6"
+        }
+      ],
+      "unfinishedRejected": true,
+      "passed": true,
+      "guidanceAbsent": true,
+      "physicsObserved": true,
+      "correctSpawn": true,
+      "freshEpoch": true,
+      "detectedSeconds": 0.2997371999999814,
+      "completedProof": true,
+      "floor": true,
+      "sameGUID": true,
+      "checkpoint": 0,
+      "samples": [
+        {
+          "at": 0.05440869999995357,
+          "up": "1, 0.0000037550921661022585, 0",
+          "phase": "Playing",
+          "position": "-12.31103515625, 35, 40",
+          "speed": 10.627500534057617
+        },
+        {
+          "at": 0.1000402999999892,
+          "up": "1, 0.0000017285350395468413, 0",
+          "phase": "Playing",
+          "position": "-13.0234375, 35, 40",
+          "speed": 19.619997024536133
+        },
+        {
+          "at": 0.150154099999952,
+          "up": "1, 5.364417461350968e-07, 0",
+          "phase": "Playing",
+          "position": "-14.2685546875, 35, 40",
+          "speed": 29.42998695373535
+        },
+        {
+          "at": 0.20030789999998433,
+          "up": "1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "-16.005859375, 35, 40",
+          "speed": 39.239994049072266
+        },
+        {
+          "at": 0.2495157999999833,
+          "up": "1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "-18.2353515625, 35, 40",
+          "speed": 49.05000686645508
+        },
+        {
+          "at": 0.29973169999999527,
+          "up": "nil",
+          "phase": "Recovering",
+          "position": "-21.71630859375, 34.9659423828125, 40",
+          "speed": 58.134552001953125
+        }
+      ],
+      "travel": 9.716368675231934,
+      "position": "6.89990234375, 2.6499900817871094, -0.00003996479790657759",
+      "peakSpeed": 58.134552001953125,
+      "oneCharacter": true,
+      "name": "Principal -1, -0, -0",
+      "clockContinued": true,
+      "sameCheckpoint": true,
+      "kind": "Staged start followed by physics-driven fall",
+      "cameraReady": true,
+      "cameraDifference": 0
+    },
+    {
+      "initial": "600, 50, 40",
+      "direction": "0, 1, 0",
+      "readiness": [
+        {
+          "at": 0.3836666000000264,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/60a64ae2-c206-4fd3-b45d-aad6dc87e16c",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/60a64ae2-c206-4fd3-b45d-aad6dc87e16c",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 3,
+              "elapsed": 11.732935905456543,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "60a64ae2-c206-4fd3-b45d-aad6dc87e16c",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 3,
+              "elapsed": 11.73294186592102,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "60a64ae2-c206-4fd3-b45d-aad6dc87e16c",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/60a64ae2-c206-4fd3-b45d-aad6dc87e16c"
+        },
+        {
+          "at": 1.3840921999999978,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/60a64ae2-c206-4fd3-b45d-aad6dc87e16c",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 3,
+              "elapsed": 12.733343839645386,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "60a64ae2-c206-4fd3-b45d-aad6dc87e16c",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 3,
+              "elapsed": 12.733349800109863,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "60a64ae2-c206-4fd3-b45d-aad6dc87e16c",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/60a64ae2-c206-4fd3-b45d-aad6dc87e16c"
+        },
+        {
+          "at": 2.3992145999999934,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/60a64ae2-c206-4fd3-b45d-aad6dc87e16c",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 3,
+              "elapsed": 13.748469829559326,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "60a64ae2-c206-4fd3-b45d-aad6dc87e16c",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 3,
+              "elapsed": 13.748474836349487,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "60a64ae2-c206-4fd3-b45d-aad6dc87e16c",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/60a64ae2-c206-4fd3-b45d-aad6dc87e16c"
+        }
+      ],
+      "unfinishedRejected": true,
+      "passed": true,
+      "guidanceAbsent": true,
+      "physicsObserved": true,
+      "correctSpawn": true,
+      "freshEpoch": true,
+      "detectedSeconds": 0.3028666999999814,
+      "completedProof": true,
+      "floor": true,
+      "sameGUID": true,
+      "checkpoint": 0,
+      "samples": [
+        {
+          "at": 0.05592130000002271,
+          "up": "-0.000007847963388485368, -1, 0",
+          "phase": "Playing",
+          "position": "600, 50.309967041015625, 40",
+          "speed": 10.627500534057617
+        },
+        {
+          "at": 0.10112340000000586,
+          "up": "-0.0000034392517136438983, -1, 0",
+          "phase": "Playing",
+          "position": "600, 51.02186584472656, 40",
+          "speed": 19.619997024536133
+        },
+        {
+          "at": 0.15079789999998638,
+          "up": "-0.0000013982953532831743, -1, 0",
+          "phase": "Playing",
+          "position": "600, 52.2685546875, 40",
+          "speed": 29.42998695373535
+        },
+        {
+          "at": 0.20156220000001213,
+          "up": "-5.685043902303732e-07, -1, 0",
+          "phase": "Playing",
+          "position": "600, 54.0057373046875, 40",
+          "speed": 39.239994049072266
+        },
+        {
+          "at": 0.25093709999998737,
+          "up": "-2.3113662450668926e-07, -1, 0",
+          "phase": "Playing",
+          "position": "600, 56.233428955078125, 40",
+          "speed": 49.05000686645508
+        },
+        {
+          "at": 0.30286390000003394,
+          "up": "nil",
+          "phase": "Recovering",
+          "position": "600, 59.68054962158203, 40",
+          "speed": 54.77250671386719
+        }
+      ],
+      "travel": 9.680549621582031,
+      "position": "6.89990234375, 2.649993896484375, -0.000039974809624254704",
+      "peakSpeed": 54.77250671386719,
+      "oneCharacter": true,
+      "name": "Principal 0, 1, 0",
+      "clockContinued": true,
+      "sameCheckpoint": true,
+      "kind": "Staged start followed by physics-driven fall",
+      "cameraReady": true,
+      "cameraDifference": 0
+    },
+    {
+      "initial": "600, -18, 40",
+      "direction": "-0, -1, -0",
+      "readiness": [
+        {
+          "at": 0.38210820000000467,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/e36b8326-23ec-4558-a2b7-ded072f2a012",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/e36b8326-23ec-4558-a2b7-ded072f2a012",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 4,
+              "elapsed": 16.115628957748413,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "e36b8326-23ec-4558-a2b7-ded072f2a012",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 4,
+              "elapsed": 16.115640878677368,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "e36b8326-23ec-4558-a2b7-ded072f2a012",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/e36b8326-23ec-4558-a2b7-ded072f2a012"
+        },
+        {
+          "at": 1.3822197000000074,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/e36b8326-23ec-4558-a2b7-ded072f2a012",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 4,
+              "elapsed": 17.115657806396484,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "e36b8326-23ec-4558-a2b7-ded072f2a012",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 4,
+              "elapsed": 17.11566686630249,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "e36b8326-23ec-4558-a2b7-ded072f2a012",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/e36b8326-23ec-4558-a2b7-ded072f2a012"
+        },
+        {
+          "at": 2.4156780999999796,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/e36b8326-23ec-4558-a2b7-ded072f2a012",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 4,
+              "elapsed": 18.1490797996521,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "e36b8326-23ec-4558-a2b7-ded072f2a012",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 4,
+              "elapsed": 18.14908480644226,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "e36b8326-23ec-4558-a2b7-ded072f2a012",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/e36b8326-23ec-4558-a2b7-ded072f2a012"
+        }
+      ],
+      "unfinishedRejected": true,
+      "passed": true,
+      "guidanceAbsent": true,
+      "physicsObserved": true,
+      "correctSpawn": true,
+      "freshEpoch": true,
+      "detectedSeconds": 0.3038516999999956,
+      "completedProof": true,
+      "floor": true,
+      "sameGUID": true,
+      "checkpoint": 0,
+      "samples": [
+        {
+          "at": 0.05187260000002425,
+          "up": "0, 1, 0",
+          "phase": "Playing",
+          "position": "600, -18.26568603515625, 40",
+          "speed": 9.8100004196167
+        },
+        {
+          "at": 0.10317689999999402,
+          "up": "0, 1, 0",
+          "phase": "Playing",
+          "position": "600, -19.10702896118164, 40",
+          "speed": 20.437496185302734
+        },
+        {
+          "at": 0.15265040000002728,
+          "up": "0, 1, 0",
+          "phase": "Playing",
+          "position": "600, -20.39459228515625, 40",
+          "speed": 30.247486114501953
+        },
+        {
+          "at": 0.20127690000003895,
+          "up": "0, 1, 0",
+          "phase": "Playing",
+          "position": "600, -22.005752563476562, 40",
+          "speed": 39.239994049072266
+        },
+        {
+          "at": 0.2507707000000323,
+          "up": "0, 1, 0",
+          "phase": "Playing",
+          "position": "600, -24.233436584472656, 40",
+          "speed": 49.05000686645508
+        },
+        {
+          "at": 0.303847200000007,
+          "up": "nil",
+          "phase": "Recovering",
+          "position": "600, -28.007566452026367, 40",
+          "speed": 62.1300163269043
+        }
+      ],
+      "travel": 10.007566452026367,
+      "position": "6.89990234375, 2.649982452392578, -0.000027002999559044838",
+      "peakSpeed": 62.1300163269043,
+      "oneCharacter": true,
+      "name": "Principal -0, -1, -0",
+      "clockContinued": true,
+      "sameCheckpoint": true,
+      "kind": "Staged start followed by physics-driven fall",
+      "cameraReady": true,
+      "cameraDifference": 0
+    },
+    {
+      "initial": "600, 35, 40",
+      "direction": "0, 0, 1",
+      "readiness": [
+        {
+          "at": 0.3989005000000816,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/a5d66d45-38ea-4ce7-9e78-d9b329470ca3",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/a5d66d45-38ea-4ce7-9e78-d9b329470ca3",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 5,
+              "elapsed": 21.149643898010254,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "a5d66d45-38ea-4ce7-9e78-d9b329470ca3",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 5,
+              "elapsed": 21.14964985847473,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "a5d66d45-38ea-4ce7-9e78-d9b329470ca3",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/a5d66d45-38ea-4ce7-9e78-d9b329470ca3"
+        },
+        {
+          "at": 1.3975626000000148,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/a5d66d45-38ea-4ce7-9e78-d9b329470ca3",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 5,
+              "elapsed": 22.148293018341064,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "a5d66d45-38ea-4ce7-9e78-d9b329470ca3",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 5,
+              "elapsed": 22.148298025131226,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "a5d66d45-38ea-4ce7-9e78-d9b329470ca3",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/a5d66d45-38ea-4ce7-9e78-d9b329470ca3"
+        },
+        {
+          "at": 2.3974238000000696,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/a5d66d45-38ea-4ce7-9e78-d9b329470ca3",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 5,
+              "elapsed": 23.148154973983765,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "a5d66d45-38ea-4ce7-9e78-d9b329470ca3",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 5,
+              "elapsed": 23.148159980773926,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "a5d66d45-38ea-4ce7-9e78-d9b329470ca3",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/a5d66d45-38ea-4ce7-9e78-d9b329470ca3"
+        }
+      ],
+      "unfinishedRejected": true,
+      "passed": true,
+      "guidanceAbsent": true,
+      "physicsObserved": true,
+      "correctSpawn": true,
+      "freshEpoch": true,
+      "detectedSeconds": 0.3037376000000904,
+      "completedProof": true,
+      "floor": true,
+      "sameGUID": true,
+      "checkpoint": 0,
+      "samples": [
+        {
+          "at": 0.05479550000006839,
+          "up": "-0.0002664326748345047, 0.00026650368818081915, -1",
+          "phase": "Playing",
+          "position": "600.00048828125, 34.99989318847656, 40.26568603515625",
+          "speed": 9.810004234313965
+        },
+        {
+          "at": 0.10313670000005004,
+          "up": "-0.0002651810646057129, 0.00026525137946009636, -0.9999999403953552",
+          "phase": "Playing",
+          "position": "600.00048828125, 34.99974060058594, 41.021873474121094",
+          "speed": 19.6200008392334
+        },
+        {
+          "at": 0.15861100000006445,
+          "up": "-0.00026464465190656483, 0.00026471467572264373, -1",
+          "phase": "Playing",
+          "position": "600.00048828125, 34.99937438964844, 42.39459228515625",
+          "speed": 30.247488021850586
+        },
+        {
+          "at": 0.20359370000005583,
+          "up": "-0.00026458498905412853, 0.00026465498376637697, -1",
+          "phase": "Playing",
+          "position": "600.00048828125, 34.999237060546875, 42.932777404785156",
+          "speed": 33.517486572265625
+        },
+        {
+          "at": 0.25174230000004627,
+          "up": "-0.00026440623332746327, 0.00026447614072822034, -1",
+          "phase": "Playing",
+          "position": "600.0009765625, 34.99829864501953, 46.441219329833984",
+          "speed": 49.86751174926758
+        },
+        {
+          "at": 0.3037303000000975,
+          "up": "nil",
+          "phase": "Recovering",
+          "position": "600.0009765625, 34.96337127685547, 49.714630126953125",
+          "speed": 58.13544845581055
+        }
+      ],
+      "travel": 9.714698791503906,
+      "position": "6.89990234375, 2.649993896484375, -0.000039971666410565376",
+      "peakSpeed": 58.13544845581055,
+      "oneCharacter": true,
+      "name": "Principal 0, 0, 1",
+      "clockContinued": true,
+      "sameCheckpoint": true,
+      "kind": "Staged start followed by physics-driven fall",
+      "cameraReady": true,
+      "cameraDifference": 0
+    },
+    {
+      "initial": "600, 35, -40",
+      "direction": "-0, -0, -1",
+      "readiness": [
+        {
+          "at": 0.36706570000001193,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/f9ce891f-d799-4957-aad4-d8d87dde075f",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/f9ce891f-d799-4957-aad4-d8d87dde075f",
+          "pathCharacter": true,
+          "pilotPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/f9ce891f-d799-4957-aad4-d8d87dde075f",
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 6,
+              "elapsed": 26.00037980079651,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "f9ce891f-d799-4957-aad4-d8d87dde075f",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 6,
+              "elapsed": 26.000404834747314,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "f9ce891f-d799-4957-aad4-d8d87dde075f",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/f9ce891f-d799-4957-aad4-d8d87dde075f"
+        },
+        {
+          "at": 1.3489117000000306,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/f9ce891f-d799-4957-aad4-d8d87dde075f",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 6,
+              "elapsed": 26.981977939605713,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "f9ce891f-d799-4957-aad4-d8d87dde075f",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 6,
+              "elapsed": 26.981982946395874,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "f9ce891f-d799-4957-aad4-d8d87dde075f",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/f9ce891f-d799-4957-aad4-d8d87dde075f"
+        },
+        {
+          "at": 2.4157785999999533,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/f9ce891f-d799-4957-aad4-d8d87dde075f",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/f9ce891f-d799-4957-aad4-d8d87dde075f",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 6,
+              "elapsed": 28.048926830291748,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "f9ce891f-d799-4957-aad4-d8d87dde075f",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 6,
+              "elapsed": 28.04893398284912,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "f9ce891f-d799-4957-aad4-d8d87dde075f",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/f9ce891f-d799-4957-aad4-d8d87dde075f"
+        }
+      ],
+      "unfinishedRejected": true,
+      "passed": true,
+      "guidanceAbsent": true,
+      "physicsObserved": true,
+      "correctSpawn": true,
+      "freshEpoch": true,
+      "detectedSeconds": 0.30310719999999947,
+      "completedProof": true,
+      "floor": true,
+      "sameGUID": true,
+      "checkpoint": 0,
+      "samples": [
+        {
+          "at": 0.05000680000000557,
+          "up": "0.000003904102868546033, 0.0000039041178752086125, 1",
+          "phase": "Playing",
+          "position": "600.00048828125, 34.99999237060547, -40.47006607055664",
+          "speed": 12.262505531311035
+        },
+        {
+          "at": 0.09965090000002874,
+          "up": "0.0000016391277313232422, 0.0000016391301187468343, 1",
+          "phase": "Playing",
+          "position": "600.00048828125, 34.99998474121094, -41.41019058227539",
+          "speed": 22.07250213623047
+        },
+        {
+          "at": 0.1506918999999698,
+          "up": "6.55651035685878e-07, 6.5565143358981e-07, 1",
+          "phase": "Playing",
+          "position": "600.00048828125, 35.00001525878906, -42.840816497802734",
+          "speed": 31.882503509521484
+        },
+        {
+          "at": 0.19949850000000424,
+          "up": "2.086162567138672e-07, 2.086162567138672e-07, 1",
+          "phase": "Playing",
+          "position": "600.0009765625, 35.00001525878906, -44.761940002441406",
+          "speed": 41.6925048828125
+        },
+        {
+          "at": 0.2505492000000231,
+          "up": "2.086162567138672e-07, 2.086162567138672e-07, 1",
+          "phase": "Playing",
+          "position": "600.0009765625, 35.00000762939453, -47.17356491088867",
+          "speed": 51.502506256103516
+        },
+        {
+          "at": 0.30310159999999087,
+          "up": "nil",
+          "phase": "Recovering",
+          "position": "600.0009765625, 34.87738037109375, -49.91218566894531",
+          "speed": 55.16151809692383
+        }
+      ],
+      "travel": 9.912943840026855,
+      "position": "6.89990234375, 2.649993896484375, -0.000039974809624254704",
+      "peakSpeed": 55.16151809692383,
+      "oneCharacter": true,
+      "name": "Principal -0, -0, -1",
+      "clockContinued": true,
+      "sameCheckpoint": true,
+      "kind": "Staged start followed by physics-driven fall",
+      "cameraReady": true,
+      "cameraDifference": 0
+    },
+    {
+      "initial": "-12, -18, -40",
+      "direction": "-0.5773502588272095, -0.5773502588272095, -0.5773502588272095",
+      "readiness": [
+        {
+          "at": 0.45031029999995553,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/29663e8e-eccd-449b-9439-ac11afcb4249",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/29663e8e-eccd-449b-9439-ac11afcb4249",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 7,
+              "elapsed": 30.68169403076172,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "29663e8e-eccd-449b-9439-ac11afcb4249",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 7,
+              "elapsed": 30.681696891784668,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "29663e8e-eccd-449b-9439-ac11afcb4249",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/29663e8e-eccd-449b-9439-ac11afcb4249"
+        },
+        {
+          "at": 1.5166732999999795,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/29663e8e-eccd-449b-9439-ac11afcb4249",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/29663e8e-eccd-449b-9439-ac11afcb4249",
+          "pathCharacter": true,
+          "pilotPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/29663e8e-eccd-449b-9439-ac11afcb4249",
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 7,
+              "elapsed": 31.748072862625122,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "29663e8e-eccd-449b-9439-ac11afcb4249",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 7,
+              "elapsed": 31.7480788230896,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "29663e8e-eccd-449b-9439-ac11afcb4249",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/29663e8e-eccd-449b-9439-ac11afcb4249"
+        },
+        {
+          "at": 2.5327028000000382,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/29663e8e-eccd-449b-9439-ac11afcb4249",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/29663e8e-eccd-449b-9439-ac11afcb4249",
+          "pathCharacter": true,
+          "pilotPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/29663e8e-eccd-449b-9439-ac11afcb4249",
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 7,
+              "elapsed": 32.764089822769165,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "29663e8e-eccd-449b-9439-ac11afcb4249",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 7,
+              "elapsed": 32.76409387588501,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "29663e8e-eccd-449b-9439-ac11afcb4249",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/29663e8e-eccd-449b-9439-ac11afcb4249"
+        }
+      ],
+      "unfinishedRejected": true,
+      "passed": true,
+      "guidanceAbsent": true,
+      "physicsObserved": true,
+      "correctSpawn": true,
+      "freshEpoch": true,
+      "detectedSeconds": 0.4018747999999732,
+      "completedProof": true,
+      "floor": true,
+      "sameGUID": true,
+      "checkpoint": 0,
+      "samples": [
+        {
+          "at": 0.0560589000000391,
+          "up": "0.5773449540138245, 0.5773354768753052, 0.5773705244064331",
+          "phase": "Playing",
+          "position": "-12.15234375, -18.153400421142578, -40.15340042114258",
+          "speed": 9.810002326965332
+        },
+        {
+          "at": 0.10402940000005856,
+          "up": "0.5773454308509827, 0.5773341655731201, 0.5773712396621704",
+          "phase": "Playing",
+          "position": "-12.58935546875, -18.58997344970703, -40.590003967285156",
+          "speed": 19.62000274658203
+        },
+        {
+          "at": 0.15218990000005306,
+          "up": "0.5773456692695618, 0.5773337483406067, 0.5773714780807495",
+          "phase": "Playing",
+          "position": "-13.31005859375, -19.309722900390625, -41.30980682373047",
+          "speed": 29.430007934570312
+        },
+        {
+          "at": 0.2014364999999998,
+          "up": "0.5773456692695618, 0.5773335695266724, 0.5773715972900391",
+          "phase": "Playing",
+          "position": "-14.31201171875, -20.31265640258789, -42.312808990478516",
+          "speed": 39.24000930786133
+        },
+        {
+          "at": 0.2519366000000218,
+          "up": "0.5773456692695618, 0.5773335695266724, 0.5773715972900391",
+          "phase": "Playing",
+          "position": "-15.59814453125, -21.598777770996094, -43.59901809692383",
+          "speed": 49.050010681152344
+        },
+        {
+          "at": 0.3024798000000146,
+          "up": "0.5773456692695618, 0.5773335695266724, 0.5773715972900391",
+          "phase": "Playing",
+          "position": "-17.6396484375, -23.640045166015625, -45.64042663574219",
+          "speed": 61.3125114440918
+        },
+        {
+          "at": 0.3520472999999811,
+          "up": "0.5773456692695618, 0.5773335695266724, 0.5773715972900391",
+          "phase": "Playing",
+          "position": "-19.5986328125, -25.59872055053711, -47.5992317199707",
+          "speed": 71.12251281738281
+        },
+        {
+          "at": 0.4018703000000414,
+          "up": "nil",
+          "phase": "Recovering",
+          "position": "-21.748046875, -27.868816375732422, -49.7468376159668",
+          "speed": 78.35045623779297
+        }
+      ],
+      "travel": 16.95343017578125,
+      "position": "6.89990234375, 2.2591934204101562, 0",
+      "peakSpeed": 78.35045623779297,
+      "oneCharacter": true,
+      "name": "Diagonal -1/-1/-1",
+      "clockContinued": true,
+      "sameCheckpoint": true,
+      "kind": "Staged start followed by physics-driven fall",
+      "cameraReady": true,
+      "cameraDifference": 0
+    },
+    {
+      "initial": "-12, -18, 40",
+      "direction": "-0.5773502588272095, -0.5773502588272095, 0.5773502588272095",
+      "readiness": [
+        {
+          "at": 0.4659225000000333,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/a07d1cd4-49c0-4d8d-b39a-9e2e6f131925",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/a07d1cd4-49c0-4d8d-b39a-9e2e6f131925",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 8,
+              "elapsed": 35.314754009246826,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "a07d1cd4-49c0-4d8d-b39a-9e2e6f131925",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 8,
+              "elapsed": 35.31475782394409,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "a07d1cd4-49c0-4d8d-b39a-9e2e6f131925",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/a07d1cd4-49c0-4d8d-b39a-9e2e6f131925"
+        },
+        {
+          "at": 1.5160515000000032,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/a07d1cd4-49c0-4d8d-b39a-9e2e6f131925",
+          "pathCharacter": true,
+          "pilotPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/a07d1cd4-49c0-4d8d-b39a-9e2e6f131925",
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 8,
+              "elapsed": 36.364863872528076,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "a07d1cd4-49c0-4d8d-b39a-9e2e6f131925",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 8,
+              "elapsed": 36.36486792564392,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "a07d1cd4-49c0-4d8d-b39a-9e2e6f131925",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/a07d1cd4-49c0-4d8d-b39a-9e2e6f131925"
+        },
+        {
+          "at": 2.5323687000000064,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/a07d1cd4-49c0-4d8d-b39a-9e2e6f131925",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/a07d1cd4-49c0-4d8d-b39a-9e2e6f131925",
+          "pathCharacter": true,
+          "pilotPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/a07d1cd4-49c0-4d8d-b39a-9e2e6f131925",
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 8,
+              "elapsed": 37.38119101524353,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "a07d1cd4-49c0-4d8d-b39a-9e2e6f131925",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 8,
+              "elapsed": 37.381194829940796,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "a07d1cd4-49c0-4d8d-b39a-9e2e6f131925",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/a07d1cd4-49c0-4d8d-b39a-9e2e6f131925"
+        }
+      ],
+      "unfinishedRejected": true,
+      "passed": true,
+      "guidanceAbsent": true,
+      "physicsObserved": true,
+      "correctSpawn": true,
+      "freshEpoch": true,
+      "detectedSeconds": 0.4010950000000548,
+      "completedProof": true,
+      "floor": true,
+      "sameGUID": true,
+      "checkpoint": 0,
+      "samples": [
+        {
+          "at": 0.05050219999998262,
+          "up": "0.5773448944091797, 0.5773353576660156, -0.5773705840110779",
+          "phase": "Playing",
+          "position": "-12.15234375, -18.15338897705078, 40.15340042114258",
+          "speed": 9.810001373291016
+        },
+        {
+          "at": 0.10192589999996926,
+          "up": "0.5773453712463379, 0.5773341655731201, -0.5773712992668152",
+          "phase": "Playing",
+          "position": "-12.5888671875, -18.58995819091797, 40.59000015258789",
+          "speed": 19.62000274658203
+        },
+        {
+          "at": 0.1537525999999616,
+          "up": "0.577345609664917, 0.5773336887359619, -0.5773715972900391",
+          "phase": "Playing",
+          "position": "-13.3095703125, -19.309715270996094, 41.30979919433594",
+          "speed": 29.430002212524414
+        },
+        {
+          "at": 0.20166619999997693,
+          "up": "0.5773455500602722, 0.5773336887359619, -0.5773715972900391",
+          "phase": "Playing",
+          "position": "-14.3115234375, -20.31265640258789, 42.312801361083984",
+          "speed": 39.2400016784668
+        },
+        {
+          "at": 0.2508835999999519,
+          "up": "0.5773455500602722, 0.5773336887359619, -0.5773715972900391",
+          "phase": "Playing",
+          "position": "-15.59765625, -21.598777770996094, 43.599002838134766",
+          "speed": 49.049991607666016
+        },
+        {
+          "at": 0.30019649999997,
+          "up": "0.5773455500602722, 0.5773336887359619, -0.5773715972900391",
+          "phase": "Playing",
+          "position": "-17.63916015625, -23.64004898071289, 45.640411376953125",
+          "speed": 61.3124885559082
+        },
+        {
+          "at": 0.350148699999977,
+          "up": "0.5773455500602722, 0.5773336887359619, -0.5773715972900391",
+          "phase": "Playing",
+          "position": "-19.59814453125, -25.598724365234375, 47.59921646118164",
+          "speed": 71.12248992919922
+        },
+        {
+          "at": 0.4010907000000543,
+          "up": "nil",
+          "phase": "Recovering",
+          "position": "-21.74755859375, -27.868820190429688, 49.74681854248047",
+          "speed": 78.3504409790039
+        }
+      ],
+      "travel": 16.953140258789062,
+      "position": "6.89990234375, 2.6499900817871094, -0.000027004512958228588",
+      "peakSpeed": 78.3504409790039,
+      "oneCharacter": true,
+      "name": "Diagonal -1/-1/1",
+      "clockContinued": true,
+      "sameCheckpoint": true,
+      "kind": "Staged start followed by physics-driven fall",
+      "cameraReady": true,
+      "cameraDifference": 0
+    },
+    {
+      "initial": "-12, 50, -40",
+      "direction": "-0.5773502588272095, 0.5773502588272095, -0.5773502588272095",
+      "readiness": [
+        {
+          "at": 0.4473303999999416,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/1fe712d9-72c0-4a1d-bf45-681b4c4cdc42",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/1fe712d9-72c0-4a1d-bf45-681b4c4cdc42",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 9,
+              "elapsed": 40.38010287284851,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "1fe712d9-72c0-4a1d-bf45-681b4c4cdc42",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 9,
+              "elapsed": 40.38010597229004,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "1fe712d9-72c0-4a1d-bf45-681b4c4cdc42",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/1fe712d9-72c0-4a1d-bf45-681b4c4cdc42"
+        },
+        {
+          "at": 1.5145703999999114,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/1fe712d9-72c0-4a1d-bf45-681b4c4cdc42",
+          "pathCharacter": true,
+          "pilotPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/1fe712d9-72c0-4a1d-bf45-681b4c4cdc42",
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 9,
+              "elapsed": 41.447372913360596,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "1fe712d9-72c0-4a1d-bf45-681b4c4cdc42",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 9,
+              "elapsed": 41.44737792015076,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "1fe712d9-72c0-4a1d-bf45-681b4c4cdc42",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/1fe712d9-72c0-4a1d-bf45-681b4c4cdc42"
+        },
+        {
+          "at": 2.514255800000001,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/1fe712d9-72c0-4a1d-bf45-681b4c4cdc42",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 9,
+              "elapsed": 42.44703984260559,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "1fe712d9-72c0-4a1d-bf45-681b4c4cdc42",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 9,
+              "elapsed": 42.447043895721436,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "1fe712d9-72c0-4a1d-bf45-681b4c4cdc42",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/1fe712d9-72c0-4a1d-bf45-681b4c4cdc42"
+        }
+      ],
+      "unfinishedRejected": true,
+      "passed": true,
+      "guidanceAbsent": true,
+      "physicsObserved": true,
+      "correctSpawn": true,
+      "freshEpoch": true,
+      "detectedSeconds": 0.40071289999991677,
+      "completedProof": true,
+      "floor": true,
+      "sameGUID": true,
+      "checkpoint": 0,
+      "samples": [
+        {
+          "at": 0.049400999999988926,
+          "up": "0.5773496627807617, -0.5773301720619202, 0.5773710012435913",
+          "phase": "Playing",
+          "position": "-12.1650390625, 50.1651611328125, -40.16521453857422",
+          "speed": 9.810002326965332
+        },
+        {
+          "at": 0.09944639999991978,
+          "up": "0.5773470997810364, -0.5773323774337769, 0.5773714184761047",
+          "phase": "Playing",
+          "position": "-12.61376953125, 50.61351776123047, -40.61362838745117",
+          "speed": 19.62000274658203
+        },
+        {
+          "at": 0.14922509999996691,
+          "up": "0.5773460268974304, -0.5773332715034485, 0.5773714780807495",
+          "phase": "Playing",
+          "position": "-13.345703125, 51.34507751464844, -41.345218658447266",
+          "speed": 29.430002212524414
+        },
+        {
+          "at": 0.20045059999995374,
+          "up": "0.5773456692695618, -0.5773336291313171, 0.5773714780807495",
+          "phase": "Playing",
+          "position": "-14.3603515625, 52.35981750488281, -42.36001968383789",
+          "speed": 39.2400016784668
+        },
+        {
+          "at": 0.24916419999999562,
+          "up": "0.5773456692695618, -0.5773336887359619, 0.5773714780807495",
+          "phase": "Playing",
+          "position": "-15.658203125, 53.657737731933594, -43.658016204833984",
+          "speed": 49.05000686645508
+        },
+        {
+          "at": 0.29851049999990664,
+          "up": "0.5773456692695618, -0.5773336887359619, 0.5773714780807495",
+          "phase": "Playing",
+          "position": "-17.5537109375, 55.55348205566406, -45.55388641357422",
+          "speed": 60.49500274658203
+        },
+        {
+          "at": 0.3494482999999491,
+          "up": "0.5773456692695618, -0.5773336887359619, 0.5773714780807495",
+          "phase": "Playing",
+          "position": "-19.48876953125, 57.488548278808594, -47.48908996582031",
+          "speed": 70.30500793457031
+        },
+        {
+          "at": 0.40071019999993496,
+          "up": "nil",
+          "phase": "Recovering",
+          "position": "-21.43408203125, 59.340057373046875, -49.43610763549805",
+          "speed": 70.4263687133789
+        }
+      ],
+      "travel": 16.287378311157227,
+      "position": "6.89990234375, 2.6491622924804688, -0.000026912312023341656",
+      "peakSpeed": 70.4263687133789,
+      "oneCharacter": true,
+      "name": "Diagonal -1/1/-1",
+      "clockContinued": true,
+      "sameCheckpoint": true,
+      "kind": "Staged start followed by physics-driven fall",
+      "cameraReady": true,
+      "cameraDifference": 0
+    },
+    {
+      "initial": "-12, 50, 40",
+      "direction": "-0.5773502588272095, 0.5773502588272095, 0.5773502588272095",
+      "readiness": [
+        {
+          "at": 0.46473710000009305,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b213d103-3fc3-4c6e-b667-422c581a8ba5",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b213d103-3fc3-4c6e-b667-422c581a8ba5",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 10,
+              "elapsed": 45.36360502243042,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "b213d103-3fc3-4c6e-b667-422c581a8ba5",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 10,
+              "elapsed": 45.36360788345337,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "b213d103-3fc3-4c6e-b667-422c581a8ba5",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b213d103-3fc3-4c6e-b667-422c581a8ba5"
+        },
+        {
+          "at": 1.482257400000094,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b213d103-3fc3-4c6e-b667-422c581a8ba5",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b213d103-3fc3-4c6e-b667-422c581a8ba5",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 10,
+              "elapsed": 46.3811309337616,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "b213d103-3fc3-4c6e-b667-422c581a8ba5",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 10,
+              "elapsed": 46.381133794784546,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "b213d103-3fc3-4c6e-b667-422c581a8ba5",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b213d103-3fc3-4c6e-b667-422c581a8ba5"
+        },
+        {
+          "at": 2.499218600000063,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b213d103-3fc3-4c6e-b667-422c581a8ba5",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b213d103-3fc3-4c6e-b667-422c581a8ba5",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 10,
+              "elapsed": 47.3980929851532,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "b213d103-3fc3-4c6e-b667-422c581a8ba5",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 10,
+              "elapsed": 47.398096799850464,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "b213d103-3fc3-4c6e-b667-422c581a8ba5",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b213d103-3fc3-4c6e-b667-422c581a8ba5"
+        }
+      ],
+      "unfinishedRejected": true,
+      "passed": true,
+      "guidanceAbsent": true,
+      "physicsObserved": true,
+      "correctSpawn": true,
+      "freshEpoch": true,
+      "detectedSeconds": 0.4013617000000522,
+      "completedProof": true,
+      "floor": true,
+      "sameGUID": true,
+      "checkpoint": 0,
+      "samples": [
+        {
+          "at": 0.051520100000061575,
+          "up": "0.5773496627807617, -0.5773301720619202, -0.5773709416389465",
+          "phase": "Playing",
+          "position": "-12.1650390625, 50.165199279785156, 40.165191650390625",
+          "speed": 9.810002326965332
+        },
+        {
+          "at": 0.10141229999999268,
+          "up": "0.5773470997810364, -0.5773323774337769, -0.5773714184761047",
+          "phase": "Playing",
+          "position": "-12.61328125, 50.61358642578125, 40.61356735229492",
+          "speed": 19.6200008392334
+        },
+        {
+          "at": 0.1505415000000312,
+          "up": "0.5773460268974304, -0.5773332715034485, -0.5773714780807495",
+          "phase": "Playing",
+          "position": "-13.3447265625, 51.345130920410156, 41.345184326171875",
+          "speed": 29.43000030517578
+        },
+        {
+          "at": 0.19989480000003823,
+          "up": "0.5773456692695618, -0.5773336291313171, -0.5773714780807495",
+          "phase": "Playing",
+          "position": "-14.359375, 52.35986328125, 42.359989166259766",
+          "speed": 39.2400016784668
+        },
+        {
+          "at": 0.25314700000001267,
+          "up": "0.5773456692695618, -0.5773336887359619, -0.5773714780807495",
+          "phase": "Playing",
+          "position": "-15.6572265625, 53.65777587890625, 43.657997131347656",
+          "speed": 49.05000305175781
+        },
+        {
+          "at": 0.3017600000000584,
+          "up": "0.5773456692695618, -0.5773336887359619, -0.5773714780807495",
+          "phase": "Playing",
+          "position": "-17.552734375, 55.55352020263672, 45.55386734008789",
+          "speed": 60.49500274658203
+        },
+        {
+          "at": 0.3526558000000932,
+          "up": "0.5773456692695618, -0.5773336887359619, -0.5773714780807495",
+          "phase": "Playing",
+          "position": "-19.48779296875, 57.48859405517578, 47.489070892333984",
+          "speed": 70.30500793457031
+        },
+        {
+          "at": 0.4013568000000305,
+          "up": "nil",
+          "phase": "Recovering",
+          "position": "-21.61181640625, 59.476219177246094, 49.61307144165039",
+          "speed": 70.00322723388672
+        }
+      ],
+      "travel": 16.570964813232422,
+      "position": "6.89990234375, 2.649982452392578, -0.000027002999559044838",
+      "peakSpeed": 70.30500793457031,
+      "oneCharacter": true,
+      "name": "Diagonal -1/1/1",
+      "clockContinued": true,
+      "sameCheckpoint": true,
+      "kind": "Staged start followed by physics-driven fall",
+      "cameraReady": true,
+      "cameraDifference": 0
+    },
+    {
+      "initial": "1212, -18, -40",
+      "direction": "0.5773502588272095, -0.5773502588272095, -0.5773502588272095",
+      "readiness": [
+        {
+          "at": 0.4648473999999396,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/882fa4eb-eea4-4f04-9265-f13ce1e72450",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/882fa4eb-eea4-4f04-9265-f13ce1e72450",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 11,
+              "elapsed": 50.06421899795532,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "882fa4eb-eea4-4f04-9265-f13ce1e72450",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 11,
+              "elapsed": 50.06422281265259,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "882fa4eb-eea4-4f04-9265-f13ce1e72450",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/882fa4eb-eea4-4f04-9265-f13ce1e72450"
+        },
+        {
+          "at": 1.480884299999957,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/882fa4eb-eea4-4f04-9265-f13ce1e72450",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/882fa4eb-eea4-4f04-9265-f13ce1e72450",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 11,
+              "elapsed": 51.08025884628296,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "882fa4eb-eea4-4f04-9265-f13ce1e72450",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 11,
+              "elapsed": 51.080262899398804,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "882fa4eb-eea4-4f04-9265-f13ce1e72450",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/882fa4eb-eea4-4f04-9265-f13ce1e72450"
+        },
+        {
+          "at": 2.496979699999997,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/882fa4eb-eea4-4f04-9265-f13ce1e72450",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 11,
+              "elapsed": 52.09636187553406,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "882fa4eb-eea4-4f04-9265-f13ce1e72450",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 11,
+              "elapsed": 52.09636688232422,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "882fa4eb-eea4-4f04-9265-f13ce1e72450",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/882fa4eb-eea4-4f04-9265-f13ce1e72450"
+        }
+      ],
+      "unfinishedRejected": true,
+      "passed": true,
+      "guidanceAbsent": true,
+      "physicsObserved": true,
+      "correctSpawn": true,
+      "freshEpoch": true,
+      "detectedSeconds": 0.39980229999991934,
+      "completedProof": true,
+      "floor": true,
+      "sameGUID": true,
+      "checkpoint": 0,
+      "samples": [
+        {
+          "at": 0.04992729999992207,
+          "up": "-0.5773449540138245, 0.5773354768753052, 0.5773705244064331",
+          "phase": "Playing",
+          "position": "1212.1650390625, -18.16518783569336, -40.165199279785156",
+          "speed": 9.810001373291016
+        },
+        {
+          "at": 0.09900809999999183,
+          "up": "-0.5773454308509827, 0.5773341655731201, 0.5773712396621704",
+          "phase": "Playing",
+          "position": "1212.61328125, -18.613555908203125, -40.61359786987305",
+          "speed": 19.6200008392334
+        },
+        {
+          "at": 0.15029649999996764,
+          "up": "-0.5773456692695618, 0.5773337483406067, 0.5773714780807495",
+          "phase": "Playing",
+          "position": "1213.34521484375, -19.345108032226562, -41.3452033996582",
+          "speed": 29.43000030517578
+        },
+        {
+          "at": 0.19938789999991968,
+          "up": "-0.5773456692695618, 0.5773335695266724, 0.5773715972900391",
+          "phase": "Playing",
+          "position": "1214.35986328125, -20.359840393066406, -42.360008239746094",
+          "speed": 39.2400016784668
+        },
+        {
+          "at": 0.25043829999992795,
+          "up": "-0.5773456692695618, 0.5773335695266724, 0.5773715972900391",
+          "phase": "Playing",
+          "position": "1215.65771484375, -21.657756805419922, -43.65801239013672",
+          "speed": 49.05000686645508
+        },
+        {
+          "at": 0.29955729999994674,
+          "up": "-0.5773456692695618, 0.5773335695266724, 0.5773715972900391",
+          "phase": "Playing",
+          "position": "1217.55322265625, -23.553504943847656, -45.55387878417969",
+          "speed": 60.49500274658203
+        },
+        {
+          "at": 0.34978079999996226,
+          "up": "-0.5773456692695618, 0.5773335695266724, 0.5773715972900391",
+          "phase": "Playing",
+          "position": "1219.48828125, -25.488582611083984, -47.48908996582031",
+          "speed": 70.30500793457031
+        },
+        {
+          "at": 0.3997965999999451,
+          "up": "nil",
+          "phase": "Recovering",
+          "position": "1221.6123046875, -27.748699188232422, -49.61309051513672",
+          "speed": 77.53486633300781
+        }
+      ],
+      "travel": 16.72856903076172,
+      "position": "6.89990234375, 2.6491622924804688, -0.000026912312023341656",
+      "peakSpeed": 77.53486633300781,
+      "oneCharacter": true,
+      "name": "Diagonal 1/-1/-1",
+      "clockContinued": true,
+      "sameCheckpoint": true,
+      "kind": "Staged start followed by physics-driven fall",
+      "cameraReady": true,
+      "cameraDifference": 0
+    },
+    {
+      "initial": "1212, -18, 40",
+      "direction": "0.5773502588272095, -0.5773502588272095, 0.5773502588272095",
+      "readiness": [
+        {
+          "at": 0.4653710999999703,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/46529135-1312-4e1b-844b-5e536c8aade7",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/46529135-1312-4e1b-844b-5e536c8aade7",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 12,
+              "elapsed": 54.698038816452026,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "46529135-1312-4e1b-844b-5e536c8aade7",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 12,
+              "elapsed": 54.69804382324219,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "46529135-1312-4e1b-844b-5e536c8aade7",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/46529135-1312-4e1b-844b-5e536c8aade7"
+        },
+        {
+          "at": 1.4646699999999555,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/46529135-1312-4e1b-844b-5e536c8aade7",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 12,
+              "elapsed": 55.69729399681091,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "46529135-1312-4e1b-844b-5e536c8aade7",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 12,
+              "elapsed": 55.697299003601074,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "46529135-1312-4e1b-844b-5e536c8aade7",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/46529135-1312-4e1b-844b-5e536c8aade7"
+        },
+        {
+          "at": 2.4810344999999643,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/46529135-1312-4e1b-844b-5e536c8aade7",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 12,
+              "elapsed": 56.71366596221924,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "46529135-1312-4e1b-844b-5e536c8aade7",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 12,
+              "elapsed": 56.713671922683716,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "46529135-1312-4e1b-844b-5e536c8aade7",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/46529135-1312-4e1b-844b-5e536c8aade7"
+        }
+      ],
+      "unfinishedRejected": true,
+      "passed": true,
+      "guidanceAbsent": true,
+      "physicsObserved": true,
+      "correctSpawn": true,
+      "freshEpoch": true,
+      "detectedSeconds": 0.3994519999999966,
+      "completedProof": true,
+      "floor": true,
+      "sameGUID": true,
+      "checkpoint": 0,
+      "samples": [
+        {
+          "at": 0.050340199999936885,
+          "up": "-0.5773447751998901, 0.5773354172706604, -0.5773706436157227",
+          "phase": "Playing",
+          "position": "1212.1650390625, -18.16519546508789, 40.16519546508789",
+          "speed": 9.810001373291016
+        },
+        {
+          "at": 0.10015659999999116,
+          "up": "-0.5773453116416931, 0.5773342251777649, -0.5773712992668152",
+          "phase": "Playing",
+          "position": "1212.61328125, -18.61357879638672, 40.61359405517578",
+          "speed": 19.6200008392334
+        },
+        {
+          "at": 0.1499877999999626,
+          "up": "-0.5773454904556274, 0.5773338675498962, -0.5773715376853943",
+          "phase": "Playing",
+          "position": "1213.34521484375, -19.345134735107422, 41.345191955566406",
+          "speed": 29.430002212524414
+        },
+        {
+          "at": 0.20206959999995888,
+          "up": "-0.5773455500602722, 0.5773336887359619, -0.5773715972900391",
+          "phase": "Playing",
+          "position": "1214.35986328125, -20.359867095947266, 42.35999298095703",
+          "speed": 39.2400016784668
+        },
+        {
+          "at": 0.24999709999997322,
+          "up": "-0.5773455500602722, 0.5773336887359619, -0.5773715972900391",
+          "phase": "Playing",
+          "position": "1215.65771484375, -21.65777587890625, 43.65799331665039",
+          "speed": 49.04999923706055
+        },
+        {
+          "at": 0.30027880000000096,
+          "up": "-0.5773455500602722, 0.5773336887359619, -0.5773715972900391",
+          "phase": "Playing",
+          "position": "1217.55322265625, -23.553524017333984, 45.55385971069336",
+          "speed": 60.4950065612793
+        },
+        {
+          "at": 0.3500750999999127,
+          "up": "-0.5773455500602722, 0.5773336887359619, -0.5773715972900391",
+          "phase": "Playing",
+          "position": "1219.48828125, -25.488605499267578, 47.48906707763672",
+          "speed": 70.30500793457031
+        },
+        {
+          "at": 0.39942999999993845,
+          "up": "nil",
+          "phase": "Recovering",
+          "position": "1221.6123046875, -27.748722076416016, 49.61307144165039",
+          "speed": 77.53487396240234
+        }
+      ],
+      "travel": 16.728572845458984,
+      "position": "6.89990234375, 2.3920326232910156, 0",
+      "peakSpeed": 77.53487396240234,
+      "oneCharacter": true,
+      "name": "Diagonal 1/-1/1",
+      "clockContinued": true,
+      "sameCheckpoint": true,
+      "kind": "Staged start followed by physics-driven fall",
+      "cameraReady": true,
+      "cameraDifference": 0
+    },
+    {
+      "initial": "1212, 50, -40",
+      "direction": "0.5773502588272095, 0.5773502588272095, -0.5773502588272095",
+      "readiness": [
+        {
+          "at": 0.4665659999999434,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/2eac2bd0-1f6e-4198-a575-962f63fed367",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/2eac2bd0-1f6e-4198-a575-962f63fed367",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 13,
+              "elapsed": 59.64833998680115,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "2eac2bd0-1f6e-4198-a575-962f63fed367",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 13,
+              "elapsed": 59.648350954055786,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "2eac2bd0-1f6e-4198-a575-962f63fed367",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/2eac2bd0-1f6e-4198-a575-962f63fed367"
+        },
+        {
+          "at": 1.4823006999999961,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/2eac2bd0-1f6e-4198-a575-962f63fed367",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/2eac2bd0-1f6e-4198-a575-962f63fed367",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 13,
+              "elapsed": 60.66403293609619,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "2eac2bd0-1f6e-4198-a575-962f63fed367",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 13,
+              "elapsed": 60.66403794288635,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "2eac2bd0-1f6e-4198-a575-962f63fed367",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/2eac2bd0-1f6e-4198-a575-962f63fed367"
+        },
+        {
+          "at": 2.481510099999923,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/2eac2bd0-1f6e-4198-a575-962f63fed367",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 13,
+              "elapsed": 61.66323399543762,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "2eac2bd0-1f6e-4198-a575-962f63fed367",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 13,
+              "elapsed": 61.66323900222778,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "2eac2bd0-1f6e-4198-a575-962f63fed367",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/2eac2bd0-1f6e-4198-a575-962f63fed367"
+        }
+      ],
+      "unfinishedRejected": true,
+      "passed": true,
+      "guidanceAbsent": true,
+      "physicsObserved": true,
+      "correctSpawn": true,
+      "freshEpoch": true,
+      "detectedSeconds": 0.40294059999996534,
+      "completedProof": true,
+      "floor": true,
+      "sameGUID": true,
+      "checkpoint": 0,
+      "samples": [
+        {
+          "at": 0.052992799999969975,
+          "up": "-0.5773496627807617, -0.5773301720619202, 0.5773710012435913",
+          "phase": "Playing",
+          "position": "1212.1650390625, 50.16517639160156, -40.16521072387695",
+          "speed": 9.810002326965332
+        },
+        {
+          "at": 0.10092049999991559,
+          "up": "-0.5773470997810364, -0.5773323774337769, 0.5773714184761047",
+          "phase": "Playing",
+          "position": "1212.61376953125, 50.61353302001953, -40.61363220214844",
+          "speed": 19.620004653930664
+        },
+        {
+          "at": 0.15088170000001355,
+          "up": "-0.5773460268974304, -0.5773332715034485, 0.5773714780807495",
+          "phase": "Playing",
+          "position": "1213.345703125, 51.3450927734375, -41.34522247314453",
+          "speed": 29.430002212524414
+        },
+        {
+          "at": 0.20055419999994228,
+          "up": "-0.5773456692695618, -0.5773336291313171, 0.5773714780807495",
+          "phase": "Playing",
+          "position": "1214.3603515625, 52.359825134277344, -42.36001968383789",
+          "speed": 39.2400016784668
+        },
+        {
+          "at": 0.2496838999999227,
+          "up": "-0.5773456692695618, -0.5773336887359619, 0.5773714780807495",
+          "phase": "Playing",
+          "position": "1215.658203125, 53.657752990722656, -43.658016204833984",
+          "speed": 49.05000305175781
+        },
+        {
+          "at": 0.30004409999992276,
+          "up": "-0.5773456692695618, -0.5773336887359619, 0.5773714780807495",
+          "phase": "Playing",
+          "position": "1217.5537109375, 55.553497314453125, -45.55388259887695",
+          "speed": 60.494998931884766
+        },
+        {
+          "at": 0.3506115000000136,
+          "up": "-0.5773456692695618, -0.5773336887359619, 0.5773714780807495",
+          "phase": "Playing",
+          "position": "1219.48876953125, 57.488563537597656, -47.48908233642578",
+          "speed": 70.30500793457031
+        },
+        {
+          "at": 0.40292329999999765,
+          "up": "nil",
+          "phase": "Recovering",
+          "position": "1221.61279296875, 59.476173400878906, -49.61308670043945",
+          "speed": 70.00320434570312
+        }
+      ],
+      "travel": 16.571514129638672,
+      "position": "6.89990234375, 2.649993896484375, -0.00002701242920011282",
+      "peakSpeed": 70.30500793457031,
+      "oneCharacter": true,
+      "name": "Diagonal 1/1/-1",
+      "clockContinued": true,
+      "sameCheckpoint": true,
+      "kind": "Staged start followed by physics-driven fall",
+      "cameraReady": true,
+      "cameraDifference": 0
+    },
+    {
+      "initial": "1212, 50, 40",
+      "direction": "0.5773502588272095, 0.5773502588272095, 0.5773502588272095",
+      "readiness": [
+        {
+          "at": 0.4666143000000602,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/4c300bfb-02cc-4bdb-9eaf-b854ba1ba638",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/4c300bfb-02cc-4bdb-9eaf-b854ba1ba638",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 14,
+              "elapsed": 64.73015284538269,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "4c300bfb-02cc-4bdb-9eaf-b854ba1ba638",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 14,
+              "elapsed": 64.73015785217285,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "4c300bfb-02cc-4bdb-9eaf-b854ba1ba638",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/4c300bfb-02cc-4bdb-9eaf-b854ba1ba638"
+        },
+        {
+          "at": 1.499778400000082,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/4c300bfb-02cc-4bdb-9eaf-b854ba1ba638",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/4c300bfb-02cc-4bdb-9eaf-b854ba1ba638",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 14,
+              "elapsed": 65.76332402229309,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "4c300bfb-02cc-4bdb-9eaf-b854ba1ba638",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 14,
+              "elapsed": 65.76332998275757,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "4c300bfb-02cc-4bdb-9eaf-b854ba1ba638",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/4c300bfb-02cc-4bdb-9eaf-b854ba1ba638"
+        },
+        {
+          "at": 2.515972500000089,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/4c300bfb-02cc-4bdb-9eaf-b854ba1ba638",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/4c300bfb-02cc-4bdb-9eaf-b854ba1ba638",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 14,
+              "elapsed": 66.77952790260315,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "4c300bfb-02cc-4bdb-9eaf-b854ba1ba638",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 14,
+              "elapsed": 66.77953290939331,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "4c300bfb-02cc-4bdb-9eaf-b854ba1ba638",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/4c300bfb-02cc-4bdb-9eaf-b854ba1ba638"
+        }
+      ],
+      "unfinishedRejected": true,
+      "passed": true,
+      "guidanceAbsent": true,
+      "physicsObserved": true,
+      "correctSpawn": true,
+      "freshEpoch": true,
+      "detectedSeconds": 0.4022479000000203,
+      "completedProof": true,
+      "floor": true,
+      "sameGUID": true,
+      "checkpoint": 0,
+      "samples": [
+        {
+          "at": 0.05307590000006712,
+          "up": "-0.5773496627807617, -0.5773301720619202, -0.5773710012435913",
+          "phase": "Playing",
+          "position": "1212.1650390625, 50.16520690917969, 40.165191650390625",
+          "speed": 9.810002326965332
+        },
+        {
+          "at": 0.1016465000000153,
+          "up": "-0.5773470997810364, -0.5773323774337769, -0.5773714184761047",
+          "phase": "Playing",
+          "position": "1212.61279296875, 50.61358642578125, 40.61357498168945",
+          "speed": 19.6200008392334
+        },
+        {
+          "at": 0.15165300000001025,
+          "up": "-0.5773460268974304, -0.5773332715034485, -0.5773714780807495",
+          "phase": "Playing",
+          "position": "1213.3447265625, 51.345123291015625, 41.345191955566406",
+          "speed": 29.43000030517578
+        },
+        {
+          "at": 0.20176179999998567,
+          "up": "-0.5773456692695618, -0.5773336291313171, -0.5773714780807495",
+          "phase": "Playing",
+          "position": "1214.359375, 52.35985565185547, 42.3599967956543",
+          "speed": 39.2400016784668
+        },
+        {
+          "at": 0.2526755000000094,
+          "up": "-0.5773456692695618, -0.5773336887359619, -0.5773714780807495",
+          "phase": "Playing",
+          "position": "1215.6572265625, 53.65777587890625, 43.65800476074219",
+          "speed": 49.04999923706055
+        },
+        {
+          "at": 0.3063511999999946,
+          "up": "-0.577345609664917, -0.5773338079452515, -0.5773714780807495",
+          "phase": "Playing",
+          "position": "1217.552734375, 55.55351257324219, 45.55387878417969",
+          "speed": 60.49500274658203
+        },
+        {
+          "at": 0.3540851999999859,
+          "up": "-0.577345609664917, -0.5773338079452515, -0.5773714184761047",
+          "phase": "Playing",
+          "position": "1219.48779296875, 57.48859405517578, 47.48908233642578",
+          "speed": 70.30500793457031
+        },
+        {
+          "at": 0.402244200000041,
+          "up": "nil",
+          "phase": "Recovering",
+          "position": "1221.61181640625, 59.476219177246094, 49.61308288574219",
+          "speed": 70.00323486328125
+        }
+      ],
+      "travel": 16.570972442626953,
+      "position": "6.89990234375, 2.649993896484375, -0.00002701242920011282",
+      "peakSpeed": 70.30500793457031,
+      "oneCharacter": true,
+      "name": "Diagonal 1/1/1",
+      "clockContinued": true,
+      "sameCheckpoint": true,
+      "kind": "Staged start followed by physics-driven fall",
+      "cameraReady": true,
+      "cameraDifference": 0
+    },
+    {
+      "initial": "600, 35, 40",
+      "direction": "0, 0, 1",
+      "readiness": [
+        {
+          "at": 0.3162988999999925,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/8dbf08ae-a380-4d4e-9082-54b87d6b2de8",
+          "pathCharacter": true,
+          "pilotPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/8dbf08ae-a380-4d4e-9082-54b87d6b2de8",
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 15,
+              "elapsed": 69.57958483695984,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "8dbf08ae-a380-4d4e-9082-54b87d6b2de8",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 15,
+              "elapsed": 69.57958984375,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "8dbf08ae-a380-4d4e-9082-54b87d6b2de8",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/8dbf08ae-a380-4d4e-9082-54b87d6b2de8"
+        },
+        {
+          "at": 1.3322432999999592,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/8dbf08ae-a380-4d4e-9082-54b87d6b2de8",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/8dbf08ae-a380-4d4e-9082-54b87d6b2de8",
+          "pathCharacter": true,
+          "pilotPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/8dbf08ae-a380-4d4e-9082-54b87d6b2de8",
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 15,
+              "elapsed": 70.5955138206482,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "8dbf08ae-a380-4d4e-9082-54b87d6b2de8",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 15,
+              "elapsed": 70.59551692008972,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "8dbf08ae-a380-4d4e-9082-54b87d6b2de8",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/8dbf08ae-a380-4d4e-9082-54b87d6b2de8"
+        },
+        {
+          "at": 2.348613599999908,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/8dbf08ae-a380-4d4e-9082-54b87d6b2de8",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/8dbf08ae-a380-4d4e-9082-54b87d6b2de8",
+          "pathCharacter": true,
+          "pilotPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/8dbf08ae-a380-4d4e-9082-54b87d6b2de8",
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 15,
+              "elapsed": 71.61189389228821,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "8dbf08ae-a380-4d4e-9082-54b87d6b2de8",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 15,
+              "elapsed": 71.61189889907837,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "8dbf08ae-a380-4d4e-9082-54b87d6b2de8",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/8dbf08ae-a380-4d4e-9082-54b87d6b2de8"
+        }
+      ],
+      "unfinishedRejected": true,
+      "passed": true,
+      "guidanceAbsent": true,
+      "physicsObserved": true,
+      "freshEpoch": true,
+      "sameGUID": true,
+      "correctSpawn": true,
+      "checkpoint": 0,
+      "detectedSeconds": 0.25099539999996523,
+      "completedProof": true,
+      "floor": true,
+      "holdAccepted": true,
+      "holdingBefore": true,
+      "samples": [
+        {
+          "at": 0.15040499999997792,
+          "up": "-0.000007241964340209961, 0.00000724201527191326, -1",
+          "phase": "Playing",
+          "position": "600.16357421875, 34.99744415283203, 45.36920166015625",
+          "speed": 80.49935150146484
+        },
+        {
+          "at": 0.2013601999999537,
+          "up": "-0.000003904102868546033, 0.0000039041178752086125, -1",
+          "phase": "Playing",
+          "position": "600.20947265625, 34.99677276611328, 48.330230712890625",
+          "speed": 60.85655975341797
+        },
+        {
+          "at": 0.25099169999998594,
+          "up": "nil",
+          "phase": "Recovering",
+          "position": "600.20947265625, 34.86045837402344, 50.35877990722656",
+          "speed": 61.207942962646484
+        }
+      ],
+      "oneCharacter": true,
+      "peakSpeed": 80.49935150146484,
+      "position": "6.89990234375, 2.649993896484375, -0.0000270097516477108",
+      "travel": 10.361837387084961,
+      "name": "During sphere hold",
+      "cameraDifference": 0,
+      "sameCheckpoint": true,
+      "kind": "Staged start followed by physics-driven fall",
+      "clockContinued": true,
+      "cameraReady": true
+    },
+    {
+      "initial": "600, 35, 40",
+      "direction": "0, 0, 1",
+      "readiness": [
+        {
+          "at": 0.3992812999999842,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b16806d8-8c0f-4d0e-a01f-f22c2da0370f",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b16806d8-8c0f-4d0e-a01f-f22c2da0370f",
+          "pathCharacter": true,
+          "pilotPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b16806d8-8c0f-4d0e-a01f-f22c2da0370f",
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 16,
+              "elapsed": 74.46275997161865,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "b16806d8-8c0f-4d0e-a01f-f22c2da0370f",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 16,
+              "elapsed": 74.46277189254761,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "b16806d8-8c0f-4d0e-a01f-f22c2da0370f",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b16806d8-8c0f-4d0e-a01f-f22c2da0370f"
+        },
+        {
+          "at": 1.4334029999999984,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b16806d8-8c0f-4d0e-a01f-f22c2da0370f",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b16806d8-8c0f-4d0e-a01f-f22c2da0370f",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 16,
+              "elapsed": 75.49680089950562,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "b16806d8-8c0f-4d0e-a01f-f22c2da0370f",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 16,
+              "elapsed": 75.49680685997009,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "b16806d8-8c0f-4d0e-a01f-f22c2da0370f",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b16806d8-8c0f-4d0e-a01f-f22c2da0370f"
+        },
+        {
+          "at": 2.450145799999973,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b16806d8-8c0f-4d0e-a01f-f22c2da0370f",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b16806d8-8c0f-4d0e-a01f-f22c2da0370f",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 16,
+              "elapsed": 76.51354789733887,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "b16806d8-8c0f-4d0e-a01f-f22c2da0370f",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 16,
+              "elapsed": 76.51355195045471,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "b16806d8-8c0f-4d0e-a01f-f22c2da0370f",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b16806d8-8c0f-4d0e-a01f-f22c2da0370f"
+        }
+      ],
+      "unfinishedRejected": true,
+      "passed": true,
+      "guidanceAbsent": true,
+      "physicsObserved": true,
+      "freshEpoch": true,
+      "sameGUID": true,
+      "correctSpawn": true,
+      "checkpoint": 0,
+      "detectedSeconds": 0.3350725999999895,
+      "completedProof": true,
+      "floor": true,
+      "holdAccepted": true,
+      "holdingBefore": true,
+      "samples": [
+        {
+          "at": 0.28415270000004966,
+          "up": "-2.086162567138672e-07, 2.980232238769531e-07, -1",
+          "phase": "Playing",
+          "position": "600, 35.000022888183594, 47.95433044433594",
+          "speed": 121.35796356201172
+        },
+        {
+          "at": 0.33506920000002083,
+          "up": "nil",
+          "phase": "Recovering",
+          "position": "600.00048828125, 34.86372375488281, 54.11001205444336",
+          "speed": 123.2873306274414
+        }
+      ],
+      "oneCharacter": true,
+      "peakSpeed": 123.2873306274414,
+      "position": "6.89990234375, 2.649993896484375, -0.0000270097516477108",
+      "travel": 14.11067008972168,
+      "name": "Immediately after sphere hold",
+      "cameraDifference": 0,
+      "sameCheckpoint": true,
+      "kind": "Staged start followed by physics-driven fall",
+      "clockContinued": true,
+      "cameraReady": true
+    },
+    {
+      "initial": "500, 16, 40",
+      "direction": "1, 0, 0",
+      "readiness": [
+        {
+          "at": 3.481943000000001,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/bc635bc1-4dea-408e-b2b4-d7d2d332d730",
+          "pathCharacter": true,
+          "pilotPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/bc635bc1-4dea-408e-b2b4-d7d2d332d730",
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 17,
+              "elapsed": 82.3635139465332,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "bc635bc1-4dea-408e-b2b4-d7d2d332d730",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 17,
+              "elapsed": 82.36353087425232,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "bc635bc1-4dea-408e-b2b4-d7d2d332d730",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/bc635bc1-4dea-408e-b2b4-d7d2d332d730"
+        },
+        {
+          "at": 4.4970339000000195,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/bc635bc1-4dea-408e-b2b4-d7d2d332d730",
+          "pathCharacter": true,
+          "pilotPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/bc635bc1-4dea-408e-b2b4-d7d2d332d730",
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 17,
+              "elapsed": 83.37829494476318,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "bc635bc1-4dea-408e-b2b4-d7d2d332d730",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 17,
+              "elapsed": 83.37829995155334,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "bc635bc1-4dea-408e-b2b4-d7d2d332d730",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/bc635bc1-4dea-408e-b2b4-d7d2d332d730"
+        },
+        {
+          "at": 5.51501010000004,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/bc635bc1-4dea-408e-b2b4-d7d2d332d730",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/bc635bc1-4dea-408e-b2b4-d7d2d332d730",
+          "pathCharacter": true,
+          "pilotPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/bc635bc1-4dea-408e-b2b4-d7d2d332d730",
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 17,
+              "elapsed": 84.39626502990723,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "bc635bc1-4dea-408e-b2b4-d7d2d332d730",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 17,
+              "elapsed": 84.39626979827881,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "bc635bc1-4dea-408e-b2b4-d7d2d332d730",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/bc635bc1-4dea-408e-b2b4-d7d2d332d730"
+        }
+      ],
+      "unfinishedRejected": true,
+      "passed": true,
+      "guidanceAbsent": true,
+      "physicsObserved": true,
+      "correctSpawn": true,
+      "freshEpoch": true,
+      "detectedSeconds": 3.399762600000031,
+      "completedProof": true,
+      "floor": true,
+      "sameGUID": true,
+      "checkpoint": 0,
+      "samples": [
+        {
+          "at": 0.04984699999999975,
+          "up": "-1, 0.0000037550933029706357, 0",
+          "phase": "Playing",
+          "position": "500.31103515625, 16, 40",
+          "speed": 10.627500534057617
+        },
+        {
+          "at": 0.09927640000000792,
+          "up": "-1, 0.0000017285350395468413, 0",
+          "phase": "Playing",
+          "position": "501.1083984375, 16, 40",
+          "speed": 20.437496185302734
+        },
+        {
+          "at": 0.15073099999995065,
+          "up": "-1, 5.364417461350968e-07, 0",
+          "phase": "Playing",
+          "position": "502.39453125, 16, 40",
+          "speed": 30.247486114501953
+        },
+        {
+          "at": 0.20074609999994664,
+          "up": "-1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "504.1728515625, 16, 40",
+          "speed": 40.0574951171875
+        },
+        {
+          "at": 0.25098449999995864,
+          "up": "-1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "506.443359375, 16, 40",
+          "speed": 49.86750793457031
+        },
+        {
+          "at": 0.299280299999964,
+          "up": "-1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "509.771484375, 16, 40",
+          "speed": 61.3125114440918
+        },
+        {
+          "at": 0.34985549999998966,
+          "up": "-1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "513.1640625, 16, 40",
+          "speed": 71.12250518798828
+        },
+        {
+          "at": 0.4005756000000247,
+          "up": "-1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "517.046875, 16, 40",
+          "speed": 80.9324951171875
+        },
+        {
+          "at": 0.449135100000035,
+          "up": "-1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "521.42041015625, 16, 40",
+          "speed": 90.74248504638672
+        },
+        {
+          "at": 0.5006291999999348,
+          "up": "-1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "526.28466796875, 16, 40",
+          "speed": 100.55247497558594
+        },
+        {
+          "at": 0.5507431999999426,
+          "up": "-1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "531.63916015625, 16, 40",
+          "speed": 110.36246490478516
+        },
+        {
+          "at": 0.5993172999999388,
+          "up": "-1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "537.45166015625, 16, 40",
+          "speed": 118.79608154296875
+        },
+        {
+          "at": 0.6498729999999568,
+          "up": "-1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "543.5830078125, 16, 40",
+          "speed": 124.28605651855469
+        },
+        {
+          "at": 0.699386499999946,
+          "up": "-1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "549.921875, 16, 40",
+          "speed": 127.85983276367188
+        },
+        {
+          "at": 0.7506276999999955,
+          "up": "-1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "556.396484375, 16, 40",
+          "speed": 130.1862335205078
+        },
+        {
+          "at": 0.8004978000000165,
+          "up": "-1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "562.95849609375, 16, 40",
+          "speed": 131.7006378173828
+        },
+        {
+          "at": 0.8494905000000017,
+          "up": "-1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "569.57763671875, 16, 40",
+          "speed": 132.6864471435547
+        },
+        {
+          "at": 0.8986512000000175,
+          "up": "-1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "576.234375, 16, 40",
+          "speed": 133.3281707763672
+        },
+        {
+          "at": 0.9497585999999956,
+          "up": "-1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "582.9150390625, 16, 40",
+          "speed": 133.74591064453125
+        },
+        {
+          "at": 0.9997826000000032,
+          "up": "-1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "589.61181640625, 16, 40",
+          "speed": 134.01783752441406
+        },
+        {
+          "at": 1.049473599999942,
+          "up": "-1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "596.3193359375, 16, 40",
+          "speed": 134.1948699951172
+        },
+        {
+          "at": 1.0996334999999817,
+          "up": "-1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "603.03271484375, 16, 40",
+          "speed": 134.3101043701172
+        },
+        {
+          "at": 1.1500565000000051,
+          "up": "-1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "609.75048828125, 16, 40",
+          "speed": 134.38510131835938
+        },
+        {
+          "at": 1.2015367000000197,
+          "up": "-1, 1.7881397695873602e-07, 0",
+          "phase": "Playing",
+          "position": "616.4716796875, 16, 40",
+          "speed": 134.43392944335938
+        }
+      ],
+      "travel": 410.1865539550781,
+      "position": "6.89990234375, 2.649993896484375, -0.000027011847123503685",
+      "peakSpeed": 134.68382263183594,
+      "oneCharacter": true,
+      "name": "Long unsupported in-bounds motion",
+      "clockContinued": true,
+      "sameCheckpoint": true,
+      "kind": "Staged start followed by physics-driven fall",
+      "cameraReady": true,
+      "cameraDifference": 0
+    },
+    {
+      "initial": "600, 35, 40",
+      "direction": "0, 0, 1",
+      "readiness": [
+        {
+          "at": 0.13157039999998688,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/09e35db9-ba4b-4421-8153-7fc15a7321e4",
+          "pathCharacter": true,
+          "pilotPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/09e35db9-ba4b-4421-8153-7fc15a7321e4",
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 18,
+              "elapsed": 87.01299381256104,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "09e35db9-ba4b-4421-8153-7fc15a7321e4",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 18,
+              "elapsed": 87.01299786567688,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "09e35db9-ba4b-4421-8153-7fc15a7321e4",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/09e35db9-ba4b-4421-8153-7fc15a7321e4"
+        },
+        {
+          "at": 1.1465696999999864,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/09e35db9-ba4b-4421-8153-7fc15a7321e4",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/09e35db9-ba4b-4421-8153-7fc15a7321e4",
+          "pathCharacter": true,
+          "pilotPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/09e35db9-ba4b-4421-8153-7fc15a7321e4",
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 18,
+              "elapsed": 88.02797985076904,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "09e35db9-ba4b-4421-8153-7fc15a7321e4",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 18,
+              "elapsed": 88.02798295021057,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "09e35db9-ba4b-4421-8153-7fc15a7321e4",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/09e35db9-ba4b-4421-8153-7fc15a7321e4"
+        },
+        {
+          "at": 2.1641823999999588,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/09e35db9-ba4b-4421-8153-7fc15a7321e4",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 18,
+              "elapsed": 89.04559397697449,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "09e35db9-ba4b-4421-8153-7fc15a7321e4",
+              "recovering": true,
+              "proof": []
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 18,
+              "elapsed": 89.04559803009033,
+              "checkpoint": 0,
+              "phase": "Recovering",
+              "epoch": "09e35db9-ba4b-4421-8153-7fc15a7321e4",
+              "recovering": true,
+              "proof": []
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/09e35db9-ba4b-4421-8153-7fc15a7321e4"
+        }
+      ],
+      "unfinishedRejected": true,
+      "passed": true,
+      "guidanceAbsent": true,
+      "physicsObserved": true,
+      "correctSpawn": true,
+      "freshEpoch": true,
+      "detectedSeconds": 0.05428829999993923,
+      "completedProof": true,
+      "floor": true,
+      "sameGUID": true,
+      "checkpoint": 0,
+      "samples": [
+        {
+          "at": 0.05428269999993063,
+          "up": "nil",
+          "phase": "Recovering",
+          "position": "600.00048828125, 34.863548278808594, 56.14987564086914",
+          "speed": 323.33642578125
+        }
+      ],
+      "travel": 16.15045166015625,
+      "position": "6.89990234375, 2.6499786376953125, -0.000040460494346916676",
+      "peakSpeed": 323.33642578125,
+      "oneCharacter": true,
+      "name": "High-speed launch",
+      "clockContinued": true,
+      "sameCheckpoint": true,
+      "kind": "Staged start followed by physics-driven fall",
+      "cameraReady": true,
+      "cameraDifference": 0
+    },
+    {
+      "initial": "-12, 50, 40",
+      "direction": "-0.7071067690849304, 0.7071067690849304, 0",
+      "readiness": [
+        {
+          "at": 0.4440713000000187,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b4020527-9166-4b02-b25d-8e04a62e21f0",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b4020527-9166-4b02-b25d-8e04a62e21f0",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 19,
+              "elapsed": 100.7965898513794,
+              "checkpoint": 1,
+              "phase": "Recovering",
+              "epoch": "b4020527-9166-4b02-b25d-8e04a62e21f0",
+              "recovering": true,
+              "proof": [
+                {
+                  "at": 97.96216487884521,
+                  "nodes": 3
+                }
+              ]
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 19,
+              "elapsed": 100.79659485816956,
+              "checkpoint": 1,
+              "phase": "Recovering",
+              "epoch": "b4020527-9166-4b02-b25d-8e04a62e21f0",
+              "recovering": true,
+              "proof": [
+                {
+                  "at": 97.96216487884521,
+                  "nodes": 3
+                }
+              ]
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b4020527-9166-4b02-b25d-8e04a62e21f0"
+        },
+        {
+          "at": 1.42660520000004,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b4020527-9166-4b02-b25d-8e04a62e21f0",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 19,
+              "elapsed": 101.77910685539246,
+              "checkpoint": 1,
+              "phase": "Recovering",
+              "epoch": "b4020527-9166-4b02-b25d-8e04a62e21f0",
+              "recovering": true,
+              "proof": [
+                {
+                  "at": 97.96216487884521,
+                  "nodes": 3
+                }
+              ]
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 19,
+              "elapsed": 101.77911186218262,
+              "checkpoint": 1,
+              "phase": "Recovering",
+              "epoch": "b4020527-9166-4b02-b25d-8e04a62e21f0",
+              "recovering": true,
+              "proof": [
+                {
+                  "at": 97.96216487884521,
+                  "nodes": 3
+                }
+              ]
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b4020527-9166-4b02-b25d-8e04a62e21f0"
+        },
+        {
+          "at": 2.4422739999999976,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b4020527-9166-4b02-b25d-8e04a62e21f0",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 19,
+              "elapsed": 102.79477787017822,
+              "checkpoint": 1,
+              "phase": "Recovering",
+              "epoch": "b4020527-9166-4b02-b25d-8e04a62e21f0",
+              "recovering": true,
+              "proof": [
+                {
+                  "at": 97.96216487884521,
+                  "nodes": 3
+                }
+              ]
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 19,
+              "elapsed": 102.79478287696838,
+              "checkpoint": 1,
+              "phase": "Recovering",
+              "epoch": "b4020527-9166-4b02-b25d-8e04a62e21f0",
+              "recovering": true,
+              "proof": [
+                {
+                  "at": 97.96216487884521,
+                  "nodes": 3
+                }
+              ]
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/b4020527-9166-4b02-b25d-8e04a62e21f0"
+        }
+      ],
+      "unfinishedRejected": true,
+      "passed": true,
+      "guidanceAbsent": true,
+      "physicsObserved": true,
+      "correctSpawn": true,
+      "freshEpoch": true,
+      "detectedSeconds": 0.34727380000003905,
+      "completedProof": true,
+      "floor": true,
+      "sameGUID": true,
+      "checkpoint": 1,
+      "samples": [
+        {
+          "at": 0.048871200000007775,
+          "up": "0.707082211971283, -0.7071313858032227, 0.000004078966867382405",
+          "phase": "Playing",
+          "position": "-12.1591796875, 50.158973693847656, 40.000003814697266",
+          "speed": 8.992500305175781
+        },
+        {
+          "at": 0.09551790000000437,
+          "up": "0.7070805430412292, -0.7071331143379211, 0.0000016583852584517444",
+          "phase": "Playing",
+          "position": "-12.66552734375, 50.664794921875, 40.00002670288086",
+          "speed": 18.802501678466797
+        },
+        {
+          "at": 0.14899119999995492,
+          "up": "0.7070798277854919, -0.7071338295936584, 6.255303901525622e-07",
+          "phase": "Playing",
+          "position": "-13.60498046875, 51.60417938232422, 40.00004196166992",
+          "speed": 29.42999267578125
+        },
+        {
+          "at": 0.19794090000004871,
+          "up": "0.7070795893669128, -0.7071340084075928, 2.7412926328906906e-07",
+          "phase": "Playing",
+          "position": "-14.71728515625, 52.71698760986328, 40.000022888183594",
+          "speed": 38.4224967956543
+        },
+        {
+          "at": 0.24785259999998743,
+          "up": "0.7070795297622681, -0.7071340680122375, 1.1145267819756555e-07",
+          "phase": "Playing",
+          "position": "-16.26318359375, 54.26335906982422, 40.00000762939453",
+          "speed": 48.232505798339844
+        },
+        {
+          "at": 0.2973805999999968,
+          "up": "0.7070795297622681, -0.7071340680122375, 4.531329267365436e-08",
+          "phase": "Playing",
+          "position": "-18.54833984375, 56.54918670654297, 40.00000762939453",
+          "speed": 59.6775016784668
+        },
+        {
+          "at": 0.34726550000004863,
+          "up": "nil",
+          "phase": "Recovering",
+          "position": "-20.8505859375, 58.811004638671875, 40",
+          "speed": 63.946998596191406
+        }
+      ],
+      "travel": 12.488661766052246,
+      "position": "112.89990234375, 2.649993896484375, -0.00002701242920011282",
+      "peakSpeed": 63.946998596191406,
+      "oneCharacter": true,
+      "name": "After checkpoint 1",
+      "clockContinued": true,
+      "sameCheckpoint": true,
+      "kind": "Staged start followed by physics-driven fall",
+      "cameraReady": true,
+      "cameraDifference": 0
+    },
+    {
+      "initial": "600, 50, -40",
+      "direction": "0, 0.7071067690849304, -0.7071067690849304",
+      "readiness": [
+        {
+          "at": 0.41627010000001974,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/8543f7d6-2679-4287-af84-dbec59ed50fe",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/8543f7d6-2679-4287-af84-dbec59ed50fe",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 20,
+              "elapsed": 156.29320883750916,
+              "checkpoint": 5,
+              "phase": "Recovering",
+              "epoch": "8543f7d6-2679-4287-af84-dbec59ed50fe",
+              "recovering": true,
+              "proof": [
+                {
+                  "at": 97.96216487884521,
+                  "nodes": 3
+                },
+                {
+                  "at": 112.69466280937195,
+                  "nodes": 5
+                },
+                {
+                  "at": 125.47836589813232,
+                  "nodes": 4
+                },
+                {
+                  "at": 138.04408979415894,
+                  "nodes": 5
+                },
+                {
+                  "at": 153.34318089485168,
+                  "nodes": 5
+                }
+              ]
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 20,
+              "elapsed": 156.29321479797363,
+              "checkpoint": 5,
+              "phase": "Recovering",
+              "epoch": "8543f7d6-2679-4287-af84-dbec59ed50fe",
+              "recovering": true,
+              "proof": [
+                {
+                  "at": 97.96216487884521,
+                  "nodes": 3
+                },
+                {
+                  "at": 112.69466280937195,
+                  "nodes": 5
+                },
+                {
+                  "at": 125.47836589813232,
+                  "nodes": 4
+                },
+                {
+                  "at": 138.04408979415894,
+                  "nodes": 5
+                },
+                {
+                  "at": 153.34318089485168,
+                  "nodes": 5
+                }
+              ]
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/8543f7d6-2679-4287-af84-dbec59ed50fe"
+        },
+        {
+          "at": 1.4161657000000787,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/8543f7d6-2679-4287-af84-dbec59ed50fe",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 20,
+              "elapsed": 157.29269981384277,
+              "checkpoint": 5,
+              "phase": "Recovering",
+              "epoch": "8543f7d6-2679-4287-af84-dbec59ed50fe",
+              "recovering": true,
+              "proof": [
+                {
+                  "at": 97.96216487884521,
+                  "nodes": 3
+                },
+                {
+                  "at": 112.69466280937195,
+                  "nodes": 5
+                },
+                {
+                  "at": 125.47836589813232,
+                  "nodes": 4
+                },
+                {
+                  "at": 138.04408979415894,
+                  "nodes": 5
+                },
+                {
+                  "at": 153.34318089485168,
+                  "nodes": 5
+                }
+              ]
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 20,
+              "elapsed": 157.29270386695862,
+              "checkpoint": 5,
+              "phase": "Recovering",
+              "epoch": "8543f7d6-2679-4287-af84-dbec59ed50fe",
+              "recovering": true,
+              "proof": [
+                {
+                  "at": 97.96216487884521,
+                  "nodes": 3
+                },
+                {
+                  "at": 112.69466280937195,
+                  "nodes": 5
+                },
+                {
+                  "at": 125.47836589813232,
+                  "nodes": 4
+                },
+                {
+                  "at": 138.04408979415894,
+                  "nodes": 5
+                },
+                {
+                  "at": 153.34318089485168,
+                  "nodes": 5
+                }
+              ]
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/8543f7d6-2679-4287-af84-dbec59ed50fe"
+        },
+        {
+          "at": 2.4832801000000018,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/8543f7d6-2679-4287-af84-dbec59ed50fe",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/8543f7d6-2679-4287-af84-dbec59ed50fe",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 20,
+              "elapsed": 158.3598508834839,
+              "checkpoint": 5,
+              "phase": "Recovering",
+              "epoch": "8543f7d6-2679-4287-af84-dbec59ed50fe",
+              "recovering": true,
+              "proof": [
+                {
+                  "at": 97.96216487884521,
+                  "nodes": 3
+                },
+                {
+                  "at": 112.69466280937195,
+                  "nodes": 5
+                },
+                {
+                  "at": 125.47836589813232,
+                  "nodes": 4
+                },
+                {
+                  "at": 138.04408979415894,
+                  "nodes": 5
+                },
+                {
+                  "at": 153.34318089485168,
+                  "nodes": 5
+                }
+              ]
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 20,
+              "elapsed": 158.35985898971558,
+              "checkpoint": 5,
+              "phase": "Recovering",
+              "epoch": "8543f7d6-2679-4287-af84-dbec59ed50fe",
+              "recovering": true,
+              "proof": [
+                {
+                  "at": 97.96216487884521,
+                  "nodes": 3
+                },
+                {
+                  "at": 112.69466280937195,
+                  "nodes": 5
+                },
+                {
+                  "at": 125.47836589813232,
+                  "nodes": 4
+                },
+                {
+                  "at": 138.04408979415894,
+                  "nodes": 5
+                },
+                {
+                  "at": 153.34318089485168,
+                  "nodes": 5
+                }
+              ]
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/8543f7d6-2679-4287-af84-dbec59ed50fe"
+        }
+      ],
+      "unfinishedRejected": true,
+      "passed": true,
+      "guidanceAbsent": true,
+      "physicsObserved": true,
+      "correctSpawn": true,
+      "freshEpoch": true,
+      "detectedSeconds": 0.35204029999999875,
+      "completedProof": true,
+      "floor": true,
+      "sameGUID": true,
+      "checkpoint": 5,
+      "samples": [
+        {
+          "at": 0.051779200000055425,
+          "up": "-0.000007815321623638738, -0.707134485244751, 0.7070791721343994",
+          "phase": "Playing",
+          "position": "599.99951171875, 50.23109436035156, -40.231346130371094",
+          "speed": 9.810023307800293
+        },
+        {
+          "at": 0.10165500000005068,
+          "up": "-0.0000031774720810062718, -0.707134485244751, 0.7070791721343994",
+          "phase": "Playing",
+          "position": "599.99951171875, 50.809104919433594, -40.80945587158203",
+          "speed": 19.620012283325195
+        },
+        {
+          "at": 0.15190530000006675,
+          "up": "-0.0000012918637821712764, -0.707134485244751, 0.7070791721343994",
+          "phase": "Playing",
+          "position": "599.99951171875, 51.734031677246094, -41.73432922363281",
+          "speed": 29.43000602722168
+        },
+        {
+          "at": 0.20126540000001114,
+          "up": "-5.252326218396774e-07, -0.707134485244751, 0.7070791721343994",
+          "phase": "Playing",
+          "position": "599.9990234375, 53.00584411621094, -43.005977630615234",
+          "speed": 39.24000930786133
+        },
+        {
+          "at": 0.25177690000009534,
+          "up": "-1.9811366769317829e-07, -0.707134485244751, 0.7070791721343994",
+          "phase": "Playing",
+          "position": "599.9990234375, 55.24110412597656, -45.24104690551758",
+          "speed": 52.32000732421875
+        },
+        {
+          "at": 0.3020805000001019,
+          "up": "-8.054700373349988e-08, -0.707134485244751, 0.7070791721343994",
+          "phase": "Playing",
+          "position": "599.9990234375, 57.32221221923828, -47.32196807861328",
+          "speed": 62.1300048828125
+        },
+        {
+          "at": 0.35203210000008767,
+          "up": "nil",
+          "phase": "Recovering",
+          "position": "599.99853515625, 59.511924743652344, -49.63410186767578",
+          "speed": 60.950950622558594
+        }
+      ],
+      "travel": 13.53856086730957,
+      "position": "592.89990234375, 2.6679916381835938, -2.7241185307502747e-08",
+      "peakSpeed": 62.1300048828125,
+      "oneCharacter": true,
+      "name": "After checkpoint 5",
+      "clockContinued": true,
+      "sameCheckpoint": true,
+      "kind": "Staged start followed by physics-driven fall",
+      "cameraReady": true,
+      "cameraDifference": 0
+    },
+    {
+      "initial": "1192, 65, 0",
+      "direction": "0, 1, 0",
+      "readiness": [
+        {
+          "at": 0.1466370000000552,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/36a49e60-dc16-498c-a050-30b8c76010ba",
+          "pathCharacter": true,
+          "pilotPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/36a49e60-dc16-498c-a050-30b8c76010ba",
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 21,
+              "elapsed": 251.523,
+              "checkpoint": 10,
+              "phase": "Recovering",
+              "epoch": "36a49e60-dc16-498c-a050-30b8c76010ba",
+              "recovering": true,
+              "proof": [
+                {
+                  "at": 97.96216487884521,
+                  "nodes": 3
+                },
+                {
+                  "at": 112.69466280937195,
+                  "nodes": 5
+                },
+                {
+                  "at": 125.47836589813232,
+                  "nodes": 4
+                },
+                {
+                  "at": 138.04408979415894,
+                  "nodes": 5
+                },
+                {
+                  "at": 153.34318089485168,
+                  "nodes": 5
+                },
+                {
+                  "at": 182.311283826828,
+                  "nodes": 5
+                },
+                {
+                  "at": 197.29283499717712,
+                  "nodes": 4
+                },
+                {
+                  "at": 220.37431597709656,
+                  "nodes": 6
+                },
+                {
+                  "at": 236.3564488887787,
+                  "nodes": 7
+                },
+                {
+                  "at": 251.5232129096985,
+                  "nodes": 6
+                }
+              ]
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 21,
+              "elapsed": 251.523,
+              "checkpoint": 10,
+              "phase": "Recovering",
+              "epoch": "36a49e60-dc16-498c-a050-30b8c76010ba",
+              "recovering": true,
+              "proof": [
+                {
+                  "at": 97.96216487884521,
+                  "nodes": 3
+                },
+                {
+                  "at": 112.69466280937195,
+                  "nodes": 5
+                },
+                {
+                  "at": 125.47836589813232,
+                  "nodes": 4
+                },
+                {
+                  "at": 138.04408979415894,
+                  "nodes": 5
+                },
+                {
+                  "at": 153.34318089485168,
+                  "nodes": 5
+                },
+                {
+                  "at": 182.311283826828,
+                  "nodes": 5
+                },
+                {
+                  "at": 197.29283499717712,
+                  "nodes": 4
+                },
+                {
+                  "at": 220.37431597709656,
+                  "nodes": 6
+                },
+                {
+                  "at": 236.3564488887787,
+                  "nodes": 7
+                },
+                {
+                  "at": 251.5232129096985,
+                  "nodes": 6
+                }
+              ]
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/36a49e60-dc16-498c-a050-30b8c76010ba"
+        },
+        {
+          "at": 1.1313071000000718,
+          "pilotCharacter": true,
+          "pathPending": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/36a49e60-dc16-498c-a050-30b8c76010ba",
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/36a49e60-dc16-498c-a050-30b8c76010ba",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 21,
+              "elapsed": 251.523,
+              "checkpoint": 10,
+              "phase": "Recovering",
+              "epoch": "36a49e60-dc16-498c-a050-30b8c76010ba",
+              "recovering": true,
+              "proof": [
+                {
+                  "at": 97.96216487884521,
+                  "nodes": 3
+                },
+                {
+                  "at": 112.69466280937195,
+                  "nodes": 5
+                },
+                {
+                  "at": 125.47836589813232,
+                  "nodes": 4
+                },
+                {
+                  "at": 138.04408979415894,
+                  "nodes": 5
+                },
+                {
+                  "at": 153.34318089485168,
+                  "nodes": 5
+                },
+                {
+                  "at": 182.311283826828,
+                  "nodes": 5
+                },
+                {
+                  "at": 197.29283499717712,
+                  "nodes": 4
+                },
+                {
+                  "at": 220.37431597709656,
+                  "nodes": 6
+                },
+                {
+                  "at": 236.3564488887787,
+                  "nodes": 7
+                },
+                {
+                  "at": 251.5232129096985,
+                  "nodes": 6
+                }
+              ]
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 21,
+              "elapsed": 251.523,
+              "checkpoint": 10,
+              "phase": "Recovering",
+              "epoch": "36a49e60-dc16-498c-a050-30b8c76010ba",
+              "recovering": true,
+              "proof": [
+                {
+                  "at": 97.96216487884521,
+                  "nodes": 3
+                },
+                {
+                  "at": 112.69466280937195,
+                  "nodes": 5
+                },
+                {
+                  "at": 125.47836589813232,
+                  "nodes": 4
+                },
+                {
+                  "at": 138.04408979415894,
+                  "nodes": 5
+                },
+                {
+                  "at": 153.34318089485168,
+                  "nodes": 5
+                },
+                {
+                  "at": 182.311283826828,
+                  "nodes": 5
+                },
+                {
+                  "at": 197.29283499717712,
+                  "nodes": 4
+                },
+                {
+                  "at": 220.37431597709656,
+                  "nodes": 6
+                },
+                {
+                  "at": 236.3564488887787,
+                  "nodes": 7
+                },
+                {
+                  "at": 251.5232129096985,
+                  "nodes": 6
+                }
+              ]
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/36a49e60-dc16-498c-a050-30b8c76010ba"
+        },
+        {
+          "at": 2.114114700000073,
+          "pilotCharacter": true,
+          "pilotSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/36a49e60-dc16-498c-a050-30b8c76010ba",
+          "pathCharacter": true,
+          "members": {
+            "Player2": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 21,
+              "elapsed": 251.523,
+              "checkpoint": 10,
+              "phase": "Recovering",
+              "epoch": "36a49e60-dc16-498c-a050-30b8c76010ba",
+              "recovering": true,
+              "proof": [
+                {
+                  "at": 97.96216487884521,
+                  "nodes": 3
+                },
+                {
+                  "at": 112.69466280937195,
+                  "nodes": 5
+                },
+                {
+                  "at": 125.47836589813232,
+                  "nodes": 4
+                },
+                {
+                  "at": 138.04408979415894,
+                  "nodes": 5
+                },
+                {
+                  "at": 153.34318089485168,
+                  "nodes": 5
+                },
+                {
+                  "at": 182.311283826828,
+                  "nodes": 5
+                },
+                {
+                  "at": 197.29283499717712,
+                  "nodes": 4
+                },
+                {
+                  "at": 220.37431597709656,
+                  "nodes": 6
+                },
+                {
+                  "at": 236.3564488887787,
+                  "nodes": 7
+                },
+                {
+                  "at": 251.5232129096985,
+                  "nodes": 6
+                }
+              ]
+            },
+            "Player1": {
+              "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+              "deaths": 21,
+              "elapsed": 251.523,
+              "checkpoint": 10,
+              "phase": "Recovering",
+              "epoch": "36a49e60-dc16-498c-a050-30b8c76010ba",
+              "recovering": true,
+              "proof": [
+                {
+                  "at": 97.96216487884521,
+                  "nodes": 3
+                },
+                {
+                  "at": 112.69466280937195,
+                  "nodes": 5
+                },
+                {
+                  "at": 125.47836589813232,
+                  "nodes": 4
+                },
+                {
+                  "at": 138.04408979415894,
+                  "nodes": 5
+                },
+                {
+                  "at": 153.34318089485168,
+                  "nodes": 5
+                },
+                {
+                  "at": 182.311283826828,
+                  "nodes": 5
+                },
+                {
+                  "at": 197.29283499717712,
+                  "nodes": 4
+                },
+                {
+                  "at": 220.37431597709656,
+                  "nodes": 6
+                },
+                {
+                  "at": 236.3564488887787,
+                  "nodes": 7
+                },
+                {
+                  "at": 251.5232129096985,
+                  "nodes": 6
+                }
+              ]
+            }
+          },
+          "pathSent": "37131e0e-2d3d-4061-8d34-fa1c50c4c698/36a49e60-dc16-498c-a050-30b8c76010ba"
+        }
+      ],
+      "unfinishedRejected": true,
+      "passed": true,
+      "guidanceAbsent": true,
+      "correctSpawn": true,
+      "freshEpoch": true,
+      "detectedSeconds": 0.049115200000073855,
+      "completedProof": true,
+      "floor": true,
+      "sameGUID": true,
+      "checkpoint": 10,
+      "samples": [
+        {
+          "at": 0.049107300000059695,
+          "up": "nil",
+          "phase": "Recovering",
+          "position": "1191.9169921875, 64.86058807373047, -0.0908130630850792",
+          "speed": 6.540742874145508
+        }
+      ],
+      "travel": 0.18593814969062805,
+      "position": "1192.89990234375, 2.667938232421875, -3.1781382858753204e-08",
+      "peakSpeed": 6.540742874145508,
+      "oneCharacter": true,
+      "name": "Completed checkpoint 10",
+      "clockContinued": true,
+      "sameCheckpoint": true,
+      "kind": "Staged boundary probe",
+      "cameraReady": true,
+      "cameraDifference": 0
+    }
+  ],
+  "checks": [
+    {
+      "name": "Duo commerce and paid movement remain isolated",
+      "passed": true
+    },
+    {
+      "name": "Legitimate section 1 has no false recovery",
+      "passed": true
+    },
+    {
+      "name": "Legitimate section 2 has no false recovery",
+      "passed": true
+    },
+    {
+      "name": "Legitimate section 3 has no false recovery",
+      "passed": true
+    },
+    {
+      "name": "Legitimate section 4 has no false recovery",
+      "passed": true
+    },
+    {
+      "name": "Legitimate section 5 has no false recovery",
+      "passed": true
+    },
+    {
+      "name": "Legitimate section 6 has no false recovery",
+      "passed": true
+    },
+    {
+      "name": "Legitimate section 7 has no false recovery",
+      "passed": true
+    },
+    {
+      "name": "Legitimate section 8 has no false recovery",
+      "passed": true
+    },
+    {
+      "name": "Legitimate section 9 has no false recovery",
+      "passed": true
+    },
+    {
+      "name": "Legitimate section 10 has no false recovery",
+      "passed": true
+    },
+    {
+      "name": "Completed run remains complete after boundary recovery",
+      "passed": true
+    },
+    {
+      "name": "Checkpoint and timer remain visible in completion state",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "final": {
+    "deaths": 21,
+    "phase": "Complete",
+    "epoch": "93667ec4-7cb3-4f12-86e9-c32ef4488a4a",
+    "id": "37131e0e-2d3d-4061-8d34-fa1c50c4c698",
+    "checkpoint": 10,
+    "elapsed": 251.523,
+    "duration": 251.523,
+    "node": 1,
+    "proof": [
+      {
+        "at": 97.96216487884521,
+        "nodes": 3
+      },
+      {
+        "at": 112.69466280937195,
+        "nodes": 5
+      },
+      {
+        "at": 125.47836589813232,
+        "nodes": 4
+      },
+      {
+        "at": 138.04408979415894,
+        "nodes": 5
+      },
+      {
+        "at": 153.34318089485168,
+        "nodes": 5
+      },
+      {
+        "at": 182.311283826828,
+        "nodes": 5
+      },
+      {
+        "at": 197.29283499717712,
+        "nodes": 4
+      },
+      {
+        "at": 220.37431597709656,
+        "nodes": 6
+      },
+      {
+        "at": 236.3564488887787,
+        "nodes": 7
+      },
+      {
+        "at": 251.5232129096985,
+        "nodes": 6
+      }
+    ]
+  }
+}

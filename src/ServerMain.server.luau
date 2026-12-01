@@ -664,11 +664,18 @@ local function resetPuzzle(data)
 end
 
 local function verifyMovement(player, data, stage, root)
+    local duoSession=duo and duo.members[player]
+    if duoSession and player==duoSession.pathfinder and duoSession.phase=="Recovering"then return false end
     if data.continuous and data.continuous.hold then
         return (root.Position-data.continuous.hold.position).Magnitude<=6
     end
     local ok, reason = MovementGuard.check(data, stage, root, characterGroup(data))
-    if reason and data.duoPrototype then duo:finish(player,"Duo ended after invalid movement. Your Solo data is safe.");return false end
+    if reason and data.duoPrototype then
+        if reason=="Outside chamber"or (reason=="Gravity velocity"and root.AssemblyLinearVelocity.Magnitude<math.huge)then
+            duo:fail(player,reason)
+        else duo:finish(player,"Duo ended after invalid movement. Your Solo data is safe.")end
+        return false
+    end
     if reason then
         InputTrace.mark("movement.correction", reason, player.UserId)
         local now = os.clock()
@@ -1843,7 +1850,11 @@ duo=require(script.Parent.ParallaxDuoService).new({
         a:SetAttribute("ParallaxAttemptStartedAt",nil);b:SetAttribute("ParallaxAttemptStartedAt",nil)
     end,
     section=duoSection,replay=resetDuoRun,
-    play=function(s)local d=playerStates[s.pathfinder];d.duoFrozen=false;d.gravityInput=nil;d.jumpUntil=nil;s.recoverAt=nil end,
+    play=function(s)local d=playerStates[s.pathfinder];d.duoFrozen=s.phase=="Complete";d.gravityInput=nil;d.jumpUntil=nil;s.recoverAt=nil end,
+    fail=function(s)
+        local h=s.pathfinder.Character and s.pathfinder.Character:FindFirstChildOfClass("Humanoid")
+        if h and h.Health>0 then h.Health=0 end
+    end,
     complete=function(s)playerStates[s.pathfinder].duoFrozen=true end,
     recover=function(s)
         local d=playerStates[s.pathfinder];local stage=stages[-1]
@@ -2031,7 +2042,9 @@ local function onPlayerAdded(player)
             local data = playerStates[player]
             if data then data.performanceAttempt=nil;removeGravity(data) end
             task.delay(1.8, function()
-                if player.Parent == Players and player.Character == character then player:LoadCharacter() end
+                if player.Parent == Players and player.Character == character then
+                    if duoRecovery then player:LoadCharacterAsync()else player:LoadCharacter()end
+                end
             end)
         end
         humanoid.Died:Connect(onDeath)
