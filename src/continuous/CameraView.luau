@@ -111,14 +111,15 @@ function View:mark(camera,root,obscured,visual)
     if not self.marker then return end
     local p,onScreen=camera:WorldToViewportPoint(root.Position)
     local height=camera.ViewportSize.Y*5/(2*math.max(.1,p.Z)*math.tan(math.rad(camera.FieldOfView/2)))
-    self.marker.Visible=not onScreen or height<14 or obscured==true
+    self.marker.Visible=not onScreen
+    self.marker.BackgroundTransparency=1
     local parent=self.marker.Parent
     local size,origin=parent.AbsoluteSize,parent.AbsolutePosition
     local point=Vector2.new(p.X,p.Y)-origin
     if p.Z<0 then point=size-point end
     local x,y=math.clamp(point.X,32,math.max(32,size.X-32)),math.clamp(point.Y-24,20,math.max(20,size.Y-20))
     self.marker.Position=UDim2.fromOffset(x,y)
-    self.marker.Text=onScreen and "YOU" or (point.X<32 and "< YOU" or (point.X>size.X-32 and "YOU >" or (point.Y<20 and "^ YOU" or "YOU v")))
+    self.marker.Text=onScreen and "" or (point.X<32 and "<" or (point.X>size.X-32 and ">" or (point.Y<20 and "^" or "v")))
     if not self.outline then
         local h=Instance.new("Highlight")
         h.Name,h.FillTransparency,h.OutlineTransparency="CharacterLocationOutline",1,.3

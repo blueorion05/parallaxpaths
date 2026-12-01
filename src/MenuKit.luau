@@ -18,11 +18,11 @@ function Kit.round(object, radius)
     corner.CornerRadius = UDim.new(0, radius or Theme.radii.card)
     corner.Parent = object
     if object.BackgroundTransparency < .5 then
-        if not object:IsA("GuiButton")then Theme.panelDepth(object)end
-        local outline=Theme.outline(object)
-        outline.Enabled=false
+        local outline=Theme.outline(object,1)
+        outline.Color=C.outline:Lerp(C.surface,.4)
+        outline.Enabled=not object:IsA("GuiButton")
         object:GetPropertyChangedSignal("BackgroundTransparency"):Connect(function()
-            outline.Enabled=false
+            outline.Enabled=not object:IsA("GuiButton") and object.BackgroundTransparency<.9
         end)
     end
 end
@@ -55,7 +55,7 @@ function Kit.action(parent, name, value, size, position, callback, style)
     local base = if callback then C[style or "surface"] else C.inset
     local button = Kit.surface(parent, name, size, position, base, "TextButton")
     button.Text, button.TextSize = value, 14
-    button.TextColor3 = callback and C.text or C.muted
+    button.TextColor3 = callback and ((style=="purple" or style=="blue" or style=="danger")and C.onPanel or C.text)or C.muted
     Theme.typography(button, Theme.sizes.action, true)
     button.TextWrapped = true
     button.AutoButtonColor = false
@@ -178,22 +178,28 @@ function Kit.modal(parent, reduced, close)
     local overlay = Kit.surface(parent, "OperationsPanel", UDim2.fromScale(1, 1))
     overlay.BackgroundTransparency, overlay.Visible, overlay.Active, overlay.ZIndex = 1, false, true, 23
     local card = Kit.surface(overlay, "Card", UDim2.fromOffset(0, 0), center, C.base, "CanvasGroup")
-    card.AnchorPoint, card.ClipsDescendants = Vector2.one / 2, true
+    card.AnchorPoint, card.ClipsDescendants = Vector2.one / 2, false
     Kit.round(card, Theme.radii.menu)
-    local tint = Kit.surface(card, "Backdrop", UDim2.fromScale(1, 1), nil, Color3.new(1, 1, 1))
-    Kit.wash(tint, C.panelTop, C.base)
+    card.BackgroundTransparency=1
+    local oldBorder=card:FindFirstChildOfClass("UIStroke");if oldBorder then oldBorder.Enabled=false end
+    local outer=Kit.surface(card,"MenuFrame",UDim2.new(1,0,1,-12),UDim2.fromOffset(0,12),C.base)
+    Kit.round(outer,Theme.radii.menu)
+    Theme.outline(outer,2)
     local motion = Kit.motion(card, reduced)
-    motion.scale = Instance.new("UIScale", card)
-    local ribbon=Kit.surface(card,"TitleRibbon",UDim2.new(1,-74,0,44),UDim2.fromOffset(8,8),C.purple)
+    -- Fade/translation only: settled text is rendered at native scale.
+    local ribbon=Kit.surface(card,"TitleRibbon",UDim2.fromOffset(210,36),UDim2.fromOffset(10,0),C.purple)
     Kit.round(ribbon,Theme.radii.card)
     Theme.buttonDepth(ribbon)
-    local title = Kit.text(ribbon, "Title", "", UDim2.new(1,-60,1,0), UDim2.fromOffset(52,0), Theme.sizes.title, C.onPanel, true)
-    title.TextStrokeColor3,title.TextStrokeTransparency=C.outline,.12
-    local closeButton = Kit.action(card, "Close", "", UDim2.fromOffset(44, 44), UDim2.new(1, -53, 0, 8), close,"danger")
-    Kit.art(closeButton, "Close", 20, UDim2.fromOffset(12, 12))
+    local title = Kit.text(ribbon, "Title", "", UDim2.new(1,-44,1,0), UDim2.fromOffset(40,0), 20, C.onPanel, true)
+    title.FontFace=Theme.fonts.heading
+    title.TextStrokeTransparency=1
+    title.TextScaled=true
+    local textLimit=Instance.new("UITextSizeConstraint",title);textLimit.MinTextSize,textLimit.MaxTextSize=12,20
+    local closeButton = Kit.action(card, "Close", "", UDim2.fromOffset(44, 44), UDim2.new(1, -53, 0, 16), close,"danger")
+    Interface.icon(closeButton,"Close",C.onPanel,18,UDim2.fromOffset(13,13))
     local divider = Kit.surface(card, "TitleRule", UDim2.new(1, -32, 0, 1), UDim2.fromOffset(16, 57), C.cyan)
     divider.BackgroundTransparency = 1
-    local body = Kit.surface(card, "Body", UDim2.new(1, -24, 1, -74), UDim2.fromOffset(12, 64), nil, "CanvasGroup")
+    local body = Kit.surface(card, "Body", UDim2.new(1, -24, 1, -76), UDim2.fromOffset(12, 64), nil, "CanvasGroup")
     body.BackgroundTransparency = 0
     body.BackgroundColor3=C.surface
     Kit.round(body,Theme.radii.card)
@@ -216,15 +222,16 @@ function Modal:resize()
     local safe = self.overlay.AbsoluteSize
     local reserved = self.reserved or 0
     self.card.Size = UDim2.fromOffset(math.max(0, math.min(self.width, safe.X - 24)),
-        math.max(0, math.min(safe.Y - 24 - reserved, self.layout.AbsoluteContentSize.Y + 86, 660)))
+        math.max(0, math.min(safe.Y - 24 - reserved, self.layout.AbsoluteContentSize.Y + 88, 660)))
 end
 
 function Modal:heading(title, icon, width)
     self.width = width
     self.title.Text = title
+    self.ribbon.Size=UDim2.fromOffset(math.min(self.width-76,math.max(140,game:GetService("TextService"):GetTextSize(title,20,Theme.fonts.headingEnum,Vector2.new(1000,40)).X+56)),36)
     if self.titleIcon then self.titleIcon:Destroy() end
     self.ribbon.BackgroundColor3=Theme.context(icon)
-    self.titleIcon = Kit.art(self.ribbon, icon, 42, UDim2.fromOffset(4,1))
+    self.titleIcon = Kit.art(self.ribbon, icon, 34, UDim2.fromOffset(2,0))
     self:resize()
 end
 
@@ -233,7 +240,7 @@ function Modal:open()
     if not self.overlay.Visible then
         self.card.GroupTransparency = 1
         self.card.Position = self.motion.reduced() and middle or middle + UDim2.fromOffset(0, 12)
-        self.motion.scale.Scale = self.motion.reduced() and 1 or 0.94
+
     end
     self.overlay.Visible, self.card.Interactable = true, true
     self.motion:play(0.32, 0, middle, 1)

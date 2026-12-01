@@ -233,7 +233,7 @@ end
 function Panel:balance(icon, name, value)
     local bar = self:row(name, 42, C.inset)
     Kit.art(bar, icon, 32, UDim2.fromOffset(10, 5))
-    local balance = Kit.text(bar, "Score", value, UDim2.new(1, -59, 1, 0), UDim2.fromOffset(52, 0), 14, C.gold, true)
+    local balance = Kit.text(bar, "Score", value, UDim2.new(1, -59, 1, 0), UDim2.fromOffset(52, 0), 24, C.text, true)
     if name == "Score" then self.walletLabel = balance end
 end
 
@@ -241,7 +241,7 @@ function Panel:animateBalance(from, to)
     local label = self.walletLabel
     if not label then return end
     label.TextColor3 = C.text
-    Tween:Create(label, TweenInfo.new(0.52), { TextColor3 = C.gold }):Play()
+    Tween:Create(label, TweenInfo.new(0.52), { TextColor3 = C.text }):Play()
     if self.presentation.reduceMotion then return end
     local prefix = label.Text:match("^%d+(.*)$")
     if not prefix then return end
@@ -306,7 +306,7 @@ function Panel:grid(entries, maxColumns)
         end
         if item.status ~= item.caption then
             local status=Kit.text(card, "Status", item.status, UDim2.new(1, -16, 0, 20),
-                UDim2.fromOffset(8, 168), 12, item.available and C.gold or C.muted, true)
+                UDim2.fromOffset(8, 168), 12, C.text, true)
             status.TextXAlignment=Enum.TextXAlignment.Center
             if item.expires then table.insert(self.trialTimers,{label=status,expires=item.expires}) end
         end
@@ -413,21 +413,32 @@ function Panel:showCollection()
             available=item.owned,caption=item.equipped and "Equipped" or (item.owned and "Equip" or (callback and "Robux cosmetic" or "Locked")),callback=callback})
     end
     self:grid(entries,2)
+end
+function Panel:showPerformanceSummary()
+    local s=self.state
+    local summary=s.performance or {}
+    local function paragraph(name,value,height,strong)
+        local row=self:row(name,0)
+        row.BackgroundTransparency,row.AutomaticSize=1,Enum.AutomaticSize.Y
+        local text=Kit.text(row,"Text",value,UDim2.new(1,-12,0,0),UDim2.fromOffset(6,0),strong and 16 or 14,C.text,strong)
+        text.AutomaticSize,text.TextYAlignment,text.TextTruncate=Enum.AutomaticSize.Y,Enum.TextYAlignment.Top,Enum.TextTruncate.None
+    end
     local achievements=s.duoAchievements or {}
-    self:copy("DuoAchievements","Twin Paths · "..(achievements.perfect and "Perfect Synchrony earned"or "Perfect Synchrony: finish with zero team deaths"),36)
+    paragraph("DuoAchievements","Twin Paths · "..(achievements.perfect and "Perfect Synchrony earned"or "Perfect Synchrony: finish with zero team deaths"),36)
     if achievements.linked then
         self:button("LinkedMinds","Linked Minds · "..(s.equippedCosmetics.Title=="title.linkedminds"and "Unequip"or "Equip"),
             self:call("EquipCosmetic",s.equippedCosmetics.Title=="title.linkedminds"and ""or "title.linkedminds","Title"),"inset")
     end
-    self:copy("SkillScore",string.format("%d permanent IQ · %.1f%% overall mastery",s.gleams or 0,(summary.mastery or 0)*100),42,true)
-    if s.nextSphere then self:copy("NextSphere",string.format("Next: %s · %d / %d IQ · %d available to earn",s.nextSphere.name,s.nextSphere.progress,s.nextSphere.total,summary.remaining or 0),40) end
-    self:copy("ReplayProgress",string.format("%d IQ available through replay and new clears. Eligible-clear efficiency: %.1f%% across %d levels.",summary.remaining or 0,(summary.efficiency or 0)*100,summary.eligibleClears or 0),58)
-    self:copy("Fairness","Only unassisted runs earn IQ. Coils and Guide use separate times. Hints are allowed. Skips earn no score. Restart without assistance for a competitive run.",68)
+    paragraph("SkillScore",string.format("%d permanent IQ · %.1f%% overall mastery",s.gleams or 0,(summary.mastery or 0)*100),30,true)
+    if s.nextSphere then paragraph("NextSphere",string.format("Next: %s · %d / %d IQ · %d available to earn",s.nextSphere.name,s.nextSphere.progress,s.nextSphere.total,summary.remaining or 0),30) end
+    paragraph("ReplayProgress",string.format("%d IQ available through replay and new clears. Eligible-clear efficiency: %.1f%% across %d levels.",summary.remaining or 0,(summary.efficiency or 0)*100,summary.eligibleClears or 0),44)
+    paragraph("Fairness","Only unassisted runs earn IQ. Coils and Guide use separate times. Hints are allowed. Skips earn no score. Restart without assistance for a competitive run.",48)
 end
 function Panel:showRewards() self:showCollection() end
 function Panel:showGleams()
-    self:balance("IQ","Score",(self.state.gleams or 0).." performance IQ")
-    self:showCollection()
+    self:balance("IQ","Score",(self.state.gleams or 0).." IQ")
+    self:showPerformanceSummary()
+    self:button("ViewCollection","View sphere collection",function()self:show("Rewards")end,"purple")
 end
 
 function Panel:showSkip()

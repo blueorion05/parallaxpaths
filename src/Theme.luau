@@ -33,7 +33,7 @@ Theme.colors = table.freeze({
 Theme.fonts = table.freeze({
     heading = Font.fromName("FredokaOne"),
     body = Font.fromName("Nunito", Enum.FontWeight.Regular),
-    strong = Font.fromName("Nunito", Enum.FontWeight.ExtraBold),
+    strong = Font.fromName("Nunito", Enum.FontWeight.Bold),
     bodyEnum = Enum.Font.Nunito,
     headingEnum = Enum.Font.FredokaOne,
 })
@@ -59,12 +59,12 @@ function Theme.wash(object,top,bottom)
 end
 
 function Theme.typography(object, points, bold)
-    object.FontFace = if bold then Theme.fonts.heading
+    object.FontFace = if bold and points >= 20 then Theme.fonts.heading
         elseif bold then Theme.fonts.strong else Theme.fonts.body
     object.TextSize = points or Theme.sizes.body
     object.LineHeight = bold and Theme.lineHeights.heading or Theme.lineHeights.body
     object.TextStrokeColor3 = Theme.colors.outline
-    object.TextStrokeTransparency = bold and .8 or 1
+    object.TextStrokeTransparency = 1
 end
 
 function Theme.outline(object, thickness)
@@ -102,24 +102,24 @@ function Theme.panelDepth(object)
         f.Name,f.BorderSizePixel,f.Active,f.Selectable=name,0,false,false
         f.Position,f.Size=UDim2.fromOffset(inset,inset+y),UDim2.new(1,-inset*2,1,-inset*2)
         f.BackgroundColor3,f.ZIndex,f.Parent=color,0,shell
-        local c=Instance.new("UICorner",f);c.CornerRadius=UDim.new(0,Theme.radii.card-inset)
+        local c=Instance.new("UICorner",f);c.CornerRadius=UDim.new(0,math.max(2,(object:FindFirstChildOfClass("UICorner") and object:FindFirstChildOfClass("UICorner").CornerRadius.Offset or Theme.radii.card)-inset))
         return f
     end
-    local shadow=layer("DirectionalShadow",1,2,Theme.colors.outline);shadow.BackgroundTransparency=.45
+    -- Depth stays inside the original control bounds; no external shadow.
     local silhouette=layer("Silhouette",0,0,Theme.colors.outline)
     local base=layer("RaisedBase",2,0,Theme.colors.shadow)
     local face=layer("FrontFace",3,-1,object.BackgroundColor3)
     face.Size=UDim2.new(1,-6,1,-9)
     local bevel=Instance.new("UIStroke",face)
-    bevel.ApplyStrokeMode,bevel.Thickness,bevel.Color,bevel.Transparency=Enum.ApplyStrokeMode.Border,1.5,Color3.new(1,1,1),.55
+    bevel.ApplyStrokeMode,bevel.Thickness,bevel.Color,bevel.Transparency=Enum.ApplyStrokeMode.Border,1,Color3.new(1,1,1),.85
     local function refresh()
         local ready=not object:IsA("GuiButton") or object.Interactable
         local color=object.BackgroundColor3
         if not ready then color=color:Lerp(Theme.colors.inset,.65) end
         face.BackgroundColor3=color
         base.BackgroundColor3=color:Lerp(Theme.colors.outline,.6)
-        Theme.wash(face,Color3.new(1,1,1),Color3.new(.76,.76,.83))
-        bevel.Transparency=ready and .55 or .85
+        Theme.wash(face,Color3.new(1,1,1),Color3.new(.90,.90,.94))
+        bevel.Transparency=ready and .85 or 1
         face.Size=UDim2.new(1,-6,1,ready and -9 or -6)
     end
     object:GetPropertyChangedSignal("BackgroundColor3"):Connect(refresh)
@@ -132,8 +132,8 @@ function Theme.buttonDepth(button)
     if button:FindFirstChild("CartoonShell")then return end
     if button:IsA("GuiButton")then Theme.focus(button)end
     local face=Theme.panelDepth(button)
-    if not button:IsA("GuiButton")then return end
     local border=button:FindFirstChildOfClass("UIStroke");if border then border.Enabled=false end
+    if not button:IsA("GuiButton")then return end
     local text
     if button:IsA("TextButton") then
         text=Instance.new("TextLabel")
@@ -148,6 +148,7 @@ function Theme.buttonDepth(button)
         end
         for _,key in {"Text","TextSize","FontFace","TextColor3","TextWrapped","TextScaled"}do button:GetPropertyChangedSignal(key):Connect(copy)end
         button.ChildAdded:Connect(function(c)if c:IsA("UITextSizeConstraint")then c:Clone().Parent=text end end)
+        for _,c in button:GetChildren()do if c:IsA("UITextSizeConstraint")then c:Clone().Parent=text end end
         copy()
     end
     local tween
@@ -155,6 +156,9 @@ function Theme.buttonDepth(button)
         local player=game:GetService("Players").LocalPlayer
         local reduced=not player or player:GetAttribute("ParallaxJoinReduceMotion")~=false
         local down=button.Interactable and button.GuiState==Enum.GuiState.Press and not reduced
+        local hover=button.Interactable and (button.GuiState==Enum.GuiState.Hover or game:GetService("GuiService").SelectedObject==button)
+        local resting=button.Interactable and button.BackgroundColor3 or button.BackgroundColor3:Lerp(Theme.colors.inset,.65)
+        face.BackgroundColor3=hover and resting:Lerp(Color3.new(1,1,1),.10)or resting
         if tween then tween:Cancel()end
         tween=game:GetService("TweenService"):Create(face,TweenInfo.new(.09),{Position=UDim2.fromOffset(3,down and 5 or 2)})
         tween:Play()
@@ -162,6 +166,8 @@ function Theme.buttonDepth(button)
     end
     button:GetPropertyChangedSignal("GuiState"):Connect(press)
     button:GetPropertyChangedSignal("Interactable"):Connect(press)
+    button.SelectionGained:Connect(press)
+    button.SelectionLost:Connect(press)
     local player=game:GetService("Players").LocalPlayer
     if player then local conn=player:GetAttributeChangedSignal("ParallaxJoinReduceMotion"):Connect(press);button.Destroying:Once(function()conn:Disconnect()end)end
 end

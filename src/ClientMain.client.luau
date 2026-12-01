@@ -188,10 +188,10 @@ local function shortcut(group, name, caption, iconKind)
     captionLabel.TextScaled=true
     local capLimit=Instance.new("UITextSizeConstraint",captionLabel);capLimit.MinTextSize,capLimit.MaxTextSize=8,10
     captionLabel.TextXAlignment=Enum.TextXAlignment.Center
-    captionLabel.TextStrokeColor3,captionLabel.TextStrokeTransparency=Theme.colors.outline,.1
+    captionLabel.TextStrokeColor3,captionLabel.TextStrokeTransparency=Theme.colors.outline,.7
     table.insert(shortcuts, { button = action, icon = icon })
     local function showTooltip()
-        if gui:GetAttribute("HoverTooltips") == false or UserInputService.PreferredInput == Enum.PreferredInput.Touch then return end
+        if true then return end -- labels and selection metadata already describe these controls
         local point = action.AbsolutePosition - safeRoot.AbsolutePosition
         local text = action:GetAttribute("Tooltip") or caption
         if not action.Interactable then text ..= " (unavailable)" end
@@ -228,6 +228,7 @@ currency.BackgroundColor3=Theme.colors.pink
 local currencyIcon = Interface.icon(currency, "Gem", P.peach, 32, UDim2.new(0, 3, 0.5, 0))
 currencyIcon.AnchorPoint = Vector2.new(0, 0.5)
 local currencyText = label(currency, "Score", "Loading", UDim2.new(1, -63, 1, 0), UDim2.fromOffset(39, 0), 14, P.white, true)
+currencyText.FontFace=Theme.fonts.heading
 local currencyPlus = label(currency, "ViewScore", "›", UDim2.fromOffset(17, 24), UDim2.new(1, -21, 0.5, -12), 16, P.mint, true)
 currencyPlus.TextXAlignment = Enum.TextXAlignment.Center
 currency.Interactable, currency.Selectable = false, false
@@ -239,7 +240,7 @@ local prevStage = button(levelNav, "PreviousLevel", "", UDim2.fromOffset(32, 40)
 local levelsButton = button(levelNav, "CurrentLevel", "Level 1", UDim2.new(1, -64, 1, 0), UDim2.fromOffset(32, 0))
 local nextStage = button(levelNav, "NextLevel", "", UDim2.fromOffset(32, 40), UDim2.new(1, -32, 0, 0))
 prevStage.BackgroundColor3,nextStage.BackgroundColor3=Theme.colors.sky,Theme.colors.sky
-levelsButton.BackgroundColor3=Theme.colors.cream
+levelsButton.BackgroundColor3=Theme.colors.sky
 levelsButton.TextScaled=true
 local levelTextLimit=Instance.new("UITextSizeConstraint")
 levelTextLimit.MinTextSize,levelTextLimit.MaxTextSize,levelTextLimit.Parent=11,14,levelsButton
@@ -307,14 +308,14 @@ selector.BackgroundColor3=Theme.colors.base
 local selectorScale = Instance.new("UIScale")
 selectorScale.Parent = selector
 do
-    local header=frame(selector,"TitleRibbon",UDim2.new(1,-104,0,44),UDim2.fromOffset(8,8),Theme.colors.blue)
+    local header=frame(selector,"TitleRibbon",UDim2.fromOffset(170,36),UDim2.fromOffset(10,-12),Theme.colors.blue)
     rounded(header,12,Theme.colors.outline)
     Theme.buttonDepth(header)
     Interface.icon(header,"Level",Theme.colors.onPanel,30,UDim2.fromOffset(7,7))
     local title=label(header,"Title","Levels",UDim2.new(1,-52,1,0),UDim2.fromOffset(44,0),23,Theme.colors.onPanel,true)
     title.TextStrokeColor3,title.TextStrokeTransparency=Theme.colors.outline,.15
 end
-local closeLevels = button(selector, "Close", "Close", UDim2.fromOffset(66, 44), UDim2.new(1, -80, 0, 7),Theme.colors.danger)
+local closeLevels = button(selector, "Close", "?", UDim2.fromOffset(66, 44), UDim2.new(1, -80, 0, 7),Theme.colors.danger)
 local levelSummary = label(selector, "Progress", "Loading progress…",
     UDim2.new(1, -32, 0, 35), UDim2.fromOffset(16, 47), 13, P.muted)
 levelSummary.TextColor3=Theme.colors.panelMuted
