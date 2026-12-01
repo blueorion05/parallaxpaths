@@ -91,19 +91,18 @@ function Interface.buttonFeedback(button, presentation)
         local state = button.GuiState
         local ready = button.Interactable
         local locked = button:GetAttribute("Locked") == true
-        local amount = (not ready or presentation.reduceMotion) and 1 or state == Enum.GuiState.Press and 0.96
-            or (state == Enum.GuiState.Hover or focused) and Theme.motion.focus or 1
+        local amount = 1 -- shell front moves; the hitbox never scales
         presentation:animate(scale, 0.1, { Scale = amount })
-        if outline then outline.Color=Theme.colors.outline;outline.Transparency=0;outline.Thickness=focused and ready and 3 or 2 end
+        if outline then outline.Enabled=false;outline.Color=Theme.colors.outline;outline.Transparency=0;outline.Thickness=focused and ready and 3 or 2 end
         local artwork = button:FindFirstChild("Icon")
         if artwork and artwork:IsA("Frame") then artwork = artwork:FindFirstChild("Artwork") end
         if artwork and artwork:IsA("ImageLabel") then
-            presentation:animate(artwork, 0.1, { ImageTransparency = not ready and 0.56 or locked and 0.3 or 0 })
+            presentation:animate(artwork, 0.1, { ImageTransparency = not ready and 0.56 or 0 })
         end
         if button:GetAttribute("IconOnly") or button:GetAttribute("HUDControl") then
             presentation:animate(button, 0.1, { BackgroundTransparency = not ready and 0.3 or 0 })
         end
-        local showLock = (locked or not ready) and button:GetAttribute("ShowLock") ~= false
+        local showLock = (locked or not ready) and not (button:GetAttribute("IconOnly") or button:GetAttribute("HUDControl")) and button:GetAttribute("ShowLock") ~= false
         if showLock and not unavailable then
             unavailable = Interface.icon(button, "Lock", Theme.colors.muted, 11,
                 UDim2.new(1, -4, 0, 4))

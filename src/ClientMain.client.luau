@@ -184,7 +184,9 @@ local function shortcut(group, name, caption, iconKind)
     icon.AnchorPoint = Vector2.one / 2
     local short=name=="SphereCollection" and "SPHERES" or name=="QuickSkip" and "SKIP" or string.upper(name)
     local captionLabel=label(action,"Caption",short,UDim2.new(1,-2,0,12),UDim2.new(0,1,1,-14),10,Theme.colors.onPanel,true)
-    captionLabel.FontFace=Theme.fonts.strong
+    captionLabel.FontFace=Theme.fonts.heading
+    captionLabel.TextScaled=true
+    local capLimit=Instance.new("UITextSizeConstraint",captionLabel);capLimit.MinTextSize,capLimit.MaxTextSize=8,10
     captionLabel.TextXAlignment=Enum.TextXAlignment.Center
     captionLabel.TextStrokeColor3,captionLabel.TextStrokeTransparency=Theme.colors.outline,.1
     table.insert(shortcuts, { button = action, icon = icon })

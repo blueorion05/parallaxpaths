@@ -18,9 +18,11 @@ function Kit.round(object, radius)
     corner.CornerRadius = UDim.new(0, radius or Theme.radii.card)
     corner.Parent = object
     if object.BackgroundTransparency < .5 then
+        if not object:IsA("GuiButton")then Theme.panelDepth(object)end
         local outline=Theme.outline(object)
+        outline.Enabled=false
         object:GetPropertyChangedSignal("BackgroundTransparency"):Connect(function()
-            outline.Enabled=object.BackgroundTransparency<.9
+            outline.Enabled=false
         end)
     end
 end
@@ -79,7 +81,7 @@ function Kit.action(parent, name, value, size, position, callback, style)
         local player=Players.LocalPlayer
         local reduced=not player or player:GetAttribute("ParallaxJoinReduceMotion")~=false
         if reduced then scale.Scale=1;return end
-        local target=not reduced and button.Interactable and button.GuiState==Enum.GuiState.Press and Theme.motion.press or 1
+        local target=1 -- stable hitbox; Theme animates only the front shell
         Tween:Create(scale,TweenInfo.new(Theme.motion.feedback),{Scale=target}):Play()
     end
     button:GetPropertyChangedSignal("GuiState"):Connect(compress)
