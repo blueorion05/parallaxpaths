@@ -129,4 +129,3 @@ function Toon.mount(model)
 end
 Toon.indigo=indigo
 return Toon
-
