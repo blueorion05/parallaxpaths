@@ -1,0 +1,52 @@
+{
+  "kind": "Isolated mock rankings and reward previews; not earned records or live leaderboard verification",
+  "finalSourceCheck": {"ranks":["#1","#2","#3"],"topCount":50,"queuedFastTabSwitch":"Friends","readerSize":"580x440","unavailableState":"Records temporarily unavailable. Try again shortly.","emptyErrorRows":0,"backpackEnabled":true,"victory":{"viewport":"515x339","size":"460x230","textBounds":"380x77","textArea":"432x129","fits":true}},
+  "desktop": {
+    "topRows": 50,
+    "lastRank": 50,
+    "weekly": "30 Nov 2026 – 06 Dec 2026 UTC",
+    "ownTeam": {
+      "bestMs": 148321,
+      "latestMs": 150000,
+      "deaths": 1,
+      "outsideGlobalTop50": true
+    }
+  },
+  "mobile": {
+    "device": "iPhone 17 Pro, resolution override 640x360",
+    "viewport": "515x339",
+    "reader": "495x269",
+    "scrollArea": "471x79",
+    "friendsCoverage": "Viewer best 20 + top 3 of up to 8 friends from first page (max 100), sample-only ranks",
+    "landscapeLeft": true,
+    "landscapeRightVictoryFits": true
+  },
+  "nativeSolo": {
+    "displacement": 7.952627182006836,
+    "backpackEnabled": true
+  },
+  "rewards": {
+    "mockOnly": true,
+    "equippedSphere": "sphere.twinorbit.v1",
+    "renderedViewportDescendants": 132,
+    "equippedTitle": "VIP · LINKED MINDS",
+    "perfectInternal": true
+  },
+  "board": {
+    "localCentre": [
+      74,
+      7.5,
+      30
+    ],
+    "arrivalSide": "+Z, same as pod entrances",
+    "solidOverlapCount": 0,
+    "lightsAdded": 0
+  },
+  "notes": [
+    "Visual QA caught and fixed lexical row order and excessive reader height.",
+    "World board camera was staged for architecture inspection.",
+    "The original victory preview used height 268; final height is 230 and receives a fresh source check.",
+    "Two initial board pose setup attempts were rejected by the existing movement guard; ordinary server-script fixture reset then staged the UI-only approach. No course evidence was staged.",
+    "The device API rejected orientation before a mobile device was selected; selecting the device first succeeded."
+  ]
+}

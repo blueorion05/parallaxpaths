@@ -7,7 +7,20 @@ end
 function Run.new(room,definitions)
     return setmetatable({room=room,definitions=definitions,checkpoint=0,node=1,deaths=0,proof={},finished=false},Run)
 end
-function Run:begin(now) self.started=now end
+function Run:begin(now)
+    assert(not self.started and self.checkpoint==0,"Run already started")
+    self.started=now
+end
+function Run:verified()
+    if not self.finished or self.checkpoint~=10 or not self.started or not self.durationMs or self.durationMs<=0 then return false end
+    local previous=0
+    for i=1,10 do
+        local proof=self.proof[i]
+        if not proof or proof.nodes~=#self.definitions[i].nodes or proof.at<=previous then return false end
+        previous=proof.at
+    end
+    return true
+end
 function Run:elapsed(now) return self.duration or (self.started and math.max(0,now-self.started) or 0) end
 function Run:resetSection()
     self.node=1;self.crossing=nil;self.jump=nil;self.lastSupport=nil;self.lastJump=nil
@@ -23,7 +36,10 @@ function Run:checkpointAt(index,data,root,now)
         or data.continuous.hold or data.gravityController.up:Dot(Vector3.yAxis)<.8 then return false,"landing" end
     self.checkpoint=index;self.proof[index]={at=now-self.started,nodes=#section.nodes}
     self:resetSection()
-    if index==10 then self.duration=math.floor((now-self.started)*1000+.5)/1000;self.finished=true end
+    if index==10 then
+        self.durationMs=math.floor((now-self.started)*1000+.5);self.duration=self.durationMs/1000
+        self.finishedUtc=os.time();self.finished=true
+    end
     return true
 end
 function Run:step(data,root,now)

@@ -28,11 +28,12 @@ function HUD.new(root,read,leave,replay,top)
     self.exit=button(self.card,"LeaveDuo","Leave Duo",leave);self.exit.Size=UDim2.fromOffset(82,44);self.exit.AnchorPoint=Vector2.new(1,.5);self.exit.Position=UDim2.new(1,-3,.5,0)
     self.victory=panel(root,"DuoVictory");self.victory.AnchorPoint=Vector2.one/2;self.victory.Position=UDim2.fromScale(.5,.5)
     local title=text(self.victory,"Title",UDim2.new(1,-28,0,26),UDim2.fromOffset(14,12),true);title.Text="TWIN PATHS COMPLETE";title.TextSize=18
-    self.result=text(self.victory,"Result",UDim2.new(1,-28,0,78),UDim2.fromOffset(14,47));self.result.TextWrapped=true;self.result.TextTruncate=Enum.TextTruncate.None;self.result.TextSize=14
+    self.result=text(self.victory,"Result",UDim2.new(1,-28,0,156),UDim2.fromOffset(14,43));self.result.TextWrapped=true;self.result.TextTruncate=Enum.TextTruncate.None;self.result.TextSize=13
+    self.result.TextYAlignment=Enum.TextYAlignment.Top
     self.returnButton=button(self.victory,"ReturnToNexus","Return to Nexus",leave)
-    self.returnButton.Size=UDim2.new(.48,-14,0,44);self.returnButton.Position=UDim2.fromOffset(14,137)
+    self.returnButton.Size=UDim2.new(.48,-14,0,44);self.returnButton.Position=UDim2.new(0,14,1,-53)
     self.replayButton=button(self.victory,"ReplayTogether","Replay Together",replay)
-    self.replayButton.Size=UDim2.new(.52,-14,0,44);self.replayButton.Position=UDim2.new(.48,0,0,137)
+    self.replayButton.Size=UDim2.new(.52,-14,0,44);self.replayButton.Position=UDim2.new(.48,0,1,-53)
     self.returnButton.NextSelectionRight=self.replayButton;self.replayButton.NextSelectionLeft=self.returnButton
     self.link=game:GetService("RunService").Heartbeat:Connect(function()
         local s=read();local visible=s~=nil and not GuiService.MenuIsOpen
@@ -51,8 +52,23 @@ function HUD.new(root,read,leave,replay,top)
         self.time.Position=UDim2.fromOffset(10,narrow and 4 or 13)
         self.checkpoint.Position=UDim2.fromOffset(117,narrow and 5 or 14)
         self.exit.Text=queued and "Exit Pod"or "Leave Duo"
-        self.victory.Size=UDim2.fromOffset(math.min(410,root.AbsoluteSize.X-20),194)
-        self.result.Text=(s.pilotName or "").." + "..(s.pathfinderName or "").."\n"..clock(s.finalTime).." · "..(s.deaths or 0).." deaths\n10 checkpoints"
+        self.victory.Size=UDim2.fromOffset(math.min(460,root.AbsoluteSize.X-20),math.min(230,root.AbsoluteSize.Y-12))
+        self.result.Size=UDim2.new(1,-28,1,-101)
+        local c=s.competition or {};local lines={(s.pilotName or "").." + "..(s.pathfinderName or ""),clock(s.finalTime).." · "..(s.deaths or 0).." team deaths"}
+        if c.status=="Saved"then
+            table.insert(lines,c.previousMs and "Previous pair best "..clock(c.previousMs/1000)or "First verified pair record")
+            table.insert(lines,c.improved and ("NEW TEAM BEST"..(c.improvementMs and c.improvementMs>0 and " · −"..clock(c.improvementMs/1000)or ""))or "Pair best "..clock(c.bestMs/1000))
+            local rewards=c.rewards and c.rewards[tostring(game.Players.LocalPlayer.UserId)]
+            local names={}
+            if rewards then
+                if rewards.orbitRun==s.id then table.insert(names,"Twin Orbit Sphere")end
+                if rewards.linkedRun==s.id then table.insert(names,"Linked Minds title")end
+                if rewards.perfectRun==s.id then table.insert(names,"Perfect Synchrony")end
+            end
+            if #names>0 then table.insert(lines,"Unlocked: "..table.concat(names," · "))end
+            table.insert(lines,"Record saved · "..((s.deaths or 0)==0 and "Deathless verified"or "Checkpoint recoveries included"))
+        else table.insert(lines,c.message or "Awaiting record confirmation")end
+        self.result.Text=table.concat(lines,"\n")
         self.replayButton.Text=s.replayMine and "Waiting for partner"or s.replayPartner and "Agree to replay"or "Replay Together"
         if s.phase~=self.lastPhase and s.phase=="Complete"and game:GetService("UserInputService").PreferredInput==Enum.PreferredInput.Gamepad then GuiService.SelectedObject=self.returnButton end
         self.lastPhase=s.phase

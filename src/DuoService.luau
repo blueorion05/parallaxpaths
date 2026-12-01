@@ -110,7 +110,7 @@ function Duo:publish(s,event)
             partnerName=partner.DisplayName,pilotName=s.pilot.Name,pathfinderName=s.pathfinder.Name,
             phase=s.phase,checkpoint=run and run.checkpoint or 0,deaths=run and run.deaths or 0,
             startTime=run and run.started,finalTime=run and run.duration,
-            replayMine=s.replay[p]==true,replayPartner=s.replay[partner]==true})
+            competition=s.competition,replayMine=s.replay[p]==true,replayPartner=s.replay[partner]==true})
         self.context.send(p)
     end
 end
@@ -122,7 +122,8 @@ function Duo:recover(p)
     s.returnPhase=s.phase
     s.phase="Recovering";s.recovering=true;s.ready={};s.recoverAt=os.clock()
     s.unsupportedSince,s.motionAt=nil,nil
-    s.run.deaths+=1;self.context.pause(s);self:publish(s)
+    if not s.run.finished then s.run.deaths+=1 end
+    self.context.pause(s);self:publish(s)
     self:record("checkpointDeath");return true
 end
 function Duo:fail(p,reason)

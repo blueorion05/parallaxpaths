@@ -18,6 +18,7 @@ local Cosmetics = require(script.Parent.ParallaxCosmeticPresentation)
 local GleamCatalogue = require(game:GetService("ReplicatedStorage").ParallaxGleamCatalogue)
 
 local Score = require(script.Parent.ParallaxPerformanceScore)
+local DuoRewards=require(script.Parent.ParallaxDuoRecords)
 local configuredPasses = table.clone(Config.passes)
 for _,pass in Config.spherePasses or {} do table.insert(configuredPasses,pass) end
 local Operations = {}
@@ -118,6 +119,7 @@ function Operations:refresh(data, record)
     if type(record) ~= "table" then return end
     local wallet = Rules.read(record.rewards)
     if not data.wallet or wallet.revision >= data.wallet.revision then data.wallet = wallet end
+    DuoRewards.apply(data.wallet,data.duoRewards)
     for id in data.gleamPending or {} do
         local run=data.gleamPending[id]
         local r=wallet.performance.levels[tostring(run.stage)]
@@ -143,6 +145,7 @@ function Operations:change(player, data, transform)
         self.context.store:UpdateAsync("user_" .. player.UserId, function(old)
             local record = Progress.merge(old, snapshot, self.context.levels)
             local wallet = Rules.read(record.rewards)
+            DuoRewards.apply(wallet,data.duoRewards)
             local expired = wallet.pendingPrank and wallet.pendingPrank.expires <= now
             if expired then
                 wallet.pranks += 1
@@ -377,6 +380,7 @@ end
 
 function Operations:public(data)
     local wallet=data.wallet
+    DuoRewards.apply(wallet,data.duoRewards)
     local hint=Hints.get(data.stage)
     local revealed = {}
     if hint then
@@ -390,7 +394,7 @@ function Operations:public(data)
         vip=self:owns(data,"VIP"),vipAura=wallet.vipAura,
         speedMultiplier=Config.benefits.speedMultiplier,jumpMultiplier=Config.benefits.jumpMultiplier,
         ownedSpheres=wallet.ownedSpheres,equippedSphere=wallet.equippedSphere,preferences=wallet.preferences,
-        ownedCosmetics=wallet.ownedCosmetics,equippedCosmetics=wallet.equippedCosmetics,
+        duoAchievements=data.duoRewards,ownedCosmetics=wallet.ownedCosmetics,equippedCosmetics=wallet.equippedCosmetics,
         hintCount=hint and #hint.text or 0,hintTier=wallet.hints[tostring(data.stage)] or 0,revealedHints=revealed,
         hintCost=Rules.hintCost,canSkip=self:canSkip(data),save=data.canSave,
         nextStage=self.context.successor[data.stage],claimable=false,

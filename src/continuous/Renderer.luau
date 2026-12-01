@@ -42,7 +42,8 @@ function Renderer.new(parent, id, appearance)
         end
     end
     if skin.ringColor then
-        local tilt = CFrame.Angles(0, 0, skin.ringTilt or 0) * CFrame.Angles(math.rad(68), 0, 0)
+        for orbit=1,(skin.twinOrbit and 2 or 1)do
+        local tilt = CFrame.Angles(0, 0, (skin.ringTilt or 0)*(orbit==2 and -1 or 1)) * CFrame.Angles(math.rad(orbit==2 and -40 or 68), 0, 0)
         local radius = skin.ringRadius or 1.12
         local previous = tilt * Vector3.new(radius, 0, 0)
         for i = 1, 64 do
@@ -50,8 +51,9 @@ function Renderer.new(parent, id, appearance)
             local point = tilt * Vector3.new(math.cos(angle) * radius, math.sin(angle) * radius, 0)
             local segment = part(Vector3.new(0.075, 0.075, (point-previous).Magnitude + 0.012),
                 CFrame.lookAt((point+previous)/2,point), skin.ringColor, false)
-            segment.Material = Enum.Material.Neon
+            segment.Material = skin.twinOrbit and Enum.Material.Metal or Enum.Material.Neon
             previous = point
+        end
         end
     end
     local rim=Instance.new("Frame")

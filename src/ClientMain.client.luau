@@ -415,6 +415,7 @@ local syncHUD = require(ReplicatedStorage.ParallaxSyncHUD).new(safeRoot, currenc
 local refreshNavigation, refreshRoster
 
 local function closeOtherModals(keep)
+    if keep~="DuoRecords"then player:SetAttribute("ParallaxRecordsOpen",false)end
     for _, panel in { shade, completionPanel } do
         if panel ~= keep then panel.Visible = false end
     end
@@ -772,7 +773,8 @@ function dialInteraction.update()
 end
 
 local function updateControls()
-    local modal = shade.Visible or ops.overlay.Visible or completionPanel.Visible
+    local recordsOpen=player:GetAttribute("ParallaxRecordsOpen")==true
+    local modal = recordsOpen or shade.Visible or ops.overlay.Visible or completionPanel.Visible
     local wasModal = scrim.Enabled
     scrim.Enabled = modal
     if modal and not wasModal and duo.session then duo.remote:FireServer("Input",duo:packet("Pause")) end
@@ -781,7 +783,7 @@ local function updateControls()
     dock.Visible = not modal
     if modal then shortcutTooltip.Visible = false end
     placeToast()
-    if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad and not GuiService.MenuIsOpen then
+    if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad and not GuiService.MenuIsOpen and not recordsOpen then
         local activeModal = (shade.Visible and shade) or (ops.overlay.Visible and ops.overlay)
             or (completionPanel.Visible and completionPanel)
         local target = (shade.Visible and closeLevels) or (ops.overlay.Visible and ops.closeButton)
@@ -809,6 +811,10 @@ local function updateControls()
     if duo.uiMode then duo.uiMode:set(duo.session~=nil or duo.reserved~=nil)end
 end
 ops.onModal = updateControls
+player:GetAttributeChangedSignal("ParallaxRecordsOpen"):Connect(function()
+    if player:GetAttribute("ParallaxRecordsOpen")then closeOtherModals("DuoRecords")end
+    updateControls()
+end)
 
 local eventDecor
 ops.onEffect = function(kind, visual)

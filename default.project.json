@@ -41,6 +41,10 @@
     "ServerScriptService": {
       "$className": "ServerScriptService",
       "$ignoreUnknownInstances": true,
+      "ParallaxDuoRecords": { "$path": "src/DuoRecords.luau" },
+      "ParallaxDuoStorage": { "$path": "src/DuoStorage.luau" },
+      "ParallaxDuoCompetition": { "$path": "src/DuoCompetition.luau" },
+      "ParallaxDuoCompetitionService": { "$path": "src/DuoCompetitionService.luau" },
       "ParallaxDuoRun": { "$path": "src/DuoRun.luau" },
       "ParallaxDuoCapture": { "$path": "src/DuoCapture.luau" },
       "ParallaxDuoService": { "$path": "src/DuoService.luau" },
@@ -105,6 +109,7 @@
       "StarterPlayerScripts": {
         "$className": "StarterPlayerScripts",
         "$ignoreUnknownInstances": true,
+        "ParallaxDuoRecordsClient": { "$path": "src/DuoRecords.client.luau" },
         "ParallaxObjectControl": { "$path": "src/ObjectControl.client.luau" },
         "ParallaxMonetizationPresentation": {
           "$path": "src/MonetizationPresentation.client.luau"
@@ -137,6 +142,7 @@
         "Action": { "$className": "RemoteEvent" },
         "State": { "$className": "RemoteEvent" }
       },
+      "ParallaxDuoRecordsBoard": { "$path": "src/DuoRecordsBoard.luau" },
       "ParallaxDuoCourse": { "$path": "src/DuoCourse.luau" },
       "ParallaxDuoArchitecture": { "$path": "src/DuoArchitecture.luau" },
       "ParallaxDuoEffects": { "$path": "src/DuoEffects.luau" },

@@ -3,6 +3,7 @@ local Catalogue = {}
 local function mastery(first, last) local ids={} for id=first,last do table.insert(ids,id) end return ids end
 Catalogue.items = {
     {key="sphere.blue.v1",name="Starter Blue",kind="Default",detail="Your original perspective sphere."},
+    {key="sphere.twinorbit.v1",name="Twin Orbit",kind="Duo",detail="First verified Twin Paths completion."},
     {key="sphere.amber.v1",name="Amber",kind="Milestone",threshold=500},
     {key="sphere.verdant.v1",name="Verdant",kind="Milestone",threshold=1000},
     {key="sphere.starlight.v1",name="Starlight",kind="Milestone",threshold=2000},
@@ -22,6 +23,7 @@ end
 table.freeze(Catalogue.items);table.freeze(Catalogue.byKey)
 function Catalogue.progress(item, score, byId, rewardConfig)
     if item.kind=="Default" then return 1,1,"Included" end
+    if item.kind=="Duo"then return 0,1,"Complete Twin Paths with a partner"end
     if item.kind=="Milestone" then
         return math.min(score.total,item.threshold),item.threshold,item.threshold.." lifetime IQ"
     end

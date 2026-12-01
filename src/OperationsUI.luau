@@ -376,6 +376,12 @@ function Panel:showOwnedCosmetics()
 end
 function Panel:showCollection()
     local s=self.state
+    local achievements=s.duoAchievements or {}
+    self:copy("DuoAchievements","Twin Paths · "..(achievements.perfect and "Perfect Synchrony earned"or "Perfect Synchrony: finish with zero team deaths"),36)
+    if achievements.linked then
+        self:button("LinkedMinds","Linked Minds · "..(s.equippedCosmetics.Title=="title.linkedminds"and "Unequip"or "Equip"),
+            self:call("EquipCosmetic",s.equippedCosmetics.Title=="title.linkedminds"and ""or "title.linkedminds","Title"),"inset")
+    end
     local summary=s.performance or {}
     self:copy("SkillScore",string.format("%d permanent IQ · %.1f%% overall mastery",s.gleams or 0,(summary.mastery or 0)*100),42,true)
     if s.nextSphere then self:copy("NextSphere",string.format("Next: %s · %d / %d IQ · %d available to earn",s.nextSphere.name,s.nextSphere.progress,s.nextSphere.total,summary.remaining or 0),40) end

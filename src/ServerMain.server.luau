@@ -219,6 +219,7 @@ local controlledBy = {} -- avatar owner -> driver
 local controlling = {} -- driver -> avatar owner
 local sessions = {} -- avatar owner -> session data
 local duo
+local competition
 local cameraRemote=Instance.new("UnreliableRemoteEvent")
 cameraRemote.Name,cameraRemote.Parent="SyncCamera",remoteFolder
 local cameraRelay=require(script.Parent.ParallaxSyncCameraServer).new(cameraRemote,controlRemote,playerStates,controlling,controlledBy)
@@ -996,7 +997,10 @@ loadRoom = function(id)
         local stage = { room = if emptyContent then Development.create(rooms) else Waiting.create(rooms), level = levelsById[0], players = 0,
             development = true, bridgeParts = {}, supportQueries = {}, continuousRoutes = {} }
         stages[0] = stage
-        if not emptyContent then seating:prepare(stage);duo:prepare(stage.room) end
+        if not emptyContent then
+            seating:prepare(stage);duo:prepare(stage.room)
+            require(ReplicatedStorage.ParallaxDuoRecordsBoard).build(stage.room)
+        end
         return stage
     end
     local level = levelsById[id]
@@ -1797,7 +1801,7 @@ local function duoFocus(s)
 end
 local function resetDuoRun(s)
     local d=playerStates[s.pathfinder];local stage=stages[-1]
-    s.run=DuoRun.new(stage.room,stage.definitions);s.recoverAt=nil
+    s.run=DuoRun.new(stage.room,stage.definitions);s.run.guid=s.id;s.recoverAt=nil;s.competition=nil
     d.duoSpawn=stage.room.StartPad;d.duoFrozen=true;d.finished=false
     teleportToStart(s.pathfinder,true);duoSection(s);duoFocus(s)
 end
@@ -1855,13 +1859,30 @@ duo=require(script.Parent.ParallaxDuoService).new({
         local h=s.pathfinder.Character and s.pathfinder.Character:FindFirstChildOfClass("Humanoid")
         if h and h.Health>0 then h.Health=0 end
     end,
-    complete=function(s)playerStates[s.pathfinder].duoFrozen=true end,
+    complete=function(s)
+        local d=playerStates[s.pathfinder];d.duoFrozen=true
+        local pd=playerStates[s.pilot]
+        local valid=s.phase=="Complete"and not s.ending and s.run.guid==s.id and s.run:verified()
+            and duo.members[s.pilot]==s and duo.members[s.pathfinder]==s
+            and s.pilot.Parent==Players and s.pathfinder.Parent==Players
+            and s.characters[s.pilot]==s.pilot.Character and s.characters[s.pathfinder]==s.pathfinder.Character
+            and pd and pd.isDriver and d.stage==-1 and d.continuous.protocol.epoch==s.epoch
+            and not s.run.rankInvalid and (d.allowedSpeed or 16)<=16 and (d.allowedJump or 1)<=1
+            and not d.equippedCoil and not operations.flagged[s.pilot.UserId]and not operations.flagged[s.pathfinder.UserId]
+        local id=s.id
+        competition:complete(s,valid,function()
+            if s.id==id and duo.members[s.pilot]==s and not s.ending then duo:publish(s)end
+        end)
+    end,
     recover=function(s)
         local d=playerStates[s.pathfinder];local stage=stages[-1]
         s.run:resetSection();d.duoSpawn=stage.room:FindFirstChild("Recovery"..s.run.checkpoint)or stage.room.StartPad;d.duoFrozen=true
         teleportToStart(s.pathfinder,true);duoSection(s);duoFocus(s)
     end,
-    validate=function(s,d,root)return verifyMovement(s.pathfinder,d,stages[-1],root)end,
+    validate=function(s,d,root)
+        if (d.allowedSpeed or 16)>16 or (d.allowedJump or 1)>1 or d.equippedCoil then s.run.rankInvalid=true end
+        return verifyMovement(s.pathfinder,d,stages[-1],root)
+    end,
     pause=function(s)
         local d=playerStates[s.pathfinder];if d then d.gravityInput=nil;d.jumpUntil=nil;Continuous.release(d,os.clock());sendPuzzleState(s.pathfinder)end
     end,
@@ -1902,6 +1923,9 @@ operations = LiveOperations.new({
     end,
     enter = function(player, id) if not joinGate:blocked(player) then enterLevel(player, id, true) end end,
 }, operationsRemote)
+local recordsRemote=Instance.new("RemoteEvent");recordsRemote.Name="DuoRecords";recordsRemote.Parent=remoteFolder
+competition=require(script.Parent.ParallaxDuoCompetitionService).new({state=function(p)return playerStates[p]end,
+    send=function(p)if p.Parent==Players then operations:send(p)end end},recordsRemote)
 
 -- Studio commands have no RemoteEvent and are never registered on live servers.
 if isStudio then
@@ -2006,6 +2030,7 @@ local function onPlayerAdded(player)
         teleportToStart(player,true)
     end)
     operations:join(player, playerStates[player], profile)
+    task.spawn(function()competition:load(player)end)
     operations:metric(player, "LevelEntered", stage)
     player.CharacterAdded:Connect(function(character)
         local duoRecovery=duo:characterAdded(player,character)
