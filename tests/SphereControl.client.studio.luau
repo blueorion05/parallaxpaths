@@ -7,12 +7,14 @@ local O=require(R.Continuous.Orientation)
 local Skins=require(R.Continuous.Skins)
 local results={}
 local function check(name,ok)assert(ok,name);table.insert(results,name)end
-check("mouse inner body",Hit.classify(Vector2.new(.71,0),false)=="Center")
-check("mouse circumference",Hit.classify(Vector2.new(.72,0),false)=="Rim")
+check("mouse inner body",Hit.classify(Vector2.new(.51,0),false)=="Center")
+check("mouse circumference",Hit.classify(Vector2.new(.52,0),false)=="Rim")
 check("mouse outward tolerance",Hit.classify(Vector2.new(1.21,0),false)=="Rim")
 check("mouse outer rejection",Hit.classify(Vector2.new(1.23,0),false)==nil)
 check("touch outward tolerance",Hit.classify(Vector2.new(1.37,0),true)=="Rim")
 check("touch outer rejection",Hit.classify(Vector2.new(1.39,0),true)==nil)
+check("touch inner body",Hit.classify(Vector2.new(.49,0),true)=="Center")
+check("touch inward circumference",Hit.classify(Vector2.new(.50,0),true)=="Rim")
 local profile={radius=25,height=15,yaw=45}
 for _,touch in {false,true}do
     for _,mode in {"horizontal","vertical","circular"}do
@@ -27,7 +29,7 @@ for _,touch in {false,true}do
             function(p)table.insert(packets,p)end,function()end,Hit)
         n:sync({epoch=1,sequence=0,frame=CFrame.identity,holding=false})
         n.captureTouch=touch
-        local a=mode=="circular"and Vector2.new(touch and 1.3 or 1.12,0)or Vector2.zero
+        local a=mode=="circular"and Vector2.new(.60,0)or Vector2.zero
         local b=mode=="horizontal"and Vector2.new(.32,0)or mode=="vertical"and Vector2.new(0,.32)or Vector2.new(.9,.6)
         check(tostring(touch)..mode.." begin",n:begin(a))
         local circular=mode=="circular"

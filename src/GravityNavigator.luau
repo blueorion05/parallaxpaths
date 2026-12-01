@@ -33,11 +33,11 @@ local function vector(input)
 end
 
 -- Normalized by the existing control radius; independent of cosmetics.
-Sphere.pointerRegions=table.freeze({inner=.72,mouseOuter=1.22,touchOuter=1.38})
+Sphere.pointerRegions=table.freeze({mouseInner=.52,touchInner=.50,mouseOuter=1.22,touchOuter=1.38})
 function Sphere.classify(point,touch)
     local r=point.Magnitude
-    if r>(touch and Sphere.pointerRegions.touchOuter or Sphere.pointerRegions.mouseOuter)then return nil end
-    return r>=Sphere.pointerRegions.inner and "Rim"or "Center"
+    if r>(touch and Sphere.pointerRegions.touchOuter or Sphere.pointerRegions.mouseOuter)+1e-6 then return nil end
+    return r+1e-6>=(touch and Sphere.pointerRegions.touchInner or Sphere.pointerRegions.mouseInner) and "Rim"or "Center"
 end
 
 function Sphere.new(parent, label, getState, send, suspend)

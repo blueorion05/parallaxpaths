@@ -1,0 +1,175 @@
+{
+  "core": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"53\":\"uniform region sphere.blue.v1\",\"43\":\"truecircular packet lifecycle\",\"51\":\"uniform region sphere.verdant.v1\",\"41\":\"truecircular unchanged rotation math\",\"47\":\"uniform region sphere.premium1.v2\",\"37\":\"truevertical packet lifecycle\",\"45\":\"uniform region sphere.aurora.v1\",\"35\":\"truevertical unchanged rotation math\",\"49\":\"uniform region sphere.twinorbit.v1\",\"39\":\"truecircular begin\",\"29\":\"truehorizontal unchanged rotation math\",\"1\":\"mouse inner body\",\"3\":\"mouse outward tolerance\",\"2\":\"mouse circumference\",\"5\":\"touch outward tolerance\",\"4\":\"mouse outer rejection\",\"7\":\"touch inner body\",\"6\":\"touch outer rejection\",\"9\":\"falsehorizontal begin\",\"8\":\"touch inward circumference\",\"27\":\"truehorizontal begin\",\"17\":\"falsevertical unchanged rotation math\",\"13\":\"falsehorizontal packet lifecycle\",\"21\":\"falsecircular begin\",\"11\":\"falsehorizontal unchanged rotation math\",\"23\":\"falsecircular unchanged rotation math\",\"42\":\"truecircular mode lock\",\"52\":\"uniform region sphere.mastery3.v2\",\"40\":\"truecircular selection\",\"50\":\"uniform region sphere.mastery2.v2\",\"36\":\"truevertical mode lock\",\"46\":\"uniform region sphere.starlight.v1\",\"34\":\"truevertical selection\",\"44\":\"truecircular caption removed\",\"48\":\"uniform region sphere.mastery1.v2\",\"28\":\"truehorizontal selection\",\"38\":\"truevertical caption removed\",\"55\":\"uniform region sphere.premium2.v2\",\"54\":\"uniform region sphere.amber.v1\",\"33\":\"truevertical begin\",\"32\":\"truehorizontal caption removed\",\"31\":\"truehorizontal packet lifecycle\",\"30\":\"truehorizontal mode lock\",\"15\":\"falsevertical begin\",\"18\":\"falsevertical mode lock\",\"19\":\"falsevertical packet lifecycle\",\"25\":\"falsecircular packet lifecycle\",\"14\":\"falsehorizontal caption removed\",\"24\":\"falsecircular mode lock\",\"16\":\"falsevertical selection\",\"26\":\"falsecircular caption removed\",\"20\":\"falsevertical caption removed\",\"12\":\"falsehorizontal mode lock\",\"22\":\"falsecircular selection\",\"10\":\"falsehorizontal selection\"}"
+      }
+    ],
+    "isError": false
+  },
+  "native": {
+    "horizontal": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"holding\":true,\"sequence\":14,\"frame\":\"0, 0, 0, 0.990015864, -0, -0.140955985, 0, 1, -0, 0.140955985, 0, 0.990015864\",\"mode\":\"Center\",\"rejected\":false}"
+        }
+      ],
+      "isError": false
+    },
+    "vertical": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"holding\":true,\"sequence\":36,\"frame\":\"0, 0, 0, 0.991893828, 0.127036199, 0.00291430252, -0.126984999, 0.990135729, 0.0592117608, 0.00463648047, -0.0591018498, 0.998241186\",\"mode\":\"Center\",\"rejected\":false}"
+        }
+      ],
+      "isError": false
+    },
+    "inward-circular": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"holding\":true,\"sequence\":60,\"frame\":\"0, 0, 0, 0.979611695, -0.0260668099, 0.199202105, 0.0166901052, 0.998678565, 0.0486066304, -0.200205877, -0.0442909189, 0.978752255\",\"mode\":\"Rim\",\"rejected\":false}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  "inwardEightPoints": [
+    {
+      "x": 857,
+      "y": 243,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"sequence\":9,\"rejected\":false,\"holding\":true,\"mode\":\"Rim\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "x": 849,
+      "y": 263,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"sequence\":21,\"rejected\":false,\"holding\":true,\"mode\":\"Rim\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "x": 829,
+      "y": 272,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"sequence\":33,\"rejected\":false,\"holding\":true,\"mode\":\"Rim\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "x": 809,
+      "y": 263,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"sequence\":47,\"rejected\":false,\"holding\":true,\"mode\":\"Rim\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "x": 801,
+      "y": 243,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"sequence\":59,\"rejected\":false,\"holding\":true,\"mode\":\"Rim\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "x": 809,
+      "y": 223,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"sequence\":71,\"rejected\":false,\"holding\":true,\"mode\":\"Rim\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "x": 829,
+      "y": 215,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"sequence\":83,\"rejected\":false,\"holding\":true,\"mode\":\"Rim\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "x": 849,
+      "y": 223,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"sequence\":95,\"rejected\":false,\"holding\":true,\"mode\":\"Rim\"}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  ],
+  "devices": {
+    "phone-left": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"touchOuter\":57.959999999999997,\"position\":\"653, 83.9700012\",\"mouseCenter\":21.84,\"native\":{\"1\":{\"clear\":true,\"distance\":107.02999877929688,\"name\":\"JumpButton\"},\"2\":{\"clear\":true,\"distance\":395.3999938964844,\"name\":\"DynamicThumbstickFrame\"}},\"touchCenter\":21,\"size\":\"84, 84\"}"
+        }
+      ],
+      "isError": false
+    },
+    "phone-right": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"touchOuter\":57.959999999999997,\"position\":\"653, 83.9700012\",\"mouseCenter\":21.84,\"native\":{\"1\":{\"clear\":true,\"distance\":107.02999877929688,\"name\":\"JumpButton\"},\"2\":{\"clear\":true,\"distance\":395.3999938964844,\"name\":\"DynamicThumbstickFrame\"}},\"touchCenter\":21,\"size\":\"84, 84\"}"
+        }
+      ],
+      "isError": false
+    },
+    "tablet": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"touchOuter\":57.959999999999997,\"position\":\"1279, 337.470001\",\"mouseCenter\":21.84,\"native\":{\"1\":{\"clear\":true,\"distance\":383.5299987792969,\"name\":\"JumpButton\"},\"2\":{\"clear\":true,\"distance\":771,\"name\":\"DynamicThumbstickFrame\"}},\"touchCenter\":21,\"size\":\"84, 84\"}"
+        }
+      ],
+      "isError": false
+    }
+  }
+}

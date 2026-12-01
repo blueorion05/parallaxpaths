@@ -217,6 +217,7 @@
         "Framing": { "$path": "src/continuous/Framing.luau" },
         "Optics": { "$path": "src/continuous/Optics.luau" },
         "OpticalCatalogue": { "$path": "src/continuous/OpticalCatalogue.luau" },
+        "ToonSphere": { "$path": "src/continuous/ToonSphere.luau" },
         "Renderer": { "$path": "src/continuous/Renderer.luau" },
         "HoldPresentation": { "$path": "src/continuous/HoldPresentation.luau" },
         "GravityPolicy": { "$path": "src/continuous/GravityPolicy.luau" },

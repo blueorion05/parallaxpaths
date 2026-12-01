@@ -1,0 +1,18 @@
+{
+  "pixelBBoxInCrop": [
+    12,
+    13,
+    106,
+    106
+  ],
+  "screenshotScale": 1.25,
+  "measuredBodyRadius": 37.6,
+  "meshProjectedRadius": 37.37569864712626,
+  "mouseCenterRadius": 24.44,
+  "touchCenterRadius": 23.5,
+  "mouseInwardTolerance": 13.16,
+  "touchInwardTolerance": 14.100000000000001,
+  "mouseOutwardTolerance": 19.739999999999995,
+  "touchOutwardTolerance": 27.259999999999998,
+  "measurementUncertaintyPixels": 0.8
+}

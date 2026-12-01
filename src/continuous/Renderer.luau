@@ -25,19 +25,16 @@ function Renderer.new(parent, id, appearance)
         p.Parent = model
         return p
     end
-    model.PrimaryPart = part(Vector3.one*2, CFrame.identity, blue and Color3.fromRGB(18,123,244)or skin.color, true)
-    -- The official artwork's blue body, pearl highlights and cyan tilted orbit.
-    -- All visual geometry remains noninteractive; input still uses the same grip.
-    if blue then
-        -- Camera-facing cartoon highlight; crisp at the smallest gameplay size.
-        local glint=Instance.new("Frame")
-        glint.Name,glint.BorderSizePixel,glint.BackgroundColor3="PearlHighlight",0,Color3.fromRGB(210,247,255)
-        glint.Size,glint.Position,glint.Rotation=UDim2.fromScale(.18,.10),UDim2.fromScale(.31,.29),-28
-        glint.Active,glint.Parent=false,viewport
-        Instance.new("UICorner",glint).CornerRadius=UDim.new(1,0)
+    local sculpted,meshError
+    if blue then sculpted,meshError=require(script.Parent.ToonSphere).mount(model)end
+    if sculpted then
+        model.PrimaryPart=sculpted.ToonBody
+        viewport.Ambient,viewport.LightColor=Color3.fromRGB(215,215,235),Color3.fromRGB(65,65,75)
     else
+        model.PrimaryPart=part(Vector3.one*2,CFrame.identity,skin.color,true)
         part(Vector3.one*.065,CFrame.new(0,0,1.01),Color3.new(.85,.95,1),true)
     end
+    parent:SetAttribute("SphereMeshFallback",meshError)
     if skin.bands then
         for index, color in skin.bands do
             local tilt = CFrame.Angles(0, 0, math.rad(-32))
@@ -52,7 +49,7 @@ function Renderer.new(parent, id, appearance)
             end
         end
     end
-    if skin.ringColor then
+    if skin.ringColor and not sculpted then
         for orbit=1,(skin.twinOrbit and 2 or 1)do
         local tilt = CFrame.Angles(0, 0, (skin.ringTilt or 0)*(orbit==2 and -1 or 1)) * CFrame.Angles(math.rad(orbit==2 and -40 or 68), 0, 0)
         local radius = skin.ringRadius or 1.12
@@ -73,7 +70,7 @@ function Renderer.new(parent, id, appearance)
     local corner=Instance.new("UICorner");corner.CornerRadius,corner.Parent=UDim.new(0.5,0),rim
     local stroke=Instance.new("UIStroke")
     stroke.Color,stroke.Thickness,stroke.Transparency,stroke.Parent=skin.guides,1.5,1,rim
-    return setmetatable({blue=blue,ambient=viewport.Ambient,model=model,viewport=viewport,rim=rim,stroke=stroke,parent=parent},Renderer)
+    return setmetatable({sculpted=sculpted,blue=blue,ambient=viewport.Ambient,model=model,viewport=viewport,rim=rim,stroke=stroke,parent=parent},Renderer)
 end
 
 function Renderer:paint(frame,dragging,freeGrab,enabled)
@@ -82,9 +79,10 @@ function Renderer:paint(frame,dragging,freeGrab,enabled)
     local p=(pointer-self.parent.AbsolutePosition-self.parent.AbsoluteSize/2)/(self.parent.AbsoluteSize.X/2)
     local hover=enabled~=false and Input.PreferredInput==Enum.PreferredInput.KeyboardAndMouse and Hit.classify(p,false)or nil
     local mode=if dragging then (freeGrab and "Rim"or "Center")elseif hover then hover else "Idle"
-    self.stroke.Transparency=mode=="Rim"and (dragging and .12 or .3)or 1
+    self.stroke.Transparency=not self.sculpted and mode=="Rim"and (dragging and .12 or .3)or 1
+    if self.sculpted then self.sculpted.IndigoSilhouette.Color=mode=="Rim"and Color3.fromRGB(85,212,250)or Color3.fromRGB(39,30,82)end
     self.stroke.Thickness=dragging and 2 or 1.5
-    self.viewport.LightColor=mode=="Center"and Color3.fromRGB(225,245,255)or Color3.new(1,1,1)
+    self.viewport.LightColor=self.sculpted and Color3.fromRGB(65,65,75)or (mode=="Center"and Color3.fromRGB(225,245,255)or Color3.new(1,1,1))
     self.viewport.Ambient=mode=="Center"and self.ambient:Lerp(Color3.new(1,1,1),.14)or self.ambient
     self.parent:SetAttribute("SphereGripMode",mode)
 end
