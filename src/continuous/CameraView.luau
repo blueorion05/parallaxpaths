@@ -1,4 +1,5 @@
--- PP-CAMERA-002. Local presentation only: never sends gameplay/sphere requests.
+-- PP-CAMERA-003. One local presentation owner; gameplay and optical rays remain
+-- reconstructed from the authoritative sphere frame, never from free look.
 -- Optical cameras retain their exact authored ray origin. Lens/framing changes
 -- are deliberately excluded from both the server evaluator and route previews.
 local Theme=require(game.ReplicatedStorage.ParallaxTheme)
@@ -11,11 +12,41 @@ function View.optical(level)
     return level.puzzle~=nil or (level.opticalBridges~=nil and #level.opticalBridges>0)
 end
 function View.new()
-    local self=setmetatable({value=1,target=1},View)
+    local self=setmetatable({value=1,target=1,lookYaw=0,lookPitch=0,
+        targetYaw=0,targetPitch=0,stick=Vector2.zero,touches={}},View)
     self.overlap=OverlapParams.new()
     self.overlap.FilterType=Enum.RaycastFilterType.Include
     self.overlap.RespectCanCollide=true
+    self.ray=RaycastParams.new()
+    self.ray.FilterType=Enum.RaycastFilterType.Include
+    self.ray.RespectCanCollide=true
     return self
+end
+local function point(input) return Vector2.new(input.Position.X,input.Position.Y) end
+function View:resetView()
+    self.targetYaw,self.targetPitch=0,0
+end
+function View:routeDistance(room,position,section,active)
+    if self.routeRoom~=room or os.clock()>=(self.routeRefresh or 0) then
+        self.routeRoom,self.routeRefresh=room,os.clock()+1
+        self.routeParts={}
+        for _,part in room:GetDescendants() do
+            if part:IsA("BasePart") and part.CanCollide and part:GetAttribute("ContinuousRoute") then
+                table.insert(self.routeParts,part)
+            end
+        end
+    end
+    local closest=math.huge
+    for _,part in self.routeParts do
+        local index=part:GetAttribute("ContinuousRoute")
+        if part.Parent and active[index] and (not section or part:GetAttribute("DuoSection")==section) then
+            local p=part.CFrame:PointToObjectSpace(position)
+            local h=part.Size/2
+            local gap=Vector3.new(math.max(0,math.abs(p.X)-h.X),math.max(0,math.abs(p.Y)-h.Y),math.max(0,math.abs(p.Z)-h.Z)).Magnitude
+            closest=math.min(closest,gap)
+        end
+    end
+    return closest
 end
 -- Boxes are relative to an existing authored part; no geometry is created.
 -- Ordered zones allow optical islands within follow areas. Retention padding
@@ -59,15 +90,16 @@ function View:pinch(scale,phase,level)
     if phase==Enum.UserInputState.End or phase==Enum.UserInputState.Cancel then self.pinchFrom=nil end
 end
 function View:resetFraming()
-    self.root,self.room,self.aim,self.distance=nil,nil,nil,nil
+    self.root,self.room,self.level,self.aim,self.distance=nil,nil,nil,nil,nil
     self.pinchFrom=nil
     self.opticalDepth,self.opticalMode,self.restoreAt=nil,nil,nil
     self.zone,self.candidate,self.candidateAt,self.displayed,self.transitionFrom=nil,nil,nil,nil,nil
+    self.routeRoom,self.routeParts,self.followCrossing,self.renderOptical=nil,nil,nil,nil
 end
 function View:zoom(steps,processed)
     local s=self.inputState and self.inputState()
     if not s or not s.enabled or not s.level or game:GetService("UserInputService"):GetFocusedTextBox()
-        or (processed and not s.gesture) then return false end
+        or processed then return false end
     self:adjust(steps,s.level)
     return true
 end
@@ -80,23 +112,89 @@ function View:bind(parent,getState)
         local s=getState()
         return s.enabled and s.level and not Input:GetFocusedTextBox(),s
     end
+    local function overControl(p,s)
+        local grip=s.grip
+        if grip and grip.Visible then
+            local radius=grip.AbsoluteSize.X/2
+            local center=grip.AbsolutePosition+grip.AbsoluteSize/2
+            if radius>0 and (p-center).Magnitude<=radius*(Input.PreferredInput==Enum.PreferredInput.Touch and 1.38 or 1.22) then return true end
+        end
+        for _,object in game:GetService("Players").LocalPlayer.PlayerGui:GetGuiObjectsAtPosition(p.X,p.Y) do
+            if object:IsA("GuiButton") or object:IsA("TextBox") or object:IsA("ScrollingFrame") then return true end
+        end
+        return false
+    end
+    local function release(input)
+        if self.pointer==input then self.pointer,self.previous=nil,nil end
+        self.touches[input]=nil
+    end
+    table.insert(self.links,Input.InputBegan:Connect(function(input,processed)
+        if input.UserInputType~=Enum.UserInputType.MouseButton1 and input.UserInputType~=Enum.UserInputType.Touch then return end
+        local ok,s=allowed()
+        if not ok or processed or s.gesture or s.spherePad then return end
+        local p=point(input)
+        if overControl(p,s) then return end
+        if input.UserInputType==Enum.UserInputType.Touch then self.touches[input]=true end
+        if self.pointer then return end
+        self.pointer,self.previous=input,p
+    end))
+    table.insert(self.links,Input.InputChanged:Connect(function(input)
+        if not self.pointer or self.pinching then return end
+        if input~=self.pointer and not (self.pointer.UserInputType==Enum.UserInputType.MouseButton1
+            and input.UserInputType==Enum.UserInputType.MouseMovement) then return end
+        local ok,s=allowed()
+        if not ok then self.pointer,self.previous=nil,nil;return end
+        if s.gesture or s.spherePad then return end
+        local p=point(input)
+        local delta=p-self.previous
+        self.previous=p
+        local sensitivity=math.clamp(s.sensitivity or 1,.3,3)
+        self.targetYaw=(self.targetYaw-delta.X*.004*sensitivity+math.pi)%(2*math.pi)-math.pi
+        self.targetPitch=math.clamp(self.targetPitch-delta.Y*.004*sensitivity,math.rad(-70),math.rad(70))
+    end))
+    table.insert(self.links,Input.InputEnded:Connect(release))
     table.insert(self.links,Input.InputChanged:Connect(function(input,processed)
         if input.UserInputType~=Enum.UserInputType.MouseWheel then return end
         self:zoom(input.Position.Z,processed)
     end))
-    table.insert(self.links,Input.TouchPinch:Connect(function(_,scale,_,phase,processed)
+    table.insert(self.links,Input.TouchPinch:Connect(function(touches,scale,_,phase,processed)
         local ok,s=allowed()
-        if processed or not ok or s.gesture then self.pinchFrom=nil;return end
+        if processed or not ok or s.gesture or #touches~=2 then self.pinchFrom=nil;self.pinching=false;return end
+        for _,touch in touches do if not self.touches[touch] then self.pinchFrom=nil;self.pinching=false;return end end
+        self.pinching=phase~=Enum.UserInputState.End and phase~=Enum.UserInputState.Cancel
         self:pinch(scale,phase,s.level)
     end))
     Actions:BindActionAtPriority("ParallaxCameraZoom",function(_,phase,input)
         local ok,s=allowed()
-        if not ok then return Enum.ContextActionResult.Pass end
+        if not ok or s.gamepadBlocked or s.spherePad then return Enum.ContextActionResult.Pass end
         if phase==Enum.UserInputState.Begin then
             self:adjust(input.KeyCode==Enum.KeyCode.DPadUp and 1 or -1,s.level)
         end
         return Enum.ContextActionResult.Sink
     end,false,4000,Enum.KeyCode.DPadUp,Enum.KeyCode.DPadDown)
+    Actions:BindActionAtPriority("ParallaxCameraLook",function(_,phase,input)
+        local ok,s=allowed()
+        if not ok or s.gesture or s.spherePad or s.gamepadBlocked then self.stick=Vector2.zero;return Enum.ContextActionResult.Pass end
+        if phase==Enum.UserInputState.End or phase==Enum.UserInputState.Cancel then self.stick=Vector2.zero
+        else self.stick=Vector2.new(input.Position.X,input.Position.Y) end
+        return Enum.ContextActionResult.Sink
+    end,false,4000,Enum.KeyCode.Thumbstick2)
+    Actions:BindActionAtPriority("ParallaxResetView",function(_,phase)
+        local ok,s=allowed()
+        if not ok or s.gamepadBlocked then return Enum.ContextActionResult.Pass end
+        if phase==Enum.UserInputState.Begin then self:resetView() end
+        return Enum.ContextActionResult.Sink
+    end,false,4000,Enum.KeyCode.V,Enum.KeyCode.ButtonL3)
+    local reset=Instance.new("TextButton")
+    reset.Name,reset.Text,reset.Size="ResetView","Reset View",UDim2.fromOffset(94,30)
+    reset.AnchorPoint,reset.Position=Vector2.new(.5,0),UDim2.new(.5,0,0,104)
+    reset.BackgroundColor3,reset.TextColor3=Theme.colors.surface,Theme.colors.text
+    reset.TextSize,reset.Font,reset.BorderSizePixel=12,Theme.fonts.bodyEnum,0
+    reset.Selectable,reset.Visible=true,false
+    reset.Parent=parent
+    local resetCorner=Instance.new("UICorner");resetCorner.CornerRadius=UDim.new(0,8);resetCorner.Parent=reset
+    table.insert(self.links,reset.Activated:Connect(function() self:resetView() end))
+    self.resetButton=reset
     local marker=Instance.new("TextLabel")
     marker.Name,marker.Size,marker.AnchorPoint="CharacterLocation",UDim2.fromOffset(58,20),Vector2.one/2
     marker.BackgroundColor3,marker.BackgroundTransparency=Theme.colors.surface,0
@@ -105,7 +203,10 @@ function View:bind(parent,getState)
     marker.Parent=parent
     local corner=Instance.new("UICorner");corner.CornerRadius=UDim.new(0,8);corner.Parent=marker
     self.marker=marker
-    table.insert(self.links,Input.WindowFocusReleased:Connect(function() self.pinchFrom=nil end))
+    table.insert(self.links,Input.WindowFocusReleased:Connect(function()
+        self.pinchFrom,self.pinching,self.pointer,self.previous=nil,false,nil,nil
+        self.stick=Vector2.zero;table.clear(self.touches)
+    end))
 end
 function View:mark(camera,root,obscured,visual)
     if not self.marker then return end
@@ -133,13 +234,19 @@ end
 function View:destroy()
     for _,link in self.links or {} do link:Disconnect() end
     game:GetService("ContextActionService"):UnbindAction("ParallaxCameraZoom")
+    game:GetService("ContextActionService"):UnbindAction("ParallaxCameraLook")
+    game:GetService("ContextActionService"):UnbindAction("ParallaxResetView")
     if self.marker then self.marker:Destroy() end
+    if self.resetButton then self.resetButton:Destroy() end
     self:clearNearAvatar()
 end
 function View:clearNearAvatar()
     for p,value in self.nearAvatar or {} do if p.Parent then p.LocalTransparencyModifier=value end end
     self.nearAvatar=nil
     self.avatarFade=0
+end
+function View:hideControls()
+    if self.resetButton then self.resetButton.Visible=false end
 end
 function View:avatarClearance(camera,character,visual)
     visual=visual or character
@@ -165,10 +272,36 @@ function View:avatarClearance(camera,character,visual)
     if fade==0 then self:clearNearAvatar() end
     self.avatarFade=fade
 end
-function View:pose(level,canonical,authoredAim,root,room,frame,dt)
-    if self.root~=root or self.room~=room then self:resetFraming() end
-    self.root,self.room=root,room
+function View:pose(level,canonical,authoredAim,root,room,frame,dt,active,section,reduceMotion)
+    if self.root~=root or self.room~=room or self.level~=level then self:resetFraming() end
+    self.root,self.room,self.level=root,room,level
     local optical=self:context(level,room,root.Position,os.clock())
+    local s=self.inputState and self.inputState()
+    if s and s.enabled and not s.spherePad and not s.gesture and self.stick.Magnitude>.18 then
+        local magnitude=math.clamp((self.stick.Magnitude-.18)/.82,0,1)
+        local speed=2.2*magnitude*math.clamp(s.sensitivity or 1,.3,3)*math.min(dt,.05)
+        self.targetYaw=(self.targetYaw-self.stick.X*speed+math.pi)%(2*math.pi)-math.pi
+        self.targetPitch=math.clamp(self.targetPitch+self.stick.Y*speed,math.rad(-70),math.rad(70))
+    end
+    local lookAlpha=reduceMotion and 1 or 1-math.exp(-math.min(dt,.1)*14)
+    local yawDelta=(self.targetYaw-self.lookYaw+math.pi)%(2*math.pi)-math.pi
+    self.lookYaw=(self.lookYaw+yawDelta*lookAlpha+math.pi)%(2*math.pi)-math.pi
+    self.lookPitch+=(self.targetPitch-self.lookPitch)*lookAlpha
+    if self.resetButton then
+        self.resetButton.Visible=s~=nil and s.enabled and (math.abs(self.targetYaw)>0.02 or math.abs(self.targetPitch)>0.02
+            or math.abs(self.lookYaw)>0.02 or math.abs(self.lookPitch)>0.02)
+    end
+    local activeRoute=false
+    for _,on in active or {} do if on then activeRoute=true;break end end
+    local nearRoute=activeRoute and self:routeDistance(room,root.Position,section,active)<18
+    if nearRoute then self.followCrossing=true end
+    local inspecting=math.abs(self.lookYaw)+math.abs(self.lookPitch)+math.abs(self.targetYaw)+math.abs(self.targetPitch)>0.015
+    if self.followCrossing or inspecting then optical=false end
+    if self.renderOptical~=nil and self.renderOptical~=optical then
+        self.transitionFrom,self.transitionFov,self.transitionAge=self.displayed,self.displayedFov,0
+        self.distance=nil
+    end
+    self.renderOptical=optical
     self.opticalMode=optical
     local low,high=self:limits(level)
     self.target=math.clamp(self.target,low,high)
@@ -183,14 +316,18 @@ function View:pose(level,canonical,authoredAim,root,room,frame,dt)
     -- The same ray and roll on both sides of a zone. Architecture must never
     -- choose a second orbit, up vector, or sphere-navigation basis.
     local aimed=Camera.aim(canonical,self.aim,frame.UpVector)
+    local rotation=CFrame.fromAxisAngle(frame.UpVector,self.lookYaw)*aimed.Rotation*CFrame.Angles(self.lookPitch,0,0)
     if optical then
         pose=aimed
         self.opticalDepth=self.opticalDepth or math.max(1,-aimed:PointToObjectSpace(root.Position).Z)
         fov=Framing.opticalFov(self.value,self.opticalDepth,level.fov)
     else
-        self.overlap.FilterDescendantsInstances=ObjectIsolation.include(room,root.Parent)
+        local relevant=ObjectIsolation.include(room,root.Parent)
+        self.overlap.FilterDescendantsInstances=relevant
         self.overlap.CollisionGroup=root.CollisionGroup
-        local direction=-aimed.LookVector
+        self.ray.FilterDescendantsInstances=relevant
+        self.ray.CollisionGroup=root.CollisionGroup
+        local direction=-rotation.LookVector
         desired=Framing.followDistance(self.value)
         -- Intervening architecture is faded by Visibility. Only the camera's
         -- own clearance volume retracts the boom; a wall across the sightline
@@ -208,7 +345,11 @@ function View:pose(level,canonical,authoredAim,root,room,frame,dt)
             return false
         end
         clearDistance=function(distance)
-            while distance>6 and occupied(distance) do distance=math.max(6,distance-1) end
+            local hit=workspace:Spherecast(self.aim,.75,direction*distance,self.ray)
+            if hit and hit.Distance<distance then distance=math.max(Framing.minDistance,hit.Distance-.5) end
+            while distance>Framing.minDistance and occupied(distance) do
+                distance=math.max(Framing.minDistance,distance-1)
+            end
             return distance
         end
         local safe=clearDistance(desired)
@@ -221,24 +362,20 @@ function View:pose(level,canonical,authoredAim,root,room,frame,dt)
         -- Recheck the eased position too; it may lie in a wall between two
         -- otherwise clear endpoints. Keep the fallback on the same sphere ray.
         self.distance=clearDistance(self.distance)
-        pose=CFrame.new(self.aim+direction*self.distance)*aimed.Rotation
+        pose=CFrame.new(self.aim+direction*self.distance)*rotation
         fov=Framing.followFov
     end
     if self.transitionFrom then
         self.transitionAge+=dt
         local t=math.min(1,self.transitionAge/.6);t=t*t*(3-2*t)
-        local fromDistance=(self.transitionFrom.Position-self.aim).Magnitude
-        local toDistance=(pose.Position-self.aim).Magnitude
-        local distance=fromDistance+(toDistance-fromDistance)*t
-        if clearDistance then distance=clearDistance(distance) end
-        -- Preserve the current sphere roll throughout the positional blend;
-        -- never interpolate an old orientation after a new sphere gesture.
-        if t<1 then pose=CFrame.new(self.aim-aimed.LookVector*distance)*aimed.Rotation end
+        -- Blend actual origins while using the current gravity-relative roll.
+        if t<1 then pose=CFrame.new(self.transitionFrom.Position:Lerp(pose.Position,t))*rotation end
         fov=(self.transitionFov or fov)+(fov-(self.transitionFov or fov))*t
         if t>=1 then self.transitionFrom=nil end
     end
     self.displayed,self.displayedFov=pose,fov
-    self.last={optical=optical,transitioning=self.transitionFrom~=nil,origin=canonical.Position,renderOrigin=pose.Position,
+    self.last={optical=optical,presentationOptical=optical and self.transitionFrom==nil,
+        transitioning=self.transitionFrom~=nil,origin=canonical.Position,renderOrigin=pose.Position,
         fov=fov,distance=(pose.Position-root.Position).Magnitude,value=self.value,target=self.target,
         requestedDistance=desired,referenceDepth=self.opticalDepth}
     return pose,self.aim,fov

@@ -1,6 +1,19 @@
 
 # Parallax Paths — Development Instructions
 
+## Independent free look and continuous follow — PP-CAMERA-003, 2 December 2026
+
+The existing camera owner now gives local desktop/touch/gamepad free look and
+8–80 stud third-person follow zoom. Sphere input retains its initial gesture
+ownership; Reset View changes presentation only. Server optical rays and route
+collision remain authoritative. Fixed optical framing is retained for alignment;
+an authorized crossing switches to follow. Duo Pathfinder looks and zooms locally
+while Pilot alone controls sphere/gravity; relay frames come from server state.
+See CAMERA_FREE_LOOK.md and evidence/PP-CAMERA-003. Native Stage 4 traversal and
+two-client Duo role checks passed, with physical device and other optical route
+limits documented. Manual/default viewport restored and fixtures removed.
+Saved development cloud version 475, unpublished. Do not publish.
+
 ## Full sphere collection refinement — PP-SPHERE-006, 2 December 2026
 
 All 18 official skins use refined 3D cosmetics. Royal Amethyst retains the

@@ -240,7 +240,8 @@ function Duo:receiveCamera(p,packet,now)
         or packet.sequence<=(s.cameraSequence or 0) or now-(s.cameraAt or -100)<.04 then return end
     s.cameraSequence,s.cameraAt=packet.sequence,now
     packet={id=s.id,subjectId=s.pathfinder.UserId,character=s.pathfinder.Character,epoch=s.epoch,stage=d.stage,
-        sequence=packet.sequence,pose=packet.pose,focus=packet.focus,fov=packet.fov,frame=packet.frame,
+        sequence=packet.sequence,pose=packet.pose,focus=packet.focus,fov=packet.fov,
+        frame=d.continuous.protocol.frame,
         holding=d.continuous.hold~=nil,active=table.clone(d.continuous.active),routeActive=d.routeActive==true,dialTurned=d.dialTurned==true}
     self.camera:FireClient(s.pathfinder,packet)
     self:record("cameraRelayed")

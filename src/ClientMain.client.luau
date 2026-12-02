@@ -1374,11 +1374,15 @@ tutorial.onMode=function(t) interactionGate:sync(t) end
 gui.Destroying:Once(function() interactionGate:destroy() end)
 CameraView:bind(hud,function()
     local selected=GuiService.SelectedObject
+    local grip=gravity.continuousSphere.grip
+    local gamepadBlocked=selected~=nil and selected~=grip and selected~=CameraView.resetButton
     return {level=levelsById[currentStage],gesture=gravity.continuousSphere.start~=nil,
-        enabled=focus~=nil and not (duo.session and duo.session.role=="Pathfinder") and not watchingId and role~="Owner" and not scrim.Enabled and not GuiService.MenuIsOpen
+        spherePad=gravity.continuousSphere.pad,grip=grip,gamepadBlocked=gamepadBlocked,
+        sensitivity=presentation.cameraSpeed,
+        enabled=focus~=nil and not duo.reserved and not watchingId and role~="Owner" and not scrim.Enabled and not GuiService.MenuIsOpen
             and not player:GetAttribute("ParallaxObjectControlActive")
             and not (chatInput and chatInput.IsFocused)
-            and (selected==nil or selected==gravity.continuousSphere.grip)}
+            and (not duo.session or duo.session.phase=="Playing")}
 end)
 gui.Destroying:Once(function() CameraView:destroy() end)
 ContinuousHold:bind(script,gui)
@@ -1883,9 +1887,10 @@ function cameraRig.paintRoutes(room,level,pose,snapshot,dt)
             if index then
                 local relevant=not duo.session or p:GetAttribute("DuoSection")==duo.section
                 local active=relevant and snapshot.active and snapshot.active[index]==true
-                local target=if not relevant or snapshot.presentationOptical==false then 1 else (active and 0 or 1-0.55*(previews[index] or 0))
+                local target=if not relevant then 1 elseif active then 0
+                    elseif snapshot.presentationOptical==false then 1 else 1-0.55*(previews[index] or 0)
                 if level.puzzle and not snapshot.routeActive then target=math.max(target,0.55) end
-                if snapshot.presentationOptical==false then p.LocalTransparencyModifier=1
+                if snapshot.presentationOptical==false and not active then p.LocalTransparencyModifier=1
                 else p.LocalTransparencyModifier+=(target-p.LocalTransparencyModifier)*(1-math.exp(-dt*18)) end
             end
         end
@@ -1903,6 +1908,7 @@ end)
 local lastCameraPacket=0
 local function clearCameraPresentation()
     CameraView:clearNearAvatar()
+    CameraView:hideControls()
     ContinuousHold:clear()
     ContinuousVisibility:clear()
     if CameraView.outline then CameraView.outline.Enabled=false;CameraView.outline.Adornee=nil end
@@ -1918,7 +1924,7 @@ RunService:BindToRenderStep("ParallaxCameraBroadcast",Enum.RenderPriority.Camera
     lastCameraPacket=now;cameraSequence+=1
     cameraRemote:FireServer({id=duo.session and duo.session.id,subjectId=subject.UserId,character=subject.Character,stage=currentStage,
         epoch=snapshot.epoch,sequence=cameraSequence,pose=camera.CFrame,focus=camera.Focus,
-        fov=camera.FieldOfView,frame=gravity.continuousSphere.frame})
+        fov=camera.FieldOfView,frame=snapshot.frame})
 end)
 
 RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value + 1, function(dt)
@@ -1952,6 +1958,7 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
     local podRoom=roomsFolder:FindFirstChild("SharedStage0")
     if currentStage==0 and not duo.session and pod and pod.Parent and podRoot and podRoom
         and (podRoot.Position-pod.Position).Magnitude<20 then
+        CameraView:hideControls()
         local target,aim,fov=DuoPods.camera(pod)
         cameraRig.pod=pod;cameraRig.podRelease=nil
         local pose=presentation.reduceMotion and target or camera.CFrame:Lerp(target,1-math.exp(-dt*9))
@@ -1970,21 +1977,37 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
     if (duo.session and duo.session.role=="Pathfinder") or watchingId or role == "Owner" then
         local target=watchingId and Players:GetPlayerByUserId(watchingId) or player
         local sample=sharedCamera:sample(os.clock())
-        if sample and target and sample.character==target.Character then
-            presentation.audio:rotation("Gravity",sample.frame,true,sample.character,dt)
-            ContinuousHold:prepare(target.Character,camera,sample.holding)
-            camera.CFrame,camera.Focus,camera.FieldOfView=sample.pose,sample.focus,sample.fov
-            ContinuousHold:update(target.Character,camera,sample.holding,-sample.frame.UpVector,dt)
-            local visual=ContinuousHold:displayed(target.Character)
+        local pathfinder=duo.session and duo.session.role=="Pathfinder"
+        local live=sample and target and sample.character==target.Character
+        if (live or (pathfinder and gravity.continuous)) and target and target.Character then
+            local frame=live and sample.frame or gravity.continuous.frame
+            local holding
+            if live then holding=sample.holding else holding=gravity.continuous.holding end
+            presentation.audio:rotation("Gravity",frame,true,target.Character,dt)
+            ContinuousHold:prepare(target.Character,camera,holding)
             local room=roomsFolder:FindFirstChild("SharedStage"..currentStage)
-            local targetRoot=target.Character and target.Character:FindFirstChild("HumanoidRootPart")
+            local targetRoot=target.Character:FindFirstChild("HumanoidRootPart")
+            local canonical
+            if pathfinder and room and targetRoot then
+                canonical=ContinuousCamera.pose(level,focus,targetRoot.Position,frame,seamCrossed)
+                local pose,aim,fov=CameraView:pose(level,canonical,targetRoot.Position,targetRoot,room,frame,dt,
+                    live and sample.active or gravity.continuous.active,duo.section,presentation.reduceMotion)
+                if not CameraView.last.optical then pose=ContinuousHold:cameraPose(target.Character,pose,holding,-frame.UpVector,dt) end
+                camera.CFrame,camera.Focus,camera.FieldOfView=pose,CFrame.new(aim),fov
+            elseif live then
+                CameraView:hideControls()
+                camera.CFrame,camera.Focus,camera.FieldOfView=sample.pose,sample.focus,sample.fov
+            else clearCameraPresentation();return end
+            ContinuousHold:update(target.Character,camera,holding,-frame.UpVector,dt)
+            local visual=ContinuousHold:displayed(target.Character)
             if room and targetRoot then
                 ContinuousVisibility:update(camera,targetRoot,room,dt,visual)
                 CameraView:avatarClearance(camera,target.Character,visual)
                 CameraView:mark(camera,targetRoot,ContinuousVisibility.obscured,visual)
-                local canonical=ContinuousCamera.pose(level,focus,targetRoot.Position,sample.frame,seamCrossed)
-                local preview=table.clone(sample)
-                preview.presentationOptical=(sample.pose.Position-canonical.Position).Magnitude<.05
+                canonical=canonical or ContinuousCamera.pose(level,focus,targetRoot.Position,frame,seamCrossed)
+                local preview=live and table.clone(sample) or table.clone(gravity.continuous)
+                if pathfinder then preview.presentationOptical=CameraView.last.presentationOptical
+                else preview.presentationOptical=(sample.pose.Position-canonical.Position).Magnitude<.05 end
                 cameraRig.paintRoutes(room,level,canonical,preview,dt)
             else clearCameraPresentation() end
         else clearCameraPresentation() end
@@ -2009,7 +2032,7 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
         local pose,aim=ContinuousCamera.pose(level,focus,position,frame,seamCrossed)
         local opticalPose=pose
         local viewFov
-        pose,aim,viewFov=CameraView:pose(level,pose,aim,root,room,frame,dt)
+        pose,aim,viewFov=CameraView:pose(level,pose,aim,root,room,frame,dt,snapshot.active,duo.section,presentation.reduceMotion)
         cameraRig.camera,cameraRig.root,cameraRig.aim=camera,root,aim
         local proposedDown=snapshot.physical and -frame.UpVector or -Vector3.yAxis
         -- Route previews use the canonical optical rays, independently of zoom.
@@ -2051,7 +2074,8 @@ RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value +
             camera:SetAttribute("ParallaxZoomActualDistance",(camera.CFrame.Position-root.Position).Magnitude)
             camera:SetAttribute("ParallaxOpticalOrigin",opticalPose.Position)
         end
-        cameraRig.paintRoutes(room,level,opticalPose,{presentationOptical=CameraView.last.optical and not CameraView.last.transitioning,active=snapshot.active,routeActive=routeActive,dialTurned=dialTurned},dt)
+        cameraRig.paintRoutes(room,level,opticalPose,{presentationOptical=CameraView.last.presentationOptical,
+            active=snapshot.active,routeActive=routeActive,dialTurned=dialTurned},dt)
         if level.mechanic=="Seam" then
             seamLabel.Text=seamCrossed and "SEAM CROSSED • FIND THE GOAL"
                 or (seamLinked and "ALIGNED! STEP ON THE CYAN TILE" or "ROTATE TO ALIGN THE TRACKS")
