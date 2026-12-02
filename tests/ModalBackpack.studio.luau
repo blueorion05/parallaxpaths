@@ -11,7 +11,7 @@ for _,initial in {true,false}do
     g:setBlocked(true);assert(not s.value)
     g:setBlocked(true);g:setBlocked(true);assert(not s.value) -- overlapping modals keep one capture
     s:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack,true);e:Fire(.3);task.wait();assert(not s.value)
-    g:setBlocked(false);assert(s.value==initial)
+    g:setBlocked(false);assert(not s.value);e:Fire(.3);task.wait();assert(s.value==initial)
     g:setBlocked(true);g:destroy();assert(s.value==initial);e:Destroy()
 end
 local g,s,e=fixture(true);s.failRead=true;g:setBlocked(true);assert(s.value)

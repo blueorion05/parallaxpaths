@@ -54,7 +54,7 @@ function Dock.new(parent,player,read)
         local feedbackArea=parent.AbsoluteSize
         local phone=game:GetService("UserInputService").TouchEnabled and feedbackArea.X<800
         local inventory=Dock.inventory(feedbackArea,phone)
-        table.insert(reserved,inventory)
+        if not context.panel then table.insert(reserved,inventory)end
         table.insert(reserved,{X=0,Y=math.max(120,feedbackArea.Y*.55),W=feedbackArea.X,H=feedbackArea.Y})
         local notice=context.notices
         local completion=notice.current and tostring(notice.current.key):sub(1,11)=="completion:"

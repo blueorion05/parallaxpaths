@@ -67,6 +67,8 @@ local playerGui = player:WaitForChild("PlayerGui")
 local oldGui = playerGui:FindFirstChild("ParallaxHUD")
 if oldGui then oldGui:Destroy() end -- Prevent double HUD on live-sync restart.
 gui.Parent = playerGui
+local backpackVisibility=require(ReplicatedStorage.ParallaxModalBackpack).new(StarterGui)
+gui.Destroying:Once(function()backpackVisibility:destroy()end)
 local scrim = Interface.scrim(gui)
 local presentation = Presentation.new(gui)
 presentation:applyQuality()
@@ -410,7 +412,7 @@ local function placeToast()
     completionBanner:suppress(scrim.Enabled or GuiService.MenuIsOpen)
     local gutter = 0
     dialogs.Position = UDim2.fromOffset(0, gutter)
-    dialogs.Size = UDim2.new(1, 0, 1, -math.min(136,area.Y*.30))
+    dialogs.Size = UDim2.new(1, 0, 1, scrim.Enabled and 0 or -math.min(136,area.Y*.30))
 end
 local completionToastUntil = 0
 local function announce(message, duration, accent)
@@ -801,6 +803,9 @@ local function updateControls()
     local modal = recordsOpen or shade.Visible or ops.overlay.Visible or completionPanel.Visible
     local wasModal = scrim.Enabled
     scrim.Enabled = modal
+    backpackVisibility:setBlocked(modal or player:GetAttribute("ParallaxJoinFinished")~=true
+        or player:GetAttribute("ParallaxBackpackSuppressed")==true
+        or (backpackVisibility.previous~=nil and GuiService.MenuIsOpen))
     if modal and not wasModal and duo.session then duo.remote:FireServer("Input",duo:packet("Pause")) end
     hud.Visible = not modal and not GuiService.MenuIsOpen
     topGui.Enabled = not GuiService.MenuIsOpen
@@ -834,6 +839,8 @@ local function updateControls()
     if refreshNavigation then refreshNavigation() end
     if duo.uiMode then duo.uiMode:set(duo.session~=nil or duo.reserved~=nil)end
 end
+player:GetAttributeChangedSignal("ParallaxJoinFinished"):Connect(updateControls)
+player:GetAttributeChangedSignal("ParallaxBackpackSuppressed"):Connect(updateControls)
 ops.onModal = updateControls
 player:GetAttributeChangedSignal("ParallaxRecordsOpen"):Connect(function()
     if player:GetAttribute("ParallaxRecordsOpen")then closeOtherModals("DuoRecords")end
@@ -1485,6 +1492,7 @@ GuiService.MenuOpened:Connect(function()
     topGui.Enabled = false
 end)
 GuiService.MenuClosed:Connect(function()
+    updateControls()
     arrival:suppress(scrim.Enabled)
     completionBanner:suppress(scrim.Enabled)
     hud.Visible = not scrim.Enabled

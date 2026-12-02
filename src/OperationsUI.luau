@@ -292,7 +292,7 @@ function Panel:grid(entries, maxColumns)
     layout.HorizontalAlignment=Enum.HorizontalAlignment.Center
     local function resize()
         local width = math.max(1, self.list.AbsoluteSize.X - 7)
-        local compact=self.overlay.AbsoluteSize.Y<300
+        local compact=self.list.AbsoluteSize.Y<280
         height=compact and 172 or 278
         local columns = math.min(#entries,math.clamp(math.floor((width + gap) / (compact and 280 or 184)), 1, math.min(maxColumns or 3,compact and 2 or 3)))
         layout.FillDirectionMaxCells = columns
