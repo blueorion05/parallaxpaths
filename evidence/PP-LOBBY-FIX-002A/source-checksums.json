@@ -1,0 +1,77 @@
+[
+  {
+    "path": "game.ServerScriptService.ParallaxDuoRun",
+    "file": "src/DuoRun.luau",
+    "checksum": 2293922480
+  },
+  {
+    "path": "game.ServerScriptService.ParallaxDuoService",
+    "file": "src/DuoService.luau",
+    "checksum": 2359046600
+  },
+  {
+    "path": "game.ServerScriptService.ParallaxServer",
+    "file": "src/ServerMain.server.luau",
+    "checksum": 65834669
+  },
+  {
+    "path": "game.ServerScriptService.ParallaxProgression",
+    "file": "src/Progression.luau",
+    "checksum": 3663550874
+  },
+  {
+    "path": "game.ServerScriptService.ParallaxLiveOperations",
+    "file": "src/LiveOperations.luau",
+    "checksum": 1372850350
+  },
+  {
+    "path": "game.ServerScriptService.ParallaxStudioProgress",
+    "file": "src/StudioProgress.luau",
+    "checksum": 2277489381
+  },
+  {
+    "path": "game.ServerScriptService.ParallaxSocialSeating",
+    "file": "src/SocialSeating.luau",
+    "checksum": 2106858542
+  },
+  {
+    "path": "game.ServerScriptService.Continuous.Runtime",
+    "file": "src/continuous/Runtime.luau",
+    "checksum": 4010277596
+  },
+  {
+    "path": "game.ServerScriptService.Continuous.Physics",
+    "file": "src/continuous/Physics.luau",
+    "checksum": 2679631116
+  },
+  {
+    "path": "game.StarterPlayer.StarterPlayerScripts.ParallaxClient",
+    "file": "src/ClientMain.client.luau",
+    "checksum": 784191570
+  },
+  {
+    "path": "game.ReplicatedStorage.ParallaxGateway",
+    "file": "src/Gateway.luau",
+    "checksum": 1726961298
+  },
+  {
+    "path": "game.ReplicatedStorage.ParallaxDuoCourse",
+    "file": "src/DuoCourse.luau",
+    "checksum": 2148810792
+  },
+  {
+    "path": "game.ReplicatedStorage.ParallaxNexusInterior",
+    "file": "src/NexusInterior.luau",
+    "checksum": 2477460625
+  },
+  {
+    "path": "game.ReplicatedStorage.ParallaxNexusPresentation",
+    "file": "src/NexusPresentation.luau",
+    "checksum": 2469507638
+  },
+  {
+    "path": "game.ReplicatedStorage.ParallaxLevelRegistry",
+    "file": "src/LevelRegistry.luau",
+    "checksum": 2987496704
+  }
+]

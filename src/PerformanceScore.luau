@@ -69,7 +69,7 @@ end
 function Score.unlock(wallet)
     for _,item in Spheres.items do
         local current,total=Spheres.progress(item,wallet.performance,byId,Config)
-        if item.kind~="Premium" and current>=total then wallet.ownedSpheres[item.key]=true end
+        if (item.kind=="Default" or item.kind=="Milestone" or item.kind=="Mastery") and current>=total then wallet.ownedSpheres[item.key]=true end
     end
 end
 function Score.summary(wallet, levels)
@@ -87,15 +87,28 @@ function Score.summary(wallet, levels)
     result.remaining=result.maximum-result.earned
     return result
 end
+-- Only server-verified Marketplace ownership may call this grant path.
+function Score.entitlement(wallet,key)
+    local changed=false
+    for _,item in Spheres.items do
+        if item.entitlement==key and not wallet.ownedSpheres[item.key] then
+            wallet.ownedSpheres[item.key]=true;changed=true
+        end
+    end
+    return changed
+end
 function Score.collection(wallet,levels)
     local active={} for _,level in levels do active[level.id]=level end
+    local maximum=0 for _,level in levels do if level.available and not level.placeholder then maximum+=Config.config(level).maximum end end
     local items,nextUnlock={},nil
     for _,item in Spheres.items do
         local progress,total,requirement=Spheres.progress(item,wallet.performance,active,Config)
         local owned=wallet.ownedSpheres[item.key]==true
-        table.insert(items,{key=item.key,name=item.name,kind=item.kind,progress=progress,total=total,requirement=requirement,
+        if item.threshold and item.threshold>maximum then requirement..=" · "..maximum.." IQ currently obtainable" end
+        table.insert(items,{key=item.key,name=item.name,kind=item.kind,category=item.category,official=item.official,legacy=item.legacy,
+            art=item.art,detail=item.detail,progress=progress,total=total,requirement=requirement,
             owned=owned,equipped=wallet.equippedSphere==item.key})
-        if item.kind=="Milestone" and not owned and not nextUnlock then nextUnlock={name=item.name,progress=progress,total=total} end
+        if item.kind=="Milestone" and not owned and item.threshold<=maximum and not nextUnlock then nextUnlock={name=item.name,progress=progress,total=total} end
     end
     return items,nextUnlock
 end

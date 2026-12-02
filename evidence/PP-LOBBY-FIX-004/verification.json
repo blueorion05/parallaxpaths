@@ -1,0 +1,183 @@
+{
+  "prompt": "PP-LOBBY-FIX-004",
+  "version": 417,
+  "published": false,
+  "nativeCases": [
+    {
+      "face": "Floor",
+      "jump": 0,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"seated\":false,\"health\":100,\"height\":5.599337577819824,\"collision\":true,\"exclusions\":0}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "face": "Floor",
+      "jump": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"seated\":false,\"health\":100,\"height\":5.897099494934082,\"collision\":true,\"exclusions\":0}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "face": "Floor",
+      "away": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"seated\":false}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "face": "Floor",
+      "returned": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"seated\":true}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "face": "Wall1",
+      "jump": 0,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"seated\":false,\"health\":100,\"height\":5.599334716796875,\"collision\":true,\"exclusions\":0}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "face": "Wall1",
+      "jump": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"seated\":false,\"health\":100,\"height\":5.7949066162109379,\"collision\":true,\"exclusions\":0}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "face": "Wall1",
+      "away": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"seated\":false}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "face": "Wall1",
+      "returned": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"seated\":true}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "face": "Ceiling",
+      "jump": 0,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"seated\":false,\"health\":100,\"height\":5.5905303955078129,\"collision\":true,\"exclusions\":0}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "face": "Ceiling",
+      "jump": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"seated\":false,\"health\":100,\"height\":5.598907470703125,\"collision\":true,\"exclusions\":0}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "face": "Ceiling",
+      "away": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"seated\":false}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "face": "Ceiling",
+      "returned": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"seated\":true}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  ],
+  "otherFurnitureStagedContact": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"seated\":true,\"furniture\":\"Workspace.ParallaxRooms.SharedStage0.Lounges.FloorLounge.RoyalSofa\",\"health\":100}"
+      }
+    ],
+    "isError": false
+  },
+  "respawn": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"seated\":false,\"health\":100,\"exclusions\":0}"
+      }
+    ],
+    "isError": false
+  },
+  "limits": [
+    "Starting furniture contacts were staged; repeated jumps and walking away/returning used native Space/W/S inputs.",
+    "Other-furniture eligibility used staged contact after native jump, not a complete native traversal.",
+    "Multiplayer replication, physical mobile/gamepad and unusual avatars were not rerun."
+  ],
+  "modifiedRuntimeFiles": [
+    "src/SocialSeating.luau"
+  ]
+}

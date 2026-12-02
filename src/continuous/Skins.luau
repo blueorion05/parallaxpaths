@@ -3,7 +3,7 @@ local Skins = {}
 local Assets = require(script.Parent.Parent.ParallaxUIAssets)
 Skins.defaultId = "sphere.blue.v1"
 Skins.auroraId = "sphere.aurora.v1"
-Skins.definitions = table.freeze({
+Skins.definitions = {
     ["sphere.twinorbit.v1"]=table.freeze({color=Color3.fromRGB(24,91,152),guides=Color3.fromRGB(153,220,240),material=Enum.Material.SmoothPlastic,
         ringColor=Color3.fromRGB(225,186,101),ringTilt=math.rad(-35),ringRadius=1.13,twinOrbit=true}),
     ["sphere.mastery1.v2"] = table.freeze({color=Color3.fromRGB(153,101,38),guides=Color3.fromRGB(255,238,169),material=Enum.Material.SmoothPlastic,ringColor=Color3.fromRGB(255,211,90),ringTilt=math.rad(-22),ringRadius=1.22}),
@@ -26,7 +26,16 @@ Skins.definitions = table.freeze({
         ringColor = Color3.fromRGB(114, 255, 216), ringTilt = math.rad(-28), ringRadius = 1.22,
         bands = table.freeze({ Color3.fromRGB(99, 49, 168), Color3.fromRGB(84, 78, 189),
             Color3.fromRGB(76, 121, 195), Color3.fromRGB(45, 168, 180), Color3.fromRGB(85, 223, 194) }) }),
-})
+}
+local Visuals=require(script.Parent.SphereVisuals)
+for _,item in require(script.Parent.Parent.ParallaxSphereCatalogue).items do
+    local visual=item.art and Visuals[item.art]
+    if visual then
+        Skins.definitions[item.key]=table.freeze({color=visual.base,guides=visual.orbit,material=Enum.Material.SmoothPlastic,
+            ringColor=visual.orbit,ringTilt=math.rad(-22),ringRadius=1.14,visual=item.art})
+    end
+end
+table.freeze(Skins.definitions)
 function Skins.owns(owned, id)
     return id == Skins.defaultId or (Skins.definitions[id] ~= nil and type(owned) == "table" and owned[id] == true)
 end

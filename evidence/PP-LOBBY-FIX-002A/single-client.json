@@ -1,0 +1,421 @@
+{
+  "ok": true,
+  "notes": "37 checks passed. Routing resumed after dismissing the existing free tutorial. Test-only final cleanup guarded for an unloaded Nexus room.",
+  "checks": [
+    {
+      "passed": true,
+      "name": "Nexus spawn"
+    },
+    {
+      "passed": true,
+      "name": "Contact direction 1 speed 16"
+    },
+    {
+      "passed": true,
+      "name": "Gravity alignment 1"
+    },
+    {
+      "passed": true,
+      "name": "Jump stands inside region"
+    },
+    {
+      "passed": true,
+      "name": "Guard remains inside region"
+    },
+    {
+      "passed": true,
+      "name": "Leaving region rearms"
+    },
+    {
+      "passed": true,
+      "name": "Contact direction 2 speed 60"
+    },
+    {
+      "passed": true,
+      "name": "Gravity alignment 2"
+    },
+    {
+      "passed": true,
+      "name": "Jump stands 2"
+    },
+    {
+      "passed": true,
+      "name": "Contact direction 3 speed 140"
+    },
+    {
+      "passed": true,
+      "name": "Gravity alignment 3"
+    },
+    {
+      "passed": true,
+      "name": "Jump stands 3"
+    },
+    {
+      "passed": true,
+      "name": "Contact direction 4 speed 240"
+    },
+    {
+      "passed": true,
+      "name": "Gravity alignment 4"
+    },
+    {
+      "passed": true,
+      "name": "Jump stands 4"
+    },
+    {
+      "passed": true,
+      "name": "Contact direction 5 speed 80"
+    },
+    {
+      "passed": true,
+      "name": "Gravity alignment 5"
+    },
+    {
+      "passed": true,
+      "name": "Jump stands 5"
+    },
+    {
+      "passed": true,
+      "name": "Contact direction 6 speed 110"
+    },
+    {
+      "passed": true,
+      "name": "Gravity alignment 6"
+    },
+    {
+      "passed": true,
+      "name": "Jump stands 6"
+    },
+    {
+      "passed": true,
+      "name": "Near miss outside region"
+    },
+    {
+      "passed": true,
+      "name": "Floor furniture falling contact"
+    },
+    {
+      "passed": true,
+      "name": "Floor aligned actual sit animation"
+    },
+    {
+      "passed": true,
+      "name": "Floor jump restores collision"
+    },
+    {
+      "passed": true,
+      "name": "Wall1 furniture falling contact"
+    },
+    {
+      "passed": true,
+      "name": "Wall1 aligned actual sit animation"
+    },
+    {
+      "passed": true,
+      "name": "Wall1 jump restores collision"
+    },
+    {
+      "passed": true,
+      "name": "Ceiling furniture falling contact"
+    },
+    {
+      "passed": true,
+      "name": "Ceiling aligned actual sit animation"
+    },
+    {
+      "passed": true,
+      "name": "Ceiling jump restores collision"
+    },
+    {
+      "passed": true,
+      "name": "Seated death and respawn"
+    },
+    {
+      "passed": true,
+      "name": "Seated Level1 selection"
+    },
+    {
+      "name": "Nexus selector return after existing free tutorial dismissal",
+      "passed": true
+    },
+    {
+      "name": "Locked level rejected",
+      "passed": true
+    },
+    {
+      "name": "Physical Continue to Level1",
+      "passed": true
+    },
+    {
+      "name": "No seating IQ grants",
+      "passed": true
+    }
+  ],
+  "done": true,
+  "observations": {
+    "direction2": {
+      "seated": true,
+      "guard": true,
+      "up": "0, 1, 0.000058388181059854105",
+      "progress": {
+        "completed": [],
+        "tutorials": [],
+        "version": 2,
+        "skipped": [],
+        "highestUnlocked": 1,
+        "stage": 1,
+        "lastPlayed": 1796096971
+      },
+      "epoch": "47add2dc-51a2-47f9-89f0-3a81e6540c7c",
+      "iq": 0,
+      "collision": false,
+      "occupants": 1,
+      "anchor": "Workspace.ParallaxRooms.SharedStage0.ContactDirectionFixture.SeatAnchor",
+      "health": 100,
+      "position": "-690.0267333984375, 51.334259033203125, 20.004636764526367",
+      "target": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+      "frame": "0, 0, 0, 1, 0, 0, 0, 1, -5.83881811e-05, 0, 5.83881811e-05, 1",
+      "stage": 0,
+      "anchored": false
+    },
+    "Floor": {
+      "server": {
+        "seated": true,
+        "guard": true,
+        "up": "-0.000004980299763701623, 1, -0.000004980261564924149",
+        "progress": {
+          "completed": [],
+          "tutorials": [],
+          "version": 2,
+          "skipped": [],
+          "highestUnlocked": 1,
+          "stage": 1,
+          "lastPlayed": 1796096981
+        },
+        "epoch": "8b0675c7-2e1e-4fe1-b560-14d929849574",
+        "iq": 0,
+        "collision": false,
+        "occupants": 1,
+        "anchor": "Workspace.ParallaxRooms.SharedStage0.Lounges.FloorLounge.RoyalSofa.SeatAnchor",
+        "health": 100,
+        "position": "-794.9012451171875, 4.002305507659912, 39.700252532958984",
+        "target": "0, 0, 0, -4.37113883e-08, 0, -1, 0, 1, 0, 1, 0, -4.37113883e-08",
+        "frame": "0, 0, 0, 5.42402222e-06, -4.98029976e-06, -1, 4.9802884e-06, 1, -4.98027293e-06, 1, -4.98026156e-06, 5.42404723e-06",
+        "stage": 0,
+        "anchored": false
+      },
+      "client": {
+        "seated": true,
+        "up": "-0.000004980299763701623, 1, -0.000004980261564924149",
+        "phase": "Seated",
+        "trim": "0.415686, 0.4, 0.294118",
+        "weight": 1,
+        "legDot": -0.05241869390010834,
+        "frame": "0, 0, 0, 0, 0, -1, 0, 1, 0, 1, 0, 0",
+        "pose": "-823.663818, 20.4049473, 39.7037354, -5.00679016e-06, 0.46964857, -0.882853508, 1.25169754e-06, 0.882853448, 0.46964857, 1, 1.25169754e-06, -5.00679016e-06",
+        "position": "-794.9027709960938, 4.00006103515625, 39.703731536865234"
+      }
+    },
+    "Wall1": {
+      "server": {
+        "seated": true,
+        "guard": true,
+        "up": "-5.96052345258613e-08, -0.00000959634780883789, 1",
+        "progress": {
+          "completed": [],
+          "tutorials": [],
+          "version": 2,
+          "skipped": [],
+          "highestUnlocked": 1,
+          "stage": 1,
+          "lastPlayed": 1796096983
+        },
+        "epoch": "870a9ad1-ea48-4b02-8665-bc9fc693b5a9",
+        "iq": 0,
+        "collision": false,
+        "occupants": 1,
+        "anchor": "Workspace.ParallaxRooms.SharedStage0.Lounges.Wall1Lounge.GardenBench.SeatAnchor",
+        "health": 100,
+        "position": "-729.9010620117188, 101.29969787597656, -115.99769592285156",
+        "target": "0, 0, 0, -4.37113883e-08, 0, -1, -1, 0, 4.37113883e-08, 0, 1, 0",
+        "frame": "0, 0, 0, -9.77516265e-06, -5.96052345e-08, -1, -1, -9.59634781e-06, 9.77516356e-06, -9.59634872e-06, 1, -5.95114287e-08",
+        "stage": 0,
+        "anchored": false
+      },
+      "client": {
+        "seated": true,
+        "up": "-5.96052345258613e-08, -0.00000959634780883789, 1",
+        "phase": "Seated",
+        "trim": "0.917647, 0.752941, 0.407843",
+        "weight": 1,
+        "legDot": -0.052396874874830246,
+        "frame": "0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 1, 0",
+        "pose": "-758.662537, 101.298416, -99.597023, -1.00135803e-05, 0.469706625, -0.882822633, -1, -1.00135803e-05, 5.9902668e-06, -5.9902668e-06, 0.882822633, 0.469706595",
+        "position": "-729.9017333984375, 101.29841613769531, -116.00177001953125"
+      }
+    },
+    "direction4": {
+      "seated": true,
+      "guard": true,
+      "up": "0, 1, 0.000058388181059854105",
+      "progress": {
+        "completed": [],
+        "tutorials": [],
+        "version": 2,
+        "skipped": [],
+        "highestUnlocked": 1,
+        "stage": 1,
+        "lastPlayed": 1796096975
+      },
+      "epoch": "ea40ad4f-525b-47f4-8f44-9f6ee5388718",
+      "iq": 0,
+      "collision": false,
+      "occupants": 1,
+      "anchor": "Workspace.ParallaxRooms.SharedStage0.ContactDirectionFixture.SeatAnchor",
+      "health": 100,
+      "position": "-690, 51.341590881347656, 20.00176429748535",
+      "target": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+      "frame": "0, 0, 0, 1, 0, 0, 0, 1, -5.83881811e-05, 0, 5.83881811e-05, 1",
+      "stage": 0,
+      "anchored": false
+    },
+    "direction6": {
+      "seated": true,
+      "guard": true,
+      "up": "0, 1, 0.00004780419840244576",
+      "progress": {
+        "completed": [],
+        "tutorials": [],
+        "version": 2,
+        "skipped": [],
+        "highestUnlocked": 1,
+        "stage": 1,
+        "lastPlayed": 1796096978
+      },
+      "epoch": "cffbb91b-a6ce-4403-99ba-f50479b6148a",
+      "iq": 0,
+      "collision": false,
+      "occupants": 1,
+      "anchor": "Workspace.ParallaxRooms.SharedStage0.ContactDirectionFixture.SeatAnchor",
+      "health": 100,
+      "position": "-690, 51.339717864990234, 19.99631118774414",
+      "target": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+      "frame": "0, 0, 0, 1, 0, 0, 0, 1, -4.78041984e-05, 0, 4.78041984e-05, 1",
+      "stage": 0,
+      "anchored": false
+    },
+    "direction1": {
+      "seated": true,
+      "guard": true,
+      "up": "0, 1, 0.0000788159595686011",
+      "progress": {
+        "completed": [],
+        "tutorials": [],
+        "version": 2,
+        "skipped": [],
+        "highestUnlocked": 1,
+        "stage": 1,
+        "lastPlayed": 1796096970
+      },
+      "epoch": "feadfb57-91a4-4fa5-a626-ca07c57ff4a9",
+      "iq": 0,
+      "collision": false,
+      "occupants": 1,
+      "anchor": "Workspace.ParallaxRooms.SharedStage0.ContactDirectionFixture.SeatAnchor",
+      "health": 100,
+      "position": "-689.962158203125, 51.33144760131836, 20.003660202026367",
+      "target": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+      "frame": "0, 0, 0, 1, 0, 0, 0, 1, -7.88159596e-05, 0, 7.88159596e-05, 1",
+      "stage": 0,
+      "anchored": false
+    },
+    "direction5": {
+      "seated": true,
+      "guard": true,
+      "up": "0, 1, 0.00004780422750627622",
+      "progress": {
+        "completed": [],
+        "tutorials": [],
+        "version": 2,
+        "skipped": [],
+        "highestUnlocked": 1,
+        "stage": 1,
+        "lastPlayed": 1796096977
+      },
+      "epoch": "cdd3b680-c9f5-4d6d-a280-e8c8b6356220",
+      "iq": 0,
+      "collision": false,
+      "occupants": 1,
+      "anchor": "Workspace.ParallaxRooms.SharedStage0.ContactDirectionFixture.SeatAnchor",
+      "health": 100,
+      "position": "-690, 51.3358039855957, 20.022489547729492",
+      "target": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+      "frame": "0, 0, 0, 1, 0, 0, 0, 1, -4.78042275e-05, 0, 4.78042275e-05, 1",
+      "stage": 0,
+      "anchored": false
+    },
+    "direction3": {
+      "seated": true,
+      "guard": true,
+      "up": "0, 1, 0.000058388217439642176",
+      "progress": {
+        "completed": [],
+        "tutorials": [],
+        "version": 2,
+        "skipped": [],
+        "highestUnlocked": 1,
+        "stage": 1,
+        "lastPlayed": 1796096973
+      },
+      "epoch": "07d84060-8014-4897-8374-b7a8cac52950",
+      "iq": 0,
+      "collision": false,
+      "occupants": 1,
+      "anchor": "Workspace.ParallaxRooms.SharedStage0.ContactDirectionFixture.SeatAnchor",
+      "health": 100,
+      "position": "-690, 51.34222412109375, 20.001733779907227",
+      "target": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+      "frame": "0, 0, 0, 1, 0, 0, 0, 1, -5.83882174e-05, 0, 5.83882174e-05, 1",
+      "stage": 0,
+      "anchored": false
+    },
+    "Ceiling": {
+      "server": {
+        "seated": true,
+        "guard": true,
+        "up": "-0.000004980266567145009, -1, -0.000005067681740911212",
+        "progress": {
+          "completed": [],
+          "tutorials": [],
+          "version": 2,
+          "skipped": [],
+          "highestUnlocked": 1,
+          "stage": 1,
+          "lastPlayed": 1796096985
+        },
+        "epoch": "2d1fefc3-2977-4f46-835c-1342f8ca416c",
+        "iq": 0,
+        "collision": false,
+        "occupants": 1,
+        "anchor": "Workspace.ParallaxRooms.SharedStage0.Lounges.CeilingLounge.GardenBench.SeatAnchor",
+        "health": 100,
+        "position": "-784.9012451171875, 195.99769592285156, -28.300275802612305",
+        "target": "0, 0, 0, -4.37113883e-08, 0, -1, 8.74227766e-08, -1, -3.82137093e-15, -1, -8.74227766e-08, 4.37113883e-08",
+        "frame": "0, 0, 0, -5.36441848e-06, -4.98026657e-06, -1, 5.06770857e-06, -1, 4.98023928e-06, -1, -5.06768174e-06, 5.3644435e-06",
+        "stage": 0,
+        "anchored": false
+      },
+      "client": {
+        "seated": true,
+        "up": "-0.000004980266567145009, -1, -0.000005067681740911212",
+        "phase": "Seated",
+        "trim": "0.917647, 0.752941, 0.411765",
+        "weight": 1,
+        "legDot": -0.052365925163030624,
+        "frame": "0, 0, 0, 0, 0, -1, 0, -1, -0, -1, 0, -0",
+        "pose": "-813.665283, 179.59729, -28.2973042, 4.94718552e-06, 0.46964857, -0.882853508, 1.25169754e-06, -0.882853508, -0.46964857, -1, 1.25169754e-06, -5.00679016e-06",
+        "position": "-784.902587890625, 196.00299072265625, -28.297306060791016"
+      }
+    }
+  }
+}

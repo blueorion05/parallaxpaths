@@ -1,0 +1,9 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"collision\":true,\"anchored\":false,\"health\":100,\"iq\":0}"
+    }
+  ],
+  "isError": false
+}

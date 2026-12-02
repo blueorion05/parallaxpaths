@@ -1,0 +1,72 @@
+{
+  "prompt": "PP-LOBBY-FIX-003",
+  "version": 415,
+  "published": false,
+  "files": [
+    "src/SocialSeating.luau",
+    "src/continuous/Physics.luau",
+    "src/NexusInterior.luau"
+  ],
+  "checks": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"releaseMs\":[],\"checks\":{\"30\":{\"name\":\"Ceiling actual jump velocity\",\"passed\":true},\"21\":{\"name\":\"Floor jump release\",\"passed\":true},\"22\":{\"name\":\"Floor actual jump velocity\",\"passed\":true},\"27\":{\"name\":\"Ceiling contact\",\"passed\":true},\"26\":{\"name\":\"Wall1 actual jump velocity\",\"passed\":true},\"25\":{\"name\":\"Wall1 jump release\",\"passed\":true},\"24\":{\"name\":\"Wall1 instant alignment\",\"passed\":true},\"23\":{\"name\":\"Wall1 contact\",\"passed\":true},\"28\":{\"name\":\"Ceiling instant alignment\",\"passed\":true},\"29\":{\"name\":\"Ceiling jump release\",\"passed\":true},\"20\":{\"name\":\"Floor instant alignment\",\"passed\":true},\"19\":{\"name\":\"Floor contact\",\"passed\":true},\"18\":{\"name\":\"Immediate release 6\",\"passed\":true},\"9\":{\"name\":\"Immediate release 3\",\"passed\":true},\"1\":{\"name\":\"Direction 1\",\"passed\":true},\"15\":{\"name\":\"Immediate release 5\",\"passed\":true},\"3\":{\"name\":\"Immediate release 1\",\"passed\":true},\"2\":{\"name\":\"Immediate alignment 1\",\"passed\":true},\"5\":{\"name\":\"Immediate alignment 2\",\"passed\":true},\"4\":{\"name\":\"Direction 2\",\"passed\":true},\"7\":{\"name\":\"Direction 3\",\"passed\":true},\"6\":{\"name\":\"Immediate release 2\",\"passed\":true},\"14\":{\"name\":\"Immediate alignment 5\",\"passed\":true},\"8\":{\"name\":\"Immediate alignment 3\",\"passed\":true},\"16\":{\"name\":\"Direction 6\",\"passed\":true},\"17\":{\"name\":\"Immediate alignment 6\",\"passed\":true},\"13\":{\"name\":\"Direction 5\",\"passed\":true},\"12\":{\"name\":\"Immediate release 4\",\"passed\":true},\"11\":{\"name\":\"Immediate alignment 4\",\"passed\":true},\"10\":{\"name\":\"Direction 4\",\"passed\":true}},\"sitMs\":[],\"done\":true}"
+      }
+    ],
+    "isError": false
+  },
+  "finalCases": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"releaseMs\":0.16490000007252093,\"cases\":{\"1\":{\"seated\":true,\"health\":100,\"collision\":true,\"released\":true,\"face\":\"Floor\",\"upDot\":1,\"jumpVelocity\":32.172149658203128},\"3\":{\"seated\":true,\"health\":100,\"collision\":true,\"released\":true,\"face\":\"Ceiling\",\"upDot\":1,\"jumpVelocity\":32.17214584350586},\"2\":{\"seated\":true,\"health\":100,\"collision\":true,\"released\":true,\"face\":\"Wall1\",\"upDot\":1,\"jumpVelocity\":32.989646911621097}},\"contactMs\":2.2780999997848996}"
+      }
+    ],
+    "isError": false
+  },
+  "nativeBack": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"seated\":true,\"health\":100,\"pos\":\"-794.9012451171875, 4.002193450927734, 39.70002365112305\"}"
+      }
+    ],
+    "isError": false
+  },
+  "nativeSide": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"nativeSideContact\":true}"
+      }
+    ],
+    "isError": false
+  },
+  "nativeJump": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"timing\":{\"releaseMs\":62.957099999948699},\"attrs\":{\"ParallaxGravityAnimation\":\"jump:1.00\"}}"
+      }
+    ],
+    "isError": false
+  },
+  "timings": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"contactMs\":1.9717999998647429,\"releaseMs\":0.27730000010706137}"
+      }
+    ],
+    "isError": false
+  },
+  "limits": [
+    "Two-client replication was not rerun in this amendment; existing server occupancy and replicated animation architecture retained.",
+    "Direction/falling probes used staged poses and velocities; native keyboard front/side/back contact and simultaneous Space plus movement were also exercised.",
+    "Physical mobile/gamepad, unusual rigs and network latency remain untested.",
+    "Contact timing measures admitted server contact through placement, not sensor-to-render end-to-end latency. Server samples contact each simulation frame."
+  ],
+  "parity": "Three changed modules and restored server match after CRLF/trailing whitespace normalization.",
+  "cleanup": "Manual restored, probes removed; recovery retained."
+}

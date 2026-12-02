@@ -1,0 +1,146 @@
+{
+  "StarterBlue": {
+    "imageId": "rbxassetid://78906462204101",
+    "sha256": "ded57060b4dd658093024218df2abf55203c553f4f1d716fdf62d02871b78d7e",
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "Amber": {
+    "imageId": "rbxassetid://119971134194051",
+    "sha256": "ee0d07f36402386b9a7f4a61759080c1293f02fda73da913f5fa27f9fc31d8f4",
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "Jade": {
+    "imageId": "rbxassetid://89722294945767",
+    "sha256": "27be714c9c3e6bd82716e338211c912e1aab6f97b2bd04f60a0f4816770a0f41",
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "Frostbite": {
+    "imageId": "rbxassetid://84893525549260",
+    "sha256": "7d843a497d8ad4e778d9cc5ffa2422da845bdf395a74c959e5360fc2ffc8322f",
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "Magma": {
+    "imageId": "rbxassetid://91913820463149",
+    "sha256": "ed81a769a60a7598e22575019c73d56285c2ca3f4167e84eca95650967b02262",
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "TwinOrbit": {
+    "imageId": "rbxassetid://85562278220212",
+    "sha256": "65c90ff989fa651c95552ad0ead175e14447a42dffd7a10c714f51dc1e01a90b",
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "Aurora": {
+    "imageId": "rbxassetid://78136967356206",
+    "sha256": "4b83727cfeb27829b1bab6e4725fcf6f5c3b8b327368189765edcd46cb629c8b",
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "OceanHeart": {
+    "imageId": "rbxassetid://77047063150709",
+    "sha256": "5b8d57b93770e8cd8f756d1730c5290fdebfc17f93b5b7b9188686e1583d1a71",
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "RoyalAmethyst": {
+    "imageId": "rbxassetid://131892422424115",
+    "sha256": "6e91739e585fdaf430b53b38e96771af352a287778baa9d5512af02bfbdfb76a",
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "CelestialRoyal": {
+    "imageId": "rbxassetid://138766257852671",
+    "sha256": "e6499085e89c7b9fe8a85a6ac1b6745807b35f4917e667b589a21c8b780589b9",
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "RoyalBlossom": {
+    "imageId": "rbxassetid://97670049788749",
+    "sha256": "88b6e89fe8771cce495e0422324aa138e8a1973eb571d69ec9f9cfa7f08ff3df",
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "ImperialPearl": {
+    "imageId": "rbxassetid://125867547013012",
+    "sha256": "e34c77498292e19457e3918f4127d02be75f898d843469d28686016db9e3c015",
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "CyberCore": {
+    "imageId": "rbxassetid://102427855751138",
+    "sha256": "1b319512d70f4d4e3bafd180958faa1e190a856728f1a06e2cfbb0af80191805",
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "Prismatic": {
+    "imageId": "rbxassetid://122031872570019",
+    "sha256": "842327fcd647803dffedf662d58d41d6ce0648c21522ad199bc4d8827d95c533",
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "Mastermind": {
+    "imageId": "rbxassetid://132817755579250",
+    "sha256": "21576ac702e8de1fabd39bf0c20de77227db395ac0098bd6e05cd9948bbb882c",
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "Singularity": {
+    "imageId": "rbxassetid://92893595575665",
+    "sha256": "a6695eaa5cd8ac93441c6c41b10fa3774f4969d638099013166826bf8d9044b6",
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "Sakura": {
+    "imageId": "rbxassetid://82209629539899",
+    "sha256": "628c27ef9af0c6a3fbb8fd3ab59f41bca9db47020cdcdf929df0e32c43a0f63f",
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "CandyPop": {
+    "imageId": "rbxassetid://92441067198248",
+    "sha256": "2c71cea857aba90e999cef7cf3bbef132cbcf57779cce3f3cdd15f969b942ebd",
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  }
+}

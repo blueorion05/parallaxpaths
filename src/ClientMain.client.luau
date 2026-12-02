@@ -914,6 +914,7 @@ end)
 
 ops.onPreferences = function(preferences)
     player:SetAttribute("ParallaxJoinReduceMotion", preferences.reduceMotion == true)
+    player:SetAttribute("ParallaxSphereEffectsQuality",preferences.quality)
     player:SetAttribute("ParallaxJoinPreferencesReady", true)
     local updatedQuality = presentation.quality ~= preferences.quality
     local updatedMotion = presentation.reduceMotion ~= preferences.reduceMotion

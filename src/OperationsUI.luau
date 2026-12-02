@@ -6,6 +6,7 @@ local Input = game:GetService("UserInputService")
 local Kit = require(script.Parent.ParallaxMenuKit)
 local Skins = require(script.Parent.Continuous.Skins)
 local SphereRenderer = require(script.Parent.Continuous.Renderer)
+local SphereAssets=require(script.Parent.ParallaxUIAssets)
 local AudioCatalogue = require(script.Parent.ParallaxAudioCatalogue)
 local C = Kit.colors
 local Theme=require(script.Parent.ParallaxTheme)
@@ -77,6 +78,28 @@ function Panel.new(gui, remote, presentation)
             self.onEffect(event, payload)
         end
     end)
+    game:GetService("RunService").RenderStepped:Connect(function(dt)
+        if not self.open or not self.previewRenderer then return end
+        self.previewElapsed=(self.previewElapsed or 0)+dt
+        if self.previewElapsed<1/30 then return end
+        self.previewElapsed=0
+        local preview=self.previewRenderer
+        preview.quality,preview.reduceMotion=self.preferences.quality,self.preferences.reduceMotion
+        preview:paint(CFrame.Angles(self.previewPitch or 0,self.previewYaw or 0,0),false,false,false)
+    end)
+    Input.InputChanged:Connect(function(input)
+        local drag=self.previewDrag
+        if not drag or not self.open then return end
+        if input.UserInputType==Enum.UserInputType.MouseMovement or input==drag.input then
+            local point=Vector2.new(input.Position.X,input.Position.Y)
+            local delta=point-drag.point;drag.point=point
+            self.previewYaw=(self.previewYaw or 0)+delta.X*.012
+            self.previewPitch=math.clamp((self.previewPitch or 0)+delta.Y*.012,-1.2,1.2)
+        end
+    end)
+    Input.InputEnded:Connect(function(input)
+        if input.UserInputType==Enum.UserInputType.MouseButton1 or (self.previewDrag and input==self.previewDrag.input)then self.previewDrag=nil end
+    end)
     return self
 end
 
@@ -104,6 +127,9 @@ end
 function Panel:close(immediate)
     if not self.overlay.Visible or (not immediate and not self.open) then return end
     self.open, self.confirm = false, nil
+    self.previewGeneration=(self.previewGeneration or 0)+1;self.previewTarget=nil
+    self.previewDrag=nil
+    if self.previewRenderer then self.previewRenderer:destroy();self.previewRenderer=nil end
     if self.page == "Aurora" then self.auroraCelebration = nil end
     self.modal:showContent()
     self.modal:close(immediate, function()
@@ -257,7 +283,7 @@ end
 
 function Panel:grid(entries, maxColumns)
     if #entries == 0 then self:copy("Empty", "No offers are available here."); return end
-    local height, gap = 250, 10
+    local height, gap = 278, 10
     local cards={}
     local grid = self:row("Collectibles", height)
     grid.BackgroundTransparency = 1
@@ -267,7 +293,7 @@ function Panel:grid(entries, maxColumns)
     local function resize()
         local width = math.max(1, self.list.AbsoluteSize.X - 7)
         local compact=self.overlay.AbsoluteSize.Y<300
-        height=compact and 136 or 250
+        height=compact and 172 or 278
         local columns = math.min(#entries,math.clamp(math.floor((width + gap) / (compact and 280 or 184)), 1, math.min(maxColumns or 3,compact and 2 or 3)))
         layout.FillDirectionMaxCells = columns
         layout.CellSize = UDim2.fromOffset(math.max(1, math.min(compact and 400 or 250,math.floor((width - gap * (columns - 1)) / columns))), height)
@@ -279,8 +305,8 @@ function Panel:grid(entries, maxColumns)
             if well:FindFirstChild("Icon")then well.Icon.Size=UDim2.fromOffset(compact and 72 or 86,compact and 72 or 86)end
             name.Position=UDim2.fromOffset(compact and 100 or 6,4)
             name.Size=compact and UDim2.new(1,-108,0,22)or UDim2.new(1,-12,0,26)
-            if detail then detail.Position=UDim2.fromOffset(compact and 100 or 8,compact and 28 or 132);detail.Size=UDim2.new(1,compact and -108 or -16,0,34)end
-            if status then status.Position=UDim2.fromOffset(compact and 100 or 8,compact and 65 or 168);status.Size=UDim2.new(1,compact and -108 or -16,0,20)end
+            if detail then detail.Position=UDim2.fromOffset(compact and 100 or 8,compact and 28 or 132);detail.Size=UDim2.new(1,compact and -108 or -16,0,50)end
+            if status then status.Position=UDim2.fromOffset(compact and 100 or 8,compact and 83 or 184);status.Size=UDim2.new(1,compact and -108 or -16,0,36)end
         end
     end
     self.resizeGrid = resize
@@ -293,7 +319,20 @@ function Panel:grid(entries, maxColumns)
         name.TextXAlignment=Enum.TextXAlignment.Center
         local well = Kit.surface(card, "Artwork", UDim2.new(1, -16, 0, 94), UDim2.fromOffset(8, 34), item.key=="VIP" and C.cream or C.inset)
         Kit.round(well, 9)
-        if item.skinId and item.skinId ~= Skins.defaultId and item.skinId ~= Skins.auroraId then
+        if item.art and SphereAssets.spheres[item.art] then
+            local art=Instance.new("ImageButton")
+            art.Name="Icon";art.BackgroundTransparency=1;art.Size=UDim2.fromScale(1,1);art.Image=SphereAssets.spheres[item.art]
+            art.AnchorPoint=Vector2.one/2;art.Position=UDim2.fromScale(.5,.5)
+            art.ScaleType=Enum.ScaleType.Fit;art.Parent=well
+            local fallback=Kit.text(well,"ArtFallback","Preview",UDim2.fromScale(1,1),nil,12,C.muted,true)
+            fallback.TextXAlignment=Enum.TextXAlignment.Center
+            local function artworkReady()
+                fallback.Visible=not art.IsLoaded and game:GetService("ContentProvider"):GetAssetFetchStatus(art.Image)==Enum.AssetFetchStatus.Failure
+            end
+            art:GetPropertyChangedSignal("IsLoaded"):Connect(artworkReady);artworkReady()
+            task.delay(2,function()if art.Parent then artworkReady()end end)
+            art.Activated:Connect(function() self.previewSphere=item.skinId;self:render(true)end)
+        elseif item.skinId and item.skinId ~= Skins.defaultId and item.skinId ~= Skins.auroraId then
             local preview=SphereRenderer.new(well,item.skinId)
             preview.model:PivotTo(CFrame.Angles(0,0.35,0))
         else
@@ -335,6 +374,7 @@ function Panel:showShop()
     for index, category in categories do
         Kit.action(tabs, category, category, UDim2.new(1/#categories, -4, 0, 44),
             UDim2.new((index - 1) / #categories, 2, 0, 0), function()
+                if category=="Collection"then self:show("Rewards");return end
                 if category == self.category then return end
                 self.modal:fadeContent(function()
                     if not self.open or self.page ~= "Shop" then return end
@@ -394,23 +434,86 @@ function Panel:showOwnedCosmetics()
     end
     if #entries>0 then self:grid(entries) else self:copy("Empty","No legacy cosmetics owned.",36) end
 end
+function Panel:queueSpherePreview(well,key)
+    self.previewTarget={well=well,key=key,generation=self.previewGeneration}
+    if self.previewWorker then return end
+    self.previewWorker=true
+    task.spawn(function()
+        while self.previewTarget do
+            local target=self.previewTarget;self.previewTarget=nil
+            -- Keep construction outside the rendered tree so closing/rebuilding the
+            -- menu cannot destroy a model while AssetService is yielding.
+            local staging=Instance.new("Frame");staging.Size=UDim2.fromScale(1,1)
+            local ok,preview=pcall(SphereRenderer.new,staging,target.key)
+            local current=self.open and target.generation==self.previewGeneration and target.well.Parent~=nil
+            if ok and current then
+                preview.viewport.Parent=target.well;preview.rim.Parent=target.well;preview.parent=target.well
+                preview.quality,preview.reduceMotion=self.preferences.quality,self.preferences.reduceMotion
+                self.previewRenderer=preview
+                preview:paint(CFrame.Angles(self.previewPitch or 0,self.previewYaw or 0,0),false,false,false)
+                local loading=target.well:FindFirstChild("LoadingPreview");if loading then loading:Destroy()end
+            elseif ok then preview:destroy()
+            elseif current then
+                local loading=target.well:FindFirstChild("LoadingPreview");if loading then loading.Text="Preview unavailable"end
+                warn("Sphere preview failed: "..tostring(preview))
+            end
+            staging:Destroy()
+        end
+        self.previewWorker=false
+    end)
+end
 function Panel:showCollection()
     local s=self.state
-    local summary=s.performance or {}
+    local filters={"All","Earnable","VIP","Premium","Owned"}
+    local tabs=self:row("CollectionFilters",44);tabs.BackgroundTransparency=1
+    for index,filter in filters do
+        Kit.action(tabs,filter,filter,UDim2.new(1/5,-4,0,44),UDim2.new((index-1)/5,2,0,0),function()
+            self.collectionFilter=filter;self.previewSphere=nil;self:render(true)
+        end,(self.collectionFilter or "All")==filter and "primary"or "inset").TextSize=12
+    end
+    local selected
+    for _,item in s.collection or {} do if item.key==self.previewSphere then selected=item;break end end
+    if selected then
+        local row=self:row("LivePreview",168)
+        local well=Instance.new("TextButton");well.Name="RotatePreview";well.Text="";well.AutoButtonColor=false
+        well.BackgroundTransparency=1;well.Size=UDim2.new(.47,0,1,0);well.Parent=row
+        Kit.text(well,"LoadingPreview","Loading preview…",UDim2.fromScale(1,1),nil,13,C.muted)
+        self:queueSpherePreview(well,selected.key)
+        well.InputBegan:Connect(function(input)
+            if input.UserInputType==Enum.UserInputType.MouseButton1 or input.UserInputType==Enum.UserInputType.Touch then
+                self.previewDrag={input=input,point=Vector2.new(input.Position.X,input.Position.Y)}
+            end
+        end)
+        well.Activated:Connect(function(input)
+            if input and input.UserInputType==Enum.UserInputType.Gamepad1 then self.previewYaw=(self.previewYaw or 0)+.6 end
+        end)
+        Kit.text(row,"PreviewName",selected.name,UDim2.new(.53,-12,0,30),UDim2.new(.47,0,0,8),18,C.text,true)
+        Kit.text(row,"PreviewDescription",selected.detail or "Retained legacy sphere",UDim2.new(.53,-12,0,50),UDim2.new(.47,0,0,34),13,C.text)
+        Kit.text(row,"PreviewHelp","Drag to rotate; gamepad A turns the preview.",UDim2.new(.53,-12,0,34),UDim2.new(.47,0,0,86),12,C.muted)
+        Kit.action(row,"ClosePreview","Back to collection",UDim2.new(.53,-12,0,40),UDim2.new(.47,0,0,122),function()
+            self.previewSphere=nil;self:render(true)
+        end,"inset").TextSize=12
+    end
     local entries={}
     for _,item in s.collection or {} do
+        if item.legacy and not item.owned then continue end
+        local filter=self.collectionFilter or "All"
+        if filter=="Owned"and not item.owned then continue end
+        if filter~="All"and filter~="Owned"and filter~=item.category then continue end
         local callback=item.owned and not item.equipped and s.save and self:call("EquipSphere",item.key) or nil
+        local caption=item.equipped and "Equipped"or item.owned and "Equip"or item.kind=="Premium"and "Unavailable"or item.kind=="VIP"and "VIP exclusive"or "Locked"
+        local requirement=item.requirement
         if item.kind=="Premium" and not item.owned then
             for _,offer in s.catalogue or {} do
                 if offer.sphere==item.key and offer.ready then
                     local price=self:price(offer)
-                    if price then callback=function() self:purchase(offer,price.." Robux") end end
+                    if price then callback=function() self:purchase(offer,price.." Robux") end;caption="Buy · "..price.." Robux";requirement="Permanent cosmetic · "..price.." Robux" end
                 end
             end
         end
         table.insert(entries,{key=item.key,name=item.name,skinId=item.key,
-            detail=item.requirement,status=item.owned and "Owned · permanent" or (item.progress.." / "..item.total),
-            available=item.owned,caption=item.equipped and "Equipped" or (item.owned and "Equip" or (callback and "Robux cosmetic" or "Locked")),callback=callback})
+            art=item.art,detail=item.detail or "Retained legacy sphere",status=(item.owned and "Owned · "or "")..requirement,
+            available=item.owned,caption=caption,callback=callback})
     end
     self:grid(entries,2)
 end
@@ -604,6 +707,9 @@ local function selectionPath(list, selected)
 end
 
 function Panel:render(resetScroll)
+    self.previewGeneration=(self.previewGeneration or 0)+1;self.previewTarget=nil
+    self.previewDrag=nil
+    if self.previewRenderer then self.previewRenderer:destroy();self.previewRenderer=nil end
     local position = self.list.CanvasPosition
     local path = selectionPath(self.list, GuiService.SelectedObject)
     self.order, self.resizeGrid, self.resetLabel, self.today, self.walletLabel = 0, nil, nil, nil, nil

@@ -1,0 +1,112 @@
+{
+  "prompt": "PP-SPHERE-004",
+  "royalBuildTimes": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"Benchmark94\":{\"ms\":0.7000000005064067,\"mesh\":true},\"Before94\":{\"ms\":0.6926999994902872,\"mesh\":true},\"Benchmark224\":{\"ms\":1432.5776000005135,\"mesh\":true},\"Before224\":{\"ms\":1504.9540999989404,\"mesh\":true}}"
+      }
+    ],
+    "isError": false
+  },
+  "royalValidation": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"stats\":{\"triangles\":10685,\"editable\":0,\"cached\":1,\"active\":2},\"definitionCount\":17,\"checks\":{\"53\":\"Low Effects hides glint 3\",\"43\":\"Reduced Motion body and gold remain\",\"63\":\"Nonphysical IndependentSparkle\",\"47\":\"Reduced Motion reflection retained\",\"37\":\"rear reflection fixed\",\"67\":\"Accessories stay inside unchanged viewport\",\"57\":\"Nonphysical IndigoSilhouette\",\"27\":\"side body rotates\",\"17\":\"Aurora visual definition unchanged\",\"13\":\"Sakura visual definition unchanged\",\"33\":\"front reflection fixed\",\"23\":\"oblique body rotates\",\"42\":\"Reduced Motion essential crown remains\",\"52\":\"Low Effects hides glint 2\",\"62\":\"Nonphysical IndependentSparkle\",\"36\":\"rear crown stays upright\",\"46\":\"Reduced Motion hides glint 3\",\"56\":\"Nonphysical ToonBody\",\"66\":\"Gameplay host size unchanged\",\"16\":\"RoyalBlossom visual definition unchanged\",\"26\":\"oblique orbit independent\",\"12\":\"CandyPop visual definition unchanged\",\"22\":\"Reflection outside rotating body\",\"32\":\"front crown stays upright\",\"71\":\"Fallback retains circular feedback\",\"61\":\"Nonphysical ViewReflection\",\"51\":\"Low Effects hides glint 1\",\"41\":\"Reduced Motion crown animation stops\",\"65\":\"Viewport cannot capture input\",\"55\":\"Animation reuses immutable content\",\"45\":\"Reduced Motion hides glint 2\",\"35\":\"rear body rotates\",\"59\":\"Nonphysical Orbit\",\"49\":\"Low Effects essential crown remains\",\"39\":\"Subtle independent crown float\",\"29\":\"side reflection fixed\",\"69\":\"Fallback retains static crown\",\"1\":\"CelestialRoyal visual definition unchanged\",\"3\":\"OceanHeart visual definition unchanged\",\"2\":\"Jade visual definition unchanged\",\"19\":\"Floating crown outside body pivot\",\"4\":\"Magma visual definition unchanged\",\"7\":\"ImperialPearl visual definition unchanged\",\"6\":\"Frostbite visual definition unchanged\",\"25\":\"oblique reflection fixed\",\"15\":\"Mastermind visual definition unchanged\",\"31\":\"front body rotates\",\"21\":\"Body relief attached to rotating body\",\"11\":\"Prismatic visual definition unchanged\",\"60\":\"Nonphysical FloatingCrown\",\"70\":\"Fallback exposes diagnostic\",\"40\":\"Glints animate independently\",\"50\":\"Low Effects body and gold remain\",\"54\":\"Low Effects reflection retained\",\"64\":\"Nonphysical IndependentSparkle\",\"34\":\"front orbit independent\",\"44\":\"Reduced Motion hides glint 1\",\"48\":\"Low Effects crown animation stops\",\"58\":\"Nonphysical BodyRelief\",\"28\":\"side crown stays upright\",\"38\":\"rear orbit independent\",\"68\":\"Fallback retains functional body\",\"18\":\"Seventeen other official definitions unchanged\",\"14\":\"Amber visual definition unchanged\",\"24\":\"oblique crown stays upright\",\"5\":\"StarterBlue visual definition unchanged\",\"9\":\"Singularity visual definition unchanged\",\"20\":\"Presentation orbit outside body pivot\",\"30\":\"side orbit independent\",\"8\":\"TwinOrbit visual definition unchanged\",\"10\":\"CyberCore visual definition unchanged\"},\"totalTriangles\":10709,\"meshParts\":9,\"maxProjectedEnvelope\":0.9612860966859291}"
+      }
+    ],
+    "isError": false
+  },
+  "royalControlTests": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"53\":\"uniform region sphere.sakura.v1\",\"43\":\"truecircular packet lifecycle\",\"63\":\"uniform region sphere.singularity.v1\",\"47\":\"uniform region sphere.frostbite.v1\",\"37\":\"truevertical packet lifecycle\",\"67\":\"uniform region sphere.amber.v1\",\"57\":\"uniform region sphere.premium1.v2\",\"27\":\"truehorizontal begin\",\"17\":\"falsevertical unchanged rotation math\",\"13\":\"falsehorizontal packet lifecycle\",\"33\":\"truevertical begin\",\"23\":\"falsecircular unchanged rotation math\",\"42\":\"truecircular mode lock\",\"52\":\"uniform region sphere.blue.v1\",\"62\":\"uniform region sphere.celestialroyal.v1\",\"36\":\"truevertical mode lock\",\"46\":\"uniform region sphere.prismatic.v1\",\"56\":\"uniform region sphere.mastermind.v1\",\"66\":\"uniform region sphere.mastery1.v2\",\"16\":\"falsevertical selection\",\"26\":\"falsecircular caption removed\",\"12\":\"falsehorizontal mode lock\",\"22\":\"falsecircular selection\",\"32\":\"truehorizontal caption removed\",\"61\":\"uniform region sphere.royalblossom.v1\",\"51\":\"uniform region sphere.mastery3.v2\",\"41\":\"truecircular unchanged rotation math\",\"65\":\"uniform region sphere.cybercore.v1\",\"55\":\"uniform region sphere.royalamethyst.v1\",\"45\":\"uniform region sphere.aurora.v1\",\"35\":\"truevertical unchanged rotation math\",\"59\":\"uniform region sphere.premium2.v2\",\"49\":\"uniform region sphere.jade.v1\",\"39\":\"truecircular begin\",\"29\":\"truehorizontal unchanged rotation math\",\"69\":\"uniform region sphere.mastery2.v2\",\"1\":\"mouse inner body\",\"3\":\"mouse outward tolerance\",\"2\":\"mouse circumference\",\"19\":\"falsevertical packet lifecycle\",\"4\":\"mouse outer rejection\",\"7\":\"touch inner body\",\"6\":\"touch outer rejection\",\"25\":\"falsecircular packet lifecycle\",\"15\":\"falsevertical begin\",\"31\":\"truehorizontal packet lifecycle\",\"21\":\"falsecircular begin\",\"11\":\"falsehorizontal unchanged rotation math\",\"60\":\"uniform region sphere.twinorbit.v1\",\"40\":\"truecircular selection\",\"50\":\"uniform region sphere.imperialpearl.v1\",\"54\":\"uniform region sphere.starlight.v1\",\"64\":\"uniform region sphere.verdant.v1\",\"34\":\"truevertical selection\",\"44\":\"truecircular caption removed\",\"48\":\"uniform region sphere.candypop.v1\",\"58\":\"uniform region sphere.oceanheart.v1\",\"28\":\"truehorizontal selection\",\"38\":\"truevertical caption removed\",\"68\":\"uniform region sphere.magma.v1\",\"18\":\"falsevertical mode lock\",\"14\":\"falsehorizontal caption removed\",\"24\":\"falsecircular mode lock\",\"5\":\"touch outward tolerance\",\"9\":\"falsehorizontal begin\",\"20\":\"falsevertical caption removed\",\"30\":\"truehorizontal mode lock\",\"8\":\"touch inward circumference\",\"10\":\"falsehorizontal selection\"}"
+      }
+    ],
+    "isError": false
+  },
+  "royalPolicyTests": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"maximum\":900,\"checks\":{\"41\":\"unreachable IQ disclosed\",\"37\":\"SphereSakura remains unconfigured\",\"35\":\"SphereMastermind remains unconfigured\",\"39\":\"unconfigured forged purchase fails closed\",\"29\":\"VIP does not change score\",\"1\":\"18 official + 7 retained\",\"3\":\"legacy Verdant equip survives\",\"2\":\"released maximum 900\",\"5\":\"score cannot grant sphere.royalamethyst.v1\",\"4\":\"legacy thresholds unchanged\",\"7\":\"score cannot grant sphere.royalblossom.v1\",\"6\":\"score cannot grant sphere.celestialroyal.v1\",\"9\":\"score cannot grant sphere.cybercore.v1\",\"8\":\"score cannot grant sphere.imperialpearl.v1\",\"27\":\"single saved grant\",\"17\":\"four VIP\",\"13\":\"score cannot grant sphere.sakura.v1\",\"21\":\"unowned VIP writes nothing\",\"11\":\"score cannot grant sphere.mastermind.v1\",\"23\":\"VIP grants sphere.royalamethyst.v1\",\"40\":\"next attainable unlock is Amber\",\"36\":\"SphereSingularity remains unconfigured\",\"34\":\"SpherePrismatic remains unconfigured\",\"28\":\"repeated verification idempotent\",\"38\":\"SphereCandyPop remains unconfigured\",\"33\":\"SphereCyberCore remains unconfigured\",\"32\":\"unowned premium rejects equip\",\"31\":\"owned VIP equips\",\"30\":\"VIP ownership persists\",\"15\":\"score cannot grant sphere.premium1.v2\",\"18\":\"six new + two retained premium\",\"19\":\"unknown entitlement no grant\",\"25\":\"VIP grants sphere.royalblossom.v1\",\"14\":\"score cannot grant sphere.candypop.v1\",\"24\":\"VIP grants sphere.celestialroyal.v1\",\"16\":\"score cannot grant sphere.premium2.v2\",\"26\":\"VIP grants sphere.imperialpearl.v1\",\"20\":\"unowned VIP fails\",\"12\":\"score cannot grant sphere.singularity.v1\",\"22\":\"verified VIP succeeds\",\"10\":\"score cannot grant sphere.prismatic.v1\"}}"
+      }
+    ],
+    "isError": false
+  },
+  "royalPerformance": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"warm\":{\"before\":{\"p95Ms\":0.9284999996452825,\"medianMs\":0.6741999986843439,\"iterations\":30},\"after\":{\"p95Ms\":0.775100001192186,\"medianMs\":0.6616999999096151,\"iterations\":30}},\"samples\":{\"1\":{\"before\":{\"render\":{\"Name\":\"TriangleComposition\",\"Children\":{\"1\":{\"Name\":\"Opaque\",\"Sizes\":{\"Drawcalls\":23,\"Triangles\":49259}},\"4\":{\"Name\":\"Particles\",\"Sizes\":{\"Drawcalls\":1,\"Triangles\":40}},\"3\":{\"Name\":\"UI\",\"Sizes\":{\"Drawcalls\":32,\"Triangles\":828}},\"2\":{\"Name\":\"Transparent\",\"Sizes\":{\"Drawcalls\":8,\"Triangles\":40}}},\"Sizes\":{\"Drawcalls\":64,\"Triangles\":50167}},\"frameP95Ms\":18.669800832867624,\"paintMedianMs\":0.0698000003467314,\"geometry\":{\"triangles\":10896,\"parts\":10},\"paintP95Ms\":0.11670000094454736,\"frameMedianMs\":16.464000567793847},\"after\":{\"render\":{\"Name\":\"TriangleComposition\",\"Children\":{\"1\":{\"Name\":\"Opaque\",\"Sizes\":{\"Drawcalls\":23,\"Triangles\":49259}},\"4\":{\"Name\":\"Particles\",\"Sizes\":{\"Drawcalls\":1,\"Triangles\":32}},\"3\":{\"Name\":\"UI\",\"Sizes\":{\"Drawcalls\":32,\"Triangles\":828}},\"2\":{\"Name\":\"Transparent\",\"Sizes\":{\"Drawcalls\":5,\"Triangles\":32}}},\"Sizes\":{\"Drawcalls\":61,\"Triangles\":50151}},\"frameP95Ms\":18.13329942524433,\"paintMedianMs\":0.06480000047304202,\"geometry\":{\"triangles\":10709,\"parts\":9},\"paintP95Ms\":0.09130000034929253,\"frameMedianMs\":16.668599098920823}},\"10\":{\"before\":{\"render\":{\"Name\":\"TriangleComposition\",\"Children\":{\"1\":{\"Name\":\"Opaque\",\"Sizes\":{\"Drawcalls\":25,\"Triangles\":57503}},\"4\":{\"Name\":\"Particles\",\"Sizes\":{\"Drawcalls\":1,\"Triangles\":178}},\"3\":{\"Name\":\"UI\",\"Sizes\":{\"Drawcalls\":32,\"Triangles\":828}},\"2\":{\"Name\":\"Transparent\",\"Sizes\":{\"Drawcalls\":8,\"Triangles\":178}}},\"Sizes\":{\"Drawcalls\":66,\"Triangles\":58687}},\"frameP95Ms\":17.781399190425874,\"paintMedianMs\":0.06289999873843044,\"geometry\":{\"triangles\":10896,\"parts\":10},\"paintP95Ms\":0.11249999988649506,\"frameMedianMs\":16.674399375915529},\"after\":{\"render\":{\"Name\":\"TriangleComposition\",\"Children\":{\"1\":{\"Name\":\"Opaque\",\"Sizes\":{\"Drawcalls\":25,\"Triangles\":57503}},\"3\":{\"Name\":\"UI\",\"Sizes\":{\"Drawcalls\":32,\"Triangles\":828}},\"2\":{\"Name\":\"Transparent\",\"Sizes\":{\"Drawcalls\":8,\"Triangles\":176}},\"5\":{\"Name\":\"Shadows\",\"Sizes\":{\"Drawcalls\":39,\"Triangles\":82898}},\"4\":{\"Name\":\"Particles\",\"Sizes\":{\"Drawcalls\":1,\"Triangles\":176}}},\"Sizes\":{\"Drawcalls\":105,\"Triangles\":141581}},\"frameP95Ms\":18.571900203824045,\"paintMedianMs\":0.08880000132194255,\"geometry\":{\"triangles\":10709,\"parts\":9},\"paintP95Ms\":0.23719999990134967,\"frameMedianMs\":16.50569960474968}}},\"frames\":180,\"logicalControlSize\":94}"
+      }
+    ],
+    "isError": false
+  },
+  "royalNativeHorizontal": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"reflection\":\"0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1\",\"crownUp\":\"0, 1, 0\",\"changed\":true,\"body\":\"0, 0, 0, 0.86272788, -0.505564272, -0.0102734566, 0.500313401, 0.850466073, 0.162461862, -0.0733976364, -0.145300269, 0.986661196\",\"grip\":\"Center\"}"
+      }
+    ],
+    "isError": false
+  },
+  "royalNativeVertical": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"reflection\":\"0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1\",\"changed\":true,\"crownUp\":\"0, 1, 0\",\"mode\":\"Center\"}"
+      }
+    ],
+    "isError": false
+  },
+  "royalNativeCircular": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"crownUp\":\"0, 1, 0\",\"strokeColor\":\"0.509804, 0.921569, 1\",\"mode\":\"Rim\",\"strokeTransparency\":0.11999999731779099,\"changed\":true}"
+      }
+    ],
+    "isError": false
+  },
+  "royalNativePreview": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"reflection\":\"0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1\",\"bodyChanged\":true,\"crownUp\":\"0, 1, 0\"}"
+      }
+    ],
+    "isError": false
+  },
+  "royalRespawn": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"iq\":0,\"health\":100,\"replaced\":true,\"skin\":\"sphere.royalamethyst.v1\"}"
+      }
+    ],
+    "isError": false
+  },
+  "royalPreviewLifecycle": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"oneVisiblePreview\":true,\"closeDuringLoad\":true,\"closedPreviewReleased\":true,\"resources\":{\"triangles\":44945,\"editable\":0,\"cached\":3,\"active\":2},\"latestRequestWon\":true,\"nonblockingRenderMs\":74.47669999965001}"
+      }
+    ],
+    "isError": false
+  },
+  "royalVideoInfo": {
+    "status": "completed",
+    "warnings": [],
+    "recording_id": "wob-3592000159",
+    "artifacts": {
+      "manifest": "C:\\Users\\Jhudiel\\AppData\\Local\\Roblox\\tmp-capture-storage\\mcp\\DF504CF6-BF82-4008-B2C0-5880E351594F\\manifest.json",
+      "frame_times": "C:\\Users\\Jhudiel\\AppData\\Local\\Roblox\\tmp-capture-storage\\mcp\\DF504CF6-BF82-4008-B2C0-5880E351594F\\pts.json",
+      "video": "C:\\Users\\Jhudiel\\AppData\\Local\\Roblox\\tmp-capture-storage\\mcp\\DF504CF6-BF82-4008-B2C0-5880E351594F\\wob-3592000159.mp4"
+    }
+  }
+}

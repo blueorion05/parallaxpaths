@@ -1,0 +1,21 @@
+{
+  "status": "Saved",
+  "location": "TeamCreate",
+  "placeId": 127176765363804,
+  "version": 471,
+  "published": false,
+  "verifiedIn": "Roblox Studio Version History",
+  "manualSaveLocal": "2026-12-02T17:00:18+08:00",
+  "cleanup": {
+    "profile": {
+      "ParallaxStudioProfile": "Manual"
+    },
+    "placeId": 127176765363804,
+    "fixture": false,
+    "quality": "Enum.QualityLevel.Automatic"
+  },
+  "sourceParity": {
+    "checked": 120,
+    "mismatches": []
+  }
+}

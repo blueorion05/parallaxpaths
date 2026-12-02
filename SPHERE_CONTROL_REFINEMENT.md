@@ -5,7 +5,7 @@ Saved to main development place **127176765363804** as **cloud version 438**, un
 ## Visual and interaction changes
 
 The default blue sphere retains its 3D body and tilted orbit. Richer blue shading, a clean camera-facing pearl highlight and shaded SmoothPlastic orbit segments replace the small central dot and uniformly luminous cyan orbit. The sphere/orbit still occlude each other in 3D. The highlight is a passive native UI shape over the ViewportFrame, without texture uploads. Other skins retain their original colors, materials, bands, orbit geometry and idle lighting.
-
+    
 Idle shows no circumference helper. Hovering the body gently lifts its lighting. Hovering the circular band reveals a thin circular contour, separate from the tilted orbit. Active circular dragging strengthens that contour and retains it until release, even when the pointer crosses the center. Body dragging retains body emphasis. There are no particles, constant sparkles or added instruction labels.
 
 The inherited pointer drag/status caption is suppressed for mouse/touch. No Rolling or replacement persistent pointer label is shown. Existing gamepad focus/right-stick/Back guidance and bindings remain.

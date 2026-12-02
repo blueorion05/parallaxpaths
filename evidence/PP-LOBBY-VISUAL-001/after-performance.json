@@ -1,0 +1,9 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"1\":{\"render\":{\"Name\":\"TriangleComposition\",\"Children\":{\"1\":{\"Name\":\"Opaque\",\"Sizes\":{\"Drawcalls\":23,\"Triangles\":49271}},\"4\":{\"Name\":\"Particles\",\"Sizes\":{\"Drawcalls\":1,\"Triangles\":40}},\"3\":{\"Name\":\"UI\",\"Sizes\":{\"Drawcalls\":32,\"Triangles\":828}},\"2\":{\"Name\":\"Transparent\",\"Sizes\":{\"Drawcalls\":8,\"Triangles\":40}}},\"Sizes\":{\"Drawcalls\":64,\"Triangles\":50179}},\"p95Ms\":17.86860078573227,\"meanMs\":16.67018667018662},\"10\":{\"render\":{\"Name\":\"TriangleComposition\",\"Children\":{\"1\":{\"Name\":\"Opaque\",\"Sizes\":{\"Drawcalls\":25,\"Triangles\":57515}},\"3\":{\"Name\":\"UI\",\"Sizes\":{\"Drawcalls\":32,\"Triangles\":828}},\"2\":{\"Name\":\"Transparent\",\"Sizes\":{\"Drawcalls\":8,\"Triangles\":178}},\"5\":{\"Name\":\"Shadows\",\"Sizes\":{\"Drawcalls\":39,\"Triangles\":82898}},\"4\":{\"Name\":\"Particles\",\"Sizes\":{\"Drawcalls\":1,\"Triangles\":178}}},\"Sizes\":{\"Drawcalls\":105,\"Triangles\":141597}},\"p95Ms\":17.97430031001568,\"meanMs\":16.66927340750893}}"
+    }
+  ],
+  "isError": false
+}

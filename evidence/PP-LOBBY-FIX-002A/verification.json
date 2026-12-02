@@ -1,0 +1,203 @@
+{
+  "prompt": "PP-LOBBY-FIX-002A",
+  "amends": "PP-LOBBY-FIX-002",
+  "date": "2026-12-01",
+  "status": "complete",
+  "savedDevelopmentVersion": 395,
+  "published": false,
+  "changes": [
+    "Automatic server-authoritative swept contact with24 cushion regions, from any direction, speed or gravity orientation; no manual prompts or approach filters.",
+    "Shared body/gravity/sphere frame smoothly aligns to the seat. Existing avatar sit clip blends in/out; jump stands at a reserved clear apron.",
+    "Region-exit reseating guard, exclusive occupancy, safe path and collision restoration, cleanup and existing Sync/Watch/Duo exclusions.",
+    "Existing upholstery trim becomes coordinated metal, warming while occupied; approved sign hierarchy and three limited lights retained.",
+    "Standing modern, intuitive, responsive, cross-platform design principle documented."
+  ],
+  "modifiedFiles": [
+    "src/SocialSeating.luau",
+    "src/NexusInterior.luau",
+    "src/NexusPresentation.luau",
+    "src/continuous/Physics.luau",
+    "src/continuous/Runtime.luau",
+    "AGENTS.md",
+    "NEXUS_CONTACT_SEATING.md",
+    "tests/NexusContact.client.studio.luau",
+    "tests/NexusContact.server.fixture.luau",
+    "tests/NexusContact.server.studio.luau",
+    "tests/NexusContact.single.server.studio.luau"
+  ],
+  "actualVerification": {
+    "twoClientChecks": 40,
+    "twoClientPassed": true,
+    "singleClientChecks": 37,
+    "singleClientPassed": true,
+    "native": "Production-input walk seated armchair without E. Native Space stood floor, wall and ceiling seats; colliders restored, health100, gravity retained.",
+    "setupDisclosure": "Two actual network clients; controlled pose/velocity fixtures, production contact detector and jump/selection packets. Six-direction probes use an isolated noncolliding authored region; floor/wall/ceiling probes use actual furniture.",
+    "singleRunNotes": "37 checks passed. Routing resumed after dismissing the existing free tutorial. Test-only final cleanup guarded for an unloaded Nexus room.",
+    "progression": "Seated Level1 selection, free tutorial dismissal, Nexus selector return, locked Level9 denial and physical Continue to unlocked Level1. No new IQ.",
+    "preservationAudit": {
+      "unchangedEnclosure": true,
+      "unchangedContinueTrigger": true,
+      "seats": 24,
+      "softMeshes": 174,
+      "unchangedGateway": true,
+      "enclosureRays": 1088,
+      "distinctAreas": 10,
+      "colliders": 120,
+      "optionalCourses": 3,
+      "parts": 1531
+    },
+    "sourceAndCleanup": {
+      "profile": "Manual",
+      "levels": [
+        {
+          "id": 1,
+          "descendants": 509,
+          "pivot": "5.33982658, -9.74999237, -10.4276743, -0.391987473, 0, 0.919970632, 0, 1.00000012, 0, -0.919970632, 0, -0.391987473"
+        },
+        {
+          "id": 2,
+          "descendants": 583,
+          "pivot": "0, -4.59999847, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        {
+          "id": 3,
+          "descendants": 1056,
+          "pivot": "0, 0.765254974, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        {
+          "id": 4,
+          "descendants": 1120,
+          "pivot": "5.33982658, -8.24998856, -10.4276743, -0.391987473, 0, 0.919970632, 0, 1.00000012, 0, -0.919970632, 0, -0.391987473"
+        },
+        {
+          "id": 5,
+          "descendants": 1740,
+          "pivot": "5.33982658, 0.497653961, -10.4276743, -0.391987473, 0, 0.919970632, 0, 1.00000012, 0, -0.919970632, 0, -0.391987473"
+        },
+        {
+          "id": 6,
+          "descendants": 1308,
+          "pivot": "3.49988556, 8.6875, -1.22795868, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        {
+          "id": 7,
+          "descendants": 741,
+          "pivot": "3.49988556, -7.5, -1.22795868, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        {
+          "id": 8,
+          "descendants": 710,
+          "pivot": "3.49988556, -3.59780121, 0.411254883, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        },
+        {
+          "id": 9,
+          "descendants": 1252,
+          "pivot": "3.49988556, -4.5, 2.91125488, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+        }
+      ],
+      "testPlayers": 0,
+      "sources": [
+        {
+          "checksum": 2293922480,
+          "file": "src/DuoRun.luau",
+          "match": true
+        },
+        {
+          "checksum": 2359046600,
+          "file": "src/DuoService.luau",
+          "match": true
+        },
+        {
+          "checksum": 65834669,
+          "file": "src/ServerMain.server.luau",
+          "match": true
+        },
+        {
+          "checksum": 3663550874,
+          "file": "src/Progression.luau",
+          "match": true
+        },
+        {
+          "checksum": 1372850350,
+          "file": "src/LiveOperations.luau",
+          "match": true
+        },
+        {
+          "checksum": 2277489381,
+          "file": "src/StudioProgress.luau",
+          "match": true
+        },
+        {
+          "checksum": 2106858542,
+          "file": "src/SocialSeating.luau",
+          "match": true
+        },
+        {
+          "checksum": 4010277596,
+          "file": "src/continuous/Runtime.luau",
+          "match": true
+        },
+        {
+          "checksum": 2679631116,
+          "file": "src/continuous/Physics.luau",
+          "match": true
+        },
+        {
+          "checksum": 784191570,
+          "file": "src/ClientMain.client.luau",
+          "match": true
+        },
+        {
+          "checksum": 1726961298,
+          "file": "src/Gateway.luau",
+          "match": true
+        },
+        {
+          "checksum": 2148810792,
+          "file": "src/DuoCourse.luau",
+          "match": true
+        },
+        {
+          "checksum": 2477460625,
+          "file": "src/NexusInterior.luau",
+          "match": true
+        },
+        {
+          "checksum": 2469507638,
+          "file": "src/NexusPresentation.luau",
+          "match": true
+        },
+        {
+          "checksum": 2987496704,
+          "file": "src/LevelRegistry.luau",
+          "match": true
+        }
+      ],
+      "fixtures": []
+    }
+  },
+  "performance": {
+    "additionalParts": 24,
+    "additionalColliders": 0,
+    "additionalLights": 0,
+    "additionalEffects": 0,
+    "hardwareFpsMeasured": false
+  },
+  "limitations": [
+    "Physical mobile/tablet/gamepad, unusual rigs/scales and latency simulation were not performed.",
+    "Six-direction and falling-arrival probes use explicit pose/velocity setup fixtures; actual contact and seating run through production physics.",
+    "All24 regions are authored; individual manual occupation of every slot and every hardware perspective is not claimed.",
+    "Blocked capture/exit clearance or missing avatar sit animation fails closed.",
+    "Full Solo/Duo course regression traversal was not repeated; preserved sources/templates were checked and lobby routing was exercised."
+  ],
+  "evidence": [
+    "floor-contact.jpg",
+    "wall-contact.jpg",
+    "ceiling-contact.jpg",
+    "single-client.json",
+    "two-client.json",
+    "content-audit.json",
+    "source-checksums.json",
+    "parity-cleanup.json"
+  ]
+}

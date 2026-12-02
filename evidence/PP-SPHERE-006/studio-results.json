@@ -1,0 +1,1717 @@
+{
+  "gallery": {
+    "01-StarterBlue": {
+      "gallery": {
+        "name": "Starter Blue",
+        "old": {
+          "names": {
+            "1": "ToonBody",
+            "2": "IndigoSilhouette",
+            "3": "Orbit",
+            "4": "OrbitInk",
+            "5": "ViewReflection",
+            "6": "IndependentSparkle",
+            "7": "IndependentSparkle",
+            "8": "IndependentSparkle"
+          },
+          "triangles": 8856,
+          "meshParts": 8
+        },
+        "oldMs": 1081.5707000001566,
+        "new": {
+          "names": {
+            "1": "ToonBody",
+            "2": "Orbit",
+            "3": "IndigoSilhouette",
+            "4": "ViewReflection",
+            "5": "IndependentStar",
+            "6": "IndependentStar"
+          },
+          "triangles": 4560,
+          "meshParts": 6
+        },
+        "icon": true,
+        "newMs": 199.85479999922973
+      },
+      "hud": {
+        "visible": true,
+        "id": "sphere.blue.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 888,
+          "2": 529.2000122070312
+        },
+        "position": {
+          "1": 782,
+          "2": 196.4320068359375
+        },
+        "viewport": {
+          "1": 774.47998046875,
+          "2": 188.91201782226562,
+          "3": 109.03999328613281,
+          "4": 109.03999328613281
+        },
+        "frame": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "preference": "Enum.PreferredInput.KeyboardAndMouse",
+        "size": {
+          "1": 94,
+          "2": 94
+        }
+      }
+    },
+    "02-Amber": {
+      "gallery": {
+        "name": "Amber",
+        "old": {
+          "names": {
+            "1": "ToonBody",
+            "2": "IndigoSilhouette",
+            "3": "Orbit",
+            "4": "OrbitInk",
+            "5": "OrbitOrnament",
+            "6": "ViewReflection",
+            "7": "IndependentSparkle",
+            "8": "IndependentSparkle",
+            "9": "IndependentSparkle"
+          },
+          "triangles": 5544,
+          "meshParts": 9
+        },
+        "oldMs": 862.9232999992382,
+        "new": {
+          "names": {
+            "1": "ToonBody",
+            "2": "Orbit",
+            "3": "BodyRelief",
+            "4": "IndigoSilhouette",
+            "5": "ViewReflection",
+            "6": "IndependentStar",
+            "7": "IndependentStar",
+            "8": "IndependentStar"
+          },
+          "triangles": 3328,
+          "meshParts": 8
+        },
+        "icon": true,
+        "newMs": 283.34220000033383
+      },
+      "hud": {
+        "visible": true,
+        "id": "sphere.amber.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 888,
+          "2": 529.2000122070312
+        },
+        "position": {
+          "1": 782,
+          "2": 196.4320068359375
+        },
+        "viewport": {
+          "1": 774.47998046875,
+          "2": 188.91201782226562,
+          "3": 109.03999328613281,
+          "4": 109.03999328613281
+        },
+        "frame": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "preference": "Enum.PreferredInput.KeyboardAndMouse",
+        "size": {
+          "1": 94,
+          "2": 94
+        }
+      }
+    },
+    "03-Jade": {
+      "gallery": {
+        "name": "Jade",
+        "old": {
+          "names": {
+            "1": "ToonBody",
+            "2": "IndigoSilhouette",
+            "3": "Orbit",
+            "4": "OrbitInk",
+            "5": "BodyRelief",
+            "6": "OrbitOrnament",
+            "7": "ViewReflection",
+            "8": "IndependentPetal",
+            "9": "IndependentPetal",
+            "10": "IndependentPetal"
+          },
+          "triangles": 6320,
+          "meshParts": 10
+        },
+        "oldMs": 1060.484700001325,
+        "new": {
+          "names": {
+            "1": "ToonBody",
+            "2": "Orbit",
+            "3": "BodyRelief",
+            "4": "IndigoSilhouette",
+            "5": "FloatingAccessories",
+            "6": "ViewReflection",
+            "7": "IndependentPetal",
+            "8": "IndependentPetal",
+            "9": "IndependentPetal"
+          },
+          "triangles": 3808,
+          "meshParts": 9
+        },
+        "icon": true,
+        "newMs": 266.4292999997997
+      },
+      "hud": {
+        "visible": true,
+        "id": "sphere.jade.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 888,
+          "2": 529.2000122070312
+        },
+        "position": {
+          "1": 782,
+          "2": 196.4320068359375
+        },
+        "viewport": {
+          "1": 774.47998046875,
+          "2": 188.91201782226562,
+          "3": 109.03999328613281,
+          "4": 109.03999328613281
+        },
+        "frame": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "preference": "Enum.PreferredInput.KeyboardAndMouse",
+        "size": {
+          "1": 94,
+          "2": 94
+        }
+      }
+    },
+    "04-Frostbite": {
+      "gallery": {
+        "name": "Frostbite",
+        "old": {
+          "names": {
+            "1": "ToonBody",
+            "2": "IndigoSilhouette",
+            "3": "Orbit",
+            "4": "OrbitInk",
+            "5": "BodyRelief",
+            "6": "OrbitOrnament",
+            "7": "ViewReflection",
+            "8": "IndependentSnow",
+            "9": "IndependentSnow",
+            "10": "IndependentSnow"
+          },
+          "triangles": 7468,
+          "meshParts": 10
+        },
+        "oldMs": 1180.90200000006,
+        "new": {
+          "names": {
+            "1": "ToonBody",
+            "2": "Orbit",
+            "3": "BodyRelief",
+            "4": "IndigoSilhouette",
+            "5": "FloatingAccessories",
+            "6": "ViewReflection",
+            "7": "IndependentSnow",
+            "8": "IndependentSnow",
+            "9": "IndependentSnow"
+          },
+          "triangles": 3898,
+          "meshParts": 9
+        },
+        "icon": true,
+        "newMs": 249.12340000082622
+      },
+      "hud": {
+        "visible": true,
+        "id": "sphere.frostbite.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 888,
+          "2": 529.2000122070312
+        },
+        "position": {
+          "1": 782,
+          "2": 196.4320068359375
+        },
+        "viewport": {
+          "1": 770.719970703125,
+          "2": 185.15200805664062,
+          "3": 116.55999755859375,
+          "4": 116.55999755859375
+        },
+        "frame": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "preference": "Enum.PreferredInput.KeyboardAndMouse",
+        "size": {
+          "1": 94,
+          "2": 94
+        }
+      }
+    },
+    "05-Magma": {
+      "gallery": {
+        "name": "Magma",
+        "old": {
+          "names": {
+            "1": "ToonBody",
+            "2": "IndigoSilhouette",
+            "3": "Orbit",
+            "4": "OrbitInk",
+            "5": "OrbitOrnament",
+            "6": "ViewReflection",
+            "7": "IndependentSparkle",
+            "8": "IndependentSparkle",
+            "9": "IndependentSparkle"
+          },
+          "triangles": 8868,
+          "meshParts": 9
+        },
+        "oldMs": 1231.7065999995975,
+        "new": {
+          "names": {
+            "1": "ToonBody",
+            "2": "Orbit",
+            "3": "BodyRelief",
+            "4": "SurfaceAccent",
+            "5": "IndigoSilhouette",
+            "6": "ViewReflection",
+            "7": "IndependentStar",
+            "8": "IndependentStar",
+            "9": "IndependentStar"
+          },
+          "triangles": 6524,
+          "meshParts": 9
+        },
+        "icon": true,
+        "newMs": 281.9780999998329
+      },
+      "hud": {
+        "visible": true,
+        "id": "sphere.magma.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 888,
+          "2": 529.2000122070312
+        },
+        "position": {
+          "1": 782,
+          "2": 196.4320068359375
+        },
+        "viewport": {
+          "1": 774.47998046875,
+          "2": 188.91201782226562,
+          "3": 109.03999328613281,
+          "4": 109.03999328613281
+        },
+        "frame": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "preference": "Enum.PreferredInput.KeyboardAndMouse",
+        "size": {
+          "1": 94,
+          "2": 94
+        }
+      }
+    },
+    "06-TwinOrbit": {
+      "gallery": {
+        "name": "Twin Orbit",
+        "old": {
+          "names": {
+            "1": "ToonBody",
+            "2": "IndigoSilhouette",
+            "3": "Orbit",
+            "4": "OrbitInk",
+            "5": "SecondOrbit",
+            "6": "OrbitOrnament",
+            "7": "ViewReflection",
+            "8": "IndependentSparkle",
+            "9": "IndependentSparkle",
+            "10": "IndependentSparkle"
+          },
+          "triangles": 10144,
+          "meshParts": 10
+        },
+        "oldMs": 1437.8566000013961,
+        "new": {
+          "names": {
+            "1": "ToonBody",
+            "2": "Orbit",
+            "3": "SecondOrbit",
+            "4": "BodyRelief",
+            "5": "IndigoSilhouette",
+            "6": "ViewReflection",
+            "7": "IndependentStar",
+            "8": "IndependentStar"
+          },
+          "triangles": 5936,
+          "meshParts": 8
+        },
+        "icon": true,
+        "newMs": 284.5019999986107
+      },
+      "hud": {
+        "visible": true,
+        "id": "sphere.twinorbit.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 888,
+          "2": 529.2000122070312
+        },
+        "position": {
+          "1": 782,
+          "2": 196.4320068359375
+        },
+        "viewport": {
+          "1": 774.47998046875,
+          "2": 188.91201782226562,
+          "3": 109.03999328613281,
+          "4": 109.03999328613281
+        },
+        "frame": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "preference": "Enum.PreferredInput.KeyboardAndMouse",
+        "size": {
+          "1": 94,
+          "2": 94
+        }
+      }
+    },
+    "07-Aurora": {
+      "gallery": {
+        "name": "Aurora",
+        "old": {
+          "names": {
+            "1": "ToonBody",
+            "2": "IndigoSilhouette",
+            "3": "Orbit",
+            "4": "OrbitInk",
+            "5": "OrbitOrnament",
+            "6": "ViewReflection",
+            "7": "IndependentSparkle",
+            "8": "IndependentSparkle",
+            "9": "IndependentSparkle"
+          },
+          "triangles": 8864,
+          "meshParts": 9
+        },
+        "oldMs": 1347.5522999997338,
+        "new": {
+          "names": {
+            "1": "ToonBody",
+            "2": "Orbit",
+            "3": "SurfaceAccent",
+            "4": "IndigoSilhouette",
+            "5": "ViewReflection",
+            "6": "IndependentStar",
+            "7": "IndependentStar",
+            "8": "IndependentStar"
+          },
+          "triangles": 7184,
+          "meshParts": 8
+        },
+        "icon": true,
+        "newMs": 392.9403000001912
+      },
+      "hud": {
+        "visible": true,
+        "id": "sphere.aurora.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 888,
+          "2": 529.2000122070312
+        },
+        "position": {
+          "1": 782,
+          "2": 196.4320068359375
+        },
+        "viewport": {
+          "1": 774.47998046875,
+          "2": 188.91201782226562,
+          "3": 109.03999328613281,
+          "4": 109.03999328613281
+        },
+        "frame": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "preference": "Enum.PreferredInput.KeyboardAndMouse",
+        "size": {
+          "1": 94,
+          "2": 94
+        }
+      }
+    },
+    "08-OceanHeart": {
+      "gallery": {
+        "name": "Ocean Heart",
+        "old": {
+          "names": {
+            "1": "ToonBody",
+            "2": "IndigoSilhouette",
+            "3": "Orbit",
+            "4": "OrbitInk",
+            "5": "BodyRelief",
+            "6": "ViewReflection",
+            "7": "IndependentBubble",
+            "8": "IndependentBubble",
+            "9": "IndependentBubble"
+          },
+          "triangles": 22080,
+          "meshParts": 9
+        },
+        "oldMs": 3255.7402000002185,
+        "new": {
+          "names": {
+            "1": "ToonBody",
+            "2": "Orbit",
+            "3": "BodyRelief",
+            "4": "IndigoSilhouette",
+            "5": "FloatingAccessories",
+            "6": "ViewReflection",
+            "7": "IndependentBubble",
+            "8": "IndependentBubble",
+            "9": "IndependentBubble"
+          },
+          "triangles": 7340,
+          "meshParts": 9
+        },
+        "icon": true,
+        "newMs": 398.95810000052734
+      },
+      "hud": {
+        "visible": true,
+        "id": "sphere.oceanheart.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 888,
+          "2": 529.2000122070312
+        },
+        "position": {
+          "1": 782,
+          "2": 196.4320068359375
+        },
+        "viewport": {
+          "1": 770.719970703125,
+          "2": 185.15200805664062,
+          "3": 116.55999755859375,
+          "4": 116.55999755859375
+        },
+        "frame": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "preference": "Enum.PreferredInput.KeyboardAndMouse",
+        "size": {
+          "1": 94,
+          "2": 94
+        }
+      }
+    },
+    "09-RoyalAmethyst": {
+      "gallery": {
+        "name": "Royal Amethyst",
+        "old": {
+          "names": {
+            "1": "ToonBody",
+            "2": "IndigoSilhouette",
+            "3": "Orbit",
+            "4": "BodyRelief",
+            "5": "RoyalSurface1",
+            "6": "RoyalSurface2",
+            "7": "RoyalSurface3",
+            "8": "FloatingCrown",
+            "9": "ViewReflection",
+            "10": "IndependentSparkle",
+            "11": "IndependentSparkle",
+            "12": "IndependentSparkle"
+          },
+          "triangles": 11180,
+          "meshParts": 12
+        },
+        "oldMs": 1376.2108000009903,
+        "new": {
+          "names": {
+            "1": "ToonBody",
+            "2": "Orbit",
+            "3": "BodyRelief",
+            "4": "RoyalSurface1",
+            "5": "RoyalSurface2",
+            "6": "RoyalSurface3",
+            "7": "IndigoSilhouette",
+            "8": "FloatingCrown",
+            "9": "ViewReflection",
+            "10": "IndependentStar",
+            "11": "IndependentStar"
+          },
+          "triangles": 11172,
+          "meshParts": 11
+        },
+        "icon": true,
+        "newMs": 614.5458999999391
+      },
+      "hud": {
+        "visible": true,
+        "id": "sphere.royalamethyst.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 888,
+          "2": 529.2000122070312
+        },
+        "position": {
+          "1": 782,
+          "2": 196.4320068359375
+        },
+        "viewport": {
+          "1": 763.2000122070312,
+          "2": 177.63201904296875,
+          "3": 131.59999084472656,
+          "4": 131.59999084472656
+        },
+        "frame": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "preference": "Enum.PreferredInput.KeyboardAndMouse",
+        "size": {
+          "1": 94,
+          "2": 94
+        }
+      }
+    },
+    "10-CelestialRoyal": {
+      "gallery": {
+        "name": "Celestial Royal",
+        "old": {
+          "names": {
+            "1": "ToonBody",
+            "2": "IndigoSilhouette",
+            "3": "Orbit",
+            "4": "OrbitInk",
+            "5": "BodyRelief",
+            "6": "OrbitOrnament",
+            "7": "ViewReflection",
+            "8": "IndependentSparkle",
+            "9": "IndependentSparkle",
+            "10": "IndependentSparkle"
+          },
+          "triangles": 12072,
+          "meshParts": 10
+        },
+        "oldMs": 1728.0184000010195,
+        "new": {
+          "names": {
+            "1": "ToonBody",
+            "2": "Orbit",
+            "3": "BodyRelief",
+            "4": "IndigoSilhouette",
+            "5": "FloatingAccessories",
+            "6": "ViewReflection",
+            "7": "IndependentStar",
+            "8": "IndependentStar",
+            "9": "IndependentStar"
+          },
+          "triangles": 5672,
+          "meshParts": 9
+        },
+        "icon": true,
+        "newMs": 286.60649999983434
+      },
+      "hud": {
+        "visible": true,
+        "id": "sphere.celestialroyal.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 888,
+          "2": 529.2000122070312
+        },
+        "position": {
+          "1": 782,
+          "2": 196.4320068359375
+        },
+        "viewport": {
+          "1": 774.47998046875,
+          "2": 188.91201782226562,
+          "3": 109.03999328613281,
+          "4": 109.03999328613281
+        },
+        "frame": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "preference": "Enum.PreferredInput.KeyboardAndMouse",
+        "size": {
+          "1": 94,
+          "2": 94
+        }
+      }
+    },
+    "11-RoyalBlossom": {
+      "gallery": {
+        "name": "Royal Blossom",
+        "old": {
+          "names": {
+            "1": "ToonBody",
+            "2": "IndigoSilhouette",
+            "3": "Orbit",
+            "4": "OrbitInk",
+            "5": "BodyRelief",
+            "6": "OrbitOrnament",
+            "7": "ViewReflection",
+            "8": "IndependentPetal",
+            "9": "IndependentPetal",
+            "10": "IndependentPetal"
+          },
+          "triangles": 21648,
+          "meshParts": 10
+        },
+        "oldMs": 4510.717600000135,
+        "new": {
+          "names": {
+            "1": "ToonBody",
+            "2": "Orbit",
+            "3": "BodyRelief",
+            "4": "IndigoSilhouette",
+            "5": "FloatingAccessories",
+            "6": "ViewReflection",
+            "7": "IndependentPetal",
+            "8": "IndependentPetal",
+            "9": "IndependentPetal"
+          },
+          "triangles": 10924,
+          "meshParts": 9
+        },
+        "icon": true,
+        "newMs": 584.6996000000217
+      },
+      "hud": {
+        "visible": true,
+        "id": "sphere.royalblossom.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 888,
+          "2": 529.2000122070312
+        },
+        "position": {
+          "1": 782,
+          "2": 196.4320068359375
+        },
+        "viewport": {
+          "1": 766.02001953125,
+          "2": 180.45199584960938,
+          "3": 125.96000671386719,
+          "4": 125.96000671386719
+        },
+        "frame": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "preference": "Enum.PreferredInput.KeyboardAndMouse",
+        "size": {
+          "1": 94,
+          "2": 94
+        }
+      }
+    },
+    "12-ImperialPearl": {
+      "gallery": {
+        "name": "Imperial Pearl",
+        "old": {
+          "names": {
+            "1": "ToonBody",
+            "2": "IndigoSilhouette",
+            "3": "Orbit",
+            "4": "OrbitInk",
+            "5": "BodyRelief",
+            "6": "OrbitOrnament",
+            "7": "ViewReflection",
+            "8": "IndependentSparkle",
+            "9": "IndependentSparkle",
+            "10": "IndependentSparkle"
+          },
+          "triangles": 15392,
+          "meshParts": 10
+        },
+        "oldMs": 2749.5080000007874,
+        "new": {
+          "names": {
+            "1": "ToonBody",
+            "2": "Orbit",
+            "3": "BodyRelief",
+            "4": "IndigoSilhouette",
+            "5": "ViewReflection",
+            "6": "IndependentStar",
+            "7": "IndependentStar",
+            "8": "IndependentStar"
+          },
+          "triangles": 5888,
+          "meshParts": 8
+        },
+        "icon": true,
+        "newMs": 270.2924000004714
+      },
+      "hud": {
+        "visible": true,
+        "id": "sphere.imperialpearl.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 888,
+          "2": 529.2000122070312
+        },
+        "position": {
+          "1": 782,
+          "2": 196.4320068359375
+        },
+        "viewport": {
+          "1": 774.47998046875,
+          "2": 188.91201782226562,
+          "3": 109.03999328613281,
+          "4": 109.03999328613281
+        },
+        "frame": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "preference": "Enum.PreferredInput.KeyboardAndMouse",
+        "size": {
+          "1": 94,
+          "2": 94
+        }
+      }
+    },
+    "13-CyberCore": {
+      "gallery": {
+        "name": "Cyber Core",
+        "old": {
+          "names": {
+            "1": "ToonBody",
+            "2": "IndigoSilhouette",
+            "3": "Orbit",
+            "4": "OrbitInk",
+            "5": "BodyRelief",
+            "6": "OrbitOrnament",
+            "7": "ViewReflection",
+            "8": "IndependentSparkle",
+            "9": "IndependentSparkle",
+            "10": "IndependentSparkle"
+          },
+          "triangles": 13476,
+          "meshParts": 10
+        },
+        "oldMs": 2106.185499998901,
+        "new": {
+          "names": {
+            "1": "ToonBody",
+            "2": "Orbit",
+            "3": "BodyRelief",
+            "4": "IndigoSilhouette",
+            "5": "FloatingAccessories",
+            "6": "ViewReflection",
+            "7": "IndependentStar",
+            "8": "IndependentStar",
+            "9": "IndependentStar"
+          },
+          "triangles": 6644,
+          "meshParts": 9
+        },
+        "icon": true,
+        "newMs": 317.52830000004906
+      },
+      "hud": {
+        "visible": true,
+        "id": "sphere.cybercore.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 888,
+          "2": 529.2000122070312
+        },
+        "position": {
+          "1": 782,
+          "2": 196.4320068359375
+        },
+        "viewport": {
+          "1": 774.47998046875,
+          "2": 188.91201782226562,
+          "3": 109.03999328613281,
+          "4": 109.03999328613281
+        },
+        "frame": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "preference": "Enum.PreferredInput.KeyboardAndMouse",
+        "size": {
+          "1": 94,
+          "2": 94
+        }
+      }
+    },
+    "14-Prismatic": {
+      "gallery": {
+        "name": "Prismatic",
+        "old": {
+          "names": {
+            "1": "ToonBody",
+            "2": "IndigoSilhouette",
+            "3": "Orbit",
+            "4": "OrbitInk",
+            "5": "OrbitOrnament",
+            "6": "ViewReflection",
+            "7": "IndependentSparkle",
+            "8": "IndependentSparkle",
+            "9": "IndependentSparkle"
+          },
+          "triangles": 5536,
+          "meshParts": 9
+        },
+        "oldMs": 1016.5930000002845,
+        "new": {
+          "names": {
+            "1": "ToonBody",
+            "2": "Orbit",
+            "3": "BodyRelief",
+            "4": "IndigoSilhouette",
+            "5": "ViewReflection",
+            "6": "IndependentStar",
+            "7": "IndependentStar",
+            "8": "IndependentStar"
+          },
+          "triangles": 3136,
+          "meshParts": 8
+        },
+        "icon": true,
+        "newMs": 233.48410000107833
+      },
+      "hud": {
+        "visible": true,
+        "id": "sphere.prismatic.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 888,
+          "2": 529.2000122070312
+        },
+        "position": {
+          "1": 782,
+          "2": 196.4320068359375
+        },
+        "viewport": {
+          "1": 774.47998046875,
+          "2": 188.91201782226562,
+          "3": 109.03999328613281,
+          "4": 109.03999328613281
+        },
+        "frame": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "preference": "Enum.PreferredInput.KeyboardAndMouse",
+        "size": {
+          "1": 94,
+          "2": 94
+        }
+      }
+    },
+    "15-Mastermind": {
+      "gallery": {
+        "name": "Mastermind",
+        "old": {
+          "names": {
+            "1": "ToonBody",
+            "2": "IndigoSilhouette",
+            "3": "Orbit",
+            "4": "OrbitInk",
+            "5": "BodyRelief",
+            "6": "OrbitOrnament",
+            "7": "ViewReflection",
+            "8": "IndependentSparkle",
+            "9": "IndependentSparkle",
+            "10": "IndependentSparkle"
+          },
+          "triangles": 11432,
+          "meshParts": 10
+        },
+        "oldMs": 1722.8556999998546,
+        "new": {
+          "names": {
+            "1": "ToonBody",
+            "2": "Orbit",
+            "3": "BodyRelief",
+            "4": "IndigoSilhouette",
+            "5": "FloatingAccessories",
+            "6": "ViewReflection",
+            "7": "IndependentStar",
+            "8": "IndependentStar",
+            "9": "IndependentStar"
+          },
+          "triangles": 5936,
+          "meshParts": 9
+        },
+        "icon": true,
+        "newMs": 360.26700000002165
+      },
+      "hud": {
+        "visible": true,
+        "id": "sphere.mastermind.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 888,
+          "2": 529.2000122070312
+        },
+        "position": {
+          "1": 782,
+          "2": 196.4320068359375
+        },
+        "viewport": {
+          "1": 774.47998046875,
+          "2": 188.91201782226562,
+          "3": 109.03999328613281,
+          "4": 109.03999328613281
+        },
+        "frame": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "preference": "Enum.PreferredInput.KeyboardAndMouse",
+        "size": {
+          "1": 94,
+          "2": 94
+        }
+      }
+    },
+    "16-Singularity": {
+      "gallery": {
+        "name": "Singularity",
+        "old": {
+          "names": {
+            "1": "ToonBody",
+            "2": "IndigoSilhouette",
+            "3": "Orbit",
+            "4": "OrbitInk",
+            "5": "BodyRelief",
+            "6": "OrbitOrnament",
+            "7": "ViewReflection",
+            "8": "IndependentSparkle",
+            "9": "IndependentSparkle",
+            "10": "IndependentSparkle"
+          },
+          "triangles": 23128,
+          "meshParts": 10
+        },
+        "oldMs": 3640.482000000702,
+        "new": {
+          "names": {
+            "1": "ToonBody",
+            "2": "Orbit",
+            "3": "BodyRelief",
+            "4": "SurfaceAccent",
+            "5": "IndigoSilhouette",
+            "6": "ViewReflection",
+            "7": "IndependentStar",
+            "8": "IndependentStar",
+            "9": "IndependentStar"
+          },
+          "triangles": 6992,
+          "meshParts": 9
+        },
+        "icon": true,
+        "newMs": 324.46709999931045
+      },
+      "hud": {
+        "visible": true,
+        "id": "sphere.singularity.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 888,
+          "2": 529.2000122070312
+        },
+        "position": {
+          "1": 782,
+          "2": 196.4320068359375
+        },
+        "viewport": {
+          "1": 774.47998046875,
+          "2": 188.91201782226562,
+          "3": 109.03999328613281,
+          "4": 109.03999328613281
+        },
+        "frame": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "preference": "Enum.PreferredInput.KeyboardAndMouse",
+        "size": {
+          "1": 94,
+          "2": 94
+        }
+      }
+    },
+    "17-Sakura": {
+      "gallery": {
+        "name": "Sakura",
+        "old": {
+          "names": {
+            "1": "ToonBody",
+            "2": "IndigoSilhouette",
+            "3": "Orbit",
+            "4": "OrbitInk",
+            "5": "BodyRelief",
+            "6": "OrbitOrnament",
+            "7": "ViewReflection",
+            "8": "IndependentPetal",
+            "9": "IndependentPetal",
+            "10": "IndependentPetal"
+          },
+          "triangles": 11804,
+          "meshParts": 10
+        },
+        "oldMs": 1744.803800000227,
+        "new": {
+          "names": {
+            "1": "ToonBody",
+            "2": "Orbit",
+            "3": "BodyRelief",
+            "4": "IndigoSilhouette",
+            "5": "FloatingAccessories",
+            "6": "ViewReflection",
+            "7": "IndependentPetal",
+            "8": "IndependentPetal",
+            "9": "IndependentPetal"
+          },
+          "triangles": 8108,
+          "meshParts": 9
+        },
+        "icon": true,
+        "newMs": 411.8771999983437
+      },
+      "hud": {
+        "visible": true,
+        "id": "sphere.sakura.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 888,
+          "2": 529.2000122070312
+        },
+        "position": {
+          "1": 782,
+          "2": 196.4320068359375
+        },
+        "viewport": {
+          "1": 770.719970703125,
+          "2": 185.15200805664062,
+          "3": 116.55999755859375,
+          "4": 116.55999755859375
+        },
+        "frame": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "preference": "Enum.PreferredInput.KeyboardAndMouse",
+        "size": {
+          "1": 94,
+          "2": 94
+        }
+      }
+    },
+    "18-CandyPop": {
+      "gallery": {
+        "name": "Candy Pop",
+        "old": {
+          "names": {
+            "1": "ToonBody",
+            "2": "IndigoSilhouette",
+            "3": "Orbit",
+            "4": "OrbitInk",
+            "5": "BodyRelief",
+            "6": "OrbitOrnament",
+            "7": "ViewReflection",
+            "8": "IndependentSparkle",
+            "9": "IndependentSparkle",
+            "10": "IndependentSparkle"
+          },
+          "triangles": 15944,
+          "meshParts": 10
+        },
+        "oldMs": 3143.4623999994074,
+        "new": {
+          "names": {
+            "1": "ToonBody",
+            "2": "Orbit",
+            "3": "BodyRelief",
+            "4": "IndigoSilhouette",
+            "5": "FloatingAccessories",
+            "6": "ViewReflection",
+            "7": "IndependentStar",
+            "8": "IndependentStar",
+            "9": "IndependentStar"
+          },
+          "triangles": 6820,
+          "meshParts": 9
+        },
+        "icon": true,
+        "newMs": 351.1110999988887
+      },
+      "hud": {
+        "visible": true,
+        "id": "sphere.candypop.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 888,
+          "2": 529.2000122070312
+        },
+        "position": {
+          "1": 782,
+          "2": 196.4320068359375
+        },
+        "viewport": {
+          "1": 774.47998046875,
+          "2": 188.91201782226562,
+          "3": 109.03999328613281,
+          "4": 109.03999328613281
+        },
+        "frame": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "preference": "Enum.PreferredInput.KeyboardAndMouse",
+        "size": {
+          "1": 94,
+          "2": 94
+        }
+      }
+    }
+  },
+  "deviceLayouts": {
+    "phone-landscape-right-cutout": {
+      "joystick": {
+        "visible": true,
+        "h": 315.3333435058594,
+        "x": -100,
+        "w": 399.6000061035156,
+        "y": 107.66667175292969
+      },
+      "touch": true,
+      "jump": {
+        "visible": true,
+        "h": 70,
+        "x": 654,
+        "w": 70,
+        "y": 233
+      },
+      "hud": {
+        "visible": true,
+        "id": "sphere.royalamethyst.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 749,
+          "2": 323
+        },
+        "position": {
+          "1": 653,
+          "2": 83.97000122070312
+        },
+        "viewport": {
+          "1": 636.2000122070312,
+          "2": 67.16999816894531,
+          "3": 117.5999984741211,
+          "4": 117.5999984741211
+        },
+        "frame": "0, 0, 0, 0.298279643, 0.951179743, -0.0792865455, -0.528924704, 0.233867645, 0.815809131, 0.794523716, -0.201402634, 0.57286042",
+        "preference": "Enum.PreferredInput.Touch",
+        "size": {
+          "1": 84,
+          "2": 84
+        }
+      },
+      "gamepad": false,
+      "view": {
+        "1": 749,
+        "2": 381
+      },
+      "mouse": false,
+      "inset": {
+        "1": 0,
+        "2": 58
+      },
+      "quality": "Enum.QualityLevel.Level21"
+    },
+    "phone-landscape-left-cutout": {
+      "joystick": {
+        "visible": true,
+        "h": 315.3333435058594,
+        "x": -100,
+        "w": 399.6000061035156,
+        "y": 107.66667175292969
+      },
+      "touch": true,
+      "jump": {
+        "visible": true,
+        "h": 70,
+        "x": 654,
+        "w": 70,
+        "y": 233
+      },
+      "hud": {
+        "visible": true,
+        "id": "sphere.royalblossom.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 749,
+          "2": 323
+        },
+        "position": {
+          "1": 653,
+          "2": 83.97000122070312
+        },
+        "viewport": {
+          "1": 638.719970703125,
+          "2": 69.69000244140625,
+          "3": 112.56000518798828,
+          "4": 112.56000518798828
+        },
+        "frame": "0, 0, 0, 0.298279643, 0.951179743, -0.0792865455, -0.528924704, 0.233867645, 0.815809131, 0.794523716, -0.201402634, 0.57286042",
+        "preference": "Enum.PreferredInput.Touch",
+        "size": {
+          "1": 84,
+          "2": 84
+        }
+      },
+      "gamepad": false,
+      "view": {
+        "1": 749,
+        "2": 381
+      },
+      "mouse": false,
+      "inset": {
+        "1": 0,
+        "2": 58
+      },
+      "quality": "Enum.QualityLevel.Level21"
+    },
+    "tablet-ipad-air": {
+      "joystick": {
+        "visible": true,
+        "h": 606.6666870117188,
+        "x": -100,
+        "w": 571.5999755859375,
+        "y": 253.33334350585938
+      },
+      "touch": true,
+      "jump": {
+        "visible": true,
+        "h": 120,
+        "x": 1009,
+        "w": 120,
+        "y": 550
+      },
+      "hud": {
+        "visible": true,
+        "id": "sphere.royalblossom.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 1179,
+          "2": 760
+        },
+        "position": {
+          "1": 1083,
+          "2": 254.39999389648438
+        },
+        "viewport": {
+          "1": 1068.719970703125,
+          "2": 240.1199951171875,
+          "3": 112.56000518798828,
+          "4": 112.56000518798828
+        },
+        "frame": "0, 0, 0, 0.298279643, 0.951179743, -0.0792865455, -0.528924704, 0.233867645, 0.815809131, 0.794523716, -0.201402634, 0.57286042",
+        "preference": "Enum.PreferredInput.Touch",
+        "size": {
+          "1": 84,
+          "2": 84
+        }
+      },
+      "gamepad": false,
+      "view": {
+        "1": 1179,
+        "2": 818
+      },
+      "mouse": false,
+      "inset": {
+        "1": 0,
+        "2": 58
+      },
+      "quality": "Enum.QualityLevel.Level21"
+    },
+    "gamepad-ps5": {
+      "joystick": {
+        "visible": false,
+        "h": 606.6666870117188,
+        "x": -100,
+        "w": 571.5999755859375,
+        "y": 253.33334350585938
+      },
+      "touch": false,
+      "jump": {
+        "visible": false,
+        "h": 120,
+        "x": 1009,
+        "w": 120,
+        "y": 550
+      },
+      "hud": {
+        "visible": true,
+        "id": "sphere.royalblossom.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 1920,
+          "2": 1020
+        },
+        "position": {
+          "1": 1814,
+          "2": 422.20001220703125
+        },
+        "viewport": {
+          "1": 1798.02001953125,
+          "2": 406.2200012207031,
+          "3": 125.96000671386719,
+          "4": 125.96000671386719
+        },
+        "frame": "0, 0, 0, 0.298279643, 0.951179743, -0.0792865455, -0.528924704, 0.233867645, 0.815809131, 0.794523716, -0.201402634, 0.57286042",
+        "preference": "Enum.PreferredInput.Gamepad",
+        "size": {
+          "1": 94,
+          "2": 94
+        }
+      },
+      "gamepad": true,
+      "view": {
+        "1": 1920,
+        "2": 1078
+      },
+      "mouse": false,
+      "inset": {
+        "1": 0,
+        "2": 58
+      },
+      "quality": "Enum.QualityLevel.Level21"
+    },
+    "desktop-low-effects": {
+      "joystick": {
+        "visible": false,
+        "h": 606.6666870117188,
+        "x": -100,
+        "w": 571.5999755859375,
+        "y": 253.33334350585938
+      },
+      "touch": false,
+      "jump": {
+        "visible": false,
+        "h": 120,
+        "x": 1009,
+        "w": 120,
+        "y": 550
+      },
+      "hud": {
+        "visible": true,
+        "id": "sphere.royalblossom.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 888,
+          "2": 529.2000122070312
+        },
+        "position": {
+          "1": 782,
+          "2": 196.4320068359375
+        },
+        "viewport": {
+          "1": 766.02001953125,
+          "2": 180.45199584960938,
+          "3": 125.96000671386719,
+          "4": 125.96000671386719
+        },
+        "frame": "0, 0, 0, 0.298346341, 0.950100541, 0.0910970271, -0.528916478, 0.0851261616, 0.844394028, 0.794504285, -0.300104678, 0.527920723",
+        "preference": "Enum.PreferredInput.KeyboardAndMouse",
+        "size": {
+          "1": 94,
+          "2": 94
+        }
+      },
+      "gamepad": false,
+      "view": {
+        "1": 888,
+        "2": 587.2000122070312
+      },
+      "mouse": true,
+      "inset": {
+        "1": 0,
+        "2": 58
+      },
+      "quality": "Enum.QualityLevel.Automatic"
+    },
+    "desktop-reduced-motion": {
+      "joystick": {
+        "visible": false,
+        "h": 606.6666870117188,
+        "x": -100,
+        "w": 571.5999755859375,
+        "y": 253.33334350585938
+      },
+      "touch": false,
+      "jump": {
+        "visible": false,
+        "h": 120,
+        "x": 1009,
+        "w": 120,
+        "y": 550
+      },
+      "hud": {
+        "visible": true,
+        "id": "sphere.royalblossom.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 888,
+          "2": 529.2000122070312
+        },
+        "position": {
+          "1": 782,
+          "2": 196.4320068359375
+        },
+        "viewport": {
+          "1": 766.02001953125,
+          "2": 180.45199584960938,
+          "3": 125.96000671386719,
+          "4": 125.96000671386719
+        },
+        "frame": "0, 0, 0, 0.298346341, 0.950100541, 0.0910970271, -0.528916478, 0.0851261616, 0.844394028, 0.794504285, -0.300104678, 0.527920723",
+        "preference": "Enum.PreferredInput.KeyboardAndMouse",
+        "size": {
+          "1": 94,
+          "2": 94
+        }
+      },
+      "gamepad": false,
+      "view": {
+        "1": 888,
+        "2": 587.2000122070312
+      },
+      "mouse": true,
+      "inset": {
+        "1": 0,
+        "2": 58
+      },
+      "quality": "Enum.QualityLevel.Automatic"
+    }
+  },
+  "nativeRotation": {
+    "before": "0, 0, 0, 0.962759495, 0.0136632137, -0.270013839, 0.101018548, 0.908206522, 0.406148016, 0.250777632, -0.418299258, 0.873004198",
+    "gestures": [
+      {
+        "gesture": "Horizontal",
+        "grip": "Center",
+        "hud": {
+          "visible": true,
+          "id": "sphere.twinorbit.v1",
+          "sculpted": true,
+          "safe": {
+            "1": 888,
+            "2": 529.2000122070312
+          },
+          "position": {
+            "1": 782,
+            "2": 196.4320068359375
+          },
+          "viewport": {
+            "1": 774.47998046875,
+            "2": 188.91201782226562,
+            "3": 109.03999328613281,
+            "4": 109.03999328613281
+          },
+          "frame": "0, 0, 0, 0.74870497, 0.662864864, 0.00714422297, -0.306867838, 0.337013602, 0.890086532, 0.587599397, -0.668604493, 0.455735713",
+          "preference": "Enum.PreferredInput.KeyboardAndMouse",
+          "size": {
+            "1": 94,
+            "2": 94
+          }
+        }
+      },
+      {
+        "gesture": "Vertical",
+        "grip": "Rim",
+        "hud": {
+          "visible": true,
+          "id": "sphere.twinorbit.v1",
+          "sculpted": true,
+          "safe": {
+            "1": 888,
+            "2": 529.2000122070312
+          },
+          "position": {
+            "1": 782,
+            "2": 196.4320068359375
+          },
+          "viewport": {
+            "1": 774.47998046875,
+            "2": 188.91201782226562,
+            "3": 109.03999328613281,
+            "4": 109.03999328613281
+          },
+          "frame": "0, 0, 0, 0.748692036, 0.662879288, 0.00717198849, -0.306867301, 0.336962044, 0.89010638, 0.587616265, -0.668616474, 0.455696642",
+          "preference": "Enum.PreferredInput.KeyboardAndMouse",
+          "size": {
+            "1": 94,
+            "2": 94
+          }
+        }
+      },
+      {
+        "gesture": "Circular",
+        "grip": "Rim",
+        "hud": {
+          "visible": true,
+          "id": "sphere.twinorbit.v1",
+          "sculpted": true,
+          "safe": {
+            "1": 888,
+            "2": 529.2000122070312
+          },
+          "position": {
+            "1": 782,
+            "2": 196.4320068359375
+          },
+          "viewport": {
+            "1": 774.47998046875,
+            "2": 188.91201782226562,
+            "3": 109.03999328613281,
+            "4": 109.03999328613281
+          },
+          "frame": "0, 0, 0, 0.298266143, 0.951183677, -0.0792898387, -0.528930724, 0.233863592, 0.815806508, 0.794524908, -0.201388597, 0.572863817",
+          "preference": "Enum.PreferredInput.KeyboardAndMouse",
+          "size": {
+            "1": 94,
+            "2": 94
+          }
+        }
+      }
+    ]
+  },
+  "verticalDrag": {
+    "before": {
+      "hud": {
+        "visible": true,
+        "id": "sphere.royalblossom.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 888,
+          "2": 529.2000122070312
+        },
+        "position": {
+          "1": 782,
+          "2": 196.4320068359375
+        },
+        "viewport": {
+          "1": 766.02001953125,
+          "2": 180.45199584960938,
+          "3": 125.96000671386719,
+          "4": 125.96000671386719
+        },
+        "frame": "0, 0, 0, 0.298279643, 0.951179743, -0.0792865455, -0.528924704, 0.233867645, 0.815809131, 0.794523716, -0.201402634, 0.57286042",
+        "preference": "Enum.PreferredInput.KeyboardAndMouse",
+        "size": {
+          "1": 94,
+          "2": 94
+        }
+      },
+      "mouse": "801, 277",
+      "grip": "Rim"
+    },
+    "after": {
+      "hud": {
+        "visible": true,
+        "id": "sphere.royalblossom.v1",
+        "sculpted": true,
+        "safe": {
+          "1": 888,
+          "2": 529.2000122070312
+        },
+        "position": {
+          "1": 782,
+          "2": 196.4320068359375
+        },
+        "viewport": {
+          "1": 766.02001953125,
+          "2": 180.45199584960938,
+          "3": 125.96000671386719,
+          "4": 125.96000671386719
+        },
+        "frame": "0, 0, 0, 0.298279703, 0.950123906, 0.0910708681, -0.528924704, 0.0851132721, 0.844389975, 0.794523776, -0.300034016, 0.527931511",
+        "preference": "Enum.PreferredInput.KeyboardAndMouse",
+        "size": {
+          "1": 94,
+          "2": 94
+        }
+      },
+      "mouse": "829, 324",
+      "grip": "Center"
+    }
+  },
+  "navigatorSwitch": {
+    "oldVisibleDuringLoad": true,
+    "liveViewports": 1,
+    "elapsedMs": 749.6632000002137,
+    "exposed": {
+      "sphere.jade.v1": true,
+      "sphere.royalblossom.v1": true
+    }
+  },
+  "serverPolicy": {
+    "maximum": 900,
+    "checks": {
+      "1": "18 official + 7 retained",
+      "2": "released maximum 900",
+      "3": "legacy Verdant equip survives",
+      "4": "legacy thresholds unchanged",
+      "5": "score cannot grant sphere.royalamethyst.v1",
+      "6": "score cannot grant sphere.celestialroyal.v1",
+      "7": "score cannot grant sphere.royalblossom.v1",
+      "8": "score cannot grant sphere.imperialpearl.v1",
+      "9": "score cannot grant sphere.cybercore.v1",
+      "10": "score cannot grant sphere.prismatic.v1",
+      "11": "score cannot grant sphere.mastermind.v1",
+      "12": "score cannot grant sphere.singularity.v1",
+      "13": "score cannot grant sphere.sakura.v1",
+      "14": "score cannot grant sphere.candypop.v1",
+      "15": "score cannot grant sphere.premium1.v2",
+      "16": "score cannot grant sphere.premium2.v2",
+      "17": "four VIP",
+      "18": "six new + two retained premium",
+      "19": "unknown entitlement no grant",
+      "20": "unowned VIP fails",
+      "21": "unowned VIP writes nothing",
+      "22": "verified VIP succeeds",
+      "23": "VIP grants sphere.royalamethyst.v1",
+      "24": "VIP grants sphere.celestialroyal.v1",
+      "25": "VIP grants sphere.royalblossom.v1",
+      "26": "VIP grants sphere.imperialpearl.v1",
+      "27": "single saved grant",
+      "28": "repeated verification idempotent",
+      "29": "VIP does not change score",
+      "30": "VIP ownership persists",
+      "31": "owned VIP equips",
+      "32": "unowned premium rejects equip",
+      "33": "SphereCyberCore remains unconfigured",
+      "34": "SpherePrismatic remains unconfigured",
+      "35": "SphereMastermind remains unconfigured",
+      "36": "SphereSingularity remains unconfigured",
+      "37": "SphereSakura remains unconfigured",
+      "38": "SphereCandyPop remains unconfigured",
+      "39": "unconfigured forged purchase fails closed",
+      "40": "next attainable unlock is Amber",
+      "41": "unreachable IQ disclosed"
+    }
+  },
+  "preferences": {
+    "skins": 18,
+    "resources": {
+      "cached": 4,
+      "active": 0,
+      "editable": 0,
+      "shared": 5,
+      "triangles": 27736
+    },
+    "buildSeconds": {
+      "Ocean Heart": 0.3344610999993165,
+      "Royal Blossom": 0.589749099999608,
+      "Jade": 0.19798140000057174,
+      "Imperial Pearl": 0.2650026000010257,
+      "Magma": 0.2958870000002207,
+      "Cyber Core": 0.30904910000026575,
+      "Twin Orbit": 0.2530284999993455,
+      "Frostbite": 0.20184189999963564,
+      "Starter Blue": 0.1797974000000977,
+      "Singularity": 0.32295500000145694,
+      "Royal Amethyst": 0.6210528999999951,
+      "Prismatic": 0.15009069999905478,
+      "Candy Pop": 0.31799879999925906,
+      "Sakura": 0.3759955000004993,
+      "Amber": 0.1607908000005409,
+      "Aurora": 0.34948070000064035,
+      "Mastermind": 0.28340340000067954,
+      "Celestial Royal": 0.257308500000363
+    },
+    "checks": 138
+  },
+  "preview": {
+    "oneVisiblePreview": true,
+    "nonblockingRenderMs": 73.63359999908425,
+    "closedPreviewReleased": true,
+    "resources": {
+      "cached": 4,
+      "active": 0,
+      "editable": 0,
+      "shared": 5,
+      "triangles": 32352
+    },
+    "latestRequestWon": true,
+    "closeDuringLoad": true
+  }
+}

@@ -1,5 +1,10 @@
 # Sphere inward capture and toy rendering refinement
 
+Historical PP-SPHERE-002 rendering record. The rendering architecture and asset
+bake instructions below are superseded by [PP-SPHERE-003](SPHERE_COLLECTION.md).
+The interaction measurements remain relevant; shine and transient sparkles must
+now remain independent from the rotating body.
+
 Saved to development place **127176765363804**, **cloud version 441**, unpublished. Manual profile, default viewport and Edit mode restored. Comparison fixtures and input observers existed only in Play. Existing unrelated seating/recovery edits remain excluded from this checkpoint.
 
 ## Corrected selection and measured dimensions

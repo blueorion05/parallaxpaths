@@ -1,0 +1,129 @@
+{
+  "profile": "Manual",
+  "levels": [
+    {
+      "id": 1,
+      "descendants": 509,
+      "pivot": "5.33982658, -9.74999237, -10.4276743, -0.391987473, 0, 0.919970632, 0, 1.00000012, 0, -0.919970632, 0, -0.391987473"
+    },
+    {
+      "id": 2,
+      "descendants": 583,
+      "pivot": "0, -4.59999847, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+    },
+    {
+      "id": 3,
+      "descendants": 1056,
+      "pivot": "0, 0.765254974, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+    },
+    {
+      "id": 4,
+      "descendants": 1120,
+      "pivot": "5.33982658, -8.24998856, -10.4276743, -0.391987473, 0, 0.919970632, 0, 1.00000012, 0, -0.919970632, 0, -0.391987473"
+    },
+    {
+      "id": 5,
+      "descendants": 1740,
+      "pivot": "5.33982658, 0.497653961, -10.4276743, -0.391987473, 0, 0.919970632, 0, 1.00000012, 0, -0.919970632, 0, -0.391987473"
+    },
+    {
+      "id": 6,
+      "descendants": 1308,
+      "pivot": "3.49988556, 8.6875, -1.22795868, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+    },
+    {
+      "id": 7,
+      "descendants": 741,
+      "pivot": "3.49988556, -7.5, -1.22795868, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+    },
+    {
+      "id": 8,
+      "descendants": 710,
+      "pivot": "3.49988556, -3.59780121, 0.411254883, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+    },
+    {
+      "id": 9,
+      "descendants": 1252,
+      "pivot": "3.49988556, -4.5, 2.91125488, 1, 0, 0, 0, 1, 0, 0, 0, 1"
+    }
+  ],
+  "testPlayers": 0,
+  "sources": [
+    {
+      "checksum": 2293922480,
+      "file": "src/DuoRun.luau",
+      "match": true
+    },
+    {
+      "checksum": 2359046600,
+      "file": "src/DuoService.luau",
+      "match": true
+    },
+    {
+      "checksum": 65834669,
+      "file": "src/ServerMain.server.luau",
+      "match": true
+    },
+    {
+      "checksum": 3663550874,
+      "file": "src/Progression.luau",
+      "match": true
+    },
+    {
+      "checksum": 1372850350,
+      "file": "src/LiveOperations.luau",
+      "match": true
+    },
+    {
+      "checksum": 2277489381,
+      "file": "src/StudioProgress.luau",
+      "match": true
+    },
+    {
+      "checksum": 2106858542,
+      "file": "src/SocialSeating.luau",
+      "match": true
+    },
+    {
+      "checksum": 4010277596,
+      "file": "src/continuous/Runtime.luau",
+      "match": true
+    },
+    {
+      "checksum": 2679631116,
+      "file": "src/continuous/Physics.luau",
+      "match": true
+    },
+    {
+      "checksum": 784191570,
+      "file": "src/ClientMain.client.luau",
+      "match": true
+    },
+    {
+      "checksum": 1726961298,
+      "file": "src/Gateway.luau",
+      "match": true
+    },
+    {
+      "checksum": 2148810792,
+      "file": "src/DuoCourse.luau",
+      "match": true
+    },
+    {
+      "checksum": 2477460625,
+      "file": "src/NexusInterior.luau",
+      "match": true
+    },
+    {
+      "checksum": 2469507638,
+      "file": "src/NexusPresentation.luau",
+      "match": true
+    },
+    {
+      "checksum": 2987496704,
+      "file": "src/LevelRegistry.luau",
+      "match": true
+    }
+  ],
+  "fixtures": []
+}

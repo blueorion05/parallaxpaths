@@ -1,6 +1,124 @@
 
 # Parallax Paths — Development Instructions
 
+## Full sphere collection refinement — PP-SPHERE-006, 2 December 2026
+
+All 18 official skins use refined 3D cosmetics. Royal Amethyst retains the
+approved 465 appearance. CollectionSphere, SphereMotifs and SphereSculpt author
+vertex-colored shells, raised details, closed jewels and ornaments. Primary
+geometry follows player rotation. The camera owns gloss, upright accessories
+have a separate floating frame, and transient effects use their own motion.
+Use distance 6 and a compensating FOV in passive 116–140% viewports. Preserve
+the 94 px desktop and responsive touch hosts, hit regions, gesture math, input,
+Sync/Duo, ownership and commerce. Low Effects and Reduced Motion retain static
+ornaments. Preserve official image cards, stale-request cancellation, four
+inactive cached skins, and the functional mesh fallback. See
+SPHERE_COLLECTION_REFINEMENT.md and evidence/PP-SPHERE-006 for all 18
+comparisons, recordings, layouts, paired performance, and device limits. The
+465 low-graphics tail spike did not recur. Manual/default viewport restored and
+fixtures removed. Saved main development version 471, unpublished. Stop for
+visual approval. Do not publish.
+
+## Royal final polish — PP-SPHERE-005, 2 December 2026
+
+Royal uses the original body projection at camera distance 6, with a passive 140%
+viewport and compensating FOV, never a smaller body or larger hitbox. Primary gold
+orbit/jewel and four-sided relief follow body rotation. Crown alone stays upright;
+gloss and glints remain independent. Preserve all gestures, authority and ownership.
+Other 17 definitions remain unchanged pending visual approval. See
+ROYAL_AMETHYST_POLISH.md and evidence/PP-SPHERE-005 for comparisons, mobile clearance,
+rotation recording and performance limits, including unresolved low-graphics tail
+spikes. Manual/default viewport restored; fixtures removed. Saved cloud version
+465, unpublished. Stop for visual approval. Do not publish.
+
+## Royal Amethyst benchmark — PP-SPHERE-004, 2 December 2026
+
+Royal Amethyst is the first visual benchmark, pending user visual approval.
+Do not automatically redesign the other 17 official spheres. Their definitions
+and visual behavior remain unchanged. RoyalSphere authors cached vertex-coloured
+gold ribbon/jewel geometry, a six-point dimensional floating crown and a separate
+view-relative gloss cap. ToonSphere mounts explicit Body, Presentation, Floating
+and View layers; body relief rotates, the orbit rocks independently, the crown
+stays upright with a small preference-aware float, and two restrained glints
+remain independent. Never bake shine or transient effects into body textures.
+Low Effects/Reduced Motion retain the static crown, jewels, orbit and reflections.
+Mesh failure retains a static primitive crown and functional control. Keep the
+94px gameplay host, its placement, all gesture boundaries/mode locks, rotation
+math, networking, Sync/Duo, ownership keys, prices, IQ and VIP policy unchanged.
+The internal Royal viewport camera reserves crown clearance without resizing the
+control. See ROYAL_AMETHYST_BENCHMARK.md and evidence/PP-SPHERE-004 for matched
+reference/before/after views, actual HUD/preview, rotation recording, 71 layer and
+fallback checks, 69 gesture checks, 41 policy checks, lifecycle/source parity and
+measured costs. Manual/automatic graphics/original edit camera restored; fixtures
+removed. Saved main development cloud version 463, unpublished. Stop for visual
+approval before changing the remaining spheres. Do not publish.
+
+## Celestial Pop lobby identity — PP-LOBBY-VISUAL-001, 2 December 2026
+
+Celestial Pop is the approved Celestial Nexus visual identity. NexusPalette derives
+cream/ivory, sky/royal blue, warm gold, soft pink, cyan and botanical accents from
+the unchanged UI Theme. Use smooth toy-like finishes, restrained cyan glass,
+rounded gold/blue signs, Fredoka/Nunito typography and static vector icons.
+Keep all sign labels and the live Continue destination. Do not restore rough
+stone, realistic weathering or architectural sign molding outside the canonical
+Gateway. Gateway V2 retains its exact established appearance and behavior.
+Preserve the 16-part enclosure, all ten walkable surfaces/lounge arrangements,
+1,684 authored parts including Duo pods/records frame, 158 colliders, 24 seats,
+three recreational courses, all transforms and interaction metadata. No added
+structures, lights or particles. Instant seating/jump, Duo, gravity, camera,
+UI, levels, progression and commerce remain independent. See CELESTIAL_POP.md
+and evidence/PP-LOBBY-VISUAL-001 for matched views of all ten areas, exact geometry
+and Gateway audits, native seating/pod checks, source parity and rendering costs.
+Manual/default graphics/camera restored; fixtures removed. Saved development
+version 458, unpublished. Do not publish.
+
+## Official sphere collection — PP-SPHERE-003, 2 December 2026
+
+SphereCatalogue contains 18 official skins plus seven retained legacy definitions.
+Preserve every established ownership key: Verdant stays 1000 IQ and Aurora stays
+3000 IQ; Jade is separate. Current Solo capacity is 900 IQ. Do not change scoring
+to reach cosmetic thresholds. Verified existing VIP grants four included skins
+through the server entitlement transaction. Six proposed premium passes remain
+ID 0 and unavailable; preserve receipt mappings and sale settings.
+SphereVisuals/ToonSphere own cached 3D bodies, relief, smooth orbits and ornaments.
+View-relative shine and independent FX stay outside the rotating body. Never bake
+shine or transient sparkles into body textures. Retain all gesture boundaries,
+mode locking, authority and placement. Keep the current control while loading;
+coalesce stale cosmetic requests and release closed previews. Quality/Reduced
+Motion retain identifiable static features. Optional baked asset mappings require
+verified assets; no mesh IDs are fabricated. See SPHERE_COLLECTION.md and
+evidence/PP-SPHERE-003 for mappings, 41 policy/396 gallery/144 effects/69 gesture
+checks, native VIP respawn/preview results, performance and remaining fidelity,
+physical-device and gamepad activation limits. All 115 mapped sources match Studio.
+Manual/default viewport restored; fixtures removed. Saved development version
+454, unpublished. Do not publish.
+
+## Grounded seating rearm ? PP-LOBBY-FIX-004, 1 December 2026
+
+Same-furniture suppression survives airborne region exit and landing. Rearm only
+with gravity-relative support outside that furniture's seating regions. Clear the
+outbound sweep on rearm. Track suppression per furniture so other available seats
+remain eligible. Restore pairwise furniture collision independently once the
+sphere clears its solid geometry. Clear all guards on death/context teardown.
+Keep instant placement, immediate normal jump, free movement and .06s blends.
+See GROUNDED_SEATING.md and evidence/PP-LOBBY-FIX-004. Native repeated jumps and
+walk-away/return passed on floor/wall/ceiling. Saved development version417,
+unpublished. Manual restored; ephemeral hooks removed. Do not publish.
+
+## Immediate seating ? PP-LOBBY-FIX-003, 1 December 2026
+
+Contact immediately places and aligns the existing body to the seat. Jump
+immediately releases and applies the normal six-stud gravity-relative impulse;
+movement is available on that simulation step. No settling or apron sequence.
+Keep seat-relative gravity, server occupancy, animation replication and region-exit
+rearm. Temporary pairwise exclusions affect only the occupied furniture; the
+body collider stays enabled and exclusions end after leaving the regions.
+Reset MovementGuard after authoritative placement. Expanded invisible regions
+cover furniture sides without changing decorations. This supersedes earlier
+smooth-position/apron requirements. See INSTANT_SEATING.md and evidence/PP-LOBBY-FIX-003.
+Saved development version415, unpublished. Manual restored; fixtures removed.
+Preserve newer Duo recovery/camera changes and unrelated systems. Do not publish.
+
 ## Twin Paths recovery and pod camera — PP-DUO-FIX-001, 1 December 2026
 
 DuoCourse owns one three-dimensional recovery envelope and a four-second
@@ -50,6 +168,30 @@ Human no-voice balance and physical-device performance remain unvalidated. All 1
 changed runtime sources match Studio. Manual restored; fixtures removed, test
 player setting 0 and viewport reset. Saved development version 403, unpublished.
 Prior contact-seating working changes were preserved. Do not publish.
+
+## Contact seating and modern interaction — PP-LOBBY-FIX-002A, 1 December 2026
+
+This amendment supersedes earlier seating direction/speed/gravity restrictions.
+Available Nexus cushion regions automatically seat on physical body contact,
+including fast swept contact and arrivals from any gravity. No approach-intent
+test or manual seat prompt. SocialSeating retains server occupancy, lifecycle,
+Sync/Watch/Duo exclusions, clear capture paths and reserved standing aprons.
+The shared physics assembly smoothly aligns body, personal gravity and sphere
+frame to the seat; reticket sphere holds on capture. Jump stands and restores
+collision only at clearance. Rearm only after leaving that furniture's seating
+regions, without an arbitrary cooldown. Reuse the avatar sit animation and
+existing trim for quiet occupancy feedback. Preserve all levels, Nexus enclosure,
+Gateway, progression, commerce, persistence and Duo course.
+
+Standing design principle: prioritize modern, intuitive, responsive cross-platform
+experiences. Do not retain legacy patterns merely because they are easier to
+implement. Proactively remove unnecessary steps and redundant prompts while
+preserving deliberate puzzle challenges, clear feedback and player agency.
+See NEXUS_CONTACT_SEATING.md and evidence/PP-LOBBY-FIX-002A for verification,
+fixture distinctions and limits. Development version395, unpublished. All five
+changed runtime modules and ten preservation sources match Studio.40 network
+checks and37 single-client checks passed. Manual restored, test player count0
+and ephemeral fixtures removed. Do not publish.
 
 ## Continuous Duo course — PP-DUO-002, 30 November 2026
 

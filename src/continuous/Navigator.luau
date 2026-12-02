@@ -33,10 +33,24 @@ end
 
 function Navigator:setSkin(id, owned)
     id = Skins.equip(owned, id)
-    if id == self.skinId then return end
-    self.renderer:destroy()
-    self.renderer = Renderer.new(self.grip, id)
-    self.skinId = id
+    self.requestedSkin=id
+    if self.skinLoading or id==self.skinId then return end
+    self.skinLoading=true
+    task.spawn(function()
+        while self.grip.Parent and self.requestedSkin~=self.skinId do
+            local nextId=self.requestedSkin
+            local staging=Instance.new("Frame");staging.Name="CosmeticStaging";staging.Visible=false
+            staging.Size=UDim2.fromScale(1,1);staging.Parent=self.grip
+            local ok,replacement=pcall(Renderer.new,staging,nextId)
+            if not ok then staging:Destroy();warn("Sphere cosmetic could not load: "..tostring(replacement));break end
+            if self.grip.Parent and self.requestedSkin==nextId then
+                replacement.viewport.Parent=self.grip;replacement.rim.Parent=self.grip;replacement.parent=self.grip
+                self.renderer:destroy();self.renderer=replacement;self.skinId=nextId
+            else replacement:destroy()end
+            staging:Destroy()
+        end
+        self.skinLoading=false
+    end)
 end
 
 function Navigator:sync(snapshot)

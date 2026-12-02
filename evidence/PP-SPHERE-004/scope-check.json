@@ -1,0 +1,10 @@
+{
+  "changedPreexistingFiles": [
+    "src/continuous/Renderer.luau",
+    "src/continuous/SphereVisuals.luau",
+    "src/continuous/ToonSphere.luau",
+    "default.project.json"
+  ],
+  "newRuntimeFile": "src/continuous/RoyalSphere.luau",
+  "allOtherRuntimeFilesUnchanged": true
+}

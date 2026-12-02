@@ -1,0 +1,354 @@
+{
+  "ok": true,
+  "result": {
+    "ok": true,
+    "observations": {
+      "direction2": {
+        "seated": true,
+        "collision": false,
+        "up": "0, 1, 0.00005554060771828517",
+        "progress": {
+          "completed": [],
+          "tutorials": [],
+          "version": 2,
+          "skipped": [],
+          "highestUnlocked": 1,
+          "stage": 1,
+          "lastPlayed": 1796097356
+        },
+        "anchored": false,
+        "iq": 0,
+        "stage": 0,
+        "occupants": 1,
+        "target": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "health": 100,
+        "position": "-690.0234375, 51.33523941040039, 20.004289627075195",
+        "anchor": "Workspace.ParallaxRooms.SharedStage0.ContactDirectionFixture.SeatAnchor",
+        "frame": "0, 0, 0, 1, 0, 0, 0, 1, -5.55406077e-05, 0, 5.55406077e-05, 1",
+        "guard": true,
+        "epoch": "27a11c1c-6883-4d2d-abf7-b8f8f36455a4"
+      },
+      "floorPeer": {
+        "seated": true,
+        "up": "-0.000004077554422110552, 1, -0.000004077526682522148",
+        "phase": "Seated",
+        "trim": "0.823529, 0.686275, 0.388235",
+        "position": "-794.9027709960938, 4.00006103515625, 39.703731536865234",
+        "legDot": -0.05236779525876045,
+        "frame": "0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 1, 0",
+        "pose": "-752.132263, 101.298424, -100.94014, -7.27176666e-05, 0.469832301, -0.882755697, -1, -7.27176666e-05, 4.36902046e-05, -4.36902046e-05, 0.882755697, 0.469832301",
+        "weight": 1
+      },
+      "direction3": {
+        "seated": true,
+        "collision": false,
+        "up": "0, 1, 0.0000478042165923398",
+        "progress": {
+          "completed": [],
+          "tutorials": [],
+          "version": 2,
+          "skipped": [],
+          "highestUnlocked": 1,
+          "stage": 1,
+          "lastPlayed": 1796097358
+        },
+        "anchored": false,
+        "iq": 0,
+        "stage": 0,
+        "occupants": 1,
+        "target": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "health": 100,
+        "position": "-690, 51.34221649169922, 20.001718521118164",
+        "anchor": "Workspace.ParallaxRooms.SharedStage0.ContactDirectionFixture.SeatAnchor",
+        "frame": "0, 0, 0, 1, 0, 0, 0, 1, -4.78042166e-05, 0, 4.78042166e-05, 1",
+        "guard": true,
+        "epoch": "e05a62a1-aa0d-48d2-a6b8-2fa7a3096a8f"
+      },
+      "direction4": {
+        "seated": true,
+        "collision": false,
+        "up": "0, 1, 0.00005838831566506997",
+        "progress": {
+          "completed": [],
+          "tutorials": [],
+          "version": 2,
+          "skipped": [],
+          "highestUnlocked": 1,
+          "stage": 1,
+          "lastPlayed": 1796097360
+        },
+        "anchored": false,
+        "iq": 0,
+        "stage": 0,
+        "occupants": 1,
+        "target": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "health": 100,
+        "position": "-690, 51.34231948852539, 20.001689910888672",
+        "anchor": "Workspace.ParallaxRooms.SharedStage0.ContactDirectionFixture.SeatAnchor",
+        "frame": "0, 0, 0, 1, 0, 0, 0, 1, -5.83883157e-05, 0, 5.83883157e-05, 1",
+        "guard": true,
+        "epoch": "1ea4e4ba-6829-42a7-844e-70bba3413267"
+      },
+      "wallPeer": {
+        "seated": true,
+        "up": "0.000003397465434318292, 0.000003397476803002064, 1",
+        "phase": "Seated",
+        "trim": "0.917647, 0.752941, 0.407843",
+        "position": "-729.9017333984375, 101.29842376708984, -116.00177001953125",
+        "legDot": -0.05237514525651932,
+        "frame": "0, 0, 0, 0, 0, -1, 0, 1, 0, 1, 0, 0",
+        "pose": "-823.664612, 20.4054604, 39.7037315, 3.46302986e-05, 0.469759643, -0.88279438, -8.62777233e-06, 0.88279438, 0.469759643, 1, -8.62777233e-06, 3.46302986e-05",
+        "weight": 1
+      },
+      "direction1": {
+        "seated": true,
+        "collision": false,
+        "up": "0, 1, 0.00006783783464925364",
+        "progress": {
+          "completed": [],
+          "tutorials": [],
+          "version": 2,
+          "skipped": [],
+          "highestUnlocked": 1,
+          "stage": 1,
+          "lastPlayed": 1796097354
+        },
+        "anchored": false,
+        "iq": 0,
+        "stage": 0,
+        "occupants": 1,
+        "target": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "health": 100,
+        "position": "-689.967041015625, 51.33273696899414, 20.00309181213379",
+        "anchor": "Workspace.ParallaxRooms.SharedStage0.ContactDirectionFixture.SeatAnchor",
+        "frame": "0, 0, 0, 1, 0, 0, 0, 1, -6.78378346e-05, 0, 6.78378346e-05, 1",
+        "guard": true,
+        "epoch": "6b798f42-e1d8-4d20-89ef-9e9c77e48b4d"
+      },
+      "direction5": {
+        "seated": true,
+        "collision": false,
+        "up": "0, 1, 0.000047804234782233834",
+        "progress": {
+          "completed": [],
+          "tutorials": [],
+          "version": 2,
+          "skipped": [],
+          "highestUnlocked": 1,
+          "stage": 1,
+          "lastPlayed": 1796097361
+        },
+        "anchored": false,
+        "iq": 0,
+        "stage": 0,
+        "occupants": 1,
+        "target": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "health": 100,
+        "position": "-690, 51.33434295654297, 20.02943992614746",
+        "anchor": "Workspace.ParallaxRooms.SharedStage0.ContactDirectionFixture.SeatAnchor",
+        "frame": "0, 0, 0, 1, 0, 0, 0, 1, -4.78042348e-05, 0, 4.78042348e-05, 1",
+        "guard": true,
+        "epoch": "4df1b5b8-1ca1-4397-a828-70e070ed3f2b"
+      },
+      "direction6": {
+        "seated": true,
+        "collision": false,
+        "up": "0, 1, 0.00005838818469783291",
+        "progress": {
+          "completed": [],
+          "tutorials": [],
+          "version": 2,
+          "skipped": [],
+          "highestUnlocked": 1,
+          "stage": 1,
+          "lastPlayed": 1796097363
+        },
+        "anchored": false,
+        "iq": 0,
+        "stage": 0,
+        "occupants": 1,
+        "target": "0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1",
+        "health": 100,
+        "position": "-690, 51.3390998840332, 19.9949893951416",
+        "anchor": "Workspace.ParallaxRooms.SharedStage0.ContactDirectionFixture.SeatAnchor",
+        "frame": "0, 0, 0, 1, 0, 0, 0, 1, -5.83881847e-05, 0, 5.83881847e-05, 1",
+        "guard": true,
+        "epoch": "6795d8a6-9a76-469b-bb92-3d399f1bc805"
+      },
+      "ceilingPeer": {
+        "seated": true,
+        "up": "-0.000009149361176241655, -1, -0.00000923681363929063",
+        "phase": "Seated",
+        "trim": "0.917647, 0.752941, 0.411765",
+        "position": "-784.902587890625, 195.99832153320312, -28.297306060791016",
+        "legDot": -0.052925702184438705,
+        "frame": "0, 0, 0, 0, 0, -1, 0, 1, 0, 1, 0, 0",
+        "pose": "-823.664612, 20.4054604, 39.7037315, 3.46302986e-05, 0.469759643, -0.88279438, -8.62777233e-06, 0.88279438, 0.469759643, 1, -8.62777233e-06, 3.46302986e-05",
+        "weight": 1
+      }
+    },
+    "setup": "Two actual network clients; controlled pose/velocity fixtures, production contact detector and jump/selection packets. Six-direction probes use an isolated noncolliding authored region; floor/wall/ceiling probes use actual furniture.",
+    "checks": [
+      {
+        "name": "Normal unnumbered Nexus spawns",
+        "passed": true
+      },
+      {
+        "name": "No manual seat prompts",
+        "passed": true
+      },
+      {
+        "name": "Contact direction 1 at 16 studs/s",
+        "passed": true
+      },
+      {
+        "name": "Contact aligns gravity 1",
+        "passed": true
+      },
+      {
+        "name": "Jump stands while still in the seating region",
+        "passed": true
+      },
+      {
+        "name": "Exit guard remains until region is left",
+        "passed": true
+      },
+      {
+        "name": "Leaving region rearms contact",
+        "passed": true
+      },
+      {
+        "name": "Contact direction 2 at 60 studs/s",
+        "passed": true
+      },
+      {
+        "name": "Contact aligns gravity 2",
+        "passed": true
+      },
+      {
+        "name": "Jump stands direction 2",
+        "passed": true
+      },
+      {
+        "name": "Contact direction 3 at 140 studs/s",
+        "passed": true
+      },
+      {
+        "name": "Contact aligns gravity 3",
+        "passed": true
+      },
+      {
+        "name": "Jump stands direction 3",
+        "passed": true
+      },
+      {
+        "name": "Contact direction 4 at 240 studs/s",
+        "passed": true
+      },
+      {
+        "name": "Contact aligns gravity 4",
+        "passed": true
+      },
+      {
+        "name": "Jump stands direction 4",
+        "passed": true
+      },
+      {
+        "name": "Contact direction 5 at 80 studs/s",
+        "passed": true
+      },
+      {
+        "name": "Contact aligns gravity 5",
+        "passed": true
+      },
+      {
+        "name": "Jump stands direction 5",
+        "passed": true
+      },
+      {
+        "name": "Contact direction 6 at 110 studs/s",
+        "passed": true
+      },
+      {
+        "name": "Contact aligns gravity 6",
+        "passed": true
+      },
+      {
+        "name": "Jump stands direction 6",
+        "passed": true
+      },
+      {
+        "name": "Passing outside the seating region does not sit",
+        "passed": true
+      },
+      {
+        "name": "Falling onto actual floor sofa seats",
+        "passed": true
+      },
+      {
+        "name": "Floor sit animation replicates",
+        "passed": true
+      },
+      {
+        "name": "Floor contact auto-aligns incoming sideways gravity",
+        "passed": true
+      },
+      {
+        "name": "Occupied place is not double claimed",
+        "passed": true
+      },
+      {
+        "name": "Wall bench captures floor-gravity arrival",
+        "passed": true
+      },
+      {
+        "name": "Wall sit and orientation replicate",
+        "passed": true
+      },
+      {
+        "name": "Friends keep independent gravity",
+        "passed": true
+      },
+      {
+        "name": "Sideways jump stands with collision",
+        "passed": true
+      },
+      {
+        "name": "Ceiling contact captures opposite gravity",
+        "passed": true
+      },
+      {
+        "name": "Ceiling sit and orientation replicate",
+        "passed": true
+      },
+      {
+        "name": "Ceiling jump stands with ceiling gravity",
+        "passed": true
+      },
+      {
+        "name": "Seated death clears claim and respawns",
+        "passed": true
+      },
+      {
+        "name": "Level selection cleans up seating",
+        "passed": true
+      },
+      {
+        "name": "Existing selector returns to Nexus",
+        "passed": true
+      },
+      {
+        "name": "Locked playable access remains denied",
+        "passed": true
+      },
+      {
+        "name": "Physical Continue loads unlocked Level1",
+        "passed": true
+      },
+      {
+        "name": "Social seats grant no IQ",
+        "passed": true
+      }
+    ]
+  }
+}

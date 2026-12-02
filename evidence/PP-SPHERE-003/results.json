@@ -1,0 +1,188 @@
+{
+  "serverPolicy": {
+    "maximum": 900,
+    "checks": {
+      "1": "18 official + 7 retained",
+      "2": "released maximum 900",
+      "3": "legacy Verdant equip survives",
+      "4": "legacy thresholds unchanged",
+      "5": "score cannot grant sphere.royalamethyst.v1",
+      "6": "score cannot grant sphere.celestialroyal.v1",
+      "7": "score cannot grant sphere.royalblossom.v1",
+      "8": "score cannot grant sphere.imperialpearl.v1",
+      "9": "score cannot grant sphere.cybercore.v1",
+      "10": "score cannot grant sphere.prismatic.v1",
+      "11": "score cannot grant sphere.mastermind.v1",
+      "12": "score cannot grant sphere.singularity.v1",
+      "13": "score cannot grant sphere.sakura.v1",
+      "14": "score cannot grant sphere.candypop.v1",
+      "15": "score cannot grant sphere.premium1.v2",
+      "16": "score cannot grant sphere.premium2.v2",
+      "17": "four VIP",
+      "18": "six new + two retained premium",
+      "19": "unknown entitlement no grant",
+      "20": "unowned VIP fails",
+      "21": "unowned VIP writes nothing",
+      "22": "verified VIP succeeds",
+      "23": "VIP grants sphere.royalamethyst.v1",
+      "24": "VIP grants sphere.celestialroyal.v1",
+      "25": "VIP grants sphere.royalblossom.v1",
+      "26": "VIP grants sphere.imperialpearl.v1",
+      "27": "single saved grant",
+      "28": "repeated verification idempotent",
+      "29": "VIP does not change score",
+      "30": "VIP ownership persists",
+      "31": "owned VIP equips",
+      "32": "unowned premium rejects equip",
+      "33": "SphereCyberCore remains unconfigured",
+      "34": "SpherePrismatic remains unconfigured",
+      "35": "SphereMastermind remains unconfigured",
+      "36": "SphereSingularity remains unconfigured",
+      "37": "SphereSakura remains unconfigured",
+      "38": "SphereCandyPop remains unconfigured",
+      "39": "unconfigured forged purchase fails closed",
+      "40": "next attainable unlock is Amber",
+      "41": "unreachable IQ disclosed"
+    }
+  },
+  "gallery": {
+    "Checks": 396,
+    "Page": 3,
+    "ImageFetch": "{\"rbxassetid://122031872570019\":\"Enum.AssetFetchStatus.Loading\",\"rbxassetid://89722294945767\":\"Enum.AssetFetchStatus.Success\",\"rbxassetid://97670049788749\":\"Enum.AssetFetchStatus.Success\",\"rbxassetid://85562278220212\":\"Enum.AssetFetchStatus.Success\",\"rbxassetid://92893595575665\":\"Enum.AssetFetchStatus.Loading\",\"rbxassetid://77047063150709\":\"Enum.AssetFetchStatus.Loading\",\"rbxassetid://131892422424115\":\"Enum.AssetFetchStatus.Success\",\"rbxassetid://119971134194051\":\"Enum.AssetFetchStatus.Success\",\"rbxassetid://84893525549260\":\"Enum.AssetFetchStatus.Success\",\"rbxassetid://125867547013012\":\"Enum.AssetFetchStatus.Success\",\"rbxassetid://78136967356206\":\"Enum.AssetFetchStatus.Loading\",\"rbxassetid://78906462204101\":\"Enum.AssetFetchStatus.Success\",\"rbxassetid://132817755579250\":\"Enum.AssetFetchStatus.Success\",\"rbxassetid://138766257852671\":\"Enum.AssetFetchStatus.Success\",\"rbxassetid://91913820463149\":\"Enum.AssetFetchStatus.Success\",\"rbxassetid://82209629539899\":\"Enum.AssetFetchStatus.Loading\",\"rbxassetid://102427855751138\":\"Enum.AssetFetchStatus.Loading\",\"rbxassetid://92441067198248\":\"Enum.AssetFetchStatus.Loading\"}",
+    "LastPaintMs": 0.531300000147894,
+    "Reduced": false,
+    "Builds": "[{\"seconds\":4.207630299999892,\"page\":1,\"stats\":{\"triangles\":44692,\"editable\":0,\"cached\":6,\"active\":12}},{\"seconds\":10.638558600000124,\"page\":2,\"stats\":{\"triangles\":119396,\"editable\":0,\"cached\":10,\"active\":12}},{\"seconds\":7.443295100000341,\"page\":3,\"stats\":{\"triangles\":137152,\"editable\":0,\"cached\":10,\"active\":12}}]",
+    "Angle": 2,
+    "Performance": "{\"renderers\":12,\"frameP95Ms\":35.378098487854007,\"paintMedianMs\":0.7335000000239234,\"paintP95Ms\":1.132800000050338,\"frameMedianMs\":28.475400060415269}",
+    "Quality": 3,
+    "initialImageFetch": "{\"rbxassetid://122031872570019\":\"Enum.AssetFetchStatus.Loading\",\"rbxassetid://89722294945767\":\"Enum.AssetFetchStatus.Success\",\"rbxassetid://97670049788749\":\"Enum.AssetFetchStatus.Success\",\"rbxassetid://85562278220212\":\"Enum.AssetFetchStatus.Success\",\"rbxassetid://92893595575665\":\"Enum.AssetFetchStatus.Loading\",\"rbxassetid://77047063150709\":\"Enum.AssetFetchStatus.Loading\",\"rbxassetid://131892422424115\":\"Enum.AssetFetchStatus.Success\",\"rbxassetid://119971134194051\":\"Enum.AssetFetchStatus.Success\",\"rbxassetid://84893525549260\":\"Enum.AssetFetchStatus.Success\",\"rbxassetid://125867547013012\":\"Enum.AssetFetchStatus.Success\",\"rbxassetid://78136967356206\":\"Enum.AssetFetchStatus.Loading\",\"rbxassetid://78906462204101\":\"Enum.AssetFetchStatus.Success\",\"rbxassetid://132817755579250\":\"Enum.AssetFetchStatus.Success\",\"rbxassetid://138766257852671\":\"Enum.AssetFetchStatus.Success\",\"rbxassetid://91913820463149\":\"Enum.AssetFetchStatus.Success\",\"rbxassetid://82209629539899\":\"Enum.AssetFetchStatus.Loading\",\"rbxassetid://102427855751138\":\"Enum.AssetFetchStatus.Loading\",\"rbxassetid://92441067198248\":\"Enum.AssetFetchStatus.Loading\"}",
+    "finalImageFetch": {
+      "rbxassetid://122031872570019": "Enum.AssetFetchStatus.Success",
+      "rbxassetid://89722294945767": "Enum.AssetFetchStatus.Success",
+      "rbxassetid://97670049788749": "Enum.AssetFetchStatus.Success",
+      "rbxassetid://102427855751138": "Enum.AssetFetchStatus.Success",
+      "rbxassetid://92893595575665": "Enum.AssetFetchStatus.Success",
+      "rbxassetid://77047063150709": "Enum.AssetFetchStatus.Success",
+      "rbxassetid://131892422424115": "Enum.AssetFetchStatus.Success",
+      "rbxassetid://119971134194051": "Enum.AssetFetchStatus.Success",
+      "rbxassetid://84893525549260": "Enum.AssetFetchStatus.Success",
+      "rbxassetid://125867547013012": "Enum.AssetFetchStatus.Success",
+      "rbxassetid://78136967356206": "Enum.AssetFetchStatus.Success",
+      "rbxassetid://78906462204101": "Enum.AssetFetchStatus.Success",
+      "rbxassetid://132817755579250": "Enum.AssetFetchStatus.Success",
+      "rbxassetid://138766257852671": "Enum.AssetFetchStatus.Success",
+      "rbxassetid://91913820463149": "Enum.AssetFetchStatus.Success",
+      "rbxassetid://82209629539899": "Enum.AssetFetchStatus.Success",
+      "rbxassetid://92441067198248": "Enum.AssetFetchStatus.Success",
+      "rbxassetid://85562278220212": "Enum.AssetFetchStatus.Success"
+    }
+  },
+  "gestureChecks": 69,
+  "nativeDesktop": {
+    "VIP": "Existing VIP ownership verified by real server lookup; native Celestial Royal equip retained through death/respawn.",
+    "preview": "Native mouse drag rotated the body; view-relative reflection CFrame stayed unchanged."
+  },
+  "performance": {
+    "baseline": {
+      "medianMs": 16.6572,
+      "p95Ms": 17.8476
+    },
+    "oneLivePreview": {
+      "medianMs": 16.5633,
+      "p95Ms": 18.9748
+    },
+    "twelveViewStress": {
+      "medianMs": 26.127,
+      "p95Ms": 29.7645
+    },
+    "note": "Studio desktop measurements, not mobile hardware. Initial gallery performance includes cold generation and is retained separately, not treated as steady-state."
+  },
+  "limits": [
+    "Physical touchscreen and analog gamepad unavailable.",
+    "Native gamepad injection did not activate selected UI; no gamepad activation pass claimed.",
+    "Authored 2D artwork is interpreted as procedural 3D geometry, not a UV texture with baked shine.",
+    "Device simulator covers layout; mobile GPU and published editable-memory eligibility remain unverified."
+  ],
+  "savedCloudVersion": 454,
+  "savedPlaceId": 127176765363804,
+  "published": false,
+  "sourceComparison": {
+    "checked": 115,
+    "mismatches": []
+  },
+  "effectsAll": {
+    "skins": 18,
+    "resources": {
+      "triangles": 60628,
+      "editable": 0,
+      "cached": 4,
+      "active": 0
+    },
+    "buildSeconds": {
+      "Ocean Heart": 2.78494850000061,
+      "Royal Blossom": 3.864146800000526,
+      "Jade": 0.832418900000448,
+      "Mastermind": 1.3870249999999942,
+      "Magma": 1.0598621999997704,
+      "Cyber Core": 1.560333499999615,
+      "Twin Orbit": 1.1899928000002546,
+      "Frostbite": 0.9499987999997757,
+      "Aurora": 1.0663608999993812,
+      "Singularity": 3.2098746000001483,
+      "Royal Amethyst": 1.3411645000005592,
+      "Prismatic": 0.699584799999684,
+      "Starter Blue": 1.223946099999921,
+      "Candy Pop": 2.3089921000000686,
+      "Amber": 0.7022612999999183,
+      "Sakura": 1.395379800000228,
+      "Imperial Pearl": 2.2229921999996805,
+      "Celestial Royal": 1.42255539999951
+    },
+    "checks": 144
+  },
+  "previewLifecycle": {
+    "oneVisiblePreview": true,
+    "closeDuringLoad": true,
+    "closedPreviewReleased": true,
+    "resources": {
+      "triangles": 34260,
+      "editable": 0,
+      "cached": 2,
+      "active": 0
+    },
+    "latestRequestWon": true,
+    "nonblockingRenderMs": 63.41100000008737
+  },
+  "warmCosmeticChanges": {
+    "changes": 30,
+    "medianMs": 0.8658,
+    "p95Ms": 1.7806,
+    "sameCachedMeshCount": true,
+    "editable": 0
+  },
+  "inputSkinSwap": {
+    "keptWhileLoading": true,
+    "lastRequestedWon": true,
+    "holdingContinued": true,
+    "noInputPacketsFromCosmeticRequests": true,
+    "seconds": 1.90596
+  },
+  "apiFailureFallback": {
+    "simulatedEditableAllocationFailure": true,
+    "functionalModelRetained": true,
+    "diagnosticPresent": true
+  },
+  "nativeJoin": {
+    "durationSeconds": 5.2311642,
+    "stateReady": true,
+    "cameraReady": true,
+    "preferencesReady": true,
+    "gateReleased": true
+  },
+  "restore": {
+    "mode": "Edit",
+    "studioProfile": "Manual",
+    "device": "default",
+    "ephemeralFixtures": 0
+  }
+}

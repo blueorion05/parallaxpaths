@@ -41,31 +41,37 @@ function Physics:begin(now)
     return true
 end
 
--- Social seating shares this assembly; no native Seat weld, root teleport,
--- second gravity controller, anchoring or alteration of the sphere frame.
-function Physics:sit(anchor, exitPosition, clearance)
+-- Contact placement and release share the existing gravity assembly.
+function Physics:sit(anchor)
     if self.seat or self.holding then return false end
     local base=self.base
     local position=Instance.new("AlignPosition")
     position.Name="ParallaxSeatPosition";position.Mode=Enum.PositionAlignmentMode.OneAttachment
     position.Attachment0=base.attachment;position.ApplyAtCenterOfMass=true
     position.MaxForce=base.root.AssemblyMass*math.max(workspace.Gravity,1)*8
-    position.MaxVelocity=6;position.Responsiveness=22
+    position.RigidityEnabled=true
     position.Position=anchor.Position+anchor.UpVector*(base.root.Size.Y*.5+.12)
     position.Parent=base.attachment
-    self.seat={anchor=anchor,position=position,exit=exitPosition,phase="Seated",clearance=clearance,bodyCollision=base.body.CanCollide}
-    base.body.CanCollide=false;base.motor.Enabled=false
+    self.seat={anchor=anchor,position=position,bodyCollision=base.body.CanCollide}
+    self.frame,self.target=anchor.Rotation,anchor.Rotation
+    base.up,base.facing=anchor.UpVector,anchor.LookVector
+    base.root.CFrame=CFrame.new(position.Position)*anchor.Rotation
+    base.root.AssemblyLinearVelocity=Vector3.zero;base.root.AssemblyAngularVelocity=Vector3.zero
+    base.orientation.CFrame=anchor.Rotation;base.motor.Enabled=false
     base.root.Parent:SetAttribute("ParallaxSeated",true)
     base.root.Parent:SetAttribute("ParallaxSeatPhase","Seated")
     return true
 end
 
 function Physics:stand(jump)
-    local s=self.seat;if not s then return false end
-    s.jump=s.jump or jump==true
-    if s.phase~="Standing" then
-        s.phase="Standing";s.position.Position=s.exit
-        self.base.root.Parent:SetAttribute("ParallaxSeatPhase","Standing")
+    if not self.seat then return false end
+    self:clearSeat()
+    if jump then
+        local base=self.base;local root=base.root;local up=base.up
+        local speed=math.sqrt(2*workspace.Gravity*6)*(self.jumpMultiplier or 1)
+        root:ApplyImpulse(up*(speed-root.AssemblyLinearVelocity:Dot(up))*root.AssemblyMass)
+        base.jumpUntil=os.clock()+.2
+        self.seatLaunched=true
     end
     return true
 end
@@ -94,20 +100,11 @@ end
 function Physics:step(dt, direction, jump, now, speed, jumpMultiplier)
     local base = self.base
     speed = speed or 16
-    local seat=self.seat
-    if seat then
-        if jump then self:stand(true) end
+    self.jumpMultiplier=jumpMultiplier or 1
+    if self.seat and jump then self:stand(true);jump=false end
+    if self.seat then
         base.force.Force=Vector3.yAxis*workspace.Gravity*base.root.AssemblyMass
-        base.orientation.CFrame=seat.anchor.Rotation
-        base.facing=seat.anchor.LookVector
-        if seat.phase=="Standing" and (base.root.Position-seat.exit).Magnitude<.5
-            and base.root.AssemblyLinearVelocity.Magnitude<1.5
-            and #workspace:GetPartBoundsInRadius(base.root.Position,base.height-.1,seat.clearance)==0 then
-            local launch=seat.jump
-            self:clearSeat()
-            self.seatJumpUntil=launch and now+.35 or nil
-            return nil,false
-        end
+        base.orientation.CFrame=self.seat.anchor.Rotation
         return nil,false
     end
     local reason
@@ -140,8 +137,9 @@ function Physics:step(dt, direction, jump, now, speed, jumpMultiplier)
     end
     self.frame = frame
     base.up, base.facing = up, facing.Unit
-    local support, launched = base:step(direction, jump or (self.seatJumpUntil and now<self.seatJumpUntil) or false, speed, jumpMultiplier)
-    if launched then self.seatJumpUntil=nil end
+    local support, launched = base:step(direction, jump, speed, jumpMultiplier)
+    launched=launched or self.seatLaunched==true
+    self.seatLaunched=nil
     if support then
         if base.supportNormal then
             local normal=base.supportNormal

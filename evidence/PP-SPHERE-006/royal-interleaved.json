@@ -1,0 +1,564 @@
+{
+  "samples": [
+    {
+      "paint": {
+        "median": 0.07530000038968865,
+        "p95": 0.10680000013962854,
+        "n": 240
+      },
+      "constructionMs": 1449.7219999993831,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 1,
+      "triangles": 11180,
+      "variant": "465",
+      "parts": 12,
+      "frame": {
+        "median": 16.656700521707535,
+        "p95": 18.086500465869904,
+        "n": 240
+      },
+      "reduced": false,
+      "quality": 1
+    },
+    {
+      "paint": {
+        "median": 0.07340000047406647,
+        "p95": 0.11069999891333282,
+        "n": 240
+      },
+      "constructionMs": 1408.844699999463,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 1,
+      "triangles": 10709,
+      "variant": "463",
+      "parts": 9,
+      "frame": {
+        "median": 16.657400876283646,
+        "p95": 17.86229945719242,
+        "n": 240
+      },
+      "reduced": false,
+      "quality": 1
+    },
+    {
+      "paint": {
+        "median": 0.06969999958528206,
+        "p95": 0.10169999950448982,
+        "n": 240
+      },
+      "constructionMs": 0.8770999993430451,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 1,
+      "triangles": 11180,
+      "variant": "465-narrow",
+      "parts": 12,
+      "frame": {
+        "median": 16.61350019276142,
+        "p95": 18.041500821709633,
+        "n": 240
+      },
+      "reduced": false,
+      "quality": 1
+    },
+    {
+      "paint": {
+        "median": 0.0687000010657357,
+        "p95": 0.11199999971722718,
+        "n": 240
+      },
+      "constructionMs": 0.8175000002665911,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 1,
+      "triangles": 10709,
+      "variant": "465-trim",
+      "parts": 9,
+      "frame": {
+        "median": 16.673700883984566,
+        "p95": 17.972400411963463,
+        "n": 240
+      },
+      "reduced": false,
+      "quality": 1
+    },
+    {
+      "paint": {
+        "median": 0.07589999950141646,
+        "p95": 0.15929999972286168,
+        "n": 240
+      },
+      "constructionMs": 1.0493000008864328,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 1,
+      "triangles": 11180,
+      "variant": "465-hidden",
+      "parts": 12,
+      "frame": {
+        "median": 16.699299216270447,
+        "p95": 18.018199130892754,
+        "n": 240
+      },
+      "reduced": false,
+      "quality": 1
+    },
+    {
+      "paint": {
+        "median": 0.08449999950244091,
+        "p95": 0.17330000082438346,
+        "n": 240
+      },
+      "constructionMs": 1.044700000420562,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 1,
+      "triangles": 11180,
+      "variant": "465-static",
+      "parts": 12,
+      "frame": {
+        "median": 16.845600679516792,
+        "p95": 20.042600110173225,
+        "n": 240
+      },
+      "reduced": true,
+      "quality": 1
+    },
+    {
+      "paint": {
+        "median": 0.0005000001692678779,
+        "p95": 0.0008999995770864189,
+        "n": 240
+      },
+      "constructionMs": 0.00019999970390927047,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 1,
+      "triangles": 0,
+      "variant": "no-viewport",
+      "parts": 0,
+      "frame": {
+        "median": 16.690000891685486,
+        "p95": 17.70550012588501,
+        "n": 240
+      },
+      "reduced": false,
+      "quality": 1
+    },
+    {
+      "paint": {
+        "median": 0.08960000013757963,
+        "p95": 0.17189999925903976,
+        "n": 240
+      },
+      "constructionMs": 1.5812000001460547,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 1,
+      "triangles": 11180,
+      "variant": "465",
+      "parts": 12,
+      "frame": {
+        "median": 17.255999147892,
+        "p95": 20.605500787496567,
+        "n": 240
+      },
+      "reduced": false,
+      "quality": 3
+    },
+    {
+      "paint": {
+        "median": 0.08139999954437371,
+        "p95": 0.14379999993252568,
+        "n": 240
+      },
+      "constructionMs": 0.7782000011502532,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 1,
+      "triangles": 10709,
+      "variant": "463",
+      "parts": 9,
+      "frame": {
+        "median": 16.495399177074432,
+        "p95": 19.954800605773926,
+        "n": 240
+      },
+      "reduced": false,
+      "quality": 3
+    },
+    {
+      "paint": {
+        "median": 0.08419999903708231,
+        "p95": 0.13959999887447339,
+        "n": 240
+      },
+      "constructionMs": 0.9299000012106262,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 1,
+      "triangles": 11180,
+      "variant": "465-narrow",
+      "parts": 12,
+      "frame": {
+        "median": 16.609499230980873,
+        "p95": 18.796000629663467,
+        "n": 240
+      },
+      "reduced": false,
+      "quality": 3
+    },
+    {
+      "paint": {
+        "median": 0.07480000022042077,
+        "p95": 0.12090000018361025,
+        "n": 240
+      },
+      "constructionMs": 1.3094999994791579,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 1,
+      "triangles": 10709,
+      "variant": "465-trim",
+      "parts": 9,
+      "frame": {
+        "median": 16.489600762724876,
+        "p95": 18.827499821782112,
+        "n": 240
+      },
+      "reduced": false,
+      "quality": 3
+    },
+    {
+      "paint": {
+        "median": 0.06609999945794698,
+        "p95": 0.10110000039276201,
+        "n": 240
+      },
+      "constructionMs": 0.9152000002359273,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 1,
+      "triangles": 11180,
+      "variant": "465-hidden",
+      "parts": 12,
+      "frame": {
+        "median": 16.70279912650585,
+        "p95": 17.75519922375679,
+        "n": 240
+      },
+      "reduced": false,
+      "quality": 3
+    },
+    {
+      "paint": {
+        "median": 0.08679999882588163,
+        "p95": 0.15220000022964086,
+        "n": 240
+      },
+      "constructionMs": 1.070800000888994,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 1,
+      "triangles": 11180,
+      "variant": "465-static",
+      "parts": 12,
+      "frame": {
+        "median": 16.625700518488884,
+        "p95": 18.291300162672997,
+        "n": 240
+      },
+      "reduced": true,
+      "quality": 3
+    },
+    {
+      "paint": {
+        "median": 0.00039999940781854093,
+        "p95": 0.0009999985195463523,
+        "n": 240
+      },
+      "constructionMs": 0.00019999970390927047,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 1,
+      "triangles": 0,
+      "variant": "no-viewport",
+      "parts": 0,
+      "frame": {
+        "median": 16.635099425911903,
+        "p95": 18.207300454378128,
+        "n": 240
+      },
+      "reduced": false,
+      "quality": 3
+    },
+    {
+      "paint": {
+        "median": 0.00039999940781854093,
+        "p95": 0.0005000001692678779,
+        "n": 240
+      },
+      "constructionMs": 0.00030000046535860747,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 2,
+      "triangles": 0,
+      "variant": "no-viewport",
+      "parts": 0,
+      "frame": {
+        "median": 16.61290042102337,
+        "p95": 18.276099115610123,
+        "n": 240
+      },
+      "reduced": false,
+      "quality": 3
+    },
+    {
+      "paint": {
+        "median": 0.07709999954386149,
+        "p95": 0.10289999954693485,
+        "n": 240
+      },
+      "constructionMs": 1.1984000011580065,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 2,
+      "triangles": 11180,
+      "variant": "465-static",
+      "parts": 12,
+      "frame": {
+        "median": 16.628900542855263,
+        "p95": 18.11479963362217,
+        "n": 240
+      },
+      "reduced": true,
+      "quality": 3
+    },
+    {
+      "paint": {
+        "median": 0.0684000006003771,
+        "p95": 0.09949999912350904,
+        "n": 240
+      },
+      "constructionMs": 0.9157999993476551,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 2,
+      "triangles": 11180,
+      "variant": "465-hidden",
+      "parts": 12,
+      "frame": {
+        "median": 16.596799716353416,
+        "p95": 18.086200580000877,
+        "n": 240
+      },
+      "reduced": false,
+      "quality": 3
+    },
+    {
+      "paint": {
+        "median": 0.07499999992433004,
+        "p95": 0.10440000005473848,
+        "n": 240
+      },
+      "constructionMs": 0.8386999998037936,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 2,
+      "triangles": 10709,
+      "variant": "465-trim",
+      "parts": 9,
+      "frame": {
+        "median": 16.495099291205406,
+        "p95": 18.210800364613533,
+        "n": 240
+      },
+      "reduced": false,
+      "quality": 3
+    },
+    {
+      "paint": {
+        "median": 0.08300000081362668,
+        "p95": 0.1388000000588363,
+        "n": 240
+      },
+      "constructionMs": 0.9075000016309787,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 2,
+      "triangles": 11180,
+      "variant": "465-narrow",
+      "parts": 12,
+      "frame": {
+        "median": 16.698500141501427,
+        "p95": 18.763499334454536,
+        "n": 240
+      },
+      "reduced": false,
+      "quality": 3
+    },
+    {
+      "paint": {
+        "median": 0.08039999920583796,
+        "p95": 0.11520000043674372,
+        "n": 240
+      },
+      "constructionMs": 0.7521999996242812,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 2,
+      "triangles": 10709,
+      "variant": "463",
+      "parts": 9,
+      "frame": {
+        "median": 16.48689992725849,
+        "p95": 18.584800884127617,
+        "n": 240
+      },
+      "reduced": false,
+      "quality": 3
+    },
+    {
+      "paint": {
+        "median": 0.08170000000973232,
+        "p95": 0.12900000001536682,
+        "n": 240
+      },
+      "constructionMs": 1.1290000002190936,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 2,
+      "triangles": 11180,
+      "variant": "465",
+      "parts": 12,
+      "frame": {
+        "median": 16.512800008058548,
+        "p95": 18.72139982879162,
+        "n": 240
+      },
+      "reduced": false,
+      "quality": 3
+    },
+    {
+      "paint": {
+        "median": 0.0004999983502784744,
+        "p95": 0.0010000003385357559,
+        "n": 240
+      },
+      "constructionMs": 0.00030000046535860747,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 2,
+      "triangles": 0,
+      "variant": "no-viewport",
+      "parts": 0,
+      "frame": {
+        "median": 16.62380062043667,
+        "p95": 18.100300803780556,
+        "n": 240
+      },
+      "reduced": false,
+      "quality": 1
+    },
+    {
+      "paint": {
+        "median": 0.07920000098238233,
+        "p95": 0.10829999882844277,
+        "n": 240
+      },
+      "constructionMs": 1.3173999996070052,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 2,
+      "triangles": 11180,
+      "variant": "465-static",
+      "parts": 12,
+      "frame": {
+        "median": 16.67270064353943,
+        "p95": 18.52959953248501,
+        "n": 240
+      },
+      "reduced": true,
+      "quality": 1
+    },
+    {
+      "paint": {
+        "median": 0.0870000003487803,
+        "p95": 0.11939999967580661,
+        "n": 240
+      },
+      "constructionMs": 0.9055999998963671,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 2,
+      "triangles": 11180,
+      "variant": "465-hidden",
+      "parts": 12,
+      "frame": {
+        "median": 16.673799604177475,
+        "p95": 17.753100022673607,
+        "n": 240
+      },
+      "reduced": false,
+      "quality": 1
+    },
+    {
+      "paint": {
+        "median": 0.09040000077220611,
+        "p95": 0.15750000056868885,
+        "n": 240
+      },
+      "constructionMs": 1.2344999995548278,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 2,
+      "triangles": 10709,
+      "variant": "465-trim",
+      "parts": 9,
+      "frame": {
+        "median": 16.81479997932911,
+        "p95": 18.725300207734108,
+        "n": 240
+      },
+      "reduced": false,
+      "quality": 1
+    },
+    {
+      "paint": {
+        "median": 0.11140000060549937,
+        "p95": 0.14630000077886507,
+        "n": 240
+      },
+      "constructionMs": 1.7719999996188562,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 2,
+      "triangles": 11180,
+      "variant": "465-narrow",
+      "parts": 12,
+      "frame": {
+        "median": 16.6097991168499,
+        "p95": 18.19230057299137,
+        "n": 240
+      },
+      "reduced": false,
+      "quality": 1
+    },
+    {
+      "paint": {
+        "median": 0.09479999971517827,
+        "p95": 0.13209999997343402,
+        "n": 240
+      },
+      "constructionMs": 1.342300000032992,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 2,
+      "triangles": 10709,
+      "variant": "463",
+      "parts": 9,
+      "frame": {
+        "median": 16.66090078651905,
+        "p95": 18.022499978542328,
+        "n": 240
+      },
+      "reduced": false,
+      "quality": 1
+    },
+    {
+      "paint": {
+        "median": 0.09409999984200113,
+        "p95": 0.1351000009890413,
+        "n": 240
+      },
+      "constructionMs": 1.3877000001230044,
+      "id": "sphere.royalamethyst.v1",
+      "repetition": 2,
+      "triangles": 11180,
+      "variant": "465",
+      "parts": 12,
+      "frame": {
+        "median": 16.765499487519264,
+        "p95": 18.037099391222,
+        "n": 240
+      },
+      "reduced": false,
+      "quality": 1
+    }
+  ]
+}

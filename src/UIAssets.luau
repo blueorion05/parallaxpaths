@@ -58,6 +58,27 @@ function Assets.slot(kind) return Assets.slots[Assets.aliases[kind] or kind] end
 -- Approved-artwork handoff: edit the referenced slot.image after upload.
 Assets.productSlots=table.freeze({VIP="VIPEmblem",Speed="SpeedCoil",Jump="JumpCoil",Dual="DualCoil",Hints="HintTicket",Skip="SkipCredit"})
 
+-- PP-SPHERE-003: upload_image returned Image content assets (verified via Assets API).
+Assets.spheres=table.freeze({
+    StarterBlue="rbxassetid://78906462204101",
+    Amber="rbxassetid://119971134194051",
+    Jade="rbxassetid://89722294945767",
+    Frostbite="rbxassetid://84893525549260",
+    Magma="rbxassetid://91913820463149",
+    TwinOrbit="rbxassetid://85562278220212",
+    Aurora="rbxassetid://78136967356206",
+    OceanHeart="rbxassetid://77047063150709",
+    RoyalAmethyst="rbxassetid://131892422424115",
+    CelestialRoyal="rbxassetid://138766257852671",
+    RoyalBlossom="rbxassetid://97670049788749",
+    ImperialPearl="rbxassetid://125867547013012",
+    CyberCore="rbxassetid://102427855751138",
+    Prismatic="rbxassetid://122031872570019",
+    Mastermind="rbxassetid://132817755579250",
+    Singularity="rbxassetid://92893595575665",
+    Sakura="rbxassetid://82209629539899",
+    CandyPop="rbxassetid://92441067198248",
+})
 function Assets.ready()
     for _, id in Assets.icons do if id == "" then return false end end
     return true

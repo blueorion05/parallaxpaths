@@ -1,0 +1,553 @@
+{
+  "StarterBlue": {
+    "file": "StarterBlue.png",
+    "source": "ChatGPT Image Dec 2, 2026, 01_27_54 PM-1.png",
+    "cell": [
+      0,
+      0,
+      423,
+      527
+    ],
+    "bodyCenter": [
+      210,
+      338
+    ],
+    "bodyDiameter": 282,
+    "canvas": 512,
+    "targetBodyDiameter": 344,
+    "bounds": [
+      43,
+      80,
+      451,
+      429
+    ],
+    "sha256": "ded57060b4dd658093024218df2abf55203c553f4f1d716fdf62d02871b78d7e",
+    "imageId": "rbxassetid://78906462204101",
+    "repairedPixels": 3,
+    "reusedSampling": true,
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "Amber": {
+    "file": "Amber.png",
+    "source": "ChatGPT Image Dec 2, 2026, 01_27_54 PM-1.png",
+    "cell": [
+      327,
+      0,
+      768,
+      527
+    ],
+    "bodyCenter": [
+      552,
+      338
+    ],
+    "bodyDiameter": 284,
+    "canvas": 512,
+    "targetBodyDiameter": 344,
+    "bounds": [
+      47,
+      79,
+      456,
+      429
+    ],
+    "sha256": "ee0d07f36402386b9a7f4a61759080c1293f02fda73da913f5fa27f9fc31d8f4",
+    "imageId": "rbxassetid://119971134194051",
+    "repairedPixels": 0,
+    "reusedSampling": true,
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "Jade": {
+    "file": "Jade.png",
+    "source": "ChatGPT Image Dec 2, 2026, 01_27_54 PM-1.png",
+    "cell": [
+      672,
+      0,
+      1112,
+      527
+    ],
+    "bodyCenter": [
+      895,
+      338
+    ],
+    "bodyDiameter": 286,
+    "canvas": 512,
+    "targetBodyDiameter": 344,
+    "bounds": [
+      48,
+      80,
+      458,
+      427
+    ],
+    "sha256": "27be714c9c3e6bd82716e338211c912e1aab6f97b2bd04f60a0f4816770a0f41",
+    "imageId": "rbxassetid://89722294945767",
+    "repairedPixels": 1,
+    "reusedSampling": true,
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "Frostbite": {
+    "file": "Frostbite.png",
+    "source": "ChatGPT Image Dec 2, 2026, 01_27_54 PM-1.png",
+    "cell": [
+      1016,
+      0,
+      1448,
+      527
+    ],
+    "bodyCenter": [
+      1246,
+      338
+    ],
+    "bodyDiameter": 284,
+    "canvas": 512,
+    "targetBodyDiameter": 344,
+    "bounds": [
+      38,
+      79,
+      461,
+      429
+    ],
+    "sha256": "7d843a497d8ad4e778d9cc5ffa2422da845bdf395a74c959e5360fc2ffc8322f",
+    "imageId": "rbxassetid://84893525549260",
+    "repairedPixels": 2,
+    "reusedSampling": true,
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "Magma": {
+    "file": "Magma.png",
+    "source": "ChatGPT Image Dec 2, 2026, 01_27_54 PM-1.png",
+    "cell": [
+      0,
+      527,
+      423,
+      1086
+    ],
+    "bodyCenter": [
+      209,
+      731
+    ],
+    "bodyDiameter": 286,
+    "canvas": 512,
+    "targetBodyDiameter": 344,
+    "bounds": [
+      36,
+      78,
+      456,
+      432
+    ],
+    "sha256": "ed81a769a60a7598e22575019c73d56285c2ca3f4167e84eca95650967b02262",
+    "imageId": "rbxassetid://91913820463149",
+    "repairedPixels": 2,
+    "reusedSampling": true,
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "TwinOrbit": {
+    "file": "TwinOrbit.png",
+    "source": "ChatGPT Image Dec 2, 2026, 01_27_54 PM-1.png",
+    "cell": [
+      327,
+      527,
+      768,
+      1086
+    ],
+    "bodyCenter": [
+      552,
+      731
+    ],
+    "bodyDiameter": 286,
+    "canvas": 512,
+    "targetBodyDiameter": 344,
+    "bounds": [
+      48,
+      77,
+      458,
+      429
+    ],
+    "sha256": "65c90ff989fa651c95552ad0ead175e14447a42dffd7a10c714f51dc1e01a90b",
+    "imageId": "rbxassetid://85562278220212",
+    "repairedPixels": 3,
+    "reusedSampling": true,
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "Aurora": {
+    "file": "Aurora.png",
+    "source": "ChatGPT Image Dec 2, 2026, 01_27_54 PM-1.png",
+    "cell": [
+      672,
+      527,
+      1112,
+      1086
+    ],
+    "bodyCenter": [
+      895,
+      731
+    ],
+    "bodyDiameter": 286,
+    "canvas": 512,
+    "targetBodyDiameter": 344,
+    "bounds": [
+      45,
+      75,
+      464,
+      429
+    ],
+    "sha256": "4b83727cfeb27829b1bab6e4725fcf6f5c3b8b327368189765edcd46cb629c8b",
+    "imageId": "rbxassetid://78136967356206",
+    "repairedPixels": 52,
+    "reusedSampling": false,
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "OceanHeart": {
+    "file": "OceanHeart.png",
+    "source": "ChatGPT Image Dec 2, 2026, 01_27_54 PM-1.png",
+    "cell": [
+      1016,
+      527,
+      1448,
+      1086
+    ],
+    "bodyCenter": [
+      1246,
+      731
+    ],
+    "bodyDiameter": 286,
+    "canvas": 512,
+    "targetBodyDiameter": 344,
+    "bounds": [
+      39,
+      75,
+      468,
+      430
+    ],
+    "sha256": "5b8d57b93770e8cd8f756d1730c5290fdebfc17f93b5b7b9188686e1583d1a71",
+    "imageId": "rbxassetid://77047063150709",
+    "repairedPixels": 34,
+    "reusedSampling": false,
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "RoyalAmethyst": {
+    "file": "RoyalAmethyst.png",
+    "source": "ChatGPT Image Dec 2, 2026, 01_27_55 PM-2.png",
+    "cell": [
+      0,
+      0,
+      764,
+      527
+    ],
+    "bodyCenter": [
+      442,
+      257
+    ],
+    "bodyDiameter": 452,
+    "canvas": 512,
+    "targetBodyDiameter": 344,
+    "bounds": [
+      41,
+      80,
+      447,
+      431
+    ],
+    "sha256": "6e91739e585fdaf430b53b38e96771af352a287778baa9d5512af02bfbdfb76a",
+    "imageId": "rbxassetid://131892422424115",
+    "repairedPixels": 0,
+    "reusedSampling": true,
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "CelestialRoyal": {
+    "file": "CelestialRoyal.png",
+    "source": "ChatGPT Image Dec 2, 2026, 01_27_55 PM-2.png",
+    "cell": [
+      668,
+      0,
+      1448,
+      527
+    ],
+    "bodyCenter": [
+      1015,
+      257
+    ],
+    "bodyDiameter": 452,
+    "canvas": 512,
+    "targetBodyDiameter": 344,
+    "bounds": [
+      49,
+      80,
+      455,
+      431
+    ],
+    "sha256": "e6499085e89c7b9fe8a85a6ac1b6745807b35f4917e667b589a21c8b780589b9",
+    "imageId": "rbxassetid://138766257852671",
+    "repairedPixels": 1,
+    "reusedSampling": true,
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "RoyalBlossom": {
+    "file": "RoyalBlossom.png",
+    "source": "ChatGPT Image Dec 2, 2026, 01_27_55 PM-2.png",
+    "cell": [
+      0,
+      527,
+      764,
+      1086
+    ],
+    "bodyCenter": [
+      442,
+      783
+    ],
+    "bodyDiameter": 466,
+    "canvas": 512,
+    "targetBodyDiameter": 344,
+    "bounds": [
+      37,
+      78,
+      442,
+      432
+    ],
+    "sha256": "88b6e89fe8771cce495e0422324aa138e8a1973eb571d69ec9f9cfa7f08ff3df",
+    "imageId": "rbxassetid://97670049788749",
+    "repairedPixels": 0,
+    "reusedSampling": true,
+    "moderation": "Approved",
+    "loadVerified": true,
+    "assetType": "Image",
+    "creatorUserId": 3165332375
+  },
+  "ImperialPearl": {
+    "file": "ImperialPearl.png",
+    "source": "ChatGPT Image Dec 2, 2026, 01_27_55 PM-2.png",
+    "cell": [
+      668,
+      527,
+      1448,
+      1086
+    ],
+    "bodyCenter": [
+      1015,
+      783
+    ],
+    "bodyDiameter": 466,
+    "canvas": 512,
+    "targetBodyDiameter": 344,
+    "bounds": [
+      53,
+      81,
+      455,
+      431
+    ],
+    "sha256": "e34c77498292e19457e3918f4127d02be75f898d843469d28686016db9e3c015",
+    "imageId": "rbxassetid://125867547013012",
+    "repairedPixels": 1,
+    "reusedSampling": true,
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "CyberCore": {
+    "file": "CyberCore.png",
+    "source": "ChatGPT Image Dec 2, 2026, 01_27_57 PM-3.png",
+    "cell": [
+      0,
+      0,
+      527,
+      527
+    ],
+    "bodyCenter": [
+      258,
+      296
+    ],
+    "bodyDiameter": 366,
+    "canvas": 512,
+    "targetBodyDiameter": 344,
+    "bounds": [
+      38,
+      74,
+      468,
+      438
+    ],
+    "sha256": "1b319512d70f4d4e3bafd180958faa1e190a856728f1a06e2cfbb0af80191805",
+    "imageId": "rbxassetid://102427855751138",
+    "repairedPixels": 39,
+    "reusedSampling": false,
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "Prismatic": {
+    "file": "Prismatic.png",
+    "source": "ChatGPT Image Dec 2, 2026, 01_27_57 PM-3.png",
+    "cell": [
+      431,
+      0,
+      998,
+      527
+    ],
+    "bodyCenter": [
+      727,
+      296
+    ],
+    "bodyDiameter": 366,
+    "canvas": 512,
+    "targetBodyDiameter": 344,
+    "bounds": [
+      26,
+      74,
+      466,
+      438
+    ],
+    "sha256": "842327fcd647803dffedf662d58d41d6ce0648c21522ad199bc4d8827d95c533",
+    "imageId": "rbxassetid://122031872570019",
+    "repairedPixels": 26,
+    "reusedSampling": false,
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "Mastermind": {
+    "file": "Mastermind.png",
+    "source": "ChatGPT Image Dec 2, 2026, 01_27_57 PM-3.png",
+    "cell": [
+      902,
+      0,
+      1448,
+      527
+    ],
+    "bodyCenter": [
+      1201,
+      296
+    ],
+    "bodyDiameter": 366,
+    "canvas": 512,
+    "targetBodyDiameter": 344,
+    "bounds": [
+      21,
+      73,
+      454,
+      437
+    ],
+    "sha256": "21576ac702e8de1fabd39bf0c20de77227db395ac0098bd6e05cd9948bbb882c",
+    "imageId": "rbxassetid://132817755579250",
+    "repairedPixels": 0,
+    "reusedSampling": true,
+    "assetType": "Image",
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "Singularity": {
+    "file": "Singularity.png",
+    "source": "ChatGPT Image Dec 2, 2026, 01_27_57 PM-3.png",
+    "cell": [
+      0,
+      527,
+      527,
+      1086
+    ],
+    "bodyCenter": [
+      258,
+      758
+    ],
+    "bodyDiameter": 382,
+    "canvas": 512,
+    "targetBodyDiameter": 344,
+    "bounds": [
+      42,
+      80,
+      460,
+      435
+    ],
+    "sha256": "a6695eaa5cd8ac93441c6c41b10fa3774f4969d638099013166826bf8d9044b6",
+    "imageId": "rbxassetid://92893595575665",
+    "repairedPixels": 62,
+    "reusedSampling": false,
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "Sakura": {
+    "file": "Sakura.png",
+    "source": "ChatGPT Image Dec 2, 2026, 01_27_57 PM-3.png",
+    "cell": [
+      431,
+      527,
+      998,
+      1086
+    ],
+    "bodyCenter": [
+      727,
+      758
+    ],
+    "bodyDiameter": 382,
+    "canvas": 512,
+    "targetBodyDiameter": 344,
+    "bounds": [
+      36,
+      80,
+      455,
+      432
+    ],
+    "sha256": "628c27ef9af0c6a3fbb8fd3ab59f41bca9db47020cdcdf929df0e32c43a0f63f",
+    "imageId": "rbxassetid://82209629539899",
+    "repairedPixels": 69,
+    "reusedSampling": false,
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  },
+  "CandyPop": {
+    "file": "CandyPop.png",
+    "source": "ChatGPT Image Dec 2, 2026, 01_27_57 PM-3.png",
+    "cell": [
+      902,
+      527,
+      1448,
+      1086
+    ],
+    "bodyCenter": [
+      1201,
+      758
+    ],
+    "bodyDiameter": 382,
+    "canvas": 512,
+    "targetBodyDiameter": 344,
+    "bounds": [
+      27,
+      80,
+      456,
+      434
+    ],
+    "sha256": "2c71cea857aba90e999cef7cf3bbef132cbcf57779cce3f3cdd15f969b942ebd",
+    "imageId": "rbxassetid://92441067198248",
+    "repairedPixels": 34,
+    "reusedSampling": false,
+    "moderation": "Approved",
+    "creatorUserId": 3165332375,
+    "loadVerified": true
+  }
+}

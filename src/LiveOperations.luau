@@ -347,6 +347,13 @@ function Operations:checkPass(player, data, key, force)
             return true
         end)
     end
+    if key=="VIP" and cached.owned then
+        local needsGrant=false
+        for _,item in require(game.ReplicatedStorage.ParallaxSphereCatalogue).items do
+            if item.entitlement==key and not data.wallet.ownedSpheres[item.key] then needsGrant=true;break end
+        end
+        if needsGrant then self:change(player,data,function(_,wallet) return Score.entitlement(wallet,key) end) end
+    end
     if key == "VIP" and player.Parent == Players then player:SetAttribute("ParallaxVIP", cached.owned) end
     return cached.owned
 end

@@ -218,6 +218,7 @@ function Runtime.motion(data,dt,direction,jump,now,speed)
     local support,launched
     if data.duoCapture then support,launched=data.duoCapture:step(dt,now)
     else support,launched=s.physics:step(dt,direction,jump,now,speed,data.allowedJump or 1)end
+    if s.physics.seat then s.protocol.frame=s.physics.frame end
     -- Cosmetic evidence only: the audio client never infers contact from world Y.
     local audioRoot=s.physics.base.root
     local grounded=support~=nil
