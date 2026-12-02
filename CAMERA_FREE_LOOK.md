@@ -12,7 +12,7 @@ Camera priority is pod waiting, shared Watch/Guide, then local Solo or Duo gamep
 
 ## Controls and optical constraint
 
-- Desktop: left-drag on unused gameplay space looks around; a grip hit remains a sphere gesture. Mouse wheel zooms only when UI did not process the scroll. Buttons, text boxes, scrolling frames, menus, and the sphere's existing tolerance area are excluded from look capture.
+- Desktop: right-drag on unused gameplay space looks around (PP-CAMERA-FIX-001); a left-drag grip hit remains a sphere gesture. Mouse wheel zooms only when UI did not process the scroll. Buttons, text boxes, scrolling frames, menus, and the sphere's existing tolerance area are excluded from look capture.
 - Touch: an unclaimed gameplay touch looks around. Two touches that began on unused gameplay space pinch to zoom; captured sphere, joystick, jump, and UI touches do not become camera gestures. The gesture owner is fixed at touch start.
 - Gamepad: right stick looks around except while sphere focus owns it. D-pad up/down adjusts zoom. V or L3 resets the view; a small Reset View button appears after free look.
 - Follow distance is 8–80 studs, with the original projected-size distance as the default. Lens zoom remains for a fixed optical alignment view. In follow mode, a spherecast and endpoint overlap retract the arm near solid geometry, never below the 8-stud third-person minimum. Existing obstruction fading and avatar clearance remain.

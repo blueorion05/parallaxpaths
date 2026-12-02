@@ -1,6 +1,17 @@
 
 # Parallax Paths — Development Instructions
 
+## Right-click free look — PP-CAMERA-FIX-001, 2 December 2026
+
+Desktop free look uses right-button capture; left-button sphere gestures remain
+unchanged. Locked mouse input uses movement delta without changing MouseBehavior.
+Touch/gamepad and PP-CAMERA-003 architecture remain intact. Native mouse isolation,
+sphere input and the Stage 4 physical optical/wall clear passed. Full-turn hold and
+released 90-degree gravity probes ran; settled ceiling/diagonal and fresh Duo/device
+coverage remain outstanding. See CAMERA_RIGHT_LOOK.md for exact evidence and limits.
+Manual/default viewport restored; fixtures removed. Saved cloud development version
+476, unpublished. Do not publish.
+
 ## Independent free look and continuous follow — PP-CAMERA-003, 2 December 2026
 
 The existing camera owner now gives local desktop/touch/gamepad free look and

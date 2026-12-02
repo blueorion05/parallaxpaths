@@ -129,7 +129,7 @@ function View:bind(parent,getState)
         self.touches[input]=nil
     end
     table.insert(self.links,Input.InputBegan:Connect(function(input,processed)
-        if input.UserInputType~=Enum.UserInputType.MouseButton1 and input.UserInputType~=Enum.UserInputType.Touch then return end
+        if input.UserInputType~=Enum.UserInputType.MouseButton2 and input.UserInputType~=Enum.UserInputType.Touch then return end
         local ok,s=allowed()
         if not ok or processed or s.gesture or s.spherePad then return end
         local p=point(input)
@@ -140,13 +140,17 @@ function View:bind(parent,getState)
     end))
     table.insert(self.links,Input.InputChanged:Connect(function(input)
         if not self.pointer or self.pinching then return end
-        if input~=self.pointer and not (self.pointer.UserInputType==Enum.UserInputType.MouseButton1
+        if input~=self.pointer and not (self.pointer.UserInputType==Enum.UserInputType.MouseButton2
             and input.UserInputType==Enum.UserInputType.MouseMovement) then return end
         local ok,s=allowed()
         if not ok then self.pointer,self.previous=nil,nil;return end
         if s.gesture or s.spherePad then return end
         local p=point(input)
         local delta=p-self.previous
+        if input.UserInputType==Enum.UserInputType.MouseMovement
+            and Input.MouseBehavior~=Enum.MouseBehavior.Default then
+            delta=Vector2.new(input.Delta.X,input.Delta.Y)
+        end
         self.previous=p
         local sensitivity=math.clamp(s.sensitivity or 1,.3,3)
         self.targetYaw=(self.targetYaw-delta.X*.004*sensitivity+math.pi)%(2*math.pi)-math.pi
