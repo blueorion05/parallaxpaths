@@ -225,7 +225,7 @@ function Panel:price(item)
             if ok and type(info) == "table" and info.IsForSale == true and type(info.PriceInRobux) == "number"
                 and info.PriceInRobux > 0 and (item.pass or info.ProductId == item.id) then quote.price = info.PriceInRobux end
             quote.expires = os.clock() + (quote.price and 60 or 12)
-            if self.open and (self.page == "Shop" or self.page == "Gleams" or self.page == "Skip") then self:render(false) end
+            if self.open and (self.page == "Rewards" or self.page == "Shop" or self.page == "Gleams" or self.page == "Skip") then self:render(false) end
         end)
     end
     return quote.price, quote.price and (quote.price .. " Robux") or (quote.expires and "Unavailable" or "Checking price…")
@@ -359,6 +359,11 @@ end
 
 function Panel:purchase(item, label)
     if not item.ready then return end
+    if item.pass and item.sphere then
+        self:close()
+        self.remote:FireServer("Purchase", item.key)
+        return
+    end
     if item.key == "Hints" then self:hint(self.state.stage,(self.state.hintTier or 0)+1); return end
     self:ask("Review " .. item.name, "Current price is " .. label .. ". Review the transaction in Roblox checkout.",
         function()
@@ -503,11 +508,13 @@ function Panel:showCollection()
         local callback=item.owned and not item.equipped and s.save and self:call("EquipSphere",item.key) or nil
         local caption=item.equipped and "Equipped"or item.owned and "Equip"or item.kind=="Premium"and "Unavailable"or item.kind=="VIP"and "VIP exclusive"or "Locked"
         local requirement=item.requirement
+        if item.kind=="Premium" and item.owned then requirement="Permanent cosmetic" end
         if item.kind=="Premium" and not item.owned then
             for _,offer in s.catalogue or {} do
-                if offer.sphere==item.key and offer.ready then
-                    local price=self:price(offer)
-                    if price then callback=function() self:purchase(offer,price.." Robux") end;caption="Buy · "..price.." Robux";requirement="Permanent cosmetic · "..price.." Robux" end
+                if offer.sphere==item.key then
+                    local price,status=self:price(offer)
+                    requirement="Locked · Permanent cosmetic · "..status
+                    if price and offer.ready then callback=function() self:purchase(offer,price.." Robux") end;caption="Buy · "..price.." Robux" end
                 end
             end
         end

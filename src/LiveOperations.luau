@@ -72,21 +72,7 @@ function Operations.new(context, remote)
         return self:receipt(info)
     end
     Market.PromptGamePassPurchaseFinished:Connect(function(player, passId, purchased)
-        StudioCommerce.record(self.studioCommerce,"passFinished",{id=passId,purchased=purchased})
-        local data = context.state(player)
-        if not data or not purchased then return end
-        for _, pass in configuredPasses do
-            if validId(pass.id) and pass.id == passId then
-                if self.studioCommerce then
-                    local owned = self.studioCommerce.ownership[player.UserId] or {}
-                    self.studioCommerce.ownership[player.UserId] = owned
-                    owned[passId] = true
-                end
-                self:checkPass(player, data, pass.key, true)
-                self:send(player, self:owns(data, pass.key) and "Permanent benefit unlocked." or "Ownership verification pending. Please reopen the shop shortly.")
-                break
-            end
-        end
+        self:passFinished(player, passId, purchased)
     end)
     Market.PromptProductPurchaseFinished:Connect(function(userId, productId, purchased)
         StudioCommerce.record(self.studioCommerce,"productFinished",{id=productId,purchased=purchased})
@@ -100,6 +86,24 @@ function Operations.new(context, remote)
         end
     end)
     return self
+end
+
+function Operations:passFinished(player, passId, purchased)
+    StudioCommerce.record(self.studioCommerce,"passFinished",{id=passId,purchased=purchased})
+    local data = self.context.state(player)
+    if not data then return end
+    for _, pass in configuredPasses do
+        if validId(pass.id) and pass.id == passId then
+            StudioCommerce.completePass(self.studioCommerce, player.UserId, passId, purchased)
+            -- The production event is not an entitlement: always query Roblox on the server.
+            self:checkPass(player, data, pass.key, true)
+            if self.context.state(player) ~= data then return end
+            self:send(player, purchased and (self:owns(data, pass.key)
+                and "Permanent benefit unlocked." or "Ownership verification pending. Please reopen the collection shortly.")
+                or "Purchase cancelled. Your owned items are unchanged.")
+            return
+        end
+    end
 end
 
 function Operations:metric(player, name, level)
@@ -323,8 +327,7 @@ function Operations:checkPass(player, data, key, force)
     cached.checking = true
     local ok, ownership = pcall(function()
         if self.studioCommerce then
-            local owned = self.studioCommerce.ownership[player.UserId]
-            return owned ~= nil and owned[pass.id] == true
+            return StudioCommerce.owns(self.studioCommerce, player.UserId, pass.id)
         end
         return Market:UserOwnsGamePassAsync(player.UserId, pass.id)
     end)
@@ -563,8 +566,12 @@ function Operations:prompt(player, data, key, expectedStage)
                 return true
             end
             Market:PromptProductPurchase(player, item.id)
-        elseif not self:checkPass(player, data, key, true) then
-            Market:PromptGamePassPurchase(player, item.id)
+        else
+            local owned = self:checkPass(player, data, key, true)
+            local entitlement = data.entitlements and data.entitlements[key]
+            if not entitlement or entitlement.checking or not entitlement.lookupOK
+                or self.context.state(player) ~= data or player:GetAttribute("ParallaxDuoBusy") then return false end
+            if not owned then Market:PromptGamePassPurchase(player, item.id) end
         end
         return true
     end)

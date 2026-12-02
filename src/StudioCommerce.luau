@@ -13,7 +13,7 @@ function Studio.new(memoryProfiles)
     if not Run:IsStudio() or memoryProfiles ~= true
         or Storage:GetAttribute("ParallaxMonetizationTest") ~= true then return nil end
     local records = {}
-    active = {ownership={}, events={}, receipts={}}
+    active = {ownership={}, ownershipFailures={}, events={}, receipts={}}
     active.store = {
         GetAsync=function(_, key) return copy(records[key]) end,
         UpdateAsync=function(_, key, transform)
@@ -23,6 +23,18 @@ function Studio.new(memoryProfiles)
         end,
     }
     return active
+end
+function Studio.owns(mode, userId, passId)
+    assert(Run:IsStudio() and mode, "Studio commerce mode required")
+    if mode.ownershipFailures and mode.ownershipFailures[userId] then error("Simulated ownership query failure") end
+    local owned = mode.ownership[userId]
+    return owned ~= nil and owned[passId] == true
+end
+function Studio.completePass(mode, userId, passId, purchased)
+    if not Run:IsStudio() or not mode or purchased ~= true then return end
+    local owned = mode.ownership[userId] or {}
+    mode.ownership[userId] = owned
+    owned[passId] = true -- Only called after matching a configured pass on the server.
 end
 function Studio.record(mode, kind, value)
     if not Run:IsStudio() or not mode then return end

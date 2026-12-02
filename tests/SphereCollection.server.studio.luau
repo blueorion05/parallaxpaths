@@ -40,12 +40,12 @@ check('VIP ownership persists',reloaded.ownedSpheres['sphere.royalamethyst.v1']=
 check('owned VIP equips',Rules.equip(reloaded,'sphere.royalamethyst.v1')==true)
 check('unowned premium rejects equip',Rules.equip(reloaded,'sphere.cybercore.v1')==false)
 for _,pass in Config.spherePasses do
-    if pass.sphere:match('%.v1$')then check(pass.key..' remains unconfigured',pass.id==0)end
+    if pass.sphere:match('%.v1$')then check(pass.key..' configured',pass.id>0)end
 end
 operation.flags={Shop=true};operation.checkoutEnabled=function()return true end;operation.options={}
 for _,pass in Config.spherePasses do operation.options[pass.key]=pass end
 data.canSave=true
-check('unconfigured forged purchase fails closed',operation:prompt(player,data,'SphereCyberCore')=='This item is unavailable.')
+check('unconfigured forged purchase fails closed',operation:prompt(player,data,'SphereSolar')=='This item is unavailable.')
 local sum=Score.summary(wallet,require(R.ParallaxLevelRegistry))
 local collection,nextUnlock=Score.collection(wallet,require(R.ParallaxLevelRegistry))
 check('next attainable unlock is Amber',nextUnlock.name=='Amber')

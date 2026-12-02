@@ -28,13 +28,13 @@ return {
         { key = "GleamsTreasury", label = "Treasury of Gleams", id = 3737168388, balance = "gleams", amount = 12000, targetPrice = 999, icon = "GleamsTreasury", description = "Adds 12,000 Gleams. Repeatable purchase; VIP does not multiply purchased Gleams." },
     },
     spherePasses = {
-        -- Direct permanent entitlements. Target prices are proposals only.
-        {key="SphereCyberCore",label="Cyber Core",id=0,sphere="sphere.cybercore.v1",targetPrice=79,description="Permanent Cyber Core cosmetic sphere."},
-        {key="SpherePrismatic",label="Prismatic",id=0,sphere="sphere.prismatic.v1",targetPrice=129,description="Permanent Prismatic cosmetic sphere."},
-        {key="SphereMastermind",label="Mastermind",id=0,sphere="sphere.mastermind.v1",targetPrice=149,description="Permanent Mastermind cosmetic sphere. No IQ benefit."},
-        {key="SphereSingularity",label="Singularity",id=0,sphere="sphere.singularity.v1",targetPrice=199,description="Permanent Singularity cosmetic sphere. No gravity changes."},
-        {key="SphereSakura",label="Sakura",id=0,sphere="sphere.sakura.v1",targetPrice=99,description="Permanent Sakura cosmetic sphere."},
-        {key="SphereCandyPop",label="Candy Pop",id=0,sphere="sphere.candypop.v1",targetPrice=49,description="Permanent Candy Pop cosmetic sphere."},
+        -- Verified in universe 10772215833 on 2 December 2026. Display Roblox's client quote.
+        {key="SphereCyberCore",label="Cyber Core",id=2104547288,sphere="sphere.cybercore.v1",targetPrice=79,description="Permanent Cyber Core cosmetic sphere."},
+        {key="SpherePrismatic",label="Prismatic",id=2107522873,sphere="sphere.prismatic.v1",targetPrice=129,description="Permanent Prismatic cosmetic sphere."},
+        {key="SphereMastermind",label="Mastermind",id=2108290759,sphere="sphere.mastermind.v1",targetPrice=149,description="Permanent Mastermind cosmetic sphere. No IQ benefit."},
+        {key="SphereSingularity",label="Singularity",id=2105735275,sphere="sphere.singularity.v1",targetPrice=199,description="Permanent Singularity cosmetic sphere. No gravity changes."},
+        {key="SphereSakura",label="Sakura",id=2108656646,sphere="sphere.sakura.v1",targetPrice=99,description="Permanent Sakura cosmetic sphere."},
+        {key="SphereCandyPop",label="Candy Pop",id=2108368760,sphere="sphere.candypop.v1",targetPrice=49,description="Permanent Candy Pop cosmetic sphere."},
         {key="SphereSolar",label="Solar Sphere",id=0,sphere="sphere.premium1.v2",description="Exclusive Solar cosmetic sphere."},
         {key="SphereLunar",label="Lunar Sphere",id=0,sphere="sphere.premium2.v2",description="Exclusive Lunar cosmetic sphere."},
     },

@@ -20,18 +20,19 @@ local ok,result=pcall(function()
  local function quote()return {IsForSale=true,PriceInRobux=15,ProductId=product.id}end
  local function reset()calls=0;d.stage=4;d.finished=nil;d.wallet=Rules.read(nil);lookup=quote end
  local intent={stage=4,tier=1,price=15}
- reset();assert(not ops:prompt({},d,"Hints",intent) and calls==1 and d.wallet.tickets==0 and not d.wallet.hints["4"])
+ local player={GetAttribute=function()return nil end}
+ reset();assert(not ops:prompt(player,d,"Hints",intent) and calls==1 and d.wallet.tickets==0 and not d.wallet.hints["4"])
  for _,mutate in {
   function()d.stage=5 end,function()d.wallet.tickets=1 end,function()d.wallet.hints["4"]=1 end,
   function()d.finished=true end,
  } do
   reset();lookup=function()mutate();return quote()end
-  assert(ops:prompt({},d,"Hints",intent) and calls==0)
+  assert(ops:prompt(player,d,"Hints",intent) and calls==0)
  end
  reset();lookup=function()local q=quote();q.PriceInRobux=16;return q end
- assert(ops:prompt({},d,"Hints",intent) and calls==0)
+ assert(ops:prompt(player,d,"Hints",intent) and calls==0)
  reset();lookup=function()error("pricing unavailable")end
- assert(ops:prompt({},d,"Hints",intent) and calls==0 and d.wallet.tickets==0 and not d.wallet.hints["4"])
+ assert(ops:prompt(player,d,"Hints",intent) and calls==0 and d.wallet.tickets==0 and not d.wallet.hints["4"])
  return {passed=7,cases="eligible prompt only; level/tier/funds/completion/price rechecks; failed pricing grants nothing",nativePurchases=false}
 end)
 module:Destroy();_G.PPHintMarket=nil

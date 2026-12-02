@@ -1,0 +1,1717 @@
+{
+  "milestone": "PP-MON-SPHERE-001",
+  "date": "2026-12-02",
+  "universe": 10772215833,
+  "place": 127176765363804,
+  "discovery": {
+    "gamePasses": [
+      {
+        "gamePassId": 2105735275,
+        "name": "Singularity",
+        "description": "Bend perspective with the power of the cosmos. Permanently unlock the exclusive Singularity sphere skin.",
+        "isForSale": true,
+        "iconAssetId": 74924489860635,
+        "createdTimestamp": "2026-12-02T10:38:40.74Z",
+        "updatedTimestamp": "2026-12-02T10:38:50.86Z",
+        "priceInformation": {
+          "defaultPriceInRobux": 199,
+          "enabledFeatures": []
+        },
+        "isManagedPricingEnabled": false,
+        "isTrialEnabled": false
+      },
+      {
+        "gamePassId": 2108290759,
+        "name": "Mastermind",
+        "description": "Show your passion for mind-bending puzzles with the exclusive Mastermind sphere skin. Yours permanently.",
+        "isForSale": true,
+        "iconAssetId": 101823739805270,
+        "createdTimestamp": "2026-12-02T10:38:12.694Z",
+        "updatedTimestamp": "2026-12-02T10:38:24.102Z",
+        "priceInformation": {
+          "defaultPriceInRobux": 149,
+          "enabledFeatures": []
+        },
+        "isManagedPricingEnabled": false,
+        "isTrialEnabled": false
+      },
+      {
+        "gamePassId": 2107522873,
+        "name": "Prismatic",
+        "description": "Experience every perspective in brilliant color. Permanently unlock the exclusive Prismatic sphere skin.",
+        "isForSale": true,
+        "iconAssetId": 121565457649650,
+        "createdTimestamp": "2026-12-02T10:37:14.953Z",
+        "updatedTimestamp": "2026-12-02T10:37:50.532Z",
+        "priceInformation": {
+          "defaultPriceInRobux": 129,
+          "enabledFeatures": []
+        },
+        "isManagedPricingEnabled": false,
+        "isTrialEnabled": false
+      },
+      {
+        "gamePassId": 2108656646,
+        "name": "Sakura",
+        "description": "Let cherry blossoms follow your every rotation. Permanently unlock the elegant Sakura sphere skin.",
+        "isForSale": true,
+        "iconAssetId": 106547728457288,
+        "createdTimestamp": "2026-12-02T10:36:40.211Z",
+        "updatedTimestamp": "2026-12-02T10:36:51.3Z",
+        "priceInformation": {
+          "defaultPriceInRobux": 99,
+          "enabledFeatures": []
+        },
+        "isManagedPricingEnabled": false,
+        "isTrialEnabled": false
+      },
+      {
+        "gamePassId": 2104547288,
+        "name": "Cyber Core",
+        "description": "Explore impossible paths with futuristic energy. Permanently unlock the exclusive Cyber Core sphere skin.",
+        "isForSale": true,
+        "iconAssetId": 87567240767256,
+        "createdTimestamp": "2026-12-02T10:35:53.493Z",
+        "updatedTimestamp": "2026-12-02T10:36:14.941Z",
+        "priceInformation": {
+          "defaultPriceInRobux": 79,
+          "enabledFeatures": []
+        },
+        "isManagedPricingEnabled": false,
+        "isTrialEnabled": false
+      },
+      {
+        "gamePassId": 2108368760,
+        "name": "Candy Pop",
+        "description": "Add a splash of sweetness to your adventure! Permanently unlock the vibrant Candy Pop sphere skin.",
+        "isForSale": true,
+        "iconAssetId": 74849054313411,
+        "createdTimestamp": "2026-12-02T10:35:12.689Z",
+        "updatedTimestamp": "2026-12-02T10:35:25.449Z",
+        "priceInformation": {
+          "defaultPriceInRobux": 49,
+          "enabledFeatures": []
+        },
+        "isManagedPricingEnabled": false,
+        "isTrialEnabled": false
+      },
+      {
+        "gamePassId": 2098309544,
+        "name": "Dual Coil",
+        "description": "Combine faster movement and higher jumps in one powerful permanent coil. Equip it from your Backpack anytime.",
+        "isForSale": true,
+        "iconAssetId": 137516014886263,
+        "createdTimestamp": "2026-11-28T05:49:55.286Z",
+        "updatedTimestamp": "2026-12-01T17:20:03.663Z",
+        "priceInformation": {
+          "defaultPriceInRobux": 149,
+          "enabledFeatures": []
+        },
+        "isManagedPricingEnabled": false,
+        "isTrialEnabled": false
+      },
+      {
+        "gamePassId": 2099725718,
+        "name": "Jump Coil",
+        "description": "Jump higher and discover new paths with a permanently unlocked Jump Coil. Works across gravity orientations.",
+        "isForSale": true,
+        "iconAssetId": 139801967282921,
+        "createdTimestamp": "2026-11-28T05:49:48.017Z",
+        "updatedTimestamp": "2026-12-01T17:20:12.838Z",
+        "priceInformation": {
+          "defaultPriceInRobux": 99,
+          "enabledFeatures": []
+        },
+        "isManagedPricingEnabled": false,
+        "isTrialEnabled": false
+      },
+      {
+        "gamePassId": 2098807534,
+        "name": "Speed Coil",
+        "description": "Move 50% faster with a permanently unlocked Speed Coil. Equip it from your Backpack and explore in any gravity direction.",
+        "isForSale": true,
+        "iconAssetId": 102570180800475,
+        "createdTimestamp": "2026-11-28T05:49:36.364Z",
+        "updatedTimestamp": "2026-12-01T17:20:21.296Z",
+        "priceInformation": {
+          "defaultPriceInRobux": 99,
+          "enabledFeatures": []
+        },
+        "isManagedPricingEnabled": false,
+        "isTrialEnabled": false
+      },
+      {
+        "gamePassId": 2100337602,
+        "name": "VIP",
+        "description": "Become a VIP in Parallax Paths! Unlock four exclusive sphere skins — Royal Amethyst, Celestial Royal, Royal Blossom, and Imperial Pearl — plus a VIP chat tag, exclusive nameplate, and toggleable golden aura. All benefits are permanent!",
+        "isForSale": true,
+        "iconAssetId": 101628188832431,
+        "createdTimestamp": "2026-11-28T05:48:55.12Z",
+        "updatedTimestamp": "2026-12-02T10:39:27.154Z",
+        "priceInformation": {
+          "defaultPriceInRobux": 299,
+          "enabledFeatures": []
+        },
+        "isManagedPricingEnabled": false,
+        "isTrialEnabled": false
+      }
+    ],
+    "nextPageToken": ""
+  },
+  "dashboardUnchanged": true,
+  "finalSuites": {
+    "SpherePassIntegration": {
+      "ok": true,
+      "suite": "SpherePassIntegration",
+      "result": {
+        "nativeCheckout": false,
+        "productionData": false,
+        "passed": 73,
+        "cases": {
+          "1": "VIP ID preserved",
+          "2": "SphereCyberCore verified mapping",
+          "3": "SphereCyberCore unauthorized equip",
+          "4": "SphereCyberCore prompt",
+          "5": "SphereCyberCore cancellation",
+          "6": "SphereCyberCore verified simulated purchase",
+          "7": "SphereCyberCore equip/switch",
+          "8": "SphereCyberCore other player isolated",
+          "9": "SphereCyberCore saved restoration",
+          "10": "SphereCyberCore fresh ownership restoration",
+          "11": "SpherePrismatic verified mapping",
+          "12": "SpherePrismatic unauthorized equip",
+          "13": "SpherePrismatic prompt",
+          "14": "SpherePrismatic cancellation",
+          "15": "SpherePrismatic verified simulated purchase",
+          "16": "SpherePrismatic equip/switch",
+          "17": "SpherePrismatic other player isolated",
+          "18": "SpherePrismatic saved restoration",
+          "19": "SpherePrismatic fresh ownership restoration",
+          "20": "SphereMastermind verified mapping",
+          "21": "SphereMastermind unauthorized equip",
+          "22": "SphereMastermind prompt",
+          "23": "SphereMastermind cancellation",
+          "24": "SphereMastermind verified simulated purchase",
+          "25": "SphereMastermind equip/switch",
+          "26": "SphereMastermind other player isolated",
+          "27": "SphereMastermind saved restoration",
+          "28": "SphereMastermind fresh ownership restoration",
+          "29": "SphereSingularity verified mapping",
+          "30": "SphereSingularity unauthorized equip",
+          "31": "SphereSingularity prompt",
+          "32": "SphereSingularity cancellation",
+          "33": "SphereSingularity verified simulated purchase",
+          "34": "SphereSingularity equip/switch",
+          "35": "SphereSingularity other player isolated",
+          "36": "SphereSingularity saved restoration",
+          "37": "SphereSingularity fresh ownership restoration",
+          "38": "SphereSakura verified mapping",
+          "39": "SphereSakura unauthorized equip",
+          "40": "SphereSakura prompt",
+          "41": "SphereSakura cancellation",
+          "42": "SphereSakura verified simulated purchase",
+          "43": "SphereSakura equip/switch",
+          "44": "SphereSakura other player isolated",
+          "45": "SphereSakura saved restoration",
+          "46": "SphereSakura fresh ownership restoration",
+          "47": "SphereCandyPop verified mapping",
+          "48": "SphereCandyPop unauthorized equip",
+          "49": "SphereCandyPop prompt",
+          "50": "SphereCandyPop cancellation",
+          "51": "SphereCandyPop verified simulated purchase",
+          "52": "SphereCandyPop equip/switch",
+          "53": "SphereCandyPop other player isolated",
+          "54": "SphereCandyPop saved restoration",
+          "55": "SphereCandyPop fresh ownership restoration",
+          "56": "all six tested",
+          "57": "failed lookup blocks checkout",
+          "58": "outage retains verified ownership",
+          "59": "off sale blocks checkout",
+          "60": "price failure blocks checkout",
+          "61": "unknown callback grants nothing",
+          "62": "VIP verified",
+          "63": "VIP Royal Amethyst",
+          "64": "VIP Celestial Royal",
+          "65": "VIP Royal Blossom",
+          "66": "VIP Imperial Pearl",
+          "67": "four VIP skins",
+          "68": "no paid IQ benefits",
+          "69": "unverified success grants nothing",
+          "70": "server verified success unlocks immediately",
+          "71": "failed success verification grants nothing",
+          "72": "purchase racing stale query refreshes",
+          "73": "departed context rejected"
+        }
+      }
+    },
+    "StudioCommerce": {
+      "ok": true,
+      "suite": "StudioCommerce",
+      "result": {
+        "passed": 4,
+        "cases": {
+          "1": "Studio/flag/memory triple guard",
+          "2": "unowned simulation defaults",
+          "3": "isolated copy-safe session ledger",
+          "4": "checkout memory guard"
+        }
+      }
+    },
+    "SphereCollection.server": {
+      "ok": true,
+      "suite": "SphereCollection.server",
+      "result": {
+        "maximum": 900,
+        "checks": {
+          "1": "18 official + 7 retained",
+          "2": "released maximum 900",
+          "3": "legacy Verdant equip survives",
+          "4": "legacy thresholds unchanged",
+          "5": "score cannot grant sphere.royalamethyst.v1",
+          "6": "score cannot grant sphere.celestialroyal.v1",
+          "7": "score cannot grant sphere.royalblossom.v1",
+          "8": "score cannot grant sphere.imperialpearl.v1",
+          "9": "score cannot grant sphere.cybercore.v1",
+          "10": "score cannot grant sphere.prismatic.v1",
+          "11": "score cannot grant sphere.mastermind.v1",
+          "12": "score cannot grant sphere.singularity.v1",
+          "13": "score cannot grant sphere.sakura.v1",
+          "14": "score cannot grant sphere.candypop.v1",
+          "15": "score cannot grant sphere.premium1.v2",
+          "16": "score cannot grant sphere.premium2.v2",
+          "17": "four VIP",
+          "18": "six new + two retained premium",
+          "19": "unknown entitlement no grant",
+          "20": "unowned VIP fails",
+          "21": "unowned VIP writes nothing",
+          "22": "verified VIP succeeds",
+          "23": "VIP grants sphere.royalamethyst.v1",
+          "24": "VIP grants sphere.celestialroyal.v1",
+          "25": "VIP grants sphere.royalblossom.v1",
+          "26": "VIP grants sphere.imperialpearl.v1",
+          "27": "single saved grant",
+          "28": "repeated verification idempotent",
+          "29": "VIP does not change score",
+          "30": "VIP ownership persists",
+          "31": "owned VIP equips",
+          "32": "unowned premium rejects equip",
+          "33": "SphereCyberCore configured",
+          "34": "SpherePrismatic configured",
+          "35": "SphereMastermind configured",
+          "36": "SphereSingularity configured",
+          "37": "SphereSakura configured",
+          "38": "SphereCandyPop configured",
+          "39": "unconfigured forged purchase fails closed",
+          "40": "next attainable unlock is Amber",
+          "41": "unreachable IQ disclosed"
+        }
+      }
+    },
+    "EntitlementSafety": {
+      "ok": true,
+      "suite": "EntitlementSafety",
+      "result": {
+        "realDataStores": false,
+        "realPurchases": false,
+        "passed": 3,
+        "cases": {
+          "1": "verified ownership survives API failures; failed lookups grant nothing",
+          "2": "coil switching, no stacking, expiry, respawn and per-owner independence",
+          "3": "jump impulse and movement follow all signed axes and arbitrary gravity"
+        }
+      }
+    },
+    "MonetizationBalance": {
+      "ok": false,
+      "suite": "MonetizationBalance",
+      "result": "Requested module experienced an error while loading"
+    },
+    "HintCheckout": {
+      "ok": true,
+      "suite": "HintCheckout",
+      "result": {
+        "passed": 7,
+        "cases": "eligible prompt only; level/tier/funds/completion/price rechecks; failed pricing grants nothing",
+        "nativePurchases": false
+      }
+    },
+    "GleamsFix": {
+      "ok": false,
+      "suite": "GleamsFix",
+      "result": "Requested module experienced an error while loading"
+    },
+    "Gleams2": {
+      "ok": false,
+      "suite": "Gleams2",
+      "result": "Requested module experienced an error while loading"
+    },
+    "SkipSafety": {
+      "ok": true,
+      "suite": "SkipSafety",
+      "result": {
+        "realDataStores": false,
+        "realPurchases": false,
+        "passed": 5,
+        "cases": {
+          "1": "existing Skip Credit spends immediately and only once",
+          "2": "durable receipt attempts original skip once despite duplicate callbacks",
+          "3": "cancelled, disconnected, changed, finished and ineligible intents retain credits",
+          "4": "a credit arriving during price lookup avoids a redundant checkout",
+          "5": "ineligibility during storage and unavailable checkout cannot consume"
+        }
+      }
+    },
+    "HintPolicy": {
+      "ok": true,
+      "suite": "HintPolicy",
+      "result": {
+        "nativePurchases": false,
+        "cases": {
+          "1": "Level 3 free / Level 4 paid boundary and future default",
+          "2": "Installed levels have distinct verified tiers; invalid content fails closed",
+          "3": "Sequential spending, free rereading and serialized reconnect ownership",
+          "4": "Server duplicate requests and retried transforms consume once; no IQ change",
+          "5": "Purchase eligibility excludes owned tiers, funded wallets, completed and unavailable content",
+          "6": "Only owned text is sent to the client"
+        },
+        "passed": 6,
+        "productionDataAccess": false
+      }
+    },
+    "SpherePassUI.client": {
+      "ok": true,
+      "suite": "SpherePassUI.client",
+      "result": {
+        "nativeCheckout": false,
+        "cases": {
+          "1": "initial quote pending",
+          "2": "player quote replaces base recommendation",
+          "3": "collection rerenders when quote arrives",
+          "4": "quote coalesced",
+          "5": "Buy closes collection and requests native checkout directly",
+          "6": "unavailable Buy cannot send",
+          "7": "sale fails closed",
+          "8": "fail fails closed",
+          "9": "failed quote retries with fresh Roblox price",
+          "10": "ID zero unavailable",
+          "11": "owned premium label reflects permanent access"
+        },
+        "passed": 11,
+        "regionalPriceStub": 23
+      }
+    },
+    "SphereControl.client": {
+      "ok": true,
+      "suite": "SphereControl.client",
+      "result": {
+        "1": "mouse inner body",
+        "2": "mouse circumference",
+        "3": "mouse outward tolerance",
+        "4": "mouse outer rejection",
+        "5": "touch outward tolerance",
+        "6": "touch outer rejection",
+        "7": "touch inner body",
+        "8": "touch inward circumference",
+        "9": "falsehorizontal begin",
+        "10": "falsehorizontal selection",
+        "11": "falsehorizontal unchanged rotation math",
+        "12": "falsehorizontal mode lock",
+        "13": "falsehorizontal packet lifecycle",
+        "14": "falsehorizontal caption removed",
+        "15": "falsevertical begin",
+        "16": "falsevertical selection",
+        "17": "falsevertical unchanged rotation math",
+        "18": "falsevertical mode lock",
+        "19": "falsevertical packet lifecycle",
+        "20": "falsevertical caption removed",
+        "21": "falsecircular begin",
+        "22": "falsecircular selection",
+        "23": "falsecircular unchanged rotation math",
+        "24": "falsecircular mode lock",
+        "25": "falsecircular packet lifecycle",
+        "26": "falsecircular caption removed",
+        "27": "truehorizontal begin",
+        "28": "truehorizontal selection",
+        "29": "truehorizontal unchanged rotation math",
+        "30": "truehorizontal mode lock",
+        "31": "truehorizontal packet lifecycle",
+        "32": "truehorizontal caption removed",
+        "33": "truevertical begin",
+        "34": "truevertical selection",
+        "35": "truevertical unchanged rotation math",
+        "36": "truevertical mode lock",
+        "37": "truevertical packet lifecycle",
+        "38": "truevertical caption removed",
+        "39": "truecircular begin",
+        "40": "truecircular selection",
+        "41": "truecircular unchanged rotation math",
+        "42": "truecircular mode lock",
+        "43": "truecircular packet lifecycle",
+        "44": "truecircular caption removed",
+        "45": "uniform region sphere.aurora.v1",
+        "46": "uniform region sphere.prismatic.v1",
+        "47": "uniform region sphere.frostbite.v1",
+        "48": "uniform region sphere.candypop.v1",
+        "49": "uniform region sphere.jade.v1",
+        "50": "uniform region sphere.imperialpearl.v1",
+        "51": "uniform region sphere.mastery3.v2",
+        "52": "uniform region sphere.blue.v1",
+        "53": "uniform region sphere.sakura.v1",
+        "54": "uniform region sphere.starlight.v1",
+        "55": "uniform region sphere.royalamethyst.v1",
+        "56": "uniform region sphere.mastermind.v1",
+        "57": "uniform region sphere.premium1.v2",
+        "58": "uniform region sphere.oceanheart.v1",
+        "59": "uniform region sphere.premium2.v2",
+        "60": "uniform region sphere.twinorbit.v1",
+        "61": "uniform region sphere.royalblossom.v1",
+        "62": "uniform region sphere.celestialroyal.v1",
+        "63": "uniform region sphere.singularity.v1",
+        "64": "uniform region sphere.verdant.v1",
+        "65": "uniform region sphere.cybercore.v1",
+        "66": "uniform region sphere.mastery1.v2",
+        "67": "uniform region sphere.amber.v1",
+        "68": "uniform region sphere.magma.v1",
+        "69": "uniform region sphere.mastery2.v2"
+      }
+    }
+  },
+  "prechangeBaseline": {
+    "results": {
+      "1": {
+        "ok": false,
+        "suite": "MonetizationBalance",
+        "result": "Requested module experienced an error while loading"
+      },
+      "2": {
+        "ok": false,
+        "suite": "Gleams2",
+        "result": "Requested module experienced an error while loading"
+      },
+      "3": {
+        "ok": false,
+        "suite": "GleamsFix",
+        "result": "Requested module experienced an error while loading"
+      }
+    },
+    "baseline": "HEAD before PP-MON-SPHERE-001"
+  },
+  "native": {
+    "result": "Already owned; account not charged",
+    "passFinished": [
+      {
+        "id": 2104547288,
+        "purchased": false
+      },
+      {
+        "id": 2107522873,
+        "purchased": false
+      },
+      {
+        "id": 2108290759,
+        "purchased": false
+      },
+      {
+        "id": 2105735275,
+        "purchased": false
+      },
+      {
+        "id": 2108656646,
+        "purchased": false
+      },
+      {
+        "id": 2108368760,
+        "purchased": false
+      }
+    ],
+    "simulationMapAfterNative": {},
+    "nativeSuccessfulPurchases": 0
+  },
+  "realOwnershipJoins": [
+    {
+      "passes": {
+        "1": {
+          "key": "SphereCyberCore",
+          "owned": true
+        },
+        "2": {
+          "key": "SpherePrismatic",
+          "owned": true
+        },
+        "3": {
+          "key": "SphereMastermind",
+          "owned": true
+        },
+        "4": {
+          "key": "SphereSingularity",
+          "owned": true
+        },
+        "5": {
+          "key": "SphereSakura",
+          "owned": true
+        },
+        "6": {
+          "key": "SphereCandyPop",
+          "owned": true
+        },
+        "7": {
+          "key": "SphereSolar",
+          "owned": false
+        },
+        "8": {
+          "key": "SphereLunar",
+          "owned": false
+        }
+      },
+      "checkoutEnabled": false,
+      "spheres": {
+        "1": {
+          "owned": true,
+          "name": "Royal Amethyst",
+          "equipped": false
+        },
+        "2": {
+          "owned": true,
+          "name": "Celestial Royal",
+          "equipped": false
+        },
+        "3": {
+          "owned": true,
+          "name": "Royal Blossom",
+          "equipped": false
+        },
+        "4": {
+          "owned": true,
+          "name": "Imperial Pearl",
+          "equipped": false
+        },
+        "5": {
+          "owned": true,
+          "name": "Cyber Core",
+          "equipped": false
+        },
+        "6": {
+          "owned": true,
+          "name": "Prismatic",
+          "equipped": false
+        },
+        "7": {
+          "owned": true,
+          "name": "Mastermind",
+          "equipped": false
+        },
+        "8": {
+          "owned": true,
+          "name": "Singularity",
+          "equipped": false
+        },
+        "9": {
+          "owned": true,
+          "name": "Sakura",
+          "equipped": false
+        },
+        "10": {
+          "owned": true,
+          "name": "Candy Pop",
+          "equipped": false
+        },
+        "11": {
+          "owned": false,
+          "name": "Solar (premium slot)",
+          "equipped": false
+        },
+        "12": {
+          "owned": false,
+          "name": "Lunar (premium slot)",
+          "equipped": false
+        }
+      },
+      "equipped": "sphere.blue.v1",
+      "iq": 0,
+      "vip": true
+    },
+    {
+      "passes": {
+        "1": {
+          "key": "SphereCyberCore",
+          "owned": true
+        },
+        "2": {
+          "key": "SpherePrismatic",
+          "owned": true
+        },
+        "3": {
+          "key": "SphereMastermind",
+          "owned": true
+        },
+        "4": {
+          "key": "SphereSingularity",
+          "owned": true
+        },
+        "5": {
+          "key": "SphereSakura",
+          "owned": true
+        },
+        "6": {
+          "key": "SphereCandyPop",
+          "owned": true
+        },
+        "7": {
+          "key": "SphereSolar",
+          "owned": false
+        },
+        "8": {
+          "key": "SphereLunar",
+          "owned": false
+        }
+      },
+      "checkoutEnabled": false,
+      "vipSpheres": {
+        "1": {
+          "owned": true,
+          "name": "Royal Amethyst"
+        },
+        "2": {
+          "owned": true,
+          "name": "Celestial Royal"
+        },
+        "3": {
+          "owned": true,
+          "name": "Royal Blossom"
+        },
+        "4": {
+          "owned": true,
+          "name": "Imperial Pearl"
+        }
+      },
+      "equipped": "sphere.blue.v1",
+      "iq": 0,
+      "vip": true
+    }
+  ],
+  "finalRuntimeErrors": {
+    "1": "Failed to load plugin {type=BuiltInStandalone filepath=Assistant_25212.rbxm OTA pluginVersionId=25212} in datamodel PlayServer",
+    "2": "Failed to load plugin {type=BuiltInStandalone filepath=Assistant_25212.rbxm OTA pluginVersionId=25212} in datamodel PlayClient"
+  },
+  "sourceAudit": {
+    "checked": 120,
+    "mismatches": []
+  },
+  "sourceManifest": [
+    {
+      "path": [
+        "ReplicatedFirst",
+        "ParallaxJoinBootstrap"
+      ],
+      "file": "src/JoinBootstrap.client.luau",
+      "hash": 3929593088
+    },
+    {
+      "path": [
+        "ReplicatedFirst",
+        "ParallaxJoinExperience"
+      ],
+      "file": "src/JoinExperience.luau",
+      "hash": 2824902361
+    },
+    {
+      "path": [
+        "ReplicatedFirst",
+        "ParallaxTheme"
+      ],
+      "file": "src/Theme.luau",
+      "hash": 196896748
+    },
+    {
+      "path": [
+        "ReplicatedFirst",
+        "ParallaxUIAssets"
+      ],
+      "file": "src/UIAssets.luau",
+      "hash": 4127186381
+    },
+    {
+      "path": [
+        "ServerStorage",
+        "ParallaxLevelBuilders",
+        "FirstAlignment"
+      ],
+      "file": "src/levels/FirstAlignment.luau",
+      "hash": 2684326289
+    },
+    {
+      "path": [
+        "ServerStorage",
+        "ParallaxLevelBuilders",
+        "RisingPath"
+      ],
+      "file": "src/levels/RisingPath.luau",
+      "hash": 1544538841
+    },
+    {
+      "path": [
+        "ServerStorage",
+        "ParallaxLevelBuilders",
+        "CelestialRing"
+      ],
+      "file": "src/levels/CelestialRing.luau",
+      "hash": 2913451576
+    },
+    {
+      "path": [
+        "ServerStorage",
+        "ParallaxLevelBuilders",
+        "BrokenAqueduct"
+      ],
+      "file": "src/levels/BrokenAqueduct.luau",
+      "hash": 218900140
+    },
+    {
+      "path": [
+        "ServerStorage",
+        "ParallaxLevelBuilders",
+        "SealedObservatory"
+      ],
+      "file": "src/levels/SealedObservatory.luau",
+      "hash": 3437788442
+    },
+    {
+      "path": [
+        "ServerStorage",
+        "ParallaxLevelBuilders",
+        "CelestialDescent"
+      ],
+      "file": "src/levels/CelestialDescent.luau",
+      "hash": 1583943391
+    },
+    {
+      "path": [
+        "ServerStorage",
+        "ParallaxLevelBuilders",
+        "TurningGate"
+      ],
+      "file": "src/levels/TurningGate.luau",
+      "hash": 1865571988
+    },
+    {
+      "path": [
+        "ServerStorage",
+        "ParallaxLevelBuilders",
+        "FracturedStairway"
+      ],
+      "file": "src/levels/FracturedStairway.luau",
+      "hash": 3144288925
+    },
+    {
+      "path": [
+        "ServerStorage",
+        "ParallaxLevelBuilders",
+        "ForbiddenCauseway"
+      ],
+      "file": "src/levels/ForbiddenCauseway.luau",
+      "hash": 3621507435
+    },
+    {
+      "path": [
+        "ServerStorage",
+        "ParallaxLevelBuilders",
+        "WelcomeIsland"
+      ],
+      "file": "src/levels/WelcomeIsland.luau",
+      "hash": 3190542000
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxDuoRecords"
+      ],
+      "file": "src/DuoRecords.luau",
+      "hash": 79298123
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxDuoStorage"
+      ],
+      "file": "src/DuoStorage.luau",
+      "hash": 3761724070
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxDuoCompetition"
+      ],
+      "file": "src/DuoCompetition.luau",
+      "hash": 1279148566
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxDuoCompetitionService"
+      ],
+      "file": "src/DuoCompetitionService.luau",
+      "hash": 3856039437
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxDuoRun"
+      ],
+      "file": "src/DuoRun.luau",
+      "hash": 1888239918
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxDuoCapture"
+      ],
+      "file": "src/DuoCapture.luau",
+      "hash": 2134554465
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxDuoService"
+      ],
+      "file": "src/DuoService.luau",
+      "hash": 760060427
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxSyncCameraServer"
+      ],
+      "file": "src/SyncCameraServer.luau",
+      "hash": 2256014905
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxServer"
+      ],
+      "file": "src/ServerMain.server.luau",
+      "hash": 3662419305
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxProgression"
+      ],
+      "file": "src/Progression.luau",
+      "hash": 148229738
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxPuzzleRules"
+      ],
+      "file": "src/PuzzleRules.luau",
+      "hash": 2361233479
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxMovementGuard"
+      ],
+      "file": "src/MovementGuard.luau",
+      "hash": 175390235
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxGravityController"
+      ],
+      "file": "src/GravityController.luau",
+      "hash": 568070805
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxGravityAnimation"
+      ],
+      "file": "src/GravityAnimation.luau",
+      "hash": 562618583
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxProductRegistry"
+      ],
+      "file": "src/ProductRegistry.luau",
+      "hash": 524025587
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxRewardRules"
+      ],
+      "file": "src/RewardRules.luau",
+      "hash": 1730719014
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxReceiptJournal"
+      ],
+      "file": "src/ReceiptJournal.luau",
+      "hash": 2306727653
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxPuzzleHints"
+      ],
+      "file": "src/PuzzleHints.luau",
+      "hash": 409473483
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxLiveOperations"
+      ],
+      "file": "src/LiveOperations.luau",
+      "hash": 286312086
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxCoilTools"
+      ],
+      "file": "src/CoilTools.luau",
+      "hash": 4179411698
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxWelcomeBadge"
+      ],
+      "file": "src/WelcomeBadge.luau",
+      "hash": 802341877
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxBadgeRegistry"
+      ],
+      "file": "src/BadgeRegistry.luau",
+      "hash": 2979940660
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxPerformanceScore"
+      ],
+      "file": "src/PerformanceScore.luau",
+      "hash": 1305019634
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxJoinGate"
+      ],
+      "file": "src/JoinGate.luau",
+      "hash": 1668306921
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxStudioCommerce"
+      ],
+      "file": "src/StudioCommerce.luau",
+      "hash": 2925702536
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxStudioProgress"
+      ],
+      "file": "src/StudioProgress.luau",
+      "hash": 1989189795
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxObjectService"
+      ],
+      "file": "src/ObjectService.luau",
+      "hash": 3057791783
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxSocialSeating"
+      ],
+      "file": "src/SocialSeating.luau",
+      "hash": 839388176
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxHazardService"
+      ],
+      "file": "src/HazardService.luau",
+      "hash": 2417970032
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "ParallaxCosmeticPresentation"
+      ],
+      "file": "src/CosmeticPresentation.luau",
+      "hash": 1453064637
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "Continuous",
+        "Runtime"
+      ],
+      "file": "src/continuous/Runtime.luau",
+      "hash": 3058763684
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "Continuous",
+        "Physics"
+      ],
+      "file": "src/continuous/Physics.luau",
+      "hash": 4064766485
+    },
+    {
+      "path": [
+        "ServerScriptService",
+        "Continuous",
+        "Session"
+      ],
+      "file": "src/continuous/Session.luau",
+      "hash": 641479805
+    },
+    {
+      "path": [
+        "StarterPlayer",
+        "StarterPlayerScripts",
+        "ParallaxDuoRecordsClient"
+      ],
+      "file": "src/DuoRecords.client.luau",
+      "hash": 1706913278
+    },
+    {
+      "path": [
+        "StarterPlayer",
+        "StarterPlayerScripts",
+        "ParallaxObjectControl"
+      ],
+      "file": "src/ObjectControl.client.luau",
+      "hash": 3161571214
+    },
+    {
+      "path": [
+        "StarterPlayer",
+        "StarterPlayerScripts",
+        "ParallaxMonetizationPresentation"
+      ],
+      "file": "src/MonetizationPresentation.client.luau",
+      "hash": 600350947
+    },
+    {
+      "path": [
+        "StarterPlayer",
+        "StarterPlayerScripts",
+        "ParallaxAvatarPresentationLifecycle"
+      ],
+      "file": "src/AvatarPresentationLifecycle.client.luau",
+      "hash": 3470684049
+    },
+    {
+      "path": [
+        "StarterPlayer",
+        "StarterPlayerScripts",
+        "ParallaxClient"
+      ],
+      "file": "src/ClientMain.client.luau",
+      "hash": 180760980
+    },
+    {
+      "path": [
+        "StarterPlayer",
+        "StarterPlayerScripts",
+        "ParallaxGravityAnimationClient"
+      ],
+      "file": "src/GravityAnimation.client.luau",
+      "hash": 2922380813
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxAudioCatalogue"
+      ],
+      "file": "src/AudioCatalogue.luau",
+      "hash": 4277644934
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxAudioController"
+      ],
+      "file": "src/AudioController.luau",
+      "hash": 960807019
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxGateway"
+      ],
+      "file": "src/Gateway.luau",
+      "hash": 2159290241
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxGatewayEffects"
+      ],
+      "file": "src/GatewayEffects.luau",
+      "hash": 489364285
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxVisualDistance"
+      ],
+      "file": "src/VisualDistance.luau",
+      "hash": 2883237357
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxHazardVisuals"
+      ],
+      "file": "src/HazardVisuals.luau",
+      "hash": 1075780646
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxObjectMath"
+      ],
+      "file": "src/ObjectMath.luau",
+      "hash": 2271337765
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxObjectIsolation"
+      ],
+      "file": "src/ObjectIsolation.luau",
+      "hash": 3321085571
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxObjectNavigator"
+      ],
+      "file": "src/ObjectNavigator.luau",
+      "hash": 2307859802
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxDuoRecordsBoard"
+      ],
+      "file": "src/DuoRecordsBoard.luau",
+      "hash": 790572626
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxDuoCourse"
+      ],
+      "file": "src/DuoCourse.luau",
+      "hash": 3200822059
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxDuoArchitecture"
+      ],
+      "file": "src/DuoArchitecture.luau",
+      "hash": 2566496376
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxDuoEffects"
+      ],
+      "file": "src/DuoEffects.luau",
+      "hash": 1020532864
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxDuoUIMode"
+      ],
+      "file": "src/DuoUIMode.luau",
+      "hash": 3146665956
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxDuoPresentation"
+      ],
+      "file": "src/DuoPresentation.luau",
+      "hash": 3833173942
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxDuoHUD"
+      ],
+      "file": "src/DuoHUD.luau",
+      "hash": 3775699362
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxDuoPods"
+      ],
+      "file": "src/DuoPods.luau",
+      "hash": 343086831
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxNexusPalette"
+      ],
+      "file": "src/NexusPalette.luau",
+      "hash": 3200940382
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxNexusInterior"
+      ],
+      "file": "src/NexusInterior.luau",
+      "hash": 3484783947
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxNexusPresentation"
+      ],
+      "file": "src/NexusPresentation.luau",
+      "hash": 3746768937
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxNexusSignage"
+      ],
+      "file": "src/NexusSignage.luau",
+      "hash": 2155222675
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxCelestialNexus"
+      ],
+      "file": "src/CelestialNexus.luau",
+      "hash": 4023346721
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxCompletionWaiting"
+      ],
+      "file": "src/CompletionWaiting.luau",
+      "hash": 2016561572
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxGleamCatalogue"
+      ],
+      "file": "src/GleamCatalogue.luau",
+      "hash": 3629556682
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxLevelRewards"
+      ],
+      "file": "src/LevelRewards.luau",
+      "hash": 3610291112
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxSphereCatalogue"
+      ],
+      "file": "src/SphereCatalogue.luau",
+      "hash": 3746057629
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxTutorialGate"
+      ],
+      "file": "src/TutorialGate.luau",
+      "hash": 3150790102
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxTutorial"
+      ],
+      "file": "src/Tutorial.luau",
+      "hash": 79143130
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxSyncCamera"
+      ],
+      "file": "src/SyncCamera.luau",
+      "hash": 2147348698
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxPresentation"
+      ],
+      "file": "src/Presentation.luau",
+      "hash": 443401815
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxLevelRegistry"
+      ],
+      "file": "src/LevelRegistry.luau",
+      "hash": 1100287700
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxCameraProfile"
+      ],
+      "file": "src/CameraProfile.luau",
+      "hash": 182199803
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxGravityShift"
+      ],
+      "file": "src/GravityShift.luau",
+      "hash": 253437407
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxGravityOrientation"
+      ],
+      "file": "src/GravityOrientation.luau",
+      "hash": 901530241
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxSphereGesture"
+      ],
+      "file": "src/SphereGesture.luau",
+      "hash": 212177912
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxGravityNavigator"
+      ],
+      "file": "src/GravityNavigator.luau",
+      "hash": 579733916
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxInputTrace"
+      ],
+      "file": "src/InputTrace.luau",
+      "hash": 2915664787
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxInterface"
+      ],
+      "file": "src/Interface.luau",
+      "hash": 257195407
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxUIAssets"
+      ],
+      "file": "src/UIAssets.luau",
+      "hash": 4127186381
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxLevelArrival"
+      ],
+      "file": "src/LevelArrival.luau",
+      "hash": 272660868
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxMessagePresentation"
+      ],
+      "file": "src/MessagePresentation.luau",
+      "hash": 2729874922
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxTheme"
+      ],
+      "file": "src/Theme.luau",
+      "hash": 196896748
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxMenuKit"
+      ],
+      "file": "src/MenuKit.luau",
+      "hash": 2721957522
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxHUDDock"
+      ],
+      "file": "src/HUDDock.luau",
+      "hash": 2924133765
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxModalBackpack"
+      ],
+      "file": "src/ModalBackpack.luau",
+      "hash": 3922056153
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxContextNotifications"
+      ],
+      "file": "src/ContextNotifications.luau",
+      "hash": 1918965258
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxSyncHUD"
+      ],
+      "file": "src/SyncHUD.luau",
+      "hash": 210061085
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "ParallaxOperationsUI"
+      ],
+      "file": "src/OperationsUI.luau",
+      "hash": 3789562600
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "Continuous",
+        "Orientation"
+      ],
+      "file": "src/continuous/Orientation.luau",
+      "hash": 698584229
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "Continuous",
+        "Camera"
+      ],
+      "file": "src/continuous/Camera.luau",
+      "hash": 2336963184
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "Continuous",
+        "CameraView"
+      ],
+      "file": "src/continuous/CameraView.luau",
+      "hash": 2591871370
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "Continuous",
+        "Framing"
+      ],
+      "file": "src/continuous/Framing.luau",
+      "hash": 3345919277
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "Continuous",
+        "Optics"
+      ],
+      "file": "src/continuous/Optics.luau",
+      "hash": 971384920
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "Continuous",
+        "OpticalCatalogue"
+      ],
+      "file": "src/continuous/OpticalCatalogue.luau",
+      "hash": 923949463
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "Continuous",
+        "RoyalSphere"
+      ],
+      "file": "src/continuous/RoyalSphere.luau",
+      "hash": 266022446
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "Continuous",
+        "CollectionSphere"
+      ],
+      "file": "src/continuous/CollectionSphere.luau",
+      "hash": 2706783900
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "Continuous",
+        "SphereMotifs"
+      ],
+      "file": "src/continuous/SphereMotifs.luau",
+      "hash": 4104815462
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "Continuous",
+        "SphereSculpt"
+      ],
+      "file": "src/continuous/SphereSculpt.luau",
+      "hash": 1006103769
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "Continuous",
+        "ToonSphere"
+      ],
+      "file": "src/continuous/ToonSphere.luau",
+      "hash": 1298754630
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "Continuous",
+        "SphereVisuals"
+      ],
+      "file": "src/continuous/SphereVisuals.luau",
+      "hash": 3242698059
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "Continuous",
+        "Renderer"
+      ],
+      "file": "src/continuous/Renderer.luau",
+      "hash": 162979569
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "Continuous",
+        "HoldPresentation"
+      ],
+      "file": "src/continuous/HoldPresentation.luau",
+      "hash": 2218385875
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "Continuous",
+        "GravityPolicy"
+      ],
+      "file": "src/continuous/GravityPolicy.luau",
+      "hash": 1116924683
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "Continuous",
+        "Development"
+      ],
+      "file": "src/continuous/Development.luau",
+      "hash": 3589007109
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "Continuous",
+        "Skins"
+      ],
+      "file": "src/continuous/Skins.luau",
+      "hash": 3018658667
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "Continuous",
+        "Navigator"
+      ],
+      "file": "src/continuous/Navigator.luau",
+      "hash": 2557269528
+    },
+    {
+      "path": [
+        "ReplicatedStorage",
+        "Continuous",
+        "Visibility"
+      ],
+      "file": "src/continuous/Visibility.luau",
+      "hash": 2518880556
+    }
+  ],
+  "cleanup": {
+    "universe": 10772215833,
+    "attributes": {
+      "ParallaxStudioProfile": "Manual"
+    },
+    "device": "default",
+    "place": 127176765363804,
+    "purchasesEnabled": true,
+    "fixtures": []
+  },
+  "save": "Saved: Saved to Roblox.\n{\"location\":\"TeamCreate\",\"status\":\"Saved\",\"version\":483,\"message\":\"Saved to Roblox.\"}",
+  "limits": [
+    "Native success and explicit cancellation require non-owning account",
+    "No actual regional price variation observed",
+    "No fresh two-client network test",
+    "No physical-device or fresh phone-opening validation"
+  ]
+}

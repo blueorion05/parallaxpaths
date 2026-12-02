@@ -54,9 +54,10 @@ test("verified ownership survives API failures; failed lookups grant nothing", f
     local ok, issue = pcall(function()
         local market = require(stub)
         local isolated = require(module)
-        local data = {}
+        local data = {wallet=Rules.read(nil)}
         local player = {UserId=321}
         local ops = setmetatable({passes={VIP={id=12}},context={state=function() return data end}}, isolated)
+        function ops:change(_, state, callback) return callback(state,state.wallet) end
         assert(ops:checkPass(player, data, "VIP", true))
         market.fail = true
         assert(ops:checkPass(player, data, "VIP", true) and ops:owns(data, "VIP"))

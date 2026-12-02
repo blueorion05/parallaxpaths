@@ -1,6 +1,25 @@
 
 # Parallax Paths — Development Instructions
 
+## Exclusive sphere passes — PP-MON-SPHERE-001, 2 December 2026
+
+Six existing exclusive sphere passes are verified in universe 10772215833 and
+configured in ProductRegistry: Candy Pop 2108368760 (49), Cyber Core 2104547288
+(79), Sakura 2108656646 (99), Prismatic 2107522873 (129), Mastermind 2108290759
+(149), Singularity 2105735275 (199). Prices here are verified base prices only;
+the collection displays client-fetched Roblox prices. Preserve Dashboard sale,
+pricing, artwork and descriptions. Buy opens native checkout directly; production
+unlocks require server ownership verification. VIP 2100337602 includes the same
+four Royal skins. Preserve all sphere appearances, IQ policy and receipt mappings.
+StudioCommerce remains Studio-only, explicitly opted in and memory-profile gated.
+See EXCLUSIVE_SPHERE_PASSES.md and evidence/PP-MON-SPHERE-001 for nine passing
+suites, native already-owned results for all six passes, real ownership restoration
+across two fresh memory sessions, desktop/phone layouts and baseline legacy failures.
+Native success/cancellation need a non-owning account; regional variation, physical
+devices and fresh two-client checks remain unvalidated. All 120 mapped sources
+match Studio. Manual/default viewport restored; fixtures removed. purchasesEnabled
+remains true. Saved development version 483, unpublished. Do not publish.
+
 ## Camera capture and pinch — PP-CAMERA-FIX-002, 2 December 2026
 
 Valid right-drag locks at the current cursor position and restores saved behavior

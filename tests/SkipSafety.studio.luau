@@ -33,7 +33,7 @@ local function setup(wallet, shared)
     profile.rewards=Rules.read(wallet)
     local db=shared or store({user_321=profile})
     local data={stage=1,commerceAttempt=7,progress=Progress.read(db.records.user_321),wallet=Rules.read(db.records.user_321.rewards),canSave=true}
-    local player={UserId=321}
+    local player={UserId=321,GetAttribute=function()return nil end}
     local current=data
     local context={store=db,levels=levels,byId={[0]={},[1]=levels[1],[2]=levels[2],[3]=levels[3],[4]=levels[4],[5]=levels[5]},
         successor={[1]=2,[2]=3,[3]=4,[4]=5},state=function() return current end,

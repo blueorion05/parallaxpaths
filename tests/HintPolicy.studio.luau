@@ -51,7 +51,7 @@ test("Server duplicate requests and retried transforms consume once; no IQ chang
  function ops:send(_,_,tier,stage) self.shown={tier,stage} end
  function ops:metric()end
  function ops:alert(_,_,detail) error(detail) end
- local p={UserId=321}
+ local p={UserId=321,GetAttribute=function()return nil end}
  for _=1,4 do d.nextOps=0;ops:receive(p,"Hint",4,1) end
  assert(d.wallet.tickets==2 and d.wallet.hints["4"]==1 and d.wallet.gleams==0 and ops.shown[1]==1)
  -- Replay, death and respawn do not own the wallet; a reconnect reloads the same record.
@@ -66,9 +66,10 @@ test("Purchase eligibility excludes owned tiers, funded wallets, completed and u
  d.wallet.hints["4"]=3;assert(not ops:canBuyHints({},d));d.wallet.hints["4"]=nil
  d.finished=true;assert(not ops:canBuyHints({},d));d.finished=nil
  d.stage=9;assert(not ops:canBuyHints({},d))
- assert(ops:prompt({},d,"Hints",{stage=4,tier=1,price=15}):find("unavailable"))
- d.stage=4;assert(ops:prompt({},d,"Hints",{stage=4,tier=2,price=15}):find("unavailable"))
- assert(ops:prompt({},d,"Hints"):find("unavailable"))
+ local p={GetAttribute=function()return nil end}
+ assert(ops:prompt(p,d,"Hints",{stage=4,tier=1,price=15}):find("unavailable"))
+ d.stage=4;assert(ops:prompt(p,d,"Hints",{stage=4,tier=2,price=15}):find("unavailable"))
+ assert(ops:prompt(p,d,"Hints"):find("unavailable"))
 end)
 test("Only owned text is sent to the client",function()
  local ops=setmetatable({context={levels=Registry,successor={},byId={}},flags={Shop=false}},Ops)
