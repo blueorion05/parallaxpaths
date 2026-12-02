@@ -55,7 +55,7 @@ end,function(packet) remote:FireServer(packet) end,finish)
 local function button(name,text,x,fn)
     local p=Instance.new("TextButton");p.Name=name;p.Text=text;p.Position=UDim2.fromOffset(x,222);p.Size=UDim2.fromOffset(76,28)
     p.BackgroundColor3=Theme.colors.primary;p.TextColor3=Theme.colors.text;p.FontFace=Theme.fonts.strong;p.TextSize=12;p.Parent=panel
-    local c=Instance.new("UICorner");c.CornerRadius=UDim.new(0,7);c.Parent=p;p.Activated:Connect(fn)
+    local c=Instance.new("UICorner");c.CornerRadius=UDim.new(0,7);c.Parent=p;require(game.ReplicatedStorage.ParallaxInterface).contextAction(p);p.Activated:Connect(fn)
 end
 button("Done","Done",10,finish)
 button("Cancel","Cancel",94,function() navigator:finish(false);finish() end)

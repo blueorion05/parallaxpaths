@@ -246,6 +246,7 @@ function View:bind(parent,getState)
     reset.Selectable,reset.Visible=true,false
     reset.Parent=parent
     local resetCorner=Instance.new("UICorner");resetCorner.CornerRadius=UDim.new(0,8);resetCorner.Parent=reset
+    require(game.ReplicatedStorage.ParallaxInterface).contextAction(reset,"Reset")
     table.insert(self.links,reset.Activated:Connect(function() self:resetView() end))
     self.resetButton=reset
     local marker=Instance.new("TextLabel")

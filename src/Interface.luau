@@ -79,6 +79,41 @@ function Interface.icon(parent, kind, color, size, position)
     return icon
 end
 
+-- Shared compact contextual action: preserves the caller's hitbox and callback.
+function Interface.contextAction(button,iconKind)
+    button.BackgroundColor3,button.TextColor3=Theme.colors.blue,Theme.colors.onPanel
+    button.FontFace,button.TextSize=Theme.fonts.strong,12
+    button.TextStrokeTransparency,button.AutoButtonColor=1,false
+    local corner=button:FindFirstChildOfClass("UICorner")or Instance.new("UICorner",button)
+    corner.CornerRadius=UDim.new(0,Theme.radii.small)
+    Theme.buttonDepth(button)
+    if iconKind=="Reset"then
+        local lettering=button:FindFirstChild("FaceLettering")
+        local inset=Instance.new("UIPadding",lettering);inset.PaddingLeft=UDim.new(0,22)
+        -- Native vector arc with a plum edge; no font glyph/asset dependency.
+        local face=button.CartoonShell.FrontFace
+        local icon=Instance.new("Frame");icon.Name="ResetArrow";icon.BackgroundTransparency=1
+        icon.Position,icon.Size,icon.Active=UDim2.fromOffset(1,1),UDim2.fromOffset(20,20),false
+        icon.Parent=face
+        local function line(a,b,width,color,z)
+            local f=Instance.new("Frame");f.BorderSizePixel,f.Active=0,false
+            f.AnchorPoint=Vector2.one/2;f.Position=UDim2.fromOffset((a.X+b.X)/2,(a.Y+b.Y)/2)
+            f.Size,f.Rotation=UDim2.fromOffset((b-a).Magnitude+1,width),math.deg(math.atan2(b.Y-a.Y,b.X-a.X))
+            f.BackgroundColor3,f.ZIndex,f.Parent=color,z,icon
+            Instance.new("UICorner",f).CornerRadius=UDim.new(1,0)
+        end
+        local paths={}
+        for i=0,19 do
+            local a,b=math.rad(-45+i*285/20),math.rad(-45+(i+1)*285/20)
+            table.insert(paths,{Vector2.new(10+6*math.cos(a),10+6*math.sin(a)),Vector2.new(10+6*math.cos(b),10+6*math.sin(b))})
+        end
+        table.insert(paths,{Vector2.new(7,5),Vector2.new(7,1)})
+        table.insert(paths,{Vector2.new(7,5),Vector2.new(3,4)})
+        for _,path in paths do line(path[1],path[2],4,Theme.colors.outline,1)end
+        for _,path in paths do line(path[1],path[2],2,Theme.colors.onPanel,2)end
+    end
+end
+
 function Interface.buttonFeedback(button, presentation)
     Theme.buttonDepth(button)
     local scale = Instance.new("UIScale")
