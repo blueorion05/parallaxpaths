@@ -1394,6 +1394,7 @@ CameraView:bind(hud,function()
             and not (chatInput and chatInput.IsFocused)
             and (not duo.session or duo.session.phase=="Playing")}
 end)
+CameraView:anchorReset(levelNav,overflow)
 gui.Destroying:Once(function() CameraView:destroy() end)
 ContinuousHold:bind(script,gui)
 gravity.refresh()
@@ -2518,7 +2519,7 @@ actionRemote:FireServer("Sync")
 operationsRemote:FireServer("Open")
 
 local attemptTimer=require(ReplicatedStorage.ParallaxHUDDock).new(safeRoot,player,function()
-    return {reserved={dock,overflow,currency,hintCard,rail,rotation,chatOpen and chatWindow,chatOpen and chatInput,tutorial and tutorial.card,tutorial and tutorial.skip},
+    return {reserved={CameraView.resetGroup,dock,overflow,currency,hintCard,rail,rotation,chatOpen and chatWindow,chatOpen and chatInput,tutorial and tutorial.card,tutorial and tutorial.skip},
         notices=notifications,announcement=arrival,panel=scrim.Enabled,bar=topArea,hidden=GuiService.MenuIsOpen or watchingId~=nil or role=="Driver",top=math.clamp(topArea.AbsolutePosition.Y+topArea.AbsoluteSize.Y-safeRoot.AbsolutePosition.Y+6,6,54),
         blocked=scrim.Enabled or GuiService.MenuIsOpen or watchingId~=nil or role=="Driver",tutorial=tutorial and tutorial.active}
 end)

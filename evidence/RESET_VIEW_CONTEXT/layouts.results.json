@@ -1,0 +1,47 @@
+{
+  "phone-left": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"visible\":true,\"overlaps\":{\"DynamicThumbstickFrame\":false,\"Gleams\":false,\"AttemptTimer\":false,\"JumpButton\":false,\"Rotation\":false},\"centerError\":0,\"navPosition\":\"364, -44\",\"position\":\"394, 5\",\"gap\":5,\"fits\":true,\"navSize\":\"160, 44\",\"size\":\"100, 30\"}"
+      }
+    ],
+    "isError": false
+  },
+  "phone-right": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"visible\":true,\"overlaps\":{\"DynamicThumbstickFrame\":false,\"Gleams\":false,\"AttemptTimer\":false,\"JumpButton\":false,\"Rotation\":false},\"centerError\":0,\"navPosition\":\"364, -44\",\"position\":\"394, 5\",\"gap\":5,\"fits\":true,\"navSize\":\"160, 44\",\"size\":\"100, 30\"}"
+      }
+    ],
+    "isError": false
+  },
+  "tablet": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"visible\":true,\"overlaps\":{\"DynamicThumbstickFrame\":false,\"Gleams\":false,\"AttemptTimer\":false,\"JumpButton\":false,\"Rotation\":false},\"centerError\":0,\"navPosition\":\"607, -44\",\"position\":\"637, 5\",\"gap\":5,\"fits\":true,\"navSize\":\"160, 44\",\"size\":\"100, 30\"}"
+      }
+    ],
+    "isError": false
+  },
+  "narrow": {
+    "content": [
+      {
+        "type": "text",
+        "text": "sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Tools.ExecuteLuauTool:101: sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Util.CommandExecution:54: AssistantCommand:1: helper overlap"
+      }
+    ],
+    "isError": true
+  },
+  "gamepad": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"visible\":true,\"overlaps\":{\"Rotation\":false,\"Gleams\":false,\"AttemptTimer\":false},\"centerError\":0,\"navPosition\":\"880, -44\",\"position\":\"910, 5\",\"gap\":5,\"fits\":true,\"navSize\":\"160, 44\",\"size\":\"100, 30\"}"
+      }
+    ],
+    "isError": false
+  }
+}

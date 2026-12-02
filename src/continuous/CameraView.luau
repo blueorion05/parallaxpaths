@@ -238,13 +238,19 @@ function View:bind(parent,getState)
         if phase==Enum.UserInputState.Begin then self:resetView() end
         return Enum.ContextActionResult.Sink
     end,false,4000,Enum.KeyCode.V,Enum.KeyCode.ButtonL3)
+    local resetGroup=Instance.new("CanvasGroup")
+    resetGroup.Name,resetGroup.BackgroundTransparency="ResetViewHelper",1
+    resetGroup.Size,resetGroup.AnchorPoint=UDim2.fromOffset(100,30),Vector2.new(.5,0)
+    resetGroup.Visible,resetGroup.GroupTransparency=false,1
+    resetGroup.Parent=parent
+    self.resetGroup=resetGroup
     local reset=Instance.new("TextButton")
-    reset.Name,reset.Text,reset.Size="ResetView","Reset View",UDim2.fromOffset(94,30)
-    reset.AnchorPoint,reset.Position=Vector2.new(.5,0),UDim2.new(.5,0,0,104)
+    reset.Name,reset.Text,reset.Size="ResetView","Reset View",UDim2.fromOffset(100,30)
+    reset.AnchorPoint,reset.Position=Vector2.zero,UDim2.fromOffset(0,0)
     reset.BackgroundColor3,reset.TextColor3=Theme.colors.surface,Theme.colors.text
     reset.TextSize,reset.Font,reset.BorderSizePixel=12,Theme.fonts.bodyEnum,0
-    reset.Selectable,reset.Visible=true,false
-    reset.Parent=parent
+    reset.Selectable,reset.Visible=true,true
+    reset.Parent=resetGroup
     local resetCorner=Instance.new("UICorner");resetCorner.CornerRadius=UDim.new(0,8);resetCorner.Parent=reset
     require(game.ReplicatedStorage.ParallaxInterface).contextAction(reset,"Reset")
     table.insert(self.links,reset.Activated:Connect(function() self:resetView() end))
@@ -297,7 +303,7 @@ function View:destroy()
     game:GetService("ContextActionService"):UnbindAction("ParallaxCameraLook")
     game:GetService("ContextActionService"):UnbindAction("ParallaxResetView")
     if self.marker then self.marker:Destroy() end
-    if self.resetButton then self.resetButton:Destroy() end
+    if self.resetGroup then self.resetGroup:Destroy() end
     self:clearNearAvatar()
 end
 function View:clearNearAvatar()
@@ -305,8 +311,48 @@ function View:clearNearAvatar()
     self.nearAvatar=nil
     self.avatarFade=0
 end
+function View:presentReset(useful,dt,reduced)
+    if not self.resetGroup then return end
+    self.resetAlpha=math.clamp((self.resetAlpha or 0)+(useful and 1 or -1)*(dt or 0)/.14,0,1)
+    if reduced then self.resetAlpha=useful and 1 or 0 end
+    self.resetGroup.Visible=self.resetAlpha>0
+    self.resetGroup.GroupTransparency=1-self.resetAlpha
+    self.resetButton.Interactable=useful
+    self.resetButton.Selectable=useful
+    if not useful and game:GetService("GuiService").SelectedObject==self.resetButton then
+        game:GetService("GuiService").SelectedObject=self.resetFocusReturn
+    end
+end
+function View:anchorReset(navigation,overflow)
+    local group=self.resetGroup
+    self.resetFocusReturn=navigation:FindFirstChild("CurrentLevel")
+    local function place()
+        local parent=group.Parent
+        local compact=parent.AbsoluteSize.X<400
+        group.Size=UDim2.fromOffset(compact and 70 or 100,30)
+        self.resetButton.Size=UDim2.fromScale(1,1)
+        self.resetButton.Text=compact and "Reset"or "Reset View"
+        local p,s=navigation.AbsolutePosition,navigation.AbsoluteSize
+        local x=p.X+s.X/2-parent.AbsolutePosition.X
+        local y=p.Y+s.Y+5-parent.AbsolutePosition.Y
+        if overflow and overflow.Visible then
+            local op,os=overflow.AbsolutePosition-parent.AbsolutePosition,overflow.AbsoluteSize
+            if x+50>op.X and x-50<op.X+os.X and y<op.Y+os.Y and y+30>op.Y then
+                y=op.Y+os.Y+5
+            end
+        end
+        group.Position=UDim2.fromOffset(math.floor(math.clamp(x,52,math.max(52,parent.AbsoluteSize.X-52))+.5),math.max(0,math.floor(y+.5)))
+    end
+    for _,object in {navigation,group.Parent}do for _,key in {"AbsolutePosition","AbsoluteSize"}do
+        table.insert(self.links,object:GetPropertyChangedSignal(key):Connect(place))
+    end end
+    if overflow then
+        for _,key in {"AbsolutePosition","AbsoluteSize","Visible"}do table.insert(self.links,overflow:GetPropertyChangedSignal(key):Connect(place))end
+    end
+    place()
+end
 function View:hideControls()
-    if self.resetButton then self.resetButton.Visible=false end
+    self:presentReset(false,0,true)
 end
 function View:avatarClearance(camera,character,visual)
     visual=visual or character
@@ -347,10 +393,8 @@ function View:pose(level,canonical,authoredAim,root,room,frame,dt,active,section
     local yawDelta=(self.targetYaw-self.lookYaw+math.pi)%(2*math.pi)-math.pi
     self.lookYaw=(self.lookYaw+yawDelta*lookAlpha+math.pi)%(2*math.pi)-math.pi
     self.lookPitch+=(self.targetPitch-self.lookPitch)*lookAlpha
-    if self.resetButton then
-        self.resetButton.Visible=s~=nil and s.enabled and (math.abs(self.targetYaw)>0.02 or math.abs(self.targetPitch)>0.02
-            or math.abs(self.lookYaw)>0.02 or math.abs(self.lookPitch)>0.02)
-    end
+    self:presentReset(s~=nil and s.enabled and (math.abs(self.targetYaw)>0.02 or math.abs(self.targetPitch)>0.02
+        or math.abs(self.lookYaw)>0.02 or math.abs(self.lookPitch)>0.02),dt,reduceMotion)
     local activeRoute=false
     for _,on in active or {} do if on then activeRoute=true;break end end
     local nearRoute=activeRoute and self:routeDistance(room,root.Position,section,active)<18

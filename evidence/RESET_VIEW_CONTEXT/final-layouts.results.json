@@ -1,0 +1,56 @@
+{
+  "desktop": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"visible\":true,\"overlaps\":{\"Rotation\":false,\"Gleams\":false,\"AttemptTimer\":false},\"gap\":5,\"position\":\"394, 5\",\"viewport\":\"888, 587.200012\",\"fits\":true,\"centerError\":0,\"size\":\"100, 30\"}"
+      }
+    ],
+    "isError": false
+  },
+  "phone-left": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"visible\":true,\"overlaps\":{\"DynamicThumbstickFrame\":false,\"Gleams\":false,\"AttemptTimer\":false,\"JumpButton\":false,\"Rotation\":false},\"gap\":5,\"position\":\"394, 5\",\"viewport\":\"749, 381\",\"fits\":true,\"centerError\":0,\"size\":\"100, 30\"}"
+      }
+    ],
+    "isError": false
+  },
+  "phone-right": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"visible\":true,\"overlaps\":{\"DynamicThumbstickFrame\":false,\"Gleams\":false,\"AttemptTimer\":false,\"JumpButton\":false,\"Rotation\":false},\"gap\":5,\"position\":\"394, 5\",\"viewport\":\"749, 381\",\"fits\":true,\"centerError\":0,\"size\":\"100, 30\"}"
+      }
+    ],
+    "isError": false
+  },
+  "tablet": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"visible\":true,\"overlaps\":{\"DynamicThumbstickFrame\":false,\"Gleams\":false,\"AttemptTimer\":false,\"JumpButton\":false,\"Rotation\":false},\"gap\":5,\"position\":\"637, 5\",\"viewport\":\"1375, 1031\",\"fits\":true,\"centerError\":0,\"size\":\"100, 30\"}"
+      }
+    ],
+    "isError": false
+  },
+  "narrow": {
+    "content": [
+      {
+        "type": "text",
+        "text": "sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Tools.ExecuteLuauTool:101: sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Util.CommandExecution:54: AssistantCommand:1: overlap"
+      }
+    ],
+    "isError": true
+  },
+  "gamepad": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"visible\":true,\"overlaps\":{\"Rotation\":false,\"Gleams\":false,\"AttemptTimer\":false},\"gap\":5,\"position\":\"910, 5\",\"viewport\":\"1920, 1078\",\"fits\":true,\"centerError\":0,\"size\":\"100, 30\"}"
+      }
+    ],
+    "isError": false
+  }
+}

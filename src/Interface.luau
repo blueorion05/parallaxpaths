@@ -89,7 +89,8 @@ function Interface.contextAction(button,iconKind)
     Theme.buttonDepth(button)
     if iconKind=="Reset"then
         local lettering=button:FindFirstChild("FaceLettering")
-        local inset=Instance.new("UIPadding",lettering);inset.PaddingLeft=UDim.new(0,22)
+        local inset=Instance.new("UIPadding",lettering);inset.PaddingLeft=UDim.new(0,25)
+        lettering.FontFace=Theme.fonts.heading
         -- Native vector arc with a plum edge; no font glyph/asset dependency.
         local face=button.CartoonShell.FrontFace
         local icon=Instance.new("Frame");icon.Name="ResetArrow";icon.BackgroundTransparency=1
@@ -103,14 +104,19 @@ function Interface.contextAction(button,iconKind)
             Instance.new("UICorner",f).CornerRadius=UDim.new(1,0)
         end
         local paths={}
-        for i=0,19 do
-            local a,b=math.rad(-45+i*285/20),math.rad(-45+(i+1)*285/20)
-            table.insert(paths,{Vector2.new(10+6*math.cos(a),10+6*math.sin(a)),Vector2.new(10+6*math.cos(b),10+6*math.sin(b))})
+        for i=0,23 do
+            local a,b=math.rad(-55+i*275/24),math.rad(-55+(i+1)*275/24)
+            table.insert(paths,{Vector2.new(11+6*math.cos(a),11+6*math.sin(a)),Vector2.new(11+6*math.cos(b),11+6*math.sin(b))})
         end
-        table.insert(paths,{Vector2.new(7,5),Vector2.new(7,1)})
-        table.insert(paths,{Vector2.new(7,5),Vector2.new(3,4)})
-        for _,path in paths do line(path[1],path[2],4,Theme.colors.outline,1)end
-        for _,path in paths do line(path[1],path[2],2,Theme.colors.onPanel,2)end
+        for _,path in paths do line(path[1],path[2],6,Theme.colors.outline,1)end
+        for _,path in paths do line(path[1],path[2],3.5,Theme.colors.onPanel,2)end
+        -- A solid broad arrowhead, built as a tapered stack, with rounded ends.
+        for i=0,6 do
+            line(Vector2.new(3+i*.8,3+i*.8),Vector2.new(10-i*.25,3+i*.8),3.5,Theme.colors.outline,3)
+        end
+        for i=0,4 do
+            line(Vector2.new(4+i*.8,4+i*.8),Vector2.new(9-i*.25,4+i*.8),1.8,Theme.colors.onPanel,4)
+        end
     end
 end
 
