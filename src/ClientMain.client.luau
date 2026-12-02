@@ -1311,6 +1311,7 @@ local function legacySphereSend(result,state)
     end
 end
 local function suspendSphere(dragging)
+    if dragging then CameraView:cancelInput();CameraView:resetView() end
     gravity.dragging = dragging
     setControlsEnabled(gravity.controlsAllowed)
     if dragging then
@@ -1378,6 +1379,8 @@ CameraView:bind(hud,function()
     local gamepadBlocked=selected~=nil and selected~=grip and selected~=CameraView.resetButton
     return {level=levelsById[currentStage],gesture=gravity.continuousSphere.start~=nil,
         spherePad=gravity.continuousSphere.pad,grip=grip,gamepadBlocked=gamepadBlocked,
+        context=tostring(currentStage).."/"..tostring(gravity.continuous and gravity.continuous.epoch)
+            .."/"..tostring(duo.session and duo.session.id).."/"..tostring(role).."/"..tostring(watchingId),
         sensitivity=presentation.cameraSpeed,
         enabled=focus~=nil and not duo.reserved and not watchingId and role~="Owner" and not scrim.Enabled and not GuiService.MenuIsOpen
             and not player:GetAttribute("ParallaxObjectControlActive")

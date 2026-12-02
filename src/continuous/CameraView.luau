@@ -26,6 +26,57 @@ local function point(input) return Vector2.new(input.Position.X,input.Position.Y
 function View:resetView()
     self.targetYaw,self.targetPitch=0,0
 end
+function View:cancelInput()
+    local input=game:GetService("UserInputService")
+    if self.mouseRestore then
+        input.MouseBehavior=self.mouseRestore.behavior
+        input.MouseIconEnabled=self.mouseRestore.icon
+        self.mouseRestore=nil
+    end
+    self.pointer,self.previous,self.pinchPair,self.touchBlocked=nil,nil,nil,nil
+    self.stick=Vector2.zero
+    table.clear(self.touches)
+end
+-- Only eligible touch starts enter this table. One distance path owns pinch;
+-- the engine TouchPinch event must not apply a second zoom to the same fingers.
+function View:touchBegin(id,position)
+    if self.touchBlocked then return end
+    if self.touches[id] then return end
+    local count=0
+    for _ in self.touches do count+=1 end
+    if count>=2 then return end
+    self.touches[id]=position
+    if count==0 then self.pointer,self.previous=id,position
+    else
+        local other
+        for key in self.touches do if key~=id then other=key end end
+        local distance=(position-self.touches[other]).Magnitude
+        self.pinchPair={a=other,b=id,distance=math.max(8,distance),target=self.target}
+        self.pointer,self.previous=nil,nil
+    end
+end
+function View:touchMove(id,position)
+    if not self.touches[id] then return end
+    self.touches[id]=position
+    local pair=self.pinchPair
+    if pair then
+        local distance=(self.touches[pair.a]-self.touches[pair.b]).Magnitude
+        local low,high=self:limits()
+        self.target=math.clamp(pair.target*pair.distance/math.max(8,distance),low,high)
+        return true
+    end
+    return false
+end
+function View:touchEnd(id)
+    if self.pinchPair and (self.pinchPair.a==id or self.pinchPair.b==id) then
+        -- The survivor stays consumed until release. No resumed one-finger jump.
+        self.pinchPair=nil
+        self.touchBlocked=true
+        self.pointer,self.previous=nil,nil
+    elseif self.pointer==id then self.pointer,self.previous=nil,nil end
+    self.touches[id]=nil
+    if next(self.touches)==nil then self.touchBlocked=nil end
+end
 function View:routeDistance(room,position,section,active)
     if self.routeRoom~=room or os.clock()>=(self.routeRefresh or 0) then
         self.routeRoom,self.routeRefresh=room,os.clock()+1
@@ -90,6 +141,7 @@ function View:pinch(scale,phase,level)
     if phase==Enum.UserInputState.End or phase==Enum.UserInputState.Cancel then self.pinchFrom=nil end
 end
 function View:resetFraming()
+    self:cancelInput()
     self.root,self.room,self.level,self.aim,self.distance=nil,nil,nil,nil,nil
     self.pinchFrom=nil
     self.opticalDepth,self.opticalMode,self.restoreAt=nil,nil,nil
@@ -125,8 +177,8 @@ function View:bind(parent,getState)
         return false
     end
     local function release(input)
-        if self.pointer==input then self.pointer,self.previous=nil,nil end
-        self.touches[input]=nil
+        if input.UserInputType==Enum.UserInputType.Touch then self:touchEnd(input)
+        elseif self.pointer==input then self:cancelInput() end
     end
     table.insert(self.links,Input.InputBegan:Connect(function(input,processed)
         if input.UserInputType~=Enum.UserInputType.MouseButton2 and input.UserInputType~=Enum.UserInputType.Touch then return end
@@ -134,17 +186,21 @@ function View:bind(parent,getState)
         if not ok or processed or s.gesture or s.spherePad then return end
         local p=point(input)
         if overControl(p,s) then return end
-        if input.UserInputType==Enum.UserInputType.Touch then self.touches[input]=true end
+        if input.UserInputType==Enum.UserInputType.Touch then self:touchBegin(input,p);return end
         if self.pointer then return end
         self.pointer,self.previous=input,p
+        self.mouseRestore={behavior=Input.MouseBehavior,icon=Input.MouseIconEnabled}
+        Input.MouseBehavior=Enum.MouseBehavior.LockCurrentPosition
+        Input.MouseIconEnabled=false
     end))
     table.insert(self.links,Input.InputChanged:Connect(function(input)
-        if not self.pointer or self.pinching then return end
+        if input.UserInputState==Enum.UserInputState.Cancel then release(input);return end
+        local ok,s=allowed()
+        if not ok or s.gesture or s.spherePad then self:cancelInput();return end
+        if input.UserInputType==Enum.UserInputType.Touch and self:touchMove(input,point(input)) then return end
+        if not self.pointer then return end
         if input~=self.pointer and not (self.pointer.UserInputType==Enum.UserInputType.MouseButton2
             and input.UserInputType==Enum.UserInputType.MouseMovement) then return end
-        local ok,s=allowed()
-        if not ok then self.pointer,self.previous=nil,nil;return end
-        if s.gesture or s.spherePad then return end
         local p=point(input)
         local delta=p-self.previous
         if input.UserInputType==Enum.UserInputType.MouseMovement
@@ -160,13 +216,6 @@ function View:bind(parent,getState)
     table.insert(self.links,Input.InputChanged:Connect(function(input,processed)
         if input.UserInputType~=Enum.UserInputType.MouseWheel then return end
         self:zoom(input.Position.Z,processed)
-    end))
-    table.insert(self.links,Input.TouchPinch:Connect(function(touches,scale,_,phase,processed)
-        local ok,s=allowed()
-        if processed or not ok or s.gesture or #touches~=2 then self.pinchFrom=nil;self.pinching=false;return end
-        for _,touch in touches do if not self.touches[touch] then self.pinchFrom=nil;self.pinching=false;return end end
-        self.pinching=phase~=Enum.UserInputState.End and phase~=Enum.UserInputState.Cancel
-        self:pinch(scale,phase,s.level)
     end))
     Actions:BindActionAtPriority("ParallaxCameraZoom",function(_,phase,input)
         local ok,s=allowed()
@@ -207,9 +256,14 @@ function View:bind(parent,getState)
     marker.Parent=parent
     local corner=Instance.new("UICorner");corner.CornerRadius=UDim.new(0,8);corner.Parent=marker
     self.marker=marker
-    table.insert(self.links,Input.WindowFocusReleased:Connect(function()
-        self.pinchFrom,self.pinching,self.pointer,self.previous=nil,false,nil,nil
-        self.stick=Vector2.zero;table.clear(self.touches)
+    table.insert(self.links,Input.WindowFocusReleased:Connect(function() self:cancelInput() end))
+    table.insert(self.links,Input.TextBoxFocused:Connect(function() self:cancelInput() end))
+    table.insert(self.links,game:GetService("GuiService").MenuOpened:Connect(function() self:cancelInput() end))
+    table.insert(self.links,game:GetService("Players").LocalPlayer.CharacterRemoving:Connect(function() self:cancelInput() end))
+    table.insert(self.links,game:GetService("RunService").Heartbeat:Connect(function()
+        local ok,s=allowed()
+        if not ok or s.gesture or s.spherePad or self.inputContext~=s.context then self:cancelInput() end
+        self.inputContext=s.context
     end))
 end
 function View:mark(camera,root,obscured,visual)
@@ -236,6 +290,7 @@ function View:mark(camera,root,obscured,visual)
     self.outline.Enabled=obscured==true and onScreen
 end
 function View:destroy()
+    self:cancelInput()
     for _,link in self.links or {} do link:Disconnect() end
     game:GetService("ContextActionService"):UnbindAction("ParallaxCameraZoom")
     game:GetService("ContextActionService"):UnbindAction("ParallaxCameraLook")

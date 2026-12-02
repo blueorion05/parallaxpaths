@@ -1,6 +1,18 @@
 
 # Parallax Paths — Development Instructions
 
+## Camera capture and pinch — PP-CAMERA-FIX-002, 2 December 2026
+
+Valid right-drag locks at the current cursor position and restores saved behavior
+and visibility on release/cancellation/context cleanup. Successful sphere capture
+eases only the local look offset to canonical, preserving zoom. Touch pinch uses
+one owned two-touch separation path; it suspends look and consumes the surviving
+finger until release. TouchPinch is not also bound. Preserve PP-CAMERA-003 optics,
+follow, Duo and gravity architecture. See CAMERA_CAPTURE_PINCH.md for native mouse,
+Stage 4 physical traversal and synthetic touch results plus hardware/Duo limits.
+Manual/default viewport restored, fixtures removed. Saved development version 478,
+unpublished. Do not publish.
+
 ## Right-click free look — PP-CAMERA-FIX-001, 2 December 2026
 
 Desktop free look uses right-button capture; left-button sphere gestures remain
