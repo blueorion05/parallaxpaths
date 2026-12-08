@@ -1,6 +1,7 @@
 -- Official cartoon artwork; verified image content IDs, never Decal IDs.
 local Assets = {}
 Assets.icons = table.freeze({
+    Reset = "rbxassetid://92065398069155", -- ResetView.png; approved PP-UI-019
     Gift = "rbxassetid://132929258397666", -- DailyRewards.png
     Shop = "rbxassetid://108345167300272", -- Shop.png
     Friends = "rbxassetid://134921619500587", -- Sync.png
@@ -16,6 +17,7 @@ Assets.icons = table.freeze({
 -- Optical presentation in square slots; offsets are fractions of the slot.
 -- Measure the primary object, not its orbit, rays or sparkles. Artwork is intact.
 Assets.presentation = table.freeze({
+    Reset = table.freeze({scale=1.22,x=.013,y=-.020}),
     Gift = table.freeze({ scale = .96, x = 0, y = 0 }),
     Shop = table.freeze({ scale = 1, x = 0, y = 0 }),
     Friends = table.freeze({ scale = 1, x = 0, y = 0 }),

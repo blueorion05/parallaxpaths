@@ -1,0 +1,34 @@
+{
+  "source": "assets\\Glossy Ivory Reset Arrow Icon.png",
+  "bounds": [
+    0,
+    0,
+    1254,
+    1254
+  ],
+  "size": [
+    512,
+    512
+  ],
+  "objectSize": [
+    448,
+    448
+  ],
+  "sha256": "0eaf3c49515e53d1b36d3f3f6c1fccb6f3262cd7bdf7e01e44c847ab86141ad2",
+  "decalId": "102300894886302",
+  "imageContentId": "92065398069155",
+  "moderation": "Approved",
+  "creatorGroup": "33848393",
+  "visibleAlphaBounds": [
+    84,
+    81,
+    417,
+    448
+  ],
+  "opticalScale": 1.22,
+  "offset": [
+    0.013,
+    -0.02
+  ],
+  "normalization": "Original RGBA preserved; proportional Lanczos fit to 448px on 512px transparent canvas; alpha>8 used only for optical measurement"
+}

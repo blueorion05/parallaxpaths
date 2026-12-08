@@ -1,0 +1,29 @@
+{
+  "phone-left": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"overlaps\":{\"DynamicThumbstickFrame\":false,\"Gleams\":false,\"AttemptTimer\":false,\"JumpButton\":false,\"Rotation\":false},\"image\":\"rbxassetid://92065398069155\",\"loaded\":true,\"label\":\"Reset View\",\"viewport\":\"749, 381\",\"fits\":true,\"centerError\":0,\"size\":\"100, 30\"}"
+      }
+    ],
+    "isError": false
+  },
+  "phone-right": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"overlaps\":{\"DynamicThumbstickFrame\":false,\"Gleams\":false,\"AttemptTimer\":false,\"JumpButton\":false,\"Rotation\":false},\"image\":\"rbxassetid://92065398069155\",\"loaded\":true,\"label\":\"Reset View\",\"viewport\":\"749, 381\",\"fits\":true,\"centerError\":0,\"size\":\"100, 30\"}"
+      }
+    ],
+    "isError": false
+  },
+  "narrow": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"overlaps\":{\"DynamicThumbstickFrame\":false,\"Rotation\":false,\"JumpButton\":false,\"Gleams\":false},\"image\":\"rbxassetid://92065398069155\",\"loaded\":true,\"label\":\"Reset\",\"viewport\":\"355, 299\",\"fits\":true,\"centerError\":0,\"size\":\"70, 30\"}"
+      }
+    ],
+    "isError": false
+  }
+}

@@ -91,32 +91,9 @@ function Interface.contextAction(button,iconKind)
         local lettering=button:FindFirstChild("FaceLettering")
         local inset=Instance.new("UIPadding",lettering);inset.PaddingLeft=UDim.new(0,25)
         lettering.FontFace=Theme.fonts.heading
-        -- Native vector arc with a plum edge; no font glyph/asset dependency.
         local face=button.CartoonShell.FrontFace
-        local icon=Instance.new("Frame");icon.Name="ResetArrow";icon.BackgroundTransparency=1
-        icon.Position,icon.Size,icon.Active=UDim2.fromOffset(1,1),UDim2.fromOffset(20,20),false
-        icon.Parent=face
-        local function line(a,b,width,color,z)
-            local f=Instance.new("Frame");f.BorderSizePixel,f.Active=0,false
-            f.AnchorPoint=Vector2.one/2;f.Position=UDim2.fromOffset((a.X+b.X)/2,(a.Y+b.Y)/2)
-            f.Size,f.Rotation=UDim2.fromOffset((b-a).Magnitude+1,width),math.deg(math.atan2(b.Y-a.Y,b.X-a.X))
-            f.BackgroundColor3,f.ZIndex,f.Parent=color,z,icon
-            Instance.new("UICorner",f).CornerRadius=UDim.new(1,0)
-        end
-        local paths={}
-        for i=0,23 do
-            local a,b=math.rad(-55+i*275/24),math.rad(-55+(i+1)*275/24)
-            table.insert(paths,{Vector2.new(11+6*math.cos(a),11+6*math.sin(a)),Vector2.new(11+6*math.cos(b),11+6*math.sin(b))})
-        end
-        for _,path in paths do line(path[1],path[2],6,Theme.colors.outline,1)end
-        for _,path in paths do line(path[1],path[2],3.5,Theme.colors.onPanel,2)end
-        -- A solid broad arrowhead, built as a tapered stack, with rounded ends.
-        for i=0,6 do
-            line(Vector2.new(3+i*.8,3+i*.8),Vector2.new(10-i*.25,3+i*.8),3.5,Theme.colors.outline,3)
-        end
-        for i=0,4 do
-            line(Vector2.new(4+i*.8,4+i*.8),Vector2.new(9-i*.25,4+i*.8),1.8,Theme.colors.onPanel,4)
-        end
+        local icon=Interface.icon(face,"Reset",Theme.colors.onPanel,22,UDim2.fromOffset(0,0))
+        icon.Name="ResetArrow"
     end
 end
 
