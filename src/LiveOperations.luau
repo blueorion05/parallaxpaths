@@ -19,6 +19,7 @@ local Cosmetics = require(script.Parent.ParallaxCosmeticPresentation)
 local GleamCatalogue = require(game:GetService("ReplicatedStorage").ParallaxGleamCatalogue)
 
 local Score = require(script.Parent.ParallaxPerformanceScore)
+local AdminState = require(script.Parent.ParallaxAdminState)
 local DuoRewards=require(script.Parent.ParallaxDuoRecords)
 local configuredPasses = table.clone(Config.passes)
 for _,pass in Config.spherePasses or {} do table.insert(configuredPasses,pass) end
@@ -399,13 +400,13 @@ function Operations:public(data)
     end
     local collection,nextSphere=Score.collection(wallet,self.context.levels)
     return {
-        tickets=wallet.tickets,skips=wallet.skips,pranks=wallet.pranks,title=wallet.title,
+        tickets=AdminState.tickets(wallet),skips=wallet.skips,pranks=wallet.pranks,title=wallet.title,
         optIn=wallet.optIn,trial=wallet.trials,stage=data.stage,
-        gleams=wallet.gleams,performance=Score.summary(wallet,self.context.levels),collection=collection,nextSphere=nextSphere,
+        gleams=AdminState.iq(wallet),earnedIQ=wallet.performance.total,adminIQ=wallet.admin.adjustment,performance=Score.summary(wallet,self.context.levels),collection=collection,nextSphere=nextSphere,
         vip=self:owns(data,"VIP"),vipAura=wallet.vipAura,
         speedMultiplier=Config.benefits.speedMultiplier,jumpMultiplier=Config.benefits.jumpMultiplier,
-        ownedSpheres=wallet.ownedSpheres,equippedSphere=wallet.equippedSphere,preferences=wallet.preferences,
-        duoAchievements=data.duoRewards,ownedCosmetics=wallet.ownedCosmetics,equippedCosmetics=wallet.equippedCosmetics,
+        ownedSpheres=AdminState.owned(wallet,"Sphere"),equippedSphere=wallet.equippedSphere,preferences=wallet.preferences,
+        duoAchievements=data.duoRewards,ownedCosmetics=AdminState.owned(wallet,"Title"),equippedCosmetics=wallet.equippedCosmetics,
         hintCount=hint and #hint.text or 0,hintTier=wallet.hints[tostring(data.stage)] or 0,revealedHints=revealed,
         hintCost=Rules.hintCost,canSkip=self:canSkip(data),save=data.canSave,
         nextStage=self.context.successor[data.stage],claimable=false,
@@ -417,7 +418,7 @@ function Operations:send(player, message, tier, stageId, claimed, preferenceAck)
     local data = self.context.state(player)
     if not data or player.Parent ~= Players then return end
     local view = self:public(data)
-    view.owner = self:owner(player)
+    view.owner = false -- Legacy Creator commands retired; AdminControl has independent authorization.
     view.preferenceAck = preferenceAck
     view.canSkip = view.canSkip and self.context.eligible(player)
     view.social = self:inSocial(player, data)
@@ -444,7 +445,7 @@ function Operations:send(player, message, tier, stageId, claimed, preferenceAck)
     end
     local stats=player:FindFirstChild("leaderstats")
     local stat=stats and stats:FindFirstChild("IQ")
-    if stat then stat.Value=data.wallet.gleams end
+    if stat then stat.Value=AdminState.iq(data.wallet) end
     player:SetAttribute("ParallaxSphereSkin",data.wallet.equippedSphere)
     player:SetAttribute("ParallaxMastery",view.performance.mastery)
     player:SetAttribute("ParallaxEfficiency",view.performance.efficiency)
@@ -535,7 +536,7 @@ function Operations:canBuyHints(player,data)
     local hint=Hints.get(data.stage)
     return data.stage>=4 and hint~=nil and self.context.byId[data.stage]~=nil
         and not data.finished and self.flags.Hints and self.context.eligible(player)
-        and (data.wallet.hints[tostring(data.stage)] or 0)<#hint.text and data.wallet.tickets<Rules.hintCost
+        and (data.wallet.hints[tostring(data.stage)] or 0)<#hint.text and AdminState.tickets(data.wallet)<Rules.hintCost
 end
 function Operations:prompt(player, data, key, expectedStage)
     if player:GetAttribute("ParallaxDuoBusy") then return "Leave Duo before checkout." end
@@ -766,7 +767,7 @@ function Operations:receive(player, action, first, second)
     if stamp < (data.nextOps or 0) then return end
     data.nextOps = stamp + 0.25
     if action == "Open" and first == nil and second == nil then self:send(player); return end
-    if action == "Admin" and type(first) == "string" and #first <= 16 then self:admin(player, first, second); return end
+    if action == "Admin" then return end -- Stale generic admin packets never mutate production state.
     if data.opsBusy then return end
     data.opsBusy = true
     local message, shownTier, expected, claimed, preferenceAck
@@ -780,7 +781,7 @@ function Operations:receive(player, action, first, second)
             shownTier, expected = second, first
         elseif second ~= tier + 1 then
             message = "Unlock the earlier hint first."
-        elseif data.wallet.tickets < Rules.hintCost then
+        elseif AdminState.tickets(data.wallet) < Rules.hintCost then
             message = "Later-level hints require Hint Tickets. Use the hint control to review Robux checkout."
         elseif self.flags.Hints and self.context.eligible(player) then
             local ok

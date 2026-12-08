@@ -441,6 +441,7 @@ local syncHUD = require(ReplicatedStorage.ParallaxSyncHUD).new(safeRoot, currenc
 local refreshNavigation, refreshRoster
 
 local function closeOtherModals(keep)
+    if keep~="AdminControl"then player:SetAttribute("ParallaxAdminOpen",false)end
     if keep~="DuoRecords"then player:SetAttribute("ParallaxRecordsOpen",false)end
     for _, panel in { shade, completionPanel } do
         if panel ~= keep then panel.Visible = false end
@@ -800,10 +801,11 @@ end
 
 local function updateControls()
     local recordsOpen=player:GetAttribute("ParallaxRecordsOpen")==true
-    local modal = recordsOpen or shade.Visible or ops.overlay.Visible or completionPanel.Visible
+    local adminOpen=player:GetAttribute("ParallaxAdminOpen")==true
+    local modal = adminOpen or recordsOpen or shade.Visible or ops.overlay.Visible or completionPanel.Visible
     local wasModal = scrim.Enabled
     scrim.Enabled = modal
-    backpackVisibility:setBlocked(modal or player:GetAttribute("ParallaxJoinFinished")~=true
+    backpackVisibility:setBlocked((modal and not adminOpen) or player:GetAttribute("ParallaxJoinFinished")~=true
         or player:GetAttribute("ParallaxBackpackSuppressed")==true
         or (backpackVisibility.previous~=nil and GuiService.MenuIsOpen))
     if modal and not wasModal and duo.session then duo.remote:FireServer("Input",duo:packet("Pause")) end
@@ -812,7 +814,7 @@ local function updateControls()
     dock.Visible = not modal
     if modal then shortcutTooltip.Visible = false end
     placeToast()
-    if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad and not GuiService.MenuIsOpen and not recordsOpen then
+    if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad and not GuiService.MenuIsOpen and not recordsOpen and not adminOpen then
         local activeModal = (shade.Visible and shade) or (ops.overlay.Visible and ops.overlay)
             or (completionPanel.Visible and completionPanel)
         local target = (shade.Visible and closeLevels) or (ops.overlay.Visible and ops.closeButton)
@@ -844,6 +846,14 @@ player:GetAttributeChangedSignal("ParallaxBackpackSuppressed"):Connect(updateCon
 ops.onModal = updateControls
 player:GetAttributeChangedSignal("ParallaxRecordsOpen"):Connect(function()
     if player:GetAttribute("ParallaxRecordsOpen")then closeOtherModals("DuoRecords")end
+    updateControls()
+end)
+player:GetAttributeChangedSignal("ParallaxAdminOpen"):Connect(function()
+    if player:GetAttribute("ParallaxAdminOpen")then
+        closeOtherModals("AdminControl")
+        gravity.sphere:cancel()
+        actionRemote:FireServer("StopMotion")
+    end
     updateControls()
 end)
 
@@ -1476,7 +1486,9 @@ dialInteraction.driveButton.Activated:Connect(dialInteraction.request)
 gui.Destroying:Once(dialInteraction.clear)
 local function dismissModal(immediate)
     if not scrim.Enabled then return end
-    if ops.overlay.Visible then
+    if player:GetAttribute("ParallaxAdminOpen")then
+        player:SetAttribute("ParallaxAdminOpen",false)
+    elseif ops.overlay.Visible then
         ops:close(immediate)
         if immediate then updateControls() end
     else
@@ -2517,6 +2529,10 @@ player.CharacterAdded:Connect(function()
 end)
 actionRemote:FireServer("Sync")
 operationsRemote:FireServer("Open")
+
+do
+    require(ReplicatedStorage.ParallaxAdminPanel).new(player,remoteFolder:WaitForChild("AdminControl"))
+end
 
 local attemptTimer=require(ReplicatedStorage.ParallaxHUDDock).new(safeRoot,player,function()
     return {reserved={CameraView.resetGroup,dock,overflow,currency,hintCard,rail,rotation,chatOpen and chatWindow,chatOpen and chatInput,tutorial and tutorial.card,tutorial and tutorial.skip},

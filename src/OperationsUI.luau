@@ -539,7 +539,7 @@ function Panel:showPerformanceSummary()
         self:button("LinkedMinds","Linked Minds · "..(s.equippedCosmetics.Title=="title.linkedminds"and "Unequip"or "Equip"),
             self:call("EquipCosmetic",s.equippedCosmetics.Title=="title.linkedminds"and ""or "title.linkedminds","Title"),"inset")
     end
-    paragraph("SkillScore",string.format("%d permanent IQ · %.1f%% overall mastery",s.gleams or 0,(summary.mastery or 0)*100),30,true)
+    paragraph("SkillScore",string.format("%d earned IQ · %.1f%% overall mastery%s",s.earnedIQ or s.gleams or 0,(summary.mastery or 0)*100,(s.adminIQ or 0)~=0 and (" · "..tostring(s.gleams).." displayed") or ""),30,true)
     if s.nextSphere then paragraph("NextSphere",string.format("Next: %s · %d / %d IQ · %d available to earn",s.nextSphere.name,s.nextSphere.progress,s.nextSphere.total,summary.remaining or 0),30) end
     paragraph("ReplayProgress",string.format("%d IQ available through replay and new clears. Eligible-clear efficiency: %.1f%% across %d levels.",summary.remaining or 0,(summary.efficiency or 0)*100,summary.eligibleClears or 0),44)
     paragraph("Fairness","Only unassisted runs earn IQ. Coils and Guide use separate times. Hints are allowed. Skips earn no score. Restart without assistance for a competitive run.",48)

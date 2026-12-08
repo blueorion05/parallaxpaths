@@ -876,7 +876,7 @@ local function completeLevel(player, id)
         duo:finish(player,"Duo prototype cleared! No Solo progress or rewards. Back to Nexus.")
         return
     end
-    if isStudio and data.studioTarget then
+    if isStudio and (data.studioTarget or data.adminTesting) then
         data.finished=true
         player:SetAttribute("ParallaxAttemptStartedAt",nil)
         clearConnections(player)
@@ -1810,7 +1810,7 @@ duo=require(script.Parent.ParallaxDuoService).new({
     eligible=function(p)
         local d=playerStates[p];local alive,_,root=isAlive(p)
         if not d or d.stage~=0 or not alive or root.Anchored or d.joinStaging or d.advance or d.tutorialMode
-            or d.opsBusy or d.skipPending or d.skipIntent or d.isDriver or controlledBy[p] or controlling[p]
+            or d.opsBusy or d.adminPanel or d.skipPending or d.skipIntent or d.isDriver or controlledBy[p] or controlling[p]
             or cameraRelay.watching[p] or seating:busy(p) or objects:active(p)
             or not d.continuous or (d.duoCapture and not duo.reservations[p]) or operations.flagged[p.UserId] then return false end
         return true
@@ -1926,6 +1926,30 @@ operations = LiveOperations.new({
 local recordsRemote=Instance.new("RemoteEvent");recordsRemote.Name="DuoRecords";recordsRemote.Parent=remoteFolder
 competition=require(script.Parent.ParallaxDuoCompetitionService).new({state=function(p)return playerStates[p]end,
     send=function(p)if p.Parent==Players then operations:send(p)end end},recordsRemote)
+
+local adminRemote=Instance.new("RemoteFunction");adminRemote.Name="AdminControl";adminRemote.Parent=remoteFolder
+local admin=require(script.Parent.ParallaxAdminService).new({
+    state=function(p)return playerStates[p]end,operations=operations,duo=duo,competition=competition,
+    levels=levels,byId=levelsById,
+    ephemeral=function()return isStudio and ServerStorage:GetAttribute("ParallaxStudioProfile")=="Ephemeral" and not studioPersistence end,
+    send=function(p)sendState(p,true)end,
+    pause=function(p)
+        local d=playerStates[p]
+        if d then d.gravityInput=nil;d.jumpUntil=nil;Continuous.release(d,os.clock())end
+        local s=duo.members[p];if s then duo.context.pause(s)end
+    end,
+    markTest=function(p,d)
+        assert(isStudio and not studioPersistence,"Ephemeral tests only")
+        d.adminTesting=true;d.performanceAttempt=nil;d.gleamPending={}
+        p:SetAttribute("ParallaxAdminTesting",true)
+        local s=duo.members[p];if s and s.run then s.run.rankInvalid=true end
+    end,
+    testLevel=function(p,id)
+        local binding=ServerStorage:FindFirstChild("ParallaxStudioCommand")
+        if not binding then return false,"Studio navigation unavailable."end
+        return binding:Invoke(p,"level",tostring(id))
+    end,
+},adminRemote)
 
 -- Studio commands have no RemoteEvent and are never registered on live servers.
 if isStudio then

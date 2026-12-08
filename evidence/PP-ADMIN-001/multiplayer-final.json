@@ -1,0 +1,214 @@
+{
+  "desktop": {
+    "panel": true,
+    "viewport": "950.400024, 558.400024",
+    "id": -1,
+    "epoch": "1878a43a-a2cf-462b-9621-1e4a7458f922",
+    "position": "12.2000122, 10.2000122",
+    "scrim": true,
+    "size": "926, 424",
+    "rows": 24,
+    "admin": true,
+    "gate": true,
+    "status": "Refreshed · 09:23:17 UTC",
+    "frame": null,
+    "join": true,
+    "backpack": true
+  },
+  "announcement": {
+    "id": "659c4bda-736b-48b1-84e8-0a629054b0d5",
+    "status": "Completed",
+    "message": "Action completed and audited."
+  },
+  "failures": [],
+  "checks": [
+    {
+      "name": "configured owner receives server authority",
+      "passed": true
+    },
+    {
+      "name": "moderator receives restricted authority",
+      "passed": true
+    },
+    {
+      "name": "ordinary user has no admin GUI",
+      "passed": true
+    },
+    {
+      "name": "ordinary forged remote fails closed",
+      "passed": true
+    },
+    {
+      "name": "moderator cannot grant IQ",
+      "passed": true
+    },
+    {
+      "name": "moderator cannot kick owner",
+      "passed": true
+    },
+    {
+      "name": "owner cannot kick equally privileged self",
+      "passed": true
+    },
+    {
+      "name": "malformed quantity rejected",
+      "passed": true
+    },
+    {
+      "name": "preview authoritative before and after",
+      "passed": true
+    },
+    {
+      "name": "explicit confirmation required",
+      "passed": true
+    },
+    {
+      "name": "IQ add commits through real remote",
+      "passed": true
+    },
+    {
+      "name": "duplicate confirmation cannot apply twice",
+      "passed": true
+    },
+    {
+      "name": "IQ adjustment leaves earned evidence intact",
+      "passed": true
+    },
+    {
+      "name": "IQ deduct",
+      "passed": true
+    },
+    {
+      "name": "IQ set",
+      "passed": true
+    },
+    {
+      "name": "IQ compensating reversal",
+      "passed": true
+    },
+    {
+      "name": "concurrent earned IQ invalidates stale preview",
+      "passed": true
+    },
+    {
+      "name": "Hint Tickets commit",
+      "passed": true
+    },
+    {
+      "name": "grant reversal retains legitimate Twin Orbit",
+      "passed": true
+    },
+    {
+      "name": "Linked Minds promotional title",
+      "passed": true
+    },
+    {
+      "name": "unlock repair additive and non-scoring",
+      "passed": true
+    },
+    {
+      "name": "affected Studio target marked noncompetitive",
+      "passed": true
+    },
+    {
+      "name": "online profile reload retains IQ and grants",
+      "passed": true
+    },
+    {
+      "name": "live inspector includes earned and effective IQ",
+      "passed": true
+    },
+    {
+      "name": "owner sees durable-adapter mutation journal",
+      "passed": true
+    },
+    {
+      "name": "moderator cannot see sensitive mutation history",
+      "passed": true
+    },
+    {
+      "name": "panel opening blocks sphere and movement modal",
+      "passed": true
+    },
+    {
+      "name": "native Backpack remains available",
+      "passed": true
+    },
+    {
+      "name": "closing restores Solo presentation",
+      "passed": true
+    },
+    {
+      "name": "live Duo inspector identifies roles",
+      "passed": true
+    },
+    {
+      "name": "panel opens during Duo and pauses input",
+      "passed": true
+    },
+    {
+      "name": "closing preserves Duo role",
+      "passed": true
+    },
+    {
+      "name": "Ephemeral recovery requires reasoned preview",
+      "passed": true
+    },
+    {
+      "name": "Ephemeral recovery uses existing lifecycle",
+      "passed": true
+    },
+    {
+      "name": "checkpoint recovery restores existing pair unranked",
+      "passed": true
+    },
+    {
+      "name": "read-only All-Time competition diagnostics",
+      "passed": true
+    },
+    {
+      "name": "read-only Weekly competition diagnostics",
+      "passed": true
+    },
+    {
+      "name": "safe end session commits",
+      "passed": true
+    },
+    {
+      "name": "Duo cleanup returns both bodies to Nexus",
+      "passed": true
+    },
+    {
+      "name": "Guide consent works after admin Duo cleanup",
+      "passed": true
+    },
+    {
+      "name": "Watch works after cleanup",
+      "passed": true
+    },
+    {
+      "name": "moderator can preview ordinary-player kick",
+      "passed": true
+    },
+    {
+      "name": "announcement fails closed or filters and sends",
+      "passed": true
+    },
+    {
+      "name": "kick filtered success or explicit filter outage",
+      "passed": true
+    }
+  ],
+  "kick": {
+    "id": "27883e62-09a5-49ea-9cca-c0d66dd6f26a",
+    "status": "Completed",
+    "message": "Action completed and audited."
+  },
+  "duoId": "52c176b6-6981-4f99-b106-40fc7d24cec0",
+  "passed": true,
+  "identities": {
+    "ordinary": -3,
+    "owner": -1,
+    "moderator": -2
+  }
+}

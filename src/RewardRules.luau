@@ -1,6 +1,7 @@
 local Rewards = {}
 local Hints = require(script.Parent.ParallaxPuzzleHints)
 local Score = require(script.Parent.ParallaxPerformanceScore)
+local Admin = require(script.Parent.ParallaxAdminState)
 local LevelRewards = require(game.ReplicatedStorage.ParallaxLevelRewards)
 local Spheres = require(game.ReplicatedStorage.ParallaxSphereCatalogue)
 local Catalogue = require(game:GetService("ReplicatedStorage"):WaitForChild("ParallaxGleamCatalogue"))
@@ -38,6 +39,7 @@ function Rewards.read(raw)
     data.performanceSeasons = table.clone(type(raw.performanceSeasons)=="table" and raw.performanceSeasons or {})
     data.performance = Score.read(data.performanceSeasons[LevelRewards.season])
     data.performanceSeasons[LevelRewards.season] = data.performance
+    data.admin = Admin.read(raw.admin)
     data.gleams = data.performance.total
     data.hints = {}
     for id, tier in pairs(type(raw.hints) == "table" and raw.hints or {}) do
@@ -59,7 +61,7 @@ function Rewards.read(raw)
     data.ownedSpheres[Rewards.starterSphere] = true
     local sphereItem = Spheres.byKey[raw.equippedSphere]
     local validSphere = sphereItem ~= nil
-    data.equippedSphere = validSphere and spheres[raw.equippedSphere] == true and raw.equippedSphere or Rewards.starterSphere
+    data.equippedSphere = validSphere and Admin.owns(data,"Sphere",raw.equippedSphere) and raw.equippedSphere or Rewards.starterSphere
     data.ownedCosmetics = table.clone(type(raw.ownedCosmetics) == "table" and raw.ownedCosmetics or {})
     if data.title then data.ownedCosmetics["title.trailblazer"] = true end
     if data.gleamTitle then data.ownedCosmetics["title.gleamkeeper"] = true end
@@ -71,7 +73,7 @@ function Rewards.read(raw)
             key = data.gleamTitle and "title.gleamkeeper" or (data.title and "title.trailblazer") or ""
         end
         local item = Catalogue.byKey[key]
-        data.equippedCosmetics[kind] = item and item.kind == kind and data.ownedCosmetics[key] == true and key or ""
+        data.equippedCosmetics[kind] = item and item.kind == kind and Admin.owns(data,"Title",key) and key or ""
     end
     data.weeklyClaims = integer(raw.weeklyClaims, 0)
     data.introHistory = {}
@@ -108,7 +110,7 @@ end
 
 function Rewards.equip(data, id)
     local item = Spheres.byKey[id]
-    if not item or data.ownedSpheres[id] ~= true then
+    if not item or not Admin.owns(data,"Sphere",id) then
         return false, "This sphere is locked."
     end
     if data.equippedSphere == id then return false end
@@ -132,7 +134,7 @@ function Rewards.equipCosmetic(data, key, kind)
     if kind ~= "Title" and kind ~= "Trail" and kind ~= "Completion" then return false, "Invalid cosmetic type." end
     if key ~= "" then
         local item = Catalogue.byKey[key]
-        if not item or item.kind ~= kind or data.ownedCosmetics[key] ~= true then return false, "This cosmetic is locked." end
+        if not item or item.kind ~= kind or not Admin.owns(data,"Title",key) then return false, "This cosmetic is locked." end
     end
     if data.equippedCosmetics[kind] == key then return false end
     data.equippedCosmetics[kind] = key
@@ -149,8 +151,8 @@ function Rewards.hint(data, id, tier, count)
         return false, "Unlock the earlier hint first."
     end
     if tier <= unlocked then return false, "Already unlocked." end
-    if data.tickets < Rewards.hintCost then return false, "This new hint tier requires 1 Hint Ticket." end
-    data.tickets -= Rewards.hintCost
+    if Admin.tickets(data) < Rewards.hintCost then return false, "This new hint tier requires 1 Hint Ticket." end
+    Admin.spendTicket(data)
     data.hints[key] = tier
     return true, "Hint unlocked."
 end

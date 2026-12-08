@@ -41,6 +41,12 @@
       }
     },
     "ServerScriptService": {
+      "ParallaxAdminConfig": { "$path": "src/AdminConfig.luau" },
+      "ParallaxAdminState": { "$path": "src/AdminState.luau" },
+      "ParallaxAdminPolicy": { "$path": "src/AdminPolicy.luau" },
+      "ParallaxAdminActions": { "$path": "src/AdminActions.luau" },
+      "ParallaxAdminTransactions": { "$path": "src/AdminTransactions.luau" },
+      "ParallaxAdminService": { "$path": "src/AdminService.luau" },
       "$className": "ServerScriptService",
       "$ignoreUnknownInstances": true,
       "ParallaxDuoRecords": { "$path": "src/DuoRecords.luau" },
@@ -128,6 +134,7 @@
       }
     },
     "ReplicatedStorage": {
+      "ParallaxAdminPanel": { "$path": "src/AdminPanel.luau" },
       "$className": "ReplicatedStorage",
       "$ignoreUnknownInstances": true,
       "ParallaxAudioCatalogue": { "$path": "src/AudioCatalogue.luau" },

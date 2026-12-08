@@ -1,0 +1,50 @@
+[
+  {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"passed\":30,\"failures\":[],\"run\":30,\"checks\":{\"30\":{\"name\":\"delivery retry preserves victory comparison and first rewards\",\"passed\":true},\"21\":{\"name\":\"role mastery spans partners and grants each participant fairly\",\"passed\":true},\"22\":{\"name\":\"ordinary deaths remain ranked without granting deathless\",\"passed\":true},\"27\":{\"name\":\"unfinished course and malformed timing cannot verify\",\"passed\":true},\"26\":{\"name\":\"Studio storage is memory-only\",\"passed\":true},\"25\":{\"name\":\"empty ranks and missing partner history return safely\",\"passed\":true},\"24\":{\"name\":\"partner lookup includes unranked pairs and reversed roles\",\"passed\":true},\"23\":{\"name\":\"Duo overlay preserves Solo and purchased entitlements\",\"passed\":true},\"28\":{\"name\":\"identity outages and changed usernames preserve UserId identity\",\"passed\":true},\"29\":{\"name\":\"bounded Friends sample finds teams outside the global page\",\"passed\":true},\"20\":{\"name\":\"reader detects and repairs a stale ordered projection\",\"passed\":true},\"19\":{\"name\":\"outbox repairs partial index and offline entitlement delivery\",\"passed\":true},\"18\":{\"name\":\"storage interruption 11 recovers without losing either reward\",\"passed\":true},\"9\":{\"name\":\"storage interruption 2 recovers without losing either reward\",\"passed\":true},\"1\":{\"name\":\"immutable pair identity survives role reversal\",\"passed\":true},\"15\":{\"name\":\"storage interruption 8 recovers without losing either reward\",\"passed\":true},\"3\":{\"name\":\"slower replay retains best and updates latest\",\"passed\":true},\"2\":{\"name\":\"UTC rollover isolates old-week delayed writes\",\"passed\":true},\"5\":{\"name\":\"two pairs rank in integer millisecond order\",\"passed\":true},\"4\":{\"name\":\"faster replay updates canonical and index\",\"passed\":true},\"7\":{\"name\":\"concurrent server improvements commute\",\"passed\":true},\"6\":{\"name\":\"duplicate completion is idempotent across backend restart\",\"passed\":true},\"14\":{\"name\":\"storage interruption 7 recovers without losing either reward\",\"passed\":true},\"8\":{\"name\":\"storage interruption 1 recovers without losing either reward\",\"passed\":true},\"16\":{\"name\":\"storage interruption 9 recovers without losing either reward\",\"passed\":true},\"17\":{\"name\":\"storage interruption 10 recovers without losing either reward\",\"passed\":true},\"13\":{\"name\":\"storage interruption 6 recovers without losing either reward\",\"passed\":true},\"12\":{\"name\":\"storage interruption 5 recovers without losing either reward\",\"passed\":true},\"11\":{\"name\":\"storage interruption 4 recovers without losing either reward\",\"passed\":true},\"10\":{\"name\":\"storage interruption 3 recovers without losing either reward\",\"passed\":true}}}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"maximum\":900,\"checks\":{\"41\":\"unreachable IQ disclosed\",\"37\":\"SphereSakura configured\",\"35\":\"SphereMastermind configured\",\"39\":\"unconfigured forged purchase fails closed\",\"29\":\"VIP does not change score\",\"1\":\"18 official + 7 retained\",\"3\":\"legacy Verdant equip survives\",\"2\":\"released maximum 900\",\"5\":\"score cannot grant sphere.royalamethyst.v1\",\"4\":\"legacy thresholds unchanged\",\"7\":\"score cannot grant sphere.royalblossom.v1\",\"6\":\"score cannot grant sphere.celestialroyal.v1\",\"9\":\"score cannot grant sphere.cybercore.v1\",\"8\":\"score cannot grant sphere.imperialpearl.v1\",\"27\":\"single saved grant\",\"17\":\"four VIP\",\"13\":\"score cannot grant sphere.sakura.v1\",\"21\":\"unowned VIP writes nothing\",\"11\":\"score cannot grant sphere.mastermind.v1\",\"23\":\"VIP grants sphere.royalamethyst.v1\",\"40\":\"next attainable unlock is Amber\",\"36\":\"SphereSingularity configured\",\"34\":\"SpherePrismatic configured\",\"28\":\"repeated verification idempotent\",\"38\":\"SphereCandyPop configured\",\"33\":\"SphereCyberCore configured\",\"32\":\"unowned premium rejects equip\",\"31\":\"owned VIP equips\",\"30\":\"VIP ownership persists\",\"15\":\"score cannot grant sphere.premium1.v2\",\"18\":\"six new + two retained premium\",\"19\":\"unknown entitlement no grant\",\"25\":\"VIP grants sphere.royalblossom.v1\",\"14\":\"score cannot grant sphere.candypop.v1\",\"24\":\"VIP grants sphere.celestialroyal.v1\",\"16\":\"score cannot grant sphere.premium2.v2\",\"26\":\"VIP grants sphere.imperialpearl.v1\",\"20\":\"unowned VIP fails\",\"12\":\"score cannot grant sphere.singularity.v1\",\"22\":\"verified VIP succeeds\",\"10\":\"score cannot grant sphere.prismatic.v1\"}}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Tools.ExecuteLuauTool:101: sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Util.CommandExecution:54: AssistantCommand:41: attempt to index nil with 'gravity'"
+        }
+      ],
+      "isError": true
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Tools.ExecuteLuauTool:101: sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Util.CommandExecution:54: AssistantCommand:104: AssistantCommand:29: Run with ParallaxMonetizationTest=true"
+        }
+      ],
+      "isError": true
+    }
+  }
+]

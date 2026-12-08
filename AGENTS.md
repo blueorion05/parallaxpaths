@@ -1,6 +1,28 @@
 
 # Parallax Paths — Development Instructions
 
+## Secure Admin Control Center — PP-ADMIN-001, 8 December 2026
+
+AdminConfig/Policy/Service/Actions/State/Transactions are server-only; AdminPanel
+is presentation only. Resolve the authoritative user/group owner; default
+moderators are empty. Preserve fail-closed permissions, target/revision checks,
+reasoned previews, confirmation IDs, rate limits and protected administrators.
+Earned Solo IQ remains authoritative for mastery, rankings and milestone skins;
+admin adjustment affects displayed IQ only. Promotional skin/title/ticket sources
+stay separate from purchases and earned sources. Never prune idempotency proofs
+to bypass capacity; preserve monthly audit events and partial-commit recovery.
+Unlock repair is additive, without completion/time/IQ fabrication or live warps.
+Duo ending uses existing cleanup; records are read-only. Studio test writes require
+Ephemeral, remain memory-only and prevent scoring; Manual rejects them. Preserve
+native Roblox menu/Backpack and existing modal, sphere, camera and pod ownership.
+See ADMIN_CONTROL_CENTER.md and evidence/PP-ADMIN-001 for 49 isolated checks,
+44 actual three-client checks, 12 real isolated durability checks, 144 existing
+Duo/sphere/pass regression checks, three modal guard checks, screenshots and
+the historical missing-Level-16 gesture-suite limitation. Physical devices and
+production conditions remain unverified. Manual/default viewport, test players 0
+and fixture cleanup restored. Saved cloud development version 500, unpublished.
+Do not publish.
+
 ## Exclusive sphere passes — PP-MON-SPHERE-001, 2 December 2026
 
 Six existing exclusive sphere passes are verified in universe 10772215833 and

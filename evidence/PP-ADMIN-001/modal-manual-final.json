@@ -1,0 +1,8 @@
+{
+  "isolatedModalChecks": 3,
+  "passed": true,
+  "manualWrite": {
+    "status": "Rejected",
+    "message": "Switch Studio to Ephemeral before testing. Manual progress is protected."
+  }
+}

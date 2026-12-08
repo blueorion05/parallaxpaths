@@ -1,0 +1,64 @@
+[
+  {
+    "phase": "write",
+    "scope": "qa_68c05b42-f57e-47ba-92af-c84391659645",
+    "passed": true,
+    "checks": [
+      {
+        "name": "IQAdd real isolated durable commit",
+        "passed": true
+      },
+      {
+        "name": "Tickets real isolated durable commit",
+        "passed": true
+      },
+      {
+        "name": "Sphere real isolated durable commit",
+        "passed": true
+      },
+      {
+        "name": "Title real isolated durable commit",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "phase": "read",
+    "scope": "qa_68c05b42-f57e-47ba-92af-c84391659645",
+    "passed": true,
+    "checks": [
+      {
+        "name": "fresh server restores effective IQ",
+        "passed": true
+      },
+      {
+        "name": "earned Solo evidence remains empty",
+        "passed": true
+      },
+      {
+        "name": "fresh server restores promotional tickets",
+        "passed": true
+      },
+      {
+        "name": "fresh server restores Twin Orbit promotional source",
+        "passed": true
+      },
+      {
+        "name": "fresh server restores Linked Minds promotional source",
+        "passed": true
+      },
+      {
+        "name": "fresh server same-ID retry confirmed",
+        "passed": true
+      },
+      {
+        "name": "fresh server same-ID retry does not duplicate IQ",
+        "passed": true
+      },
+      {
+        "name": "durable audit retains four original entries",
+        "passed": true
+      }
+    ]
+  }
+]

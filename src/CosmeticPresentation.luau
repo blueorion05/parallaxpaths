@@ -1,5 +1,6 @@
 -- Server-owned cosmetic instances. References belong to this character only.
 local Catalogue = require(game:GetService("ReplicatedStorage").ParallaxGleamCatalogue)
+local Admin = require(script.Parent.ParallaxAdminState)
 local Cosmetics = {}
 
 function Cosmetics.apply(data, humanoid)
@@ -34,6 +35,6 @@ end
 function Cosmetics.title(wallet)
     local key = wallet.equippedCosmetics.Title
     local item = Catalogue.byKey[key]
-    return item and item.kind == "Title" and wallet.ownedCosmetics[key] == true and item.title or nil
+    return item and item.kind == "Title" and Admin.owns(wallet,"Title",key) and item.title or nil
 end
 return Cosmetics

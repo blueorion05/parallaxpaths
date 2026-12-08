@@ -4,6 +4,7 @@ local Config=require(Replicated.ParallaxLevelRewards)
 local Registry=require(Replicated.ParallaxLevelRegistry)
 local Spheres=require(Replicated.ParallaxSphereCatalogue)
 local Score={}
+local Admin=require(script.Parent.ParallaxAdminState)
 local byId={}
 for _,level in Registry do if level.available and not level.placeholder then byId[level.id]=level end end
 local function ms(value)
@@ -34,6 +35,7 @@ function Score.assist(data, reason)
     if a and not a.finished then a.assisted,a.reason=true,a.reason or reason end
 end
 function Score.finish(data, now, character)
+    if data.adminTesting then return nil end
     local a=data.performanceAttempt
     if not a or a.finished or a.stage~=data.stage or a.epoch~=data.commerceAttempt
         or a.character~=character or not byId[data.stage] or now<=a.started then return nil end
@@ -103,7 +105,7 @@ function Score.collection(wallet,levels)
     local items,nextUnlock={},nil
     for _,item in Spheres.items do
         local progress,total,requirement=Spheres.progress(item,wallet.performance,active,Config)
-        local owned=wallet.ownedSpheres[item.key]==true
+        local owned=Admin.owns(wallet,"Sphere",item.key)
         if item.threshold and item.threshold>maximum then requirement..=" · "..maximum.." IQ currently obtainable" end
         table.insert(items,{key=item.key,name=item.name,kind=item.kind,category=item.category,official=item.official,legacy=item.legacy,
             art=item.art,detail=item.detail,progress=progress,total=total,requirement=requirement,
