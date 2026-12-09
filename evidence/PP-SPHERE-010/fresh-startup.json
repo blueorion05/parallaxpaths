@@ -1,0 +1,9 @@
+{
+  "fixturesAbsent": true,
+  "ready": true,
+  "skin": "sphere.singularity.v1",
+  "freshStartup": true,
+  "residentMeshParts": 12,
+  "visibleMeshParts": 10,
+  "size": "94, 94"
+}

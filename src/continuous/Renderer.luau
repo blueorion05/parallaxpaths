@@ -91,6 +91,7 @@ function Renderer.new(parent, id, appearance)
     stroke.Color,stroke.Thickness,stroke.Transparency,stroke.Parent=skin.visual=="RoyalAmethyst" and Color3.fromRGB(130,235,255)or skin.guides,1.5,1,rim
     model.WorldPivot=CFrame.identity
     return setmetatable({sculpted=sculpted,presentation=presentation,blue=blue,ambient=viewport.Ambient,
+        degraded=skin.visual=="Singularity" and not sculpted,loadError=meshError,
         activeAmbient=viewport.Ambient:Lerp(white,.14),model=model,viewport=viewport,rim=rim,stroke=stroke,parent=parent,independent=independent},Renderer)
 end
 

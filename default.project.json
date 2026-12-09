@@ -231,6 +231,11 @@
         "SphereSculpt": { "$path": "src/continuous/SphereSculpt.luau" },
         "EncapsulatedInterior": { "$path": "src/continuous/EncapsulatedInterior.luau" },
         "LivingGlassSphere": { "$path": "src/continuous/LivingGlassSphere.luau" },
+        "SingularitySphere": {
+          "$path": "src/continuous/SingularitySphere.luau",
+          "AccretionSurface": { "$className": "SurfaceAppearance", "$properties": { "ColorMap": "rbxassetid://134187332225528", "AlphaMode": "Transparency" } },
+          "ReflectionSurface": { "$className": "SurfaceAppearance", "$properties": { "ColorMap": "rbxassetid://85622929203350", "AlphaMode": "Transparency" } }
+        },
         "ToonSphere": { "$path": "src/continuous/ToonSphere.luau" },
         "SphereVisuals": { "$path": "src/continuous/SphereVisuals.luau" },
         "Renderer": { "$path": "src/continuous/Renderer.luau" },

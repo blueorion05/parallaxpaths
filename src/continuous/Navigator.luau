@@ -35,6 +35,7 @@ function Navigator:setSkin(id, owned)
     id = Skins.equip(owned, id)
     self.requestedSkin=id
     if self.skinLoading or id==self.skinId then return end
+    if self.skinRetryAfter and self.skinRetryId==id and os.clock()<self.skinRetryAfter then return end
     self.skinLoading=true
     task.spawn(function()
         while self.grip.Parent and self.requestedSkin~=self.skinId do
@@ -43,9 +44,20 @@ function Navigator:setSkin(id, owned)
             staging.Size=UDim2.fromScale(1,1);staging.Parent=self.grip
             local ok,replacement=pcall(Renderer.new,staging,nextId)
             if not ok then staging:Destroy();warn("Sphere cosmetic could not load: "..tostring(replacement));break end
+            if replacement.degraded then
+                -- Keep the working renderer and input while assets are unavailable.
+                self.skinRetryId,self.skinRetryAfter=nextId,os.clock()+5
+                replacement:destroy();staging:Destroy()
+                if self.requestedSkin==nextId then
+                    self.grip:SetAttribute("SphereLoadError",tostring(replacement.loadError));break
+                end
+                continue
+            end
             if self.grip.Parent and self.requestedSkin==nextId then
                 replacement.viewport.Parent=self.grip;replacement.rim.Parent=self.grip;replacement.parent=self.grip
                 self.renderer:destroy();self.renderer=replacement;self.skinId=nextId
+                self.skinRetryAfter,self.skinRetryId=nil,nil
+                self.grip:SetAttribute("SphereLoadError",nil)
             else replacement:destroy()end
             staging:Destroy()
         end

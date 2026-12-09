@@ -1,0 +1,186 @@
+{
+  "1": {
+    "constructionMs": 950.3697999998622,
+    "paint": {
+      "median": 0.07689999983995222,
+      "p95": 0.17359999947075266,
+      "n": 90
+    },
+    "geometry": {
+      "residentParts": 10,
+      "visibleParts": 10,
+      "visibleTriangles": 16552,
+      "residentTriangles": 16552
+    },
+    "variant": "saved555",
+    "device": "desktop",
+    "frame": {
+      "median": 16.56539924442768,
+      "p95": 19.214900210499763,
+      "n": 90
+    },
+    "repetition": 1,
+    "graphics": 1
+  },
+  "2": {
+    "constructionMs": 563.9924999995856,
+    "paint": {
+      "median": 0.08859999979904387,
+      "p95": 0.26869999965128954,
+      "n": 90
+    },
+    "geometry": {
+      "residentParts": 12,
+      "visibleParts": 7,
+      "visibleTriangles": 4704,
+      "residentTriangles": 9328
+    },
+    "variant": "final",
+    "device": "desktop",
+    "frame": {
+      "median": 16.72549918293953,
+      "p95": 17.994200810790062,
+      "n": 90
+    },
+    "repetition": 1,
+    "graphics": 1
+  },
+  "3": {
+    "constructionMs": 1.4295999999376363,
+    "paint": {
+      "median": 0.07720000030531082,
+      "p95": 0.17939999997906853,
+      "n": 90
+    },
+    "geometry": {
+      "residentParts": 10,
+      "visibleParts": 10,
+      "visibleTriangles": 16552,
+      "residentTriangles": 16552
+    },
+    "variant": "saved555",
+    "device": "desktop",
+    "frame": {
+      "median": 25.978799909353256,
+      "p95": 28.258999809622765,
+      "n": 90
+    },
+    "repetition": 1,
+    "graphics": 21
+  },
+  "4": {
+    "constructionMs": 2.0346999999674154,
+    "paint": {
+      "median": 0.09789999967324547,
+      "p95": 0.1872000002549612,
+      "n": 90
+    },
+    "geometry": {
+      "residentParts": 12,
+      "visibleParts": 10,
+      "visibleTriangles": 7728,
+      "residentTriangles": 9328
+    },
+    "variant": "final",
+    "device": "desktop",
+    "frame": {
+      "median": 23.997699841856956,
+      "p95": 27.06409990787506,
+      "n": 90
+    },
+    "repetition": 1,
+    "graphics": 21
+  },
+  "5": {
+    "constructionMs": 1.9296000000394997,
+    "paint": {
+      "median": 0.094600000011269,
+      "p95": 0.13930000022810418,
+      "n": 90
+    },
+    "geometry": {
+      "residentParts": 12,
+      "visibleParts": 10,
+      "visibleTriangles": 7728,
+      "residentTriangles": 9328
+    },
+    "variant": "final",
+    "device": "desktop",
+    "frame": {
+      "median": 23.238100111484528,
+      "p95": 27.264200150966644,
+      "n": 90
+    },
+    "repetition": 2,
+    "graphics": 21
+  },
+  "6": {
+    "constructionMs": 2.148799999304174,
+    "paint": {
+      "median": 0.08449999950244091,
+      "p95": 0.16479999976581894,
+      "n": 90
+    },
+    "geometry": {
+      "residentParts": 10,
+      "visibleParts": 10,
+      "visibleTriangles": 16552,
+      "residentTriangles": 16552
+    },
+    "variant": "saved555",
+    "device": "desktop",
+    "frame": {
+      "median": 25.66399984061718,
+      "p95": 28.864899650216103,
+      "n": 90
+    },
+    "repetition": 2,
+    "graphics": 21
+  },
+  "7": {
+    "constructionMs": 1.623000000108732,
+    "paint": {
+      "median": 0.06940000002941815,
+      "p95": 0.08900000011635711,
+      "n": 90
+    },
+    "geometry": {
+      "residentParts": 12,
+      "visibleParts": 7,
+      "visibleTriangles": 4704,
+      "residentTriangles": 9328
+    },
+    "variant": "final",
+    "device": "desktop",
+    "frame": {
+      "median": 16.64079912006855,
+      "p95": 17.918599769473076,
+      "n": 90
+    },
+    "repetition": 2,
+    "graphics": 1
+  },
+  "8": {
+    "constructionMs": 0.9094999995795661,
+    "paint": {
+      "median": 0.06430000030377414,
+      "p95": 0.10730000030889641,
+      "n": 90
+    },
+    "geometry": {
+      "residentParts": 10,
+      "visibleParts": 10,
+      "visibleTriangles": 16552,
+      "residentTriangles": 16552
+    },
+    "variant": "saved555",
+    "device": "desktop",
+    "frame": {
+      "median": 16.6120994836092,
+      "p95": 18.25149916112423,
+      "n": 90
+    },
+    "repetition": 2,
+    "graphics": 1
+  }
+}

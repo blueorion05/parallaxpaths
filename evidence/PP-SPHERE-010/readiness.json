@@ -1,0 +1,10 @@
+{
+  "skin": "sphere.singularity.v1",
+  "callbacks": {
+    "rbxassetid://134187332225528": "Enum.AssetFetchStatus.Success",
+    "rbxassetid://85622929203350": "Enum.AssetFetchStatus.Success"
+  },
+  "placeId": 127176765363804,
+  "gameId": 10772215833,
+  "ready": true
+}

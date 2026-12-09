@@ -1,3 +1,30 @@
+## Singularity final integration - PP-SPHERE-010, 9 December 2026
+
+PP-SPHERE-009 is approved as the foundation. SingularitySphere now integrates its
+black hole into ToonSphere/Renderer with richer violet glass, a defined highlight,
+flat beveled crystal ribbon, a 12% smaller layered ornament and brighter star
+centers. Keep the exact EncapsulatedInterior spring; shell, contained energy/stars
+and connected orbital ornament have separate frames. Official icon, ownership,
+pass 2105735275, prices, controls, camera/gravity and all other skins are unchanged.
+512px images 134187332225528 and 85622929203350 are Approved/Active; user-approved
+Use grants to development universe 10772215833 succeeded. Raw preload is bounded
+and shared; it cannot certify processed SurfaceAppearance packs. Gameplay retains
+the previous renderer on failure with five-second retry. Drain newer requests
+after a stale failed build. Keep caching/ref-count cleanup and collection generation
+cancellation. Low Effects uses 7 visible parts/4,704 triangles versus Full 10/7,728;
+12 parts/9,328 triangles remain resident for immediate quality switching.
+Original 1254px sources and the golden-core galaxy are retained unchanged.
+See SINGULARITY_FINAL_INTEGRATION.md and evidence/PP-SPHERE-010 for actual Nexus,
+Level1/Level9, 94px desktop/84px mobile landscape, collection, rotation/recovery,
+midnight-lighting test, 5,884 integration checks, 17 exact skin regressions,
+69 input/41 policy/73 commerce checks, real image failure, fresh startup, loading
+cancellation and paired whole-game Studio timings. The midnight test is temporary;
+no night level is authored. Physical phones/non-owner clients/production conditions
+remain unverified. All 143 sources match Studio. Test hooks/fixtures removed;
+Manual profile/default device/original camera restored. Automatic graphics restored
+and verified after command instrumentation. Saved development version 560,
+unpublished. Review integrated Singularity before other skins. Do not publish.
+
 ## Singularity identity restoration - PP-SPHERE-009, 9 December 2026
 
 Variant B is the selected rendering foundation; its golden-core galaxy is not

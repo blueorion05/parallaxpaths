@@ -1,0 +1,85 @@
+{
+  "task": "PP-SPHERE-010",
+  "method": "Pillow alpha-preserving Lanczos resize; approved artwork unchanged",
+  "source": "../singularity-identity-review/manifest.json",
+  "assets": [
+    {
+      "file": "accretion-512.png",
+      "robloxImageId": "134187332225528",
+      "resolution": 512,
+      "bytes": 258767,
+      "sha256": "44c3b30b8bb395c9dc51e2f8a6a6f5b0b013fc09cc4a0464dc51066b26db3f04",
+      "selected": true
+    },
+    {
+      "file": "reflections-512.png",
+      "robloxImageId": "85622929203350",
+      "resolution": 512,
+      "bytes": 189591,
+      "sha256": "a4fc959bd8de7c529ca11a6e642cff4e2a20ddc06eb6831977e0576571ec1e82",
+      "selected": true
+    },
+    {
+      "file": "accretion-384.png",
+      "robloxImageId": "85060698528813",
+      "resolution": 384,
+      "bytes": 154918,
+      "sha256": "c78777bbc27fdd51f5173527911cf077c4c42053dcc95f50e56898902c9aed0d",
+      "selected": false
+    },
+    {
+      "file": "reflections-384.png",
+      "robloxImageId": "111459164311066",
+      "resolution": 384,
+      "bytes": 115989,
+      "sha256": "90fa2eadca9c8a983dbff0d7e831059b236c84749919a89c29ead4aa902edb84",
+      "selected": false
+    },
+    {
+      "file": "accretion-768.png",
+      "robloxImageId": "97171989554754",
+      "resolution": 768,
+      "bytes": 549052,
+      "sha256": "ea9edcddcbcb17d3c08fa4a7f6606edb543450f567cb64d7066ab20c22a3303c",
+      "selected": false
+    },
+    {
+      "file": "reflections-768.png",
+      "robloxImageId": "91364813856634",
+      "resolution": 768,
+      "bytes": 415717,
+      "sha256": "8a213aef924ad1a3c6e06a15c7fac091d3e587c5167a93adc17f02a3744c5edb",
+      "selected": false
+    }
+  ],
+  "selectedResolution": 512,
+  "comparisonSizesUiPixels": [
+    84,
+    94,
+    168
+  ],
+  "originalsResolution": 1254,
+  "selectedRawRgbaBytes": 2097152,
+  "originalRawRgbaBytes": 12580128,
+  "permission": {
+    "subjectType": "Universe",
+    "subjectId": "10772215833",
+    "action": "Use",
+    "approvedByUser": true,
+    "successAssetIds": [
+      "134187332225528",
+      "85622929203350"
+    ],
+    "errors": []
+  },
+  "readiness": "Both selected Image assets Approved/Active; raw probes Success and actual mesh maps visible in development client",
+  "unchanged": [
+    "Official Singularity icon",
+    "PP-SPHERE-009 source PNGs",
+    "PP-SPHERE-008 golden galaxy"
+  ],
+  "limitations": [
+    "Processed SurfaceAppearance packs have no public loaded-state API and are not certified by raw preload.",
+    "Fresh non-owning physical-device client was not available; universe Use grant succeeded."
+  ]
+}

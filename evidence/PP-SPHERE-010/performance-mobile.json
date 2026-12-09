@@ -1,0 +1,186 @@
+{
+  "1": {
+    "constructionMs": 0.92789999962406,
+    "paint": {
+      "median": 0.06320000011328375,
+      "p95": 0.08919999982026638,
+      "n": 90
+    },
+    "geometry": {
+      "residentParts": 10,
+      "visibleParts": 10,
+      "visibleTriangles": 16552,
+      "residentTriangles": 16552
+    },
+    "variant": "saved555",
+    "device": "mobileLandscape",
+    "frame": {
+      "median": 16.53509959578514,
+      "p95": 17.968999221920967,
+      "n": 90
+    },
+    "repetition": 1,
+    "graphics": 1
+  },
+  "2": {
+    "constructionMs": 1.1404999995647813,
+    "paint": {
+      "median": 0.06789999952161452,
+      "p95": 0.09310000041296007,
+      "n": 90
+    },
+    "geometry": {
+      "residentParts": 12,
+      "visibleParts": 7,
+      "visibleTriangles": 4704,
+      "residentTriangles": 9328
+    },
+    "variant": "final",
+    "device": "mobileLandscape",
+    "frame": {
+      "median": 16.716400161385536,
+      "p95": 17.750300467014313,
+      "n": 90
+    },
+    "repetition": 1,
+    "graphics": 1
+  },
+  "3": {
+    "constructionMs": 1.2845999999626656,
+    "paint": {
+      "median": 0.07860000005166512,
+      "p95": 0.18700000055105193,
+      "n": 90
+    },
+    "geometry": {
+      "residentParts": 10,
+      "visibleParts": 10,
+      "visibleTriangles": 16552,
+      "residentTriangles": 16552
+    },
+    "variant": "saved555",
+    "device": "mobileLandscape",
+    "frame": {
+      "median": 21.0036002099514,
+      "p95": 23.7978994846344,
+      "n": 90
+    },
+    "repetition": 1,
+    "graphics": 21
+  },
+  "4": {
+    "constructionMs": 1.424600000063947,
+    "paint": {
+      "median": 0.09279999994760146,
+      "p95": 0.14280000050348463,
+      "n": 90
+    },
+    "geometry": {
+      "residentParts": 12,
+      "visibleParts": 10,
+      "visibleTriangles": 7728,
+      "residentTriangles": 9328
+    },
+    "variant": "final",
+    "device": "mobileLandscape",
+    "frame": {
+      "median": 18.012600019574165,
+      "p95": 20.609600469470024,
+      "n": 90
+    },
+    "repetition": 1,
+    "graphics": 21
+  },
+  "5": {
+    "constructionMs": 2.351699999962875,
+    "paint": {
+      "median": 0.09330000011686934,
+      "p95": 0.14000000010128133,
+      "n": 90
+    },
+    "geometry": {
+      "residentParts": 12,
+      "visibleParts": 10,
+      "visibleTriangles": 7728,
+      "residentTriangles": 9328
+    },
+    "variant": "final",
+    "device": "mobileLandscape",
+    "frame": {
+      "median": 18.337100744247437,
+      "p95": 21.136300638318062,
+      "n": 90
+    },
+    "repetition": 2,
+    "graphics": 21
+  },
+  "6": {
+    "constructionMs": 1.4719000000695814,
+    "paint": {
+      "median": 0.0780000000304426,
+      "p95": 0.11610000001383014,
+      "n": 90
+    },
+    "geometry": {
+      "residentParts": 10,
+      "visibleParts": 10,
+      "visibleTriangles": 16552,
+      "residentTriangles": 16552
+    },
+    "variant": "saved555",
+    "device": "mobileLandscape",
+    "frame": {
+      "median": 21.267300471663475,
+      "p95": 23.375600576400757,
+      "n": 90
+    },
+    "repetition": 2,
+    "graphics": 21
+  },
+  "7": {
+    "constructionMs": 1.3036999998803367,
+    "paint": {
+      "median": 0.0703999994584592,
+      "p95": 0.12169999990874203,
+      "n": 90
+    },
+    "geometry": {
+      "residentParts": 12,
+      "visibleParts": 7,
+      "visibleTriangles": 4704,
+      "residentTriangles": 9328
+    },
+    "variant": "final",
+    "device": "mobileLandscape",
+    "frame": {
+      "median": 16.71930029988289,
+      "p95": 17.838599160313606,
+      "n": 90
+    },
+    "repetition": 2,
+    "graphics": 1
+  },
+  "8": {
+    "constructionMs": 0.8257999998022569,
+    "paint": {
+      "median": 0.058200000239594374,
+      "p95": 0.09980000049836235,
+      "n": 90
+    },
+    "geometry": {
+      "residentParts": 10,
+      "visibleParts": 10,
+      "visibleTriangles": 16552,
+      "residentTriangles": 16552
+    },
+    "variant": "saved555",
+    "device": "mobileLandscape",
+    "frame": {
+      "median": 16.737200319767,
+      "p95": 17.83199980854988,
+      "n": 90
+    },
+    "repetition": 2,
+    "graphics": 1
+  }
+}

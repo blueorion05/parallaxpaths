@@ -1,0 +1,3 @@
+PATCH https://apis.roblox.com/asset-permissions-api/v1/assets/permissions -> 200 OK
+
+{"successAssetIds":[134187332225528,85622929203350],"errors":[]}

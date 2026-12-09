@@ -1,0 +1,25 @@
+{
+  "unchangedSkins": 17,
+  "cache": {
+    "cached": 4,
+    "active": 0,
+    "editable": 0,
+    "shared": 5,
+    "triangles": 23880
+  },
+  "counts": {
+    "low": {
+      "residentParts": 12,
+      "visibleParts": 7,
+      "visibleTriangles": 4704,
+      "residentTriangles": 9328
+    },
+    "full": {
+      "residentParts": 12,
+      "visibleParts": 10,
+      "visibleTriangles": 7728,
+      "residentTriangles": 9328
+    }
+  },
+  "checks": 5884
+}

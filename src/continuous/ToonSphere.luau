@@ -4,8 +4,7 @@ local Visuals = require(script.Parent.SphereVisuals)
 local Royal = require(script.Parent.RoyalSphere)
 local Collection = require(script.Parent.CollectionSphere)
 local Sculpt = require(script.Parent.SphereSculpt)
-local Interior = require(script.Parent.EncapsulatedInterior)
-local LivingGlass = require(script.Parent.LivingGlassSphere)
+local Singularity = require(script.Parent.SingularitySphere)
 local Toon = {}
 local cache, building, shared = {}, {}, {}
 local white = Color3.new(1, 1, 1)
@@ -187,7 +186,7 @@ local function build(id, scratch, parts, resources)
     end
     local function grid(...) return surface(factory, ...) end
     if d.interior == "LivingGlass" then
-        LivingGlass.build(add, factory)
+        Singularity.build(add, factory)
     elseif d.benchmark == "Royal" then
         add(grid("ToonBody", function(u,v)
             local n = sphere(u,v)
@@ -252,7 +251,7 @@ function Toon.mount(model, id, independent)
     for _, template in entry.parts do
         local p = template:Clone()
         local policy = p:GetAttribute("SphereFrame")
-        if policy == "Floating" or policy == "Interior" or policy == "InteriorDust" then
+        if policy == "Floating" or policy == "Interior" or policy == "InteriorDust" or policy == "Energy" or policy == "Stars" or policy == "Orbit" then
             if not layers[policy] then
                 local group = Instance.new("Model")
                 group.Name, group.WorldPivot = policy == "Floating" and "FloatingAccessories" or policy, CFrame.identity
@@ -286,7 +285,7 @@ function Toon.mount(model, id, independent)
         end
     end
     return { parts=parts, layers=layers, fx=fx, id=id, entry=entry,
-        interior=d.interior and Interior.mount(parts,layers,LivingGlass.natural) or nil }
+        interior=d.interior and Singularity.mount(parts,layers) or nil }
 end
 
 local function animateEffects(sculpt, d, frame, t, quality)
@@ -331,7 +330,7 @@ end
 function Toon.animate(sculpt, frame, t, quality, reduced)
     local d, parts = Visuals[sculpt.id], sculpt.parts
     if sculpt.interior then
-        Interior.animate(sculpt.interior,frame,t,quality,reduced)
+        Singularity.animate(sculpt,frame,t,quality,reduced)
         return
     end
     local moving = not reduced and quality > 1
@@ -402,13 +401,13 @@ function Toon.stats()
 end
 
 function Toon.fallback(parent,id)
-    if Visuals[id] and Visuals[id].interior == "LivingGlass" then return LivingGlass.fallback(parent) end
+    if Visuals[id] and Visuals[id].interior == "LivingGlass" then return Singularity.fallback(parent) end
     if Visuals[id] and Visuals[id].benchmark == "Royal" then return Royal.fallback(parent) end
 end
 
 function Toon.presentation(id)
     local d = Visuals[id]
-    if d and d.interior == "LivingGlass" then return LivingGlass.presentation end
+    if d and d.interior == "LivingGlass" then return Singularity.presentation end
     if d then return d.benchmark == "Royal" and Royal.presentation or Collection.presentation(id) end
 end
 

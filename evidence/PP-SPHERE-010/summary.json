@@ -1,0 +1,106 @@
+{
+  "task": "PP-SPHERE-010",
+  "savedCloudVersion": 560,
+  "published": false,
+  "placeId": 127176765363804,
+  "universeId": 10772215833,
+  "foundation": "Approved PP-SPHERE-009 B-based black hole",
+  "unchangedMotionSha256": "E8F653B62F14D27DC27135B3DD99AC78A602E62C604AE99B4CD4585BF9A033DF",
+  "rendering": {
+    "full": {
+      "visibleParts": 10,
+      "visibleTriangles": 7728
+    },
+    "low": {
+      "visibleParts": 7,
+      "visibleTriangles": 4704
+    },
+    "resident": {
+      "parts": 12,
+      "triangles": 9328
+    },
+    "reference009": {
+      "parts": 9,
+      "triangles": 15712
+    },
+    "saved555": {
+      "parts": 10,
+      "triangles": 16552
+    },
+    "fullVisibleTriangleReductionFrom009Percent": 50.81466395112017,
+    "lowReductionFromFullPercent": 39.13043478260869,
+    "selectedTextureResolution": 512,
+    "selectedTextureIds": [
+      134187332225528,
+      85622929203350
+    ],
+    "textureRawPixelReductionPercent": 83.3296449765853
+  },
+  "verification": {
+    "integrationChecks": 5884,
+    "otherOfficialSkinsExact": 17,
+    "inputChecks": 69,
+    "policyChecks": 41,
+    "isolatedCommerceChecks": 73,
+    "mainMappedSources": 143,
+    "sourceMismatches": 0,
+    "frameRatesHz": [
+      30,
+      60,
+      144
+    ],
+    "realInvalidImageFailure": true,
+    "previousRendererRetained": true,
+    "staleFailureDoesNotAbandonNewest": true,
+    "freshStartupWithoutHooks": true,
+    "nativeOwnedEquipSwitches": [
+      "Starter Blue",
+      "Cyber Core",
+      "Royal Amethyst",
+      "Singularity"
+    ],
+    "previewCancellationAndRelease": true,
+    "actualDesktopHudUiPixels": 94,
+    "actualMobileLandscapeHudUiPixels": 84,
+    "simulationDevice": "iPhone 13 LandscapeLeft",
+    "physicalPhone": false
+  },
+  "permissions": {
+    "userExplicitlyApproved": true,
+    "scope": "Use for development universe 10772215833 only",
+    "successAssetIds": [
+      134187332225528,
+      85622929203350
+    ],
+    "errors": []
+  },
+  "recordings": {
+    "actualGameNavigator": true,
+    "method": "Temporary Ephemeral hooks invoke existing navigator begin/drag/finish; no replacement input math",
+    "continuousAndReversals": true,
+    "heldFrameExactAcrossReleaseSamples": true,
+    "characterAnchorInLevelClips": "Temporarily anchored character to prevent falls during release inspection; restored before exit",
+    "night": "Level 9 temporary ClockTime=0 test; no authored night level was added; restored 13.2"
+  },
+  "remaining": [
+    "No optical refraction/environment reflections or true volumetric fluid simulation.",
+    "Authored highlights stay view-relative; texture pattern rotates on a closed flattened volume.",
+    "Alpha sorting and edge-on star/energy thinness remain.",
+    "Low Effects retains hidden alternative meshes in memory; visible geometry decreases.",
+    "Raw probes cannot guarantee processed SurfaceAppearance GPU-pack readiness.",
+    "No fresh non-owning physical device, production server/network or thermal performance certification.",
+    "Studio whole-game timings include world/avatars; GUI draw calls not measured.",
+    "Initial unpaced native equip probes were throttled; paced normal switches passed."
+  ],
+  "restored": {
+    "testFixturesRemoved": true,
+    "mainStudioStopped": true,
+    "profile": "Manual",
+    "device": "default",
+    "camera": "original edit frame restored",
+    "globalShadows": false,
+    "graphics": "Automatic restored after command instrumentation; deferred observation verified between tool calls",
+    "assetServerStopped": true
+  },
+  "otherSkinsNotRedesigned": true
+}

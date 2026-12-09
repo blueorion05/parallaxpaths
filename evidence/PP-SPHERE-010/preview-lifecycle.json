@@ -1,0 +1,14 @@
+{
+  "oneVisiblePreview": true,
+  "closeDuringLoad": true,
+  "closedPreviewReleased": true,
+  "resources": {
+    "cached": 5,
+    "active": 6,
+    "editable": 0,
+    "shared": 5,
+    "triangles": 36896
+  },
+  "latestRequestWon": true,
+  "nonblockingRenderMs": 81.02319999943575
+}
