@@ -1,0 +1,19 @@
+{
+  "task": "PP-SPHERE-008",
+  "status": "Unapproved review assets",
+  "galaxy": "rbxassetid://121617326343886",
+  "reflections": "rbxassetid://124800984439144",
+  "galaxyPrompt": "Use case: stylized-concept. Asset type: transparent RGBA albedo texture for a miniature spatial galaxy mesh inside a premium glass marble in a Roblox HUD, not a picture of a marble. Generate one exquisitely detailed TOP-DOWN FACE-ON spiral galaxy isolated on a genuinely TRANSPARENT background. Circular spiral galaxy fills 90% of a square canvas, with generous transparent margin. Rich electric violet and cobalt blue spiral arms, luminous lavender filaments, dense cosmic dust with organic irregular structure, very bright WARM GOLDEN amber-white central bulge. Readable bold spiral structure even when reduced to 64 pixels across; prioritize large contrast masses over thousands of microscopic stars. Dark saturated indigo dust lanes BETWEEN the bright arms should have visible richly colored opacity, not washed-out gray haze. Outside the galaxy edges and in the outer empty canvas must be alpha transparent; naturally feather nebula edges using partial alpha. 4 loosely structured organic spiral arms, realistic astronomical dust complexity, premium cinematic science illustration. No glass sphere, no ball, no shell, no reflections, no black rectangle, no solid background, no text, no graphic symbols, no outer starburst rays, no external starfield, no frames or labels, no ring around the galaxy. Only one face-on galaxy with its warm gold nucleus. Color saturation and brightness are essential. Output transparent PNG.",
+  "reflectionPrompt": "Use case: stylized-concept. Asset type: transparent RGBA reflection overlay texture for the FRONT hemisphere of a perfectly clear premium glass marble, orthographic front view. This is a production game texture containing ONLY authored white reflections and a delicate glass perimeter, no actual solid sphere fill. Square canvas. Perfect circular marble silhouette occupying 88% of the canvas, dead center. Interior of circle completely alpha-transparent except reflection highlights. Background outside circle completely alpha-transparent. Strong crisp curved white softbox reflection in upper left, tapering glossy ivory-white crescent along upper left rim, a very thin cool-violet circular Fresnel edge that varies brightness with broad bright segments at top right and lower left, a curved narrow icy-blue reflected strip near bottom right, a few elegant small reflected caustic arcs contained at bottom rim. The upper-left primary highlight should be a precise curved trapezoid shaped broad window reflection, bright pure white with sharp interior edge and slight soft outer edge; not blurry cloud, not a dot. The glass should read clear, polished, expensive, highly reflective but not metal. Restrained hints of lilac and ice blue on narrow perimeter only. Most of the circle (at least 82 percent) must stay fully transparent. Absolutely no gray, purple, black, or white fill inside the marble; no frosted surface, no galaxy, no stars, no background, no floor, no shadow, no text, no external glow or halo. Orthographic circular reflection stencil, NOT a rendered product photograph against a backdrop. Transparent PNG.",
+  "generation": "Built-in ImageGen, native transparent PNG",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "placeInstalled": false,
+  "moderation": "Both Image assets Approved",
+  "assetOwnerUserId": 3165332375,
+  "productionUniverseId": 10772215833,
+  "freshProductionClientAccessVerified": false,
+  "visualApproval": "Pending; no variant selected"
+}

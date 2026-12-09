@@ -1,0 +1,32 @@
+{
+  "name": "SingularityPremiumReview",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "SingularityReview": {
+        "$className": "Folder",
+        "Motion": { "$path": "../../src/continuous/EncapsulatedInterior.luau" },
+        "Sculpt": { "$path": "../../src/continuous/SphereSculpt.luau" },
+        "Renderer": {
+          "$path": "ReviewRenderer.luau",
+          "GalaxySurface": { "$className": "SurfaceAppearance", "$properties": { "ColorMap": "rbxassetid://121617326343886", "AlphaMode": "Transparency" } },
+          "ReflectionSurface": { "$className": "SurfaceAppearance", "$properties": { "ColorMap": "rbxassetid://124800984439144", "AlphaMode": "Transparency" } }
+        }
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "Review": { "$path": "Review.client.luau" }
+      }
+    },
+    "Lighting": { "$className": "Lighting", "$properties": { "GlobalShadows": false, "Brightness": 1.8 } },
+    "StarterGui": { "$className": "StarterGui", "$properties": { "ScreenOrientation": "LandscapeSensor" } },
+    "Workspace": {
+      "$className": "Workspace",
+      "ReviewFloor": { "$className": "Part", "$properties": { "Anchored": true, "Size": [100,1,100], "Position": [0,-5,0] } }
+    }
+  }
+}

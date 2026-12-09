@@ -1,0 +1,569 @@
+<roblox version="4">
+  <Item class="Lighting" referent="0">
+    <Properties>
+      <string name="Name">Lighting</string>
+      <float name="Brightness">1.8</float>
+      <bool name="GlobalShadows">false</bool>
+    </Properties>
+  </Item>
+  <Item class="ReplicatedStorage" referent="1">
+    <Properties>
+      <string name="Name">ReplicatedStorage</string>
+    </Properties>
+    <Item class="Folder" referent="2">
+      <Properties>
+        <string name="Name">SingularityReview</string>
+      </Properties>
+      <Item class="ModuleScript" referent="3">
+        <Properties>
+          <string name="Name">Motion</string>
+          <string name="Source"><![CDATA[-- Cosmetic-only rotational spring. Never writes to the supplied gameplay frame.
+-- The spring lives in a bounded rotation-vector ball, away from the pi branch cut.
+local Interior = {}
+local tau = 2 * math.pi
+local frequency, response, maxTilt = 8, .075, .58
+
+local function limited(v, maximum)
+    local length = v.Magnitude
+    return length > maximum and v * (maximum / length) or v
+end
+
+local function rotation(v)
+    local length = v.Magnitude
+    return length > 1e-8 and CFrame.fromAxisAngle(v / length, length) or CFrame.identity
+end
+
+function Interior.new(natural)
+    return {natural = natural or CFrame.identity, tilt = Vector3.zero, velocity = Vector3.zero,
+        phase = 0, dustPhase = 0}
+end
+
+function Interior.step(state, shell, dt, reduced, ambient)
+    shell = shell.Rotation
+    local target = Vector3.zero
+    if state.shell and dt > 1e-6 and dt < .3 and not reduced then
+        -- World-space incremental rotation has no Euler seams at full turns.
+        local axis, angle = (shell * state.shell:Inverse()):ToAxisAngle()
+        target = limited(axis * (angle / dt * response), maxTilt)
+    end
+    state.shell = shell
+    dt = math.max(0, dt)
+    if reduced then
+        state.tilt, state.velocity = Vector3.zero, Vector3.zero
+    else
+        -- Exact critically damped solution for a constant target over this interval.
+        local offset = state.tilt - target
+        local impulse = state.velocity + offset * frequency
+        local decay = math.exp(-frequency * dt)
+        state.tilt = target + (offset + impulse * dt) * decay
+        state.velocity = (state.velocity - impulse * (frequency * dt)) * decay
+        if ambient then
+            state.phase = (state.phase + dt * .075) % tau
+            state.dustPhase = (state.dustPhase + dt * .021) % tau
+        end
+    end
+    state.frame = rotation(state.tilt) * state.natural * CFrame.fromAxisAngle(Vector3.yAxis, state.phase)
+    return state.frame, state.frame * CFrame.fromAxisAngle(Vector3.yAxis, state.dustPhase)
+end
+
+function Interior.mount(parts, layers, natural)
+    local state = Interior.new(natural)
+    state.layers, state.parts = layers, parts
+    return state
+end
+
+function Interior.animate(state, shell, now, quality, reduced)
+    local dt = state.time and math.max(0, now - state.time) or 0
+    state.time = now
+    local frame, dust = Interior.step(state, shell, dt, reduced, quality > 1)
+    -- Follow and recovery render at input cadence; calm idle writes are capped.
+    local recovering = state.tilt.Magnitude > 1e-5 or state.velocity.Magnitude > 1e-4
+    if not recovering and state.nextPaint and now < state.nextPaint and state.reduced == reduced then return end
+    state.nextPaint, state.reduced = now + 1 / 30, reduced
+    if state.layers.Interior then state.layers.Interior:PivotTo(frame) end
+    if state.layers.InteriorDust then state.layers.InteriorDust:PivotTo(dust) end
+end
+
+return Interior
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="4">
+        <Properties>
+          <string name="Name">Renderer</string>
+          <string name="Source"><![CDATA[-- Unapproved PP-SPHERE-008 variants. Only the separate local review place maps this.
+local Asset=game:GetService("AssetService")
+local Sculpt=require(script.Parent.Sculpt)
+local Motion=require(script.Parent.Motion)
+local Renderer={}
+Renderer.__index=Renderer
+local tau=2*math.pi
+local white=Color3.new(1,1,1)
+local rgb=Color3.fromRGB
+local galaxy="rbxassetid://121617326343886"
+local reflection="rbxassetid://124800984439144"
+local templates,authoring={},{}
+local specs={
+ A={title="Clear premium glass",tilt=73,radius=.887,thickness=.038,reflection=.96},
+ B={title="Dark cosmic glass",tilt=65,radius=.890,thickness=.075,reflection=.87,dark=true},
+ C={title="Crystal / layered light",tilt=61,radius=.895,thickness=.17,reflection=.84,layered=true},
+}
+Renderer.specs=specs
+
+local function geometry(name,author,uri,transparency,emissive)
+ local mesh=assert(Asset:CreateEditableMesh(),"Review mesh budget unavailable")
+ local colors,normals={},{}
+ local triangles,radius=0,0
+ local function vertex(p,n,c,uv,alpha)
+  radius=math.max(radius,p.Magnitude)
+  local key=tostring(c)..":"..tostring(alpha or 1)
+  if not colors[key]then colors[key]=mesh:AddColor(c,alpha or 1)end
+  if not normals[n]then normals[n]=mesh:AddNormal(n)end
+  return {v=mesh:AddVertex(p),n=normals[n],c=colors[key],uv=mesh:AddUV(uv or Vector2.zero)}
+ end
+ local function face(a,b,c,reverse)
+  if reverse then b,c=c,b end
+  local f=mesh:AddTriangle(a.v,b.v,c.v)
+  mesh:SetFaceNormals(f,{a.n,b.n,c.n})
+  mesh:SetFaceColors(f,{a.c,b.c,c.c})
+  mesh:SetFaceUVs(f,{a.uv,b.uv,c.uv})
+  triangles+=1
+ end
+ author(vertex,face)
+ local content=Content.fromObject(mesh)
+ local ok,result,baked=pcall(Asset.CreateDataModelContentAsync,Asset,content)
+ local compact=ok and result==Enum.CreateContentResult.Success
+ local part=Asset:CreateMeshPartAsync(compact and baked or content)
+ if compact then mesh:Destroy()end
+ part.Name=name
+ part.Anchored,part.CanCollide,part.CanTouch,part.CanQuery,part.CastShadow=true,false,false,false,false
+ part.Color,part.Material=white,Enum.Material.SmoothPlastic
+ part.Transparency=transparency or 0
+ part.DoubleSided=false
+ part:SetAttribute("Triangles",triangles)
+ part:SetAttribute("AuthoredRadius",radius)
+ if uri then
+  local appearance=assert(script:FindFirstChild(uri==galaxy and "GalaxySurface"or"ReflectionSurface"),"Texture template missing"):Clone()
+  appearance.AlphaMode=Enum.AlphaMode.Transparency
+  if emissive then appearance.EmissiveStrength=emissive end
+  appearance.Parent=part
+ end
+ return part,not compact and mesh or nil
+end
+
+local function sphere(v,f,center,scale,color)
+ Sculpt.grid(v,f,24,12,function(u,w)
+  local a,b=u*tau,w*math.pi
+  local n=Vector3.new(math.sin(b)*math.cos(a),math.cos(b),math.sin(b)*math.sin(a))
+  return center+n*scale,(n/scale).Unit,color:Lerp(white,.42*math.max(0,n.Y))
+ end)
+end
+
+local function star(v,f,p,r,color)
+ local tips={Vector3.xAxis,Vector3.yAxis,Vector3.zAxis,-Vector3.xAxis,-Vector3.yAxis,-Vector3.zAxis}
+ local corners={}for i,n in tips do corners[i]=v(p+n*r,n,color)end
+ for _,q in {{1,2,3},{3,2,4},{4,2,6},{6,2,1},{3,5,1},{4,5,3},{6,5,4},{1,5,6}}do f(corners[q[1]],corners[q[2]],corners[q[3]])end
+end
+
+local function galaxyLens(v,f,radius,thickness,offset,yaw)
+ local rotation=CFrame.fromAxisAngle(Vector3.yAxis,yaw or 0)
+ -- Closed oblate lens; both sides carry planar UVs. This is an interior volume.
+ Sculpt.grid(v,f,64,16,function(u,w)
+  local a,b=u*tau,w*math.pi
+  local p=Vector3.new(math.cos(a)*math.sin(b)*radius,math.cos(b)*thickness,math.sin(a)*math.sin(b)*radius)
+  local n=(p/Vector3.new(radius*radius,thickness*thickness,radius*radius)).Unit
+  local uv=Vector2.new(p.X/(radius*2)+.5,p.Z/(radius*2)+.5)
+  return rotation*p+Vector3.yAxis*(offset or 0),rotation:VectorToWorldSpace(n),white,uv
+ end)
+end
+
+local function build(id)
+ local spec=specs[id]
+ local parts,resources={},{ }
+ local function add(name,policy,author,uri,transparency,emissive)
+  local p,res=geometry(name,author,uri,transparency,emissive)
+  p:SetAttribute("Frame",policy)
+  if policy=="Interior"or policy=="InteriorDust"then assert(p:GetAttribute("AuthoredRadius")<.93,"Galaxy escaped vessel")end
+  table.insert(parts,p)
+  if res then table.insert(resources,res)end
+ end
+ add("Shell","Body",function(v,f)sphere(v,f,Vector3.zero,Vector3.one*.965,rgb(220,233,255))end,nil,.994)
+ if spec.dark then
+  add("CosmicRear","View",function(v,f)
+   Sculpt.grid(v,f,64,14,function(u,w)
+    local a,b=u*tau,w*math.pi/2
+    local n=Vector3.new(math.cos(a)*math.sin(b),math.sin(a)*math.sin(b),-math.cos(b))
+    return n*.955,-n,rgb(2,3,18),nil,.80+.17*math.sin(b)^5
+   end,true)
+  end,nil,.06)
+ end
+ add("GalaxyLens","Interior",function(v,f)galaxyLens(v,f,spec.radius,spec.thickness,0,0)end,galaxy,.02,spec.layered and .10 or nil)
+ if spec.layered then
+  add("RaisedNebula","Interior",function(v,f)galaxyLens(v,f,.76,.10,.095,.025)end,galaxy,.57,.14)
+  add("LowerNebula","InteriorDust",function(v,f)galaxyLens(v,f,.85,.028,-.09,-.04)end,galaxy,.69,.10)
+ end
+ add("GoldenNucleus","Interior",function(v,f)
+  sphere(v,f,Vector3.new(0,spec.thickness+.012,0),Vector3.new(.068,.035,.068),rgb(255,220,129))
+ end)
+ add("ContainedStarlight","InteriorDust",function(v,f)
+  local random=Random.new(8008)
+  for i=1,(id=="C"and 16 or 10)do
+   local a=i*tau/10+.3
+   local radius=.35+.46*(i%4)/4
+   local p=Vector3.new(math.cos(a)*radius,random:NextNumber(-.11,.12),math.sin(a)*radius)
+   star(v,f,p,i%4==0 and .019 or .012,i%3==0 and rgb(255,214,128)or rgb(192,214,255))
+  end
+ end)
+ add("AuthoredGlassReflections","View",function(v,f)
+  Sculpt.grid(v,f,64,18,function(u,w)
+   local a,b=u*tau,w*math.pi/2
+   local n=Vector3.new(math.cos(a)*math.sin(b),math.sin(a)*math.sin(b),math.cos(b))
+   return n*.972,n,white,Vector2.new(n.X*.5+.5,.5-n.Y*.5)
+  end,true)
+ end,reflection,1-spec.reflection)
+ if spec.layered then
+  add("CrystalInnerRim","View",function(v,f)
+   Sculpt.grid(v,f,80,2,function(u,w)
+    local a=u*tau
+    local r=.929+.017*w
+    return Vector3.new(math.cos(a)*r,math.sin(a)*r,.14),Vector3.zAxis,
+     rgb(130,208,255):Lerp(white,.5+.5*math.sin(a*2)),nil,.10+.24*math.max(0,math.cos(a*3))
+   end,true)
+  end,nil,.15)
+ end
+ return {parts=parts,resources=resources}
+end
+
+function Renderer.new(parent,id)
+ while authoring[id]do task.wait()end
+ if not templates[id]then
+  authoring[id]=true
+  local ok,r=pcall(build,id)
+  authoring[id]=nil
+  assert(ok,r)
+  templates[id]=r
+ end
+ local vp=Instance.new("ViewportFrame")
+ vp.BackgroundTransparency,vp.Size=1,UDim2.fromScale(1.16,1.16)
+ vp.Position=UDim2.fromScale(-.08,-.08)
+ vp.Ambient,vp.LightColor=white,Color3.new(0,0,0)
+ vp.Active=false
+ vp.Parent=parent
+ local camera=Instance.new("Camera")
+ camera.CFrame=CFrame.new(0,0,6)
+ camera.FieldOfView=math.deg(2*math.atan(math.tan(math.rad(12))*1.16))
+ camera.Parent=vp;vp.CurrentCamera=camera
+ local layers,parts={},{ }
+ for _,template in templates[id].parts do
+  local policy=template:GetAttribute("Frame")
+  if not layers[policy]then
+   local model=Instance.new("Model");model.Name=policy;model.WorldPivot=CFrame.identity;model.Parent=vp;layers[policy]=model
+  end
+  local p=template:Clone();p.Parent=layers[policy];parts[p.Name]=p
+ end
+ local natural=CFrame.Angles(math.rad(specs[id].tilt),0,math.rad(-25))
+ local motion=Motion.mount(parts,layers,natural)
+ return setmetatable({id=id,viewport=vp,parts=parts,layers=layers,motion=motion,quality=3,reduced=false},Renderer)
+end
+
+function Renderer:paint(frame,t)
+ self.layers.Body:PivotTo(frame)
+ Motion.animate(self.motion,frame,t,self.quality,self.reduced)
+end
+function Renderer:destroy()self.viewport:Destroy()end
+function Renderer:counts()
+ local r={parts=0,triangles=0,maxInteriorRadius=0}
+ for _,p in self.parts do
+  r.parts+=1;r.triangles+=p:GetAttribute("Triangles")
+  if p:GetAttribute("Frame")=="Interior"or p:GetAttribute("Frame")=="InteriorDust"then r.maxInteriorRadius=math.max(r.maxInteriorRadius,p:GetAttribute("AuthoredRadius"))end
+ end
+ return r
+end
+return Renderer
+]]></string>
+        </Properties>
+        <Item class="SurfaceAppearance" referent="5">
+          <Properties>
+            <string name="Name">GalaxySurface</string>
+            <token name="AlphaMode">1</token>
+            <Content name="ColorMapContent">
+              <uri>rbxassetid://121617326343886</uri>
+            </Content>
+          </Properties>
+        </Item>
+        <Item class="SurfaceAppearance" referent="6">
+          <Properties>
+            <string name="Name">ReflectionSurface</string>
+            <token name="AlphaMode">1</token>
+            <Content name="ColorMapContent">
+              <uri>rbxassetid://124800984439144</uri>
+            </Content>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="ModuleScript" referent="7">
+        <Properties>
+          <string name="Name">Sculpt</string>
+          <string name="Source"><![CDATA[-- Small mesh authoring helpers for the collection. All samples run at construction time.
+local Sculpt = {}
+local tau = 2 * math.pi
+local white = Color3.new(1, 1, 1)
+
+function Sculpt.grid(vertex, face, around, across, sample, reverse)
+    local previous
+    for y = 0, across do
+        local row = {}
+        for x = 0, around do
+            row[x] = vertex(sample(x / around, y / across))
+            if previous and x > 0 then
+                face(previous[x - 1], previous[x], row[x - 1], reverse)
+                face(previous[x], row[x], row[x - 1], reverse)
+            end
+        end
+        previous = row
+    end
+end
+
+function Sculpt.surfacePoint(q, yaw, height)
+    local n = Vector3.new(q.X, q.Y, math.sqrt(math.max(.025, 1 - q:Dot(q)))).Unit
+    local normal = yaw:VectorToWorldSpace(n)
+    return normal * (.972 + height), normal
+end
+
+-- Ribbons follow the contour of a sphere, with a raised, lit ridge and shaded edges.
+function Sculpt.ribbon(vertex, face, yaw, segments, path, tint, width, height)
+    Sculpt.grid(vertex, face, segments, 2, function(u, v)
+        local q = path(u)
+        local tangent = path(math.min(1, u + .001)) - path(math.max(0, u - .001))
+        local side = Vector2.new(-tangent.Y, tangent.X).Unit
+        local across = 2 * v - 1
+        local w = type(width) == "function" and width(u) or width
+        local c = typeof(tint) == "Color3" and tint or tint(u)
+        local p, n = Sculpt.surfacePoint(q + side * w * across, yaw, height + .012 * (1 - math.abs(across)))
+        return p, n, c:Lerp(across == 1 and Color3.new(.25, .12, .36) or white, v == .5 and .24 or .15)
+    end)
+end
+
+-- Convex or star-shaped molded motifs. Radial rings keep the shape above the body.
+function Sculpt.patch(vertex, face, yaw, center, edges, tint, height, dome)
+    Sculpt.grid(vertex, face, #edges, 3, function(u, v)
+        local q = center:Lerp(edges[math.round(u * #edges) % #edges + 1], v)
+        local p, n = Sculpt.surfacePoint(q, yaw, height + (1 - v * v) * dome)
+        return p, n, tint:Lerp(white, .28 * (1 - v) + .12 * math.max(0, math.sin(u * tau)))
+    end, true)
+end
+
+function Sculpt.path(points)
+    return function(t)
+        local i = math.min(#points - 1, math.floor(t * (#points - 1)) + 1)
+        return points[i]:Lerp(points[i + 1], t * (#points - 1) - i + 1)
+    end
+end
+
+function Sculpt.outline(count, sample)
+    local points = table.create(count)
+    for i = 1, count do points[i] = sample((i - 1) * tau / count, i) end
+    return points
+end
+
+-- Closed bevel and pavilion, with per-face hues and a central faceted peak.
+function Sculpt.gem(vertex, face, frame, count, radius, ratio, colors, bezel, darkCenter)
+    local function triangle(a, b, c, color)
+        local n = (b - a):Cross(c - a).Unit
+        face(vertex(frame * a, frame:VectorToWorldSpace(n), color),
+            vertex(frame * b, frame:VectorToWorldSpace(n), color), vertex(frame * c, frame:VectorToWorldSpace(n), color))
+    end
+    local points = Sculpt.outline(count, function(a, i)
+        local r = radius * (i % 2 == 0 and ratio or 1)
+        return Vector3.new(-math.sin(a) * r, math.cos(a) * r, 0)
+    end)
+    local back, bevel, tip = Vector3.zAxis * (-radius * .25), Vector3.zAxis * (radius * .16), Vector3.zAxis * (radius * .52)
+    for i, a in points do
+        local b = points[i % count + 1]
+        local innerA, innerB = a * .77 + bevel, b * .77 + bevel
+        local edge = bezel:Lerp(white, .18 + .22 * math.max(0, math.sin(i * tau / count)))
+        triangle(a, b, innerA, edge); triangle(innerA, b, innerB, edge)
+        triangle(a + back, b + back, b, bezel); triangle(a + back, b, a, bezel)
+        triangle(back, b + back, a + back, bezel)
+        triangle(innerA, innerB, darkCenter and bevel or tip, colors[(i - 1) % #colors + 1])
+    end
+end
+
+return Sculpt
+]]></string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="StarterGui" referent="8">
+    <Properties>
+      <string name="Name">StarterGui</string>
+      <token name="ScreenOrientation">2</token>
+    </Properties>
+  </Item>
+  <Item class="StarterPlayer" referent="9">
+    <Properties>
+      <string name="Name">StarterPlayer</string>
+    </Properties>
+    <Item class="StarterPlayerScripts" referent="10">
+      <Properties>
+        <string name="Name">StarterPlayerScripts</string>
+      </Properties>
+      <Item class="LocalScript" referent="11">
+        <Properties>
+          <string name="Name">Review</string>
+          <string name="Source"><![CDATA[-- Read-only visual review harness; no gameplay/persistence/entitlement/remotes.
+local R=game.ReplicatedStorage.SingularityReview
+local Renderer=require(R.Renderer)
+local run=game:GetService("RunService")
+local input=game:GetService("UserInputService")
+local Q={environment="Bright",quality=3,reduced=false,frame=CFrame.identity,items={},status="Loading image assets"}
+local bridge=Instance.new("BindableFunction");bridge.Name="ReviewControl";bridge.Parent=R
+local gui=Instance.new("ScreenGui");gui.Name="SingularityPremiumReview";gui.IgnoreGuiInset=true;gui.ResetOnSpawn=false;gui.DisplayOrder=950;gui.Parent=game.Players.LocalPlayer.PlayerGui
+Q.gui=gui
+local bg=Instance.new("Frame");bg.Name="Backdrop";bg.Size=UDim2.fromScale(1,1);bg.BorderSizePixel=0;bg.Parent=gui
+local sky=Instance.new("Frame");sky.Name="SkyBand";sky.Size=UDim2.fromScale(1,.59);sky.BorderSizePixel=0;sky.Parent=bg
+local labels={}
+local function label(parent,name,text,size,pos,points)
+ local l=Instance.new("TextLabel");l.Name=name;l.Text=text;l.Size=size;l.Position=pos;l.TextSize=points;l.Font=Enum.Font.Gotham
+ l.BackgroundTransparency=1;l.TextColor3=Color3.fromRGB(23,20,55);l.Parent=parent;table.insert(labels,l);return l
+end
+local title=label(bg,"Title","Singularity / three rendering studies",UDim2.new(1,-32,0,36),UDim2.fromOffset(16,8),25)
+title.Font=Enum.Font.FredokaOne
+local status=label(bg,"Status","",UDim2.new(1,-32,0,24),UDim2.fromOffset(16,44),13)
+local foot=label(bg,"Footer","No variant selected. Separate local review place; development version 555 untouched.",UDim2.new(1,-20,0,24),UDim2.new(0,10,1,-27),12)
+local columns={}
+local started=os.clock()
+local preload={"rbxassetid://121617326343886","rbxassetid://124800984439144"}
+local fetch={}
+game:GetService("ContentProvider"):PreloadAsync(preload,function(uri,state)fetch[uri]=tostring(state)end)
+for index,id in {"A","B","C"}do
+ local col=Instance.new("Frame");col.Name=id;col.BackgroundTransparency=1;col.Size=UDim2.fromScale(1/3,1);col.Position=UDim2.fromScale((index-1)/3,0);col.Parent=bg
+ local heading=label(col,"Variant",id.."  "..Renderer.specs[id].title,UDim2.new(1,-8,0,30),UDim2.fromOffset(4,76),17)
+ heading.Font=Enum.Font.FredokaOne
+ local hosts={}
+ for _,size in {"Inspection","HUD94","Touch84"}do
+  local h=Instance.new("TextButton");h.Name=size;h.Text="";h.AutoButtonColor=false;h.BackgroundTransparency=1;h.Parent=col;hosts[size]=h
+  local renderer=Renderer.new(h,id)
+  table.insert(Q.items,{renderer=renderer,host=h,variant=id,kind=size})
+ end
+ local inspect=label(col,"InspectLabel","Enlarged inspection",UDim2.new(1,0,0,20),UDim2.fromOffset(0,0),12)
+ local desktop=label(col,"HUDLabel","94 px host",UDim2.fromOffset(100,20),UDim2.fromOffset(0,0),12)
+ local touch=label(col,"TouchLabel","84 px host",UDim2.fromOffset(100,20),UDim2.fromOffset(0,0),12)
+ columns[index]={frame=col,hosts=hosts,inspect=inspect,desktop=desktop,touch=touch}
+end
+Q.buildMs=(os.clock()-started)*1000
+local function colors()
+ local dark=Q.environment=="Dark"
+ bg.BackgroundColor3=dark and Color3.fromRGB(8,9,24)or Color3.fromRGB(255,247,225)
+ sky.BackgroundColor3=dark and Color3.fromRGB(16,19,48)or Color3.fromRGB(164,217,250)
+ for _,l in labels do l.TextColor3=dark and Color3.fromRGB(231,230,255)or Color3.fromRGB(27,24,60)end
+ status.Text=Q.environment.." backdrop  /  "..Q.status.."  /  B: backdrop   M: motion   R: Reduced Motion   L: Low Effects"
+end
+local function layout()
+ local viewport=bg.AbsoluteSize
+ local width=viewport.X/3
+ local large=math.min(width-20,viewport.Y*.46,270)
+ for _,c in columns do
+  c.hosts.Inspection.Size=UDim2.fromOffset(large,large)
+  c.hosts.Inspection.Position=UDim2.fromOffset((width-large)/2,108)
+  c.inspect.Position=UDim2.fromOffset(0,108+large)
+  local smallY=108+large+36
+  c.hosts.HUD94.Size=UDim2.fromOffset(94,94);c.hosts.HUD94.Position=UDim2.fromOffset(width/2-106,smallY)
+  c.hosts.Touch84.Size=UDim2.fromOffset(84,84);c.hosts.Touch84.Position=UDim2.fromOffset(width/2+18,smallY+5)
+  c.desktop.Position=UDim2.fromOffset(width/2-109,smallY+95)
+  c.touch.Position=UDim2.fromOffset(width/2+10,smallY+95)
+ end
+end
+Q.status="Idle / natural upright"
+colors();layout();bg:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
+local held=CFrame.identity
+function Q.trace(t)
+ if t<3 then Q.status="Continuous X rotation";return CFrame.fromAxisAngle(Vector3.xAxis,t*4.18879)
+ elseif t<6 then Q.status="Continuous Y rotation";return CFrame.fromAxisAngle(Vector3.yAxis,(t-3)*4.18879)
+ elseif t<9 then Q.status="Continuous Z rotation";return CFrame.fromAxisAngle(Vector3.zAxis,(t-6)*4.18879)
+ elseif t<13 then
+  Q.status="Rapid reversals / mixed axes"
+  local a=t-9
+  held=CFrame.fromAxisAngle(Vector3.xAxis,math.sin(a*4)*2)*CFrame.fromAxisAngle(Vector3.yAxis,math.sin(a*3)*3)*CFrame.fromAxisAngle(Vector3.zAxis,math.sin(a*5)*2)
+  return held
+ else Q.status="Release / shell held rotated / upright recovery";return held end
+end
+local drag
+for _,c in columns do
+ c.hosts.Inspection.InputBegan:Connect(function(i)
+  if i.UserInputType==Enum.UserInputType.MouseButton1 then drag=Vector2.new(i.Position.X,i.Position.Y);Q.motion=false;Q.status="Manual inspection drag"end
+ end)
+end
+input.InputChanged:Connect(function(i)
+ if drag and i.UserInputType==Enum.UserInputType.MouseMovement then
+  local p=Vector2.new(i.Position.X,i.Position.Y);local d=p-drag;drag=p
+  Q.frame=CFrame.fromAxisAngle(Vector3.yAxis,d.X*.012)*CFrame.fromAxisAngle(Vector3.xAxis,d.Y*.012)*Q.frame
+ end
+end)
+input.InputEnded:Connect(function(i)if i.UserInputType==Enum.UserInputType.MouseButton1 then drag=nil;Q.status="Release / upright recovery"end end)
+input.InputBegan:Connect(function(i,processed)
+ if processed then return end
+ if i.KeyCode==Enum.KeyCode.B then Q.environment=Q.environment=="Bright"and"Dark"or"Bright"
+ elseif i.KeyCode==Enum.KeyCode.M then Q.motion=not Q.motion;Q.started=os.clock()
+ elseif i.KeyCode==Enum.KeyCode.R then Q.reduced=not Q.reduced
+ elseif i.KeyCode==Enum.KeyCode.L then Q.quality=Q.quality==1 and 3 or 1 end
+ colors()
+end)
+local lastStatus
+run.RenderStepped:Connect(function()
+ local now=os.clock()
+ if Q.motion then Q.frame=Q.trace(now-Q.started)end
+ for _,item in Q.items do local r=item.renderer;r.quality=Q.quality;r.reduced=Q.reduced;r:paint(Q.frame,now)end
+ if Q.status~=lastStatus then colors();lastStatus=Q.status end
+end)
+bridge.OnInvoke=function(action,value)
+ if action=="environment"then Q.environment=value;colors()
+ elseif action=="motion"then Q.motion=value;Q.started=os.clock()
+ elseif action=="reduced"then Q.reduced=value
+ elseif action=="quality"then Q.quality=value
+ elseif action=="frame"then Q.frame=value;Q.motion=false
+ elseif action=="inspection"then
+  local position=value=="side"and Vector3.new(6,1.5,.01)or value=="angled"and Vector3.new(4,2,5)or Vector3.new(0,0,6)
+  local cameraFrame=CFrame.lookAt(position.Unit*6,Vector3.zero)
+  for _,item in Q.items do if item.kind=="Inspection"then
+   item.renderer.viewport.CurrentCamera.CFrame=cameraFrame
+   item.renderer.layers.View:PivotTo(cameraFrame.Rotation)
+  end end
+  for _,c in columns do c.inspect.Text=value=="front"and"Enlarged inspection"or(value.." inspection / front HUD")end
+ elseif action=="stats"then
+  local out={fetch=fetch,buildMs=Q.buildMs,environment=Q.environment,quality=Q.quality,reduced=Q.reduced,variants={}}
+  for _,item in Q.items do if item.kind=="HUD94"then out.variants[item.variant]=item.renderer:counts()end end
+  return out
+ end
+ return true
+end
+R:SetAttribute("ReviewReady",true)
+]]></string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="Workspace" referent="12">
+    <Properties>
+      <string name="Name">Workspace</string>
+      <bool name="NeedsPivotMigration">false</bool>
+    </Properties>
+    <Item class="Part" referent="13">
+      <Properties>
+        <string name="Name">ReviewFloor</string>
+        <bool name="Anchored">true</bool>
+        <Vector3 name="Position">
+          <X>0</X>
+          <Y>-5</Y>
+          <Z>0</Z>
+        </Vector3>
+        <Vector3 name="size">
+          <X>100</X>
+          <Y>1</Y>
+          <Z>100</Z>
+        </Vector3>
+      </Properties>
+    </Item>
+  </Item>
+</roblox>

@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "result": {
+    "variants": {
+      "A": {
+        "maxTilt": 0.5569035410881042,
+        "geometry": {
+          "maxInteriorRadius": 0.8870000243186951,
+          "triangles": 5584,
+          "parts": 5
+        },
+        "clearance": 0.0779999756813049
+      },
+      "C": {
+        "maxTilt": 0.5569035410881042,
+        "geometry": {
+          "maxInteriorRadius": 0.8950000405311584,
+          "triangles": 10048,
+          "parts": 8
+        },
+        "clearance": 0.06999995946884152
+      },
+      "B": {
+        "maxTilt": 0.5569035410881042,
+        "geometry": {
+          "maxInteriorRadius": 0.8899999856948853,
+          "triangles": 7376,
+          "parts": 6
+        },
+        "clearance": 0.07500001430511472
+      }
+    },
+    "checks": 7517
+  }
+}

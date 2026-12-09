@@ -1,0 +1,83 @@
+{
+  "task": "PP-SPHERE-008",
+  "approval": "Pending",
+  "selectedVariant": null,
+  "mainPlace": 127176765363804,
+  "savedDevelopmentVersionHeld": 555,
+  "mainPlaceSavePerformed": false,
+  "placePublicationPerformed": false,
+  "productionRendererModified": false,
+  "mainAudit": {
+    "checked": 142,
+    "mismatches": []
+  },
+  "reviewPlace": "artifacts/singularity-premium-review.rbxlx",
+  "reviewPlaceId": 0,
+  "reviewUniverseId": 0,
+  "reviewUsesProfiles": false,
+  "assets": {
+    "galaxy": "121617326343886",
+    "reflections": "124800984439144",
+    "moderation": "Approved",
+    "ownerUserId": 3165332375,
+    "productionAccessValidation": "Pending"
+  },
+  "validation": {
+    "variants": {
+      "A": {
+        "maxTilt": 0.5569035410881042,
+        "geometry": {
+          "maxInteriorRadius": 0.8870000243186951,
+          "triangles": 5584,
+          "parts": 5
+        },
+        "clearance": 0.0779999756813049
+      },
+      "C": {
+        "maxTilt": 0.5569035410881042,
+        "geometry": {
+          "maxInteriorRadius": 0.8950000405311584,
+          "triangles": 10048,
+          "parts": 8
+        },
+        "clearance": 0.06999995946884152
+      },
+      "B": {
+        "maxTilt": 0.5569035410881042,
+        "geometry": {
+          "maxInteriorRadius": 0.8899999856948853,
+          "triangles": 7376,
+          "parts": 6
+        },
+        "clearance": 0.07500001430511472
+      }
+    },
+    "checks": 7517
+  },
+  "performanceScope": "Separate local place, one visible 84 px host, two reversed orderings, graphics 1 and 10, 90 frames each",
+  "captureEnvironments": [
+    "Sky / ivory",
+    "Dark navy"
+  ],
+  "captureHostSizes": [
+    270,
+    94,
+    84
+  ],
+  "motionRecordings": [
+    "bright-rotation-recovery.mp4",
+    "dark-rotation-recovery.mp4"
+  ],
+  "motionModuleSHA256": "E8F653B62F14D27DC27135B3DD99AC78A602E62C604AE99B4CD4585BF9A033DF",
+  "limitations": [
+    "No true refraction/ray-traced reflections/postprocess bloom in ViewportFrame",
+    "Physical phone and production performance not validated",
+    "Initial SurfaceAppearance representation/preload failures require readiness/fallback handling before integration"
+  ],
+  "restored": {
+    "mainProfile": "Manual",
+    "graphics": "Automatic",
+    "allPlayStopped": true,
+    "temporaryMainWidgetRemoved": true
+  }
+}

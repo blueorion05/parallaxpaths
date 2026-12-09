@@ -1,0 +1,269 @@
+{
+  "ok": true,
+  "result": [
+    {
+      "geometry": {
+        "maxInteriorRadius": 0.8870000243186951,
+        "triangles": 5584,
+        "parts": 5
+      },
+      "paint": {
+        "median": 0.048099999730766285,
+        "p95": 0.10669999983292655,
+        "n": 90
+      },
+      "hostPixels": 84,
+      "variant": "A",
+      "constructionMs": 0.8920999998736079,
+      "frame": {
+        "median": 16.580000519752502,
+        "p95": 19.831199198961258,
+        "n": 90
+      },
+      "repetition": 1,
+      "graphics": 1
+    },
+    {
+      "geometry": {
+        "maxInteriorRadius": 0.8899999856948853,
+        "triangles": 7376,
+        "parts": 6
+      },
+      "paint": {
+        "median": 0.05760000021837186,
+        "p95": 0.09600000021237065,
+        "n": 90
+      },
+      "hostPixels": 84,
+      "variant": "B",
+      "constructionMs": 399.5465000002696,
+      "frame": {
+        "median": 16.663599759340286,
+        "p95": 17.97409914433956,
+        "n": 90
+      },
+      "repetition": 1,
+      "graphics": 1
+    },
+    {
+      "geometry": {
+        "maxInteriorRadius": 0.8950000405311584,
+        "triangles": 10048,
+        "parts": 8
+      },
+      "paint": {
+        "median": 0.06829999983892776,
+        "p95": 0.20029999996040715,
+        "n": 90
+      },
+      "hostPixels": 84,
+      "variant": "C",
+      "constructionMs": 399.664600000051,
+      "frame": {
+        "median": 16.575699672102928,
+        "p95": 18.57670024037361,
+        "n": 90
+      },
+      "repetition": 1,
+      "graphics": 1
+    },
+    {
+      "geometry": {
+        "maxInteriorRadius": 0.8870000243186951,
+        "triangles": 5584,
+        "parts": 5
+      },
+      "paint": {
+        "median": 0.05899999996472616,
+        "p95": 0.11969999968641787,
+        "n": 90
+      },
+      "hostPixels": 84,
+      "variant": "A",
+      "constructionMs": 0.5319000001691165,
+      "frame": {
+        "median": 16.800399869680405,
+        "p95": 18.460100516676903,
+        "n": 90
+      },
+      "repetition": 1,
+      "graphics": 10
+    },
+    {
+      "geometry": {
+        "maxInteriorRadius": 0.8899999856948853,
+        "triangles": 7376,
+        "parts": 6
+      },
+      "paint": {
+        "median": 0.048000000333559,
+        "p95": 0.07950000008349889,
+        "n": 90
+      },
+      "hostPixels": 84,
+      "variant": "B",
+      "constructionMs": 0.6284000000960077,
+      "frame": {
+        "median": 16.690300777554512,
+        "p95": 17.843199893832207,
+        "n": 90
+      },
+      "repetition": 1,
+      "graphics": 10
+    },
+    {
+      "geometry": {
+        "maxInteriorRadius": 0.8950000405311584,
+        "triangles": 10048,
+        "parts": 8
+      },
+      "paint": {
+        "median": 0.04910000006930204,
+        "p95": 0.07090000008247443,
+        "n": 90
+      },
+      "hostPixels": 84,
+      "variant": "C",
+      "constructionMs": 0.7630000000062864,
+      "frame": {
+        "median": 16.65709912776947,
+        "p95": 17.44220033288002,
+        "n": 90
+      },
+      "repetition": 1,
+      "graphics": 10
+    },
+    {
+      "geometry": {
+        "maxInteriorRadius": 0.8950000405311584,
+        "triangles": 10048,
+        "parts": 8
+      },
+      "paint": {
+        "median": 0.0494000000799133,
+        "p95": 0.08020000041142339,
+        "n": 90
+      },
+      "hostPixels": 84,
+      "variant": "C",
+      "constructionMs": 0.7418000000143365,
+      "frame": {
+        "median": 16.732199117541313,
+        "p95": 17.810499295592308,
+        "n": 90
+      },
+      "repetition": 2,
+      "graphics": 10
+    },
+    {
+      "geometry": {
+        "maxInteriorRadius": 0.8899999856948853,
+        "triangles": 7376,
+        "parts": 6
+      },
+      "paint": {
+        "median": 0.04549999994196696,
+        "p95": 0.07020000020929729,
+        "n": 90
+      },
+      "hostPixels": 84,
+      "variant": "B",
+      "constructionMs": 0.8891000002222427,
+      "frame": {
+        "median": 16.698600724339485,
+        "p95": 17.83359982073307,
+        "n": 90
+      },
+      "repetition": 2,
+      "graphics": 10
+    },
+    {
+      "geometry": {
+        "maxInteriorRadius": 0.8870000243186951,
+        "triangles": 5584,
+        "parts": 5
+      },
+      "paint": {
+        "median": 0.0455999997939216,
+        "p95": 0.0708000002305198,
+        "n": 90
+      },
+      "hostPixels": 84,
+      "variant": "A",
+      "constructionMs": 0.6382999999914318,
+      "frame": {
+        "median": 16.68360084295273,
+        "p95": 17.891900613904,
+        "n": 90
+      },
+      "repetition": 2,
+      "graphics": 10
+    },
+    {
+      "geometry": {
+        "maxInteriorRadius": 0.8950000405311584,
+        "triangles": 10048,
+        "parts": 8
+      },
+      "paint": {
+        "median": 0.050999999984924216,
+        "p95": 0.07599999980811845,
+        "n": 90
+      },
+      "hostPixels": 84,
+      "variant": "C",
+      "constructionMs": 0.6735000001754088,
+      "frame": {
+        "median": 16.69890061020851,
+        "p95": 17.859600484371185,
+        "n": 90
+      },
+      "repetition": 2,
+      "graphics": 1
+    },
+    {
+      "geometry": {
+        "maxInteriorRadius": 0.8899999856948853,
+        "triangles": 7376,
+        "parts": 6
+      },
+      "paint": {
+        "median": 0.04870000020673615,
+        "p95": 0.073900000188587,
+        "n": 90
+      },
+      "hostPixels": 84,
+      "variant": "B",
+      "constructionMs": 0.5897999999433523,
+      "frame": {
+        "median": 16.631299629807472,
+        "p95": 17.728999257087708,
+        "n": 90
+      },
+      "repetition": 2,
+      "graphics": 1
+    },
+    {
+      "geometry": {
+        "maxInteriorRadius": 0.8870000243186951,
+        "triangles": 5584,
+        "parts": 5
+      },
+      "paint": {
+        "median": 0.07060000007186318,
+        "p95": 0.08500000012645614,
+        "n": 90
+      },
+      "hostPixels": 84,
+      "variant": "A",
+      "constructionMs": 0.8247000000665139,
+      "frame": {
+        "median": 16.62749983370304,
+        "p95": 17.93999969959259,
+        "n": 90
+      },
+      "repetition": 2,
+      "graphics": 1
+    }
+  ]
+}
