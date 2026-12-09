@@ -1,0 +1,157 @@
+{
+  "ok": true,
+  "result": [
+    {
+      "paint": {
+        "median": 0.06369999982780428,
+        "p95": 0.10410000004412723,
+        "n": 120
+      },
+      "constructionMs": 1.4698999998472573,
+      "device": "desktop",
+      "repetition": 1,
+      "graphics": 1,
+      "triangles": 6992,
+      "frame": {
+        "median": 16.667800024151802,
+        "p95": 18.370600417256355,
+        "n": 120
+      },
+      "variant": "baseline",
+      "parts": 9
+    },
+    {
+      "paint": {
+        "median": 0.08870000010574586,
+        "p95": 0.1251999999567488,
+        "n": 120
+      },
+      "constructionMs": 1.0489000001143722,
+      "device": "desktop",
+      "repetition": 1,
+      "graphics": 1,
+      "triangles": 16552,
+      "frame": {
+        "median": 17.991000786423683,
+        "p95": 21.65980078279972,
+        "n": 120
+      },
+      "variant": "livingGlass",
+      "parts": 10
+    },
+    {
+      "paint": {
+        "median": 0.05459999988488562,
+        "p95": 0.11730000005627517,
+        "n": 120
+      },
+      "constructionMs": 1.9799000001512468,
+      "device": "desktop",
+      "repetition": 1,
+      "graphics": 10,
+      "triangles": 6992,
+      "frame": {
+        "median": 16.712399199604988,
+        "p95": 18.318399786949158,
+        "n": 120
+      },
+      "variant": "baseline",
+      "parts": 9
+    },
+    {
+      "paint": {
+        "median": 0.05750000013904355,
+        "p95": 0.07060000007186318,
+        "n": 120
+      },
+      "constructionMs": 0.763400000096226,
+      "device": "desktop",
+      "repetition": 1,
+      "graphics": 10,
+      "triangles": 16552,
+      "frame": {
+        "median": 16.595300287008286,
+        "p95": 17.88030005991459,
+        "n": 120
+      },
+      "variant": "livingGlass",
+      "parts": 10
+    },
+    {
+      "paint": {
+        "median": 0.05899999996472616,
+        "p95": 0.09459999978389533,
+        "n": 120
+      },
+      "constructionMs": 0.8602000000337284,
+      "device": "desktop",
+      "repetition": 2,
+      "graphics": 10,
+      "triangles": 16552,
+      "frame": {
+        "median": 16.89770072698593,
+        "p95": 19.201399758458138,
+        "n": 120
+      },
+      "variant": "livingGlass",
+      "parts": 10
+    },
+    {
+      "paint": {
+        "median": 0.04169999988334894,
+        "p95": 0.07760000016787671,
+        "n": 120
+      },
+      "constructionMs": 0.6665999999313499,
+      "device": "desktop",
+      "repetition": 2,
+      "graphics": 10,
+      "triangles": 6992,
+      "frame": {
+        "median": 16.66020043194294,
+        "p95": 17.851000651717186,
+        "n": 120
+      },
+      "variant": "baseline",
+      "parts": 9
+    },
+    {
+      "paint": {
+        "median": 0.05310000005920301,
+        "p95": 0.0638999999864609,
+        "n": 120
+      },
+      "constructionMs": 0.8041000000957865,
+      "device": "desktop",
+      "repetition": 2,
+      "graphics": 1,
+      "triangles": 16552,
+      "frame": {
+        "median": 16.61810092628002,
+        "p95": 17.82359927892685,
+        "n": 120
+      },
+      "variant": "livingGlass",
+      "parts": 10
+    },
+    {
+      "paint": {
+        "median": 0.036500000078376615,
+        "p95": 0.04600000011123484,
+        "n": 120
+      },
+      "constructionMs": 0.7299999999759166,
+      "device": "desktop",
+      "repetition": 2,
+      "graphics": 1,
+      "triangles": 6992,
+      "frame": {
+        "median": 16.54849946498871,
+        "p95": 17.913900315761566,
+        "n": 120
+      },
+      "variant": "baseline",
+      "parts": 9
+    }
+  ]
+}

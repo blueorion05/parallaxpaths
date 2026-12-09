@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "result": {
+    "unchangedSkins": 17,
+    "cache": {
+      "cached": 4,
+      "active": 0,
+      "editable": 0,
+      "shared": 5,
+      "triangles": 23880
+    },
+    "checks": 253
+  }
+}

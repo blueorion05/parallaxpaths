@@ -4,6 +4,8 @@ local Visuals = require(script.Parent.SphereVisuals)
 local Royal = require(script.Parent.RoyalSphere)
 local Collection = require(script.Parent.CollectionSphere)
 local Sculpt = require(script.Parent.SphereSculpt)
+local Interior = require(script.Parent.EncapsulatedInterior)
+local LivingGlass = require(script.Parent.LivingGlassSphere)
 local Toon = {}
 local cache, building, shared = {}, {}, {}
 local white = Color3.new(1, 1, 1)
@@ -25,10 +27,10 @@ local function authored(uri, name)
     return configure(part,name)
 end
 
-local function builder(scratch)
+local function builder(scratch, reuseNormals)
     local mesh = assert(Asset:CreateEditableMesh(), "EditableMesh memory budget exhausted")
     scratch[mesh] = true
-    local faces, colors = 0, {}
+    local faces, colors, normals = 0, {}, {}
     local defaultUV
     local function vertex(p, n, color, uv, alpha)
         local key = tostring(color) .. ":" .. tostring(alpha or 1)
@@ -37,7 +39,12 @@ local function builder(scratch)
             colorId = mesh:AddColor(color, alpha or 1)
             colors[key] = colorId
         end
-        return { v = mesh:AddVertex(p), n = mesh:AddNormal(n), c = colorId, uv = uv and mesh:AddUV(uv) }
+        local normalId = reuseNormals and normals[n]
+        if not normalId then
+            normalId = mesh:AddNormal(n)
+            if reuseNormals then normals[n] = normalId end
+        end
+        return { v = mesh:AddVertex(p), n = normalId, c = colorId, uv = uv and mesh:AddUV(uv) }
     end
     local function face(a, b, c, reverse)
         if reverse then b, c = c, b end
@@ -173,13 +180,15 @@ end
 
 local function build(id, scratch, parts, resources)
     local d = assert(Visuals[id])
-    local function factory() return builder(scratch) end
+    local function factory() return builder(scratch, d.interior ~= nil) end
     local function add(p, resource)
         table.insert(parts, p)
         if resource then table.insert(resources, resource) end
     end
     local function grid(...) return surface(factory, ...) end
-    if d.benchmark == "Royal" then
+    if d.interior == "LivingGlass" then
+        LivingGlass.build(add, factory)
+    elseif d.benchmark == "Royal" then
         add(grid("ToonBody", function(u,v)
             local n = sphere(u,v)
             return n*.965,n
@@ -202,6 +211,7 @@ local function build(id, scratch, parts, resources)
         Collection.build(add,factory,d,id,authored)
     end
 
+    if not d.interior then
     local silhouette, err = sharedPart("Silhouette", function(sharedFactory)
         return surface(sharedFactory,"IndigoSilhouette",function(u,v)
             local n = sphere(u,v)
@@ -209,6 +219,7 @@ local function build(id, scratch, parts, resources)
         end,function() return ink end,32,20,true)
     end)
     add(assert(silhouette,err):Clone())
+    end
     return { parts=parts, resources=resources, refs=0, used=os.clock() }
 end
 
@@ -241,14 +252,14 @@ function Toon.mount(model, id, independent)
     for _, template in entry.parts do
         local p = template:Clone()
         local policy = p:GetAttribute("SphereFrame")
-        if policy == "Floating" then
-            if not layers.Floating then
+        if policy == "Floating" or policy == "Interior" or policy == "InteriorDust" then
+            if not layers[policy] then
                 local group = Instance.new("Model")
-                group.Name, group.WorldPivot = "FloatingAccessories", CFrame.identity
+                group.Name, group.WorldPivot = policy == "Floating" and "FloatingAccessories" or policy, CFrame.identity
                 group.Parent = independent
-                layers.Floating = group
+                layers[policy] = group
             end
-            p.Parent = layers.Floating
+            p.Parent = layers[policy]
         else
             p.Parent = policy == "View" and independent or model
         end
@@ -256,7 +267,7 @@ function Toon.mount(model, id, independent)
     end
     local d = Visuals[id]
     local shape = effectShape(d.effect)
-    local template = sharedPart(shape,function(factory) return effectTemplate(factory,shape) end)
+    local template = not d.interior and sharedPart(shape,function(factory) return effectTemplate(factory,shape) end)
     local fx = {}
     if template then
         for i = 1, (d.benchmark == "Royal" or id == "StarterBlue" or d.effect == "paired") and 2 or 3 do
@@ -274,7 +285,8 @@ function Toon.mount(model, id, independent)
             fx[i] = p
         end
     end
-    return { parts=parts, layers=layers, fx=fx, id=id, entry=entry }
+    return { parts=parts, layers=layers, fx=fx, id=id, entry=entry,
+        interior=d.interior and Interior.mount(parts,layers,LivingGlass.natural) or nil }
 end
 
 local function animateEffects(sculpt, d, frame, t, quality)
@@ -318,6 +330,10 @@ end
 
 function Toon.animate(sculpt, frame, t, quality, reduced)
     local d, parts = Visuals[sculpt.id], sculpt.parts
+    if sculpt.interior then
+        Interior.animate(sculpt.interior,frame,t,quality,reduced)
+        return
+    end
     local moving = not reduced and quality > 1
     local changed = sculpt.moving ~= moving or sculpt.quality ~= quality
     if d.effect == "rainbow" or d.effect == "pearl" then
@@ -386,11 +402,13 @@ function Toon.stats()
 end
 
 function Toon.fallback(parent,id)
+    if Visuals[id] and Visuals[id].interior == "LivingGlass" then return LivingGlass.fallback(parent) end
     if Visuals[id] and Visuals[id].benchmark == "Royal" then return Royal.fallback(parent) end
 end
 
 function Toon.presentation(id)
     local d = Visuals[id]
+    if d and d.interior == "LivingGlass" then return LivingGlass.presentation end
     if d then return d.benchmark == "Royal" and Royal.presentation or Collection.presentation(id) end
 end
 

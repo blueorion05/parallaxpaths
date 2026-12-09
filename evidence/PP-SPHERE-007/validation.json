@@ -1,0 +1,85 @@
+{
+  "ok": true,
+  "result": {
+    "meshes": {
+      "GlassAbsorption": {
+        "vertices": 845,
+        "radius": 0.9580000638961792,
+        "name": "GlassAbsorption",
+        "triangles": 1536
+      },
+      "GlassRim": {
+        "vertices": 975,
+        "radius": 0.9670000672340393,
+        "name": "GlassRim",
+        "triangles": 1792
+      },
+      "GalaxyStarlight3": {
+        "vertices": 1944,
+        "radius": 0.8121561408042908,
+        "name": "GalaxyStarlight3",
+        "triangles": 1944
+      },
+      "GalaxyArms": {
+        "vertices": 1820,
+        "radius": 0.7670595049858093,
+        "name": "GalaxyArms",
+        "triangles": 3072
+      },
+      "CosmicDust": {
+        "vertices": 768,
+        "radius": 0.8206255435943604,
+        "name": "CosmicDust",
+        "triangles": 768
+      },
+      "GalaxyCore": {
+        "vertices": 428,
+        "radius": 0.08500000089406967,
+        "name": "GalaxyCore",
+        "triangles": 736
+      },
+      "ViewReflection": {
+        "vertices": 924,
+        "radius": 0.970000147819519,
+        "name": "ViewReflection",
+        "triangles": 1536
+      },
+      "GalaxyStarlight2": {
+        "vertices": 1944,
+        "radius": 0.7726718187332153,
+        "name": "GalaxyStarlight2",
+        "triangles": 1944
+      },
+      "ToonBody": {
+        "vertices": 693,
+        "radius": 0.9650000333786011,
+        "name": "ToonBody",
+        "triangles": 1280
+      },
+      "GalaxyStarlight1": {
+        "vertices": 1944,
+        "radius": 0.8127741813659668,
+        "name": "GalaxyStarlight1",
+        "triangles": 1944
+      }
+    },
+    "checks": 20923,
+    "meshCount": 10,
+    "rates": {
+      "30": {
+        "phase": 0.15000000000000008,
+        "tilt": 0.23999695479869843
+      },
+      "60": {
+        "phase": 0.1500000000000001,
+        "tilt": 0.2399907112121582
+      },
+      "144": {
+        "phase": 0.14999999999999963,
+        "tilt": 0.23993486166000366
+      }
+    },
+    "minimumClearance": 0.14437445640563962,
+    "maxInteriorRadius": 0.8206255435943604
+  }
+}

@@ -50,6 +50,7 @@ function Renderer.new(parent, id, appearance)
         camera.FieldOfView=math.deg(2*math.atan(math.tan(math.rad(12))*scale))
         viewport.Ambient,viewport.LightColor,viewport.LightDirection=presentation.ambient,presentation.light,presentation.direction
         if not sculpted then Toon.fallback(independent,skin.visual)end
+        if not sculpted and presentation.encapsulated then model.PrimaryPart.Transparency=.90 end
     end
     parent:SetAttribute("SphereMeshFallback",meshError)
     if skin.bands and not sculpted then
@@ -66,7 +67,7 @@ function Renderer.new(parent, id, appearance)
             end
         end
     end
-    if skin.ringColor and not sculpted then
+    if skin.ringColor and not sculpted and not (presentation and presentation.encapsulated) then
         local segments = presentation and 24 or 64
         for orbit=1,(skin.twinOrbit and 2 or 1)do
         local tilt = CFrame.Angles(0, 0, (skin.ringTilt or 0)*(orbit==2 and -1 or 1)) * CFrame.Angles(math.rad(orbit==2 and -40 or 68), 0, 0)

@@ -1,0 +1,33 @@
+{
+  "task": "PP-SPHERE-007",
+  "placeId": 127176765363804,
+  "savedCloudVersion": 555,
+  "published": false,
+  "scope": "Singularity only",
+  "newAssetIds": [],
+  "triangles": 16552,
+  "meshParts": 10,
+  "validationChecks": 20923,
+  "integrationChecks": 253,
+  "inputChecks": 69,
+  "policyChecks": 41,
+  "unchangedOtherSkins": 17,
+  "sourceAudit": {
+    "checked": 142,
+    "mismatches": []
+  },
+  "restored": {
+    "profile": "Manual",
+    "graphics": "Automatic",
+    "deviceSimulation": false,
+    "editCameraUnchanged": true,
+    "playStopped": true,
+    "fixturesRemoved": true
+  },
+  "limits": [
+    "ViewportFrame refraction and ray-traced reflections unavailable",
+    "Physical phone performance and touch unverified",
+    "Fresh Sync/Duo and production conditions unverified"
+  ],
+  "visualApprovalPending": true
+}

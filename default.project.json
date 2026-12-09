@@ -229,6 +229,8 @@
         "CollectionSphere": { "$path": "src/continuous/CollectionSphere.luau" },
         "SphereMotifs": { "$path": "src/continuous/SphereMotifs.luau" },
         "SphereSculpt": { "$path": "src/continuous/SphereSculpt.luau" },
+        "EncapsulatedInterior": { "$path": "src/continuous/EncapsulatedInterior.luau" },
+        "LivingGlassSphere": { "$path": "src/continuous/LivingGlassSphere.luau" },
         "ToonSphere": { "$path": "src/continuous/ToonSphere.luau" },
         "SphereVisuals": { "$path": "src/continuous/SphereVisuals.luau" },
         "Renderer": { "$path": "src/continuous/Renderer.luau" },

@@ -19,7 +19,7 @@ local defs={
     CyberCore={base=rgb(24,44,70),bottom=rgb(9,18,39),orbit=rgb(37,227,255),pattern="circuit",motif="core",ornament="hex",effect="energy"},
     Prismatic={base=rgb(251,124,255),bottom=rgb(85,158,255),orbit=rgb(216,208,255),pattern="prism",facets=true,ornament="diamond",effect="rainbow"},
     Mastermind={base=rgb(116,20,189),bottom=rgb(32,9,87),orbit=rgb(228,164,255),pattern="cosmic",motif="mind",ornament="star",effect="constellation"},
-    Singularity={base=rgb(28,18,77),bottom=rgb(8,8,28),orbit=rgb(183,154,255),pattern="cosmic",motif="vortex",ornament="hole",effect="vortex"},
+    Singularity={base=rgb(28,18,77),bottom=rgb(8,8,28),orbit=rgb(183,154,255),interior="LivingGlass"},
     Sakura={base=rgb(255,172,126),bottom=rgb(232,67,132),orbit=rgb(255,212,168),pattern="sakura",motif="flower",ornament="flower",effect="petal"},
     CandyPop={base=rgb(255,124,200),bottom=rgb(137,191,255),orbit=rgb(153,229,255),pattern="candy",motif="swirl",ornament="star",effect="candy"},
 }

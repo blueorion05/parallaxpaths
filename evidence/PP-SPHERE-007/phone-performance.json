@@ -1,0 +1,157 @@
+{
+  "ok": true,
+  "result": [
+    {
+      "paint": {
+        "median": 0.08129999991979275,
+        "p95": 0.11010000002897868,
+        "n": 120
+      },
+      "constructionMs": 389.8681000000579,
+      "device": "iphone17pro",
+      "repetition": 1,
+      "graphics": 1,
+      "triangles": 6992,
+      "frame": {
+        "median": 16.376100480556488,
+        "p95": 20.063599571585655,
+        "n": 120
+      },
+      "variant": "baseline",
+      "parts": 9
+    },
+    {
+      "paint": {
+        "median": 0.05989999999655993,
+        "p95": 0.07709999999860884,
+        "n": 120
+      },
+      "constructionMs": 1123.1399000000692,
+      "device": "iphone17pro",
+      "repetition": 1,
+      "graphics": 1,
+      "triangles": 16552,
+      "frame": {
+        "median": 16.678500920534134,
+        "p95": 17.590900883078575,
+        "n": 120
+      },
+      "variant": "livingGlass",
+      "parts": 10
+    },
+    {
+      "paint": {
+        "median": 0.04379999995762773,
+        "p95": 0.08040000011533266,
+        "n": 120
+      },
+      "constructionMs": 0.8855000000949076,
+      "device": "iphone17pro",
+      "repetition": 1,
+      "graphics": 10,
+      "triangles": 6992,
+      "frame": {
+        "median": 16.627900302410126,
+        "p95": 17.73199997842312,
+        "n": 120
+      },
+      "variant": "baseline",
+      "parts": 9
+    },
+    {
+      "paint": {
+        "median": 0.057899999774235766,
+        "p95": 0.07159999995565158,
+        "n": 120
+      },
+      "constructionMs": 0.7771999999022228,
+      "device": "iphone17pro",
+      "repetition": 1,
+      "graphics": 10,
+      "triangles": 16552,
+      "frame": {
+        "median": 16.686100512742996,
+        "p95": 17.885100096464157,
+        "n": 120
+      },
+      "variant": "livingGlass",
+      "parts": 10
+    },
+    {
+      "paint": {
+        "median": 0.05790000000160944,
+        "p95": 0.07449999998243584,
+        "n": 120
+      },
+      "constructionMs": 0.8225999999922351,
+      "device": "iphone17pro",
+      "repetition": 2,
+      "graphics": 10,
+      "triangles": 16552,
+      "frame": {
+        "median": 16.569800674915314,
+        "p95": 17.881600186228752,
+        "n": 120
+      },
+      "variant": "livingGlass",
+      "parts": 10
+    },
+    {
+      "paint": {
+        "median": 0.04020000005766633,
+        "p95": 0.07160000018302526,
+        "n": 120
+      },
+      "constructionMs": 0.7207999999536696,
+      "device": "iphone17pro",
+      "repetition": 2,
+      "graphics": 10,
+      "triangles": 6992,
+      "frame": {
+        "median": 16.68109931051731,
+        "p95": 17.98740029335022,
+        "n": 120
+      },
+      "variant": "baseline",
+      "parts": 9
+    },
+    {
+      "paint": {
+        "median": 0.05629999986922485,
+        "p95": 0.0692000000981352,
+        "n": 120
+      },
+      "constructionMs": 0.9109000000080414,
+      "device": "iphone17pro",
+      "repetition": 2,
+      "graphics": 1,
+      "triangles": 16552,
+      "frame": {
+        "median": 16.78529940545559,
+        "p95": 17.873099073767662,
+        "n": 120
+      },
+      "variant": "livingGlass",
+      "parts": 10
+    },
+    {
+      "paint": {
+        "median": 0.03870000000461005,
+        "p95": 0.04850000004807953,
+        "n": 120
+      },
+      "constructionMs": 0.7988999998360669,
+      "device": "iphone17pro",
+      "repetition": 2,
+      "graphics": 1,
+      "triangles": 6992,
+      "frame": {
+        "median": 16.701100394129753,
+        "p95": 17.82199926674366,
+        "n": 120
+      },
+      "variant": "baseline",
+      "parts": 9
+    }
+  ]
+}

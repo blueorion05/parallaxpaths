@@ -1,0 +1,157 @@
+{
+  "ok": true,
+  "result": [
+    {
+      "paint": {
+        "median": 0.07570000002488086,
+        "p95": 0.11840000001939188,
+        "n": 120
+      },
+      "constructionMs": 2.360599999974511,
+      "device": "galaxyA06",
+      "repetition": 1,
+      "graphics": 1,
+      "triangles": 6992,
+      "frame": {
+        "median": 16.524599865078926,
+        "p95": 19.57160048186779,
+        "n": 120
+      },
+      "variant": "baseline",
+      "parts": 9
+    },
+    {
+      "paint": {
+        "median": 0.07660000005671463,
+        "p95": 0.13450000005832408,
+        "n": 120
+      },
+      "constructionMs": 1.9360999999662454,
+      "device": "galaxyA06",
+      "repetition": 1,
+      "graphics": 1,
+      "triangles": 16552,
+      "frame": {
+        "median": 16.71610027551651,
+        "p95": 20.035600289702415,
+        "n": 120
+      },
+      "variant": "livingGlass",
+      "parts": 10
+    },
+    {
+      "paint": {
+        "median": 0.044000000116284355,
+        "p95": 0.08800000000519503,
+        "n": 120
+      },
+      "constructionMs": 0.7835999999770138,
+      "device": "galaxyA06",
+      "repetition": 1,
+      "graphics": 10,
+      "triangles": 6992,
+      "frame": {
+        "median": 16.71460084617138,
+        "p95": 17.759300768375397,
+        "n": 120
+      },
+      "variant": "baseline",
+      "parts": 9
+    },
+    {
+      "paint": {
+        "median": 0.05390000001170847,
+        "p95": 0.10259999999107094,
+        "n": 120
+      },
+      "constructionMs": 0.7174000002123648,
+      "device": "galaxyA06",
+      "repetition": 1,
+      "graphics": 10,
+      "triangles": 16552,
+      "frame": {
+        "median": 16.729800030589104,
+        "p95": 18.006399273872375,
+        "n": 120
+      },
+      "variant": "livingGlass",
+      "parts": 10
+    },
+    {
+      "paint": {
+        "median": 0.05319999991115765,
+        "p95": 0.060699999949065386,
+        "n": 120
+      },
+      "constructionMs": 0.8348000001205946,
+      "device": "galaxyA06",
+      "repetition": 2,
+      "graphics": 10,
+      "triangles": 16552,
+      "frame": {
+        "median": 16.52359962463379,
+        "p95": 18.21409910917282,
+        "n": 120
+      },
+      "variant": "livingGlass",
+      "parts": 10
+    },
+    {
+      "paint": {
+        "median": 0.037300000030882074,
+        "p95": 0.07249999998748535,
+        "n": 120
+      },
+      "constructionMs": 0.7201000000804925,
+      "device": "galaxyA06",
+      "repetition": 2,
+      "graphics": 10,
+      "triangles": 6992,
+      "frame": {
+        "median": 16.73799939453602,
+        "p95": 17.800400033593178,
+        "n": 120
+      },
+      "variant": "baseline",
+      "parts": 9
+    },
+    {
+      "paint": {
+        "median": 0.052699999969263445,
+        "p95": 0.07540000001426961,
+        "n": 120
+      },
+      "constructionMs": 0.8705000000190921,
+      "device": "galaxyA06",
+      "repetition": 2,
+      "graphics": 1,
+      "triangles": 16552,
+      "frame": {
+        "median": 16.733599826693535,
+        "p95": 17.68670044839382,
+        "n": 120
+      },
+      "variant": "livingGlass",
+      "parts": 10
+    },
+    {
+      "paint": {
+        "median": 0.035399999887886224,
+        "p95": 0.05170000008547504,
+        "n": 120
+      },
+      "constructionMs": 0.7674999999380816,
+      "device": "galaxyA06",
+      "repetition": 2,
+      "graphics": 1,
+      "triangles": 6992,
+      "frame": {
+        "median": 16.65329933166504,
+        "p95": 18.167799338698387,
+        "n": 120
+      },
+      "variant": "baseline",
+      "parts": 9
+    }
+  ]
+}
