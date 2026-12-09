@@ -1,0 +1,41 @@
+{
+  "traces": {
+    "30": {
+      "heldRecovery": 2.2295584974595106e-13,
+      "maxTilt": 0.55672687292099,
+      "geometry": {
+        "vertices": 8811,
+        "maxOverallRadius": 1.4999381303787231,
+        "triangles": 15712,
+        "maxInteriorRadius": 0.902233362197876,
+        "parts": 9
+      },
+      "hz": 30
+    },
+    "60": {
+      "heldRecovery": 2.2306191182347446e-13,
+      "maxTilt": 0.5569034814834595,
+      "geometry": {
+        "vertices": 8811,
+        "maxOverallRadius": 1.4999381303787231,
+        "triangles": 15712,
+        "maxInteriorRadius": 0.902233362197876,
+        "parts": 9
+      },
+      "hz": 60
+    },
+    "144": {
+      "heldRecovery": 2.2308641479257263e-13,
+      "maxTilt": 0.5569534301757812,
+      "geometry": {
+        "vertices": 8811,
+        "maxOverallRadius": 1.4999381303787231,
+        "triangles": 15712,
+        "maxInteriorRadius": 0.902233362197876,
+        "parts": 9
+      },
+      "hz": 144
+    }
+  },
+  "checks": 11754
+}

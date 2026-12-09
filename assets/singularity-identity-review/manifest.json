@@ -1,0 +1,57 @@
+{
+  "task": "PP-SPHERE-009",
+  "status": "Unapproved local review only",
+  "generator": "Built-in ImageGen with official Singularity icon as reference; native transparent background",
+  "assets": [
+    {
+      "file": "accretion.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1335935,
+      "sha256": "3891662A87502C3BD53027939A94565E7916EED124BC33BE30A7F12F12A12197",
+      "robloxImageId": "126458981980844",
+      "prompt": "Use case: stylized-concept. Production asset: transparent RGBA texture for a miniature black-hole accretion disk on a spatial 3D mesh inside a glass marble. Reference image is the official Singularity icon; match its violet, magenta, lavender-white energy identity exactly. Generate ONLY the accretion disk viewed perfectly FACE-ON FROM ABOVE, a circular annulus in a square canvas, not a marble product shot. The inner 34 percent of the radius must be an uninterrupted deep near-black circular event horizon. Around that deep black center: bold intensely luminous violet and hot-magenta swirling accretion energy, a narrow brilliant lavender-white inner rim, broader violet filaments at the outer annulus, physically suggestive smooth curved energy streaks. Use several asymmetrical curved filaments so rotation is visible, but no broad spiral galaxy arms or nebula cloud. Warm colors are forbidden: NO gold, yellow, orange, or warm bright core. The visual must immediately read BLACK HOLE with a deep empty dark center, rather than a galaxy. High contrast broad readable energy masses at a 50-pixel diameter, not microscopic noise. Outside the circular disk, truly transparent background and gently feathered alpha at the outer edge. Center the annulus with a transparent margin; disk should occupy 88 percent of image width. No stars, no orbital ring, no ornament, no glass shell or reflections, no external particles, no background, no text, no symbols. Preserve true PNG transparency. Premium luminous game-art quality matching the reference.",
+      "verified": {
+        "state": "Active",
+        "moderation": "Approved",
+        "revision": "1",
+        "creatorUserId": "3165332375",
+        "rawImageLoaded": true,
+        "rawFetchStatus": "Success"
+      }
+    },
+    {
+      "file": "reflections.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1156658,
+      "sha256": "B07ECF8DCDFB4A02D5B6BFD5D3C18E152CA8821E4665CAAEBF1DD50E64B46CA7",
+      "robloxImageId": "84604195115366",
+      "prompt": "Use case: stylized-concept. Production transparent RGBA glass reflection texture. Reference: official Singularity icon; reproduce its elegant rounded upper-left specular reflection and deep blue-violet edge identity, but output ONLY reflections and rim on transparent pixels, no sphere fill. Orthographic front projection of a circular glass marble, centered, circle 88 percent of canvas width. A rounded, smoothly curved elliptical studio-window reflection in upper-left quadrant: small near-white oval heart tapering through luminous lavender to deep periwinkle edge; soft graded falloff, nested curved lavender and blue reflections wrapping the glass, NOT a flat white geometric polygon or trapezoid. Thin polished midnight-violet/periwinkle Fresnel rim with selective bright lavender curved rim segments at upper-left and bottom-right; restrained blue-violet arcs along lower rim to suggest glass thickness. Most of the center stays truly alpha transparent. Center and outside the circle transparent; absolutely no uniform gray/purple/black filler disk. No black hole, no galaxy, no orbit ring, no stars, no exterior glow, no floor/shadow, no text. Premium polished clear/translucent midnight glass reflection cues, smooth gradients, rich blue-violet hints, a small controlled white highlight. PNG with genuine alpha transparency.",
+      "verified": {
+        "state": "Active",
+        "moderation": "Approved",
+        "revision": "1",
+        "creatorUserId": "3165332375",
+        "rawImageLoaded": true,
+        "rawFetchStatus": "Success"
+      }
+    }
+  ],
+  "officialIcon": {
+    "file": "../sphere-collection/Singularity.png",
+    "robloxImageId": "92893595575665",
+    "modified": false
+  },
+  "retainedGalaxy": {
+    "file": "../singularity-premium-review/galaxy.png",
+    "robloxImageId": "121617326343886",
+    "modified": false,
+    "use": "Reserved for a potential future galaxy-themed skin; not referenced by this prototype"
+  },
+  "limitations": [
+    "User-owned asset loading verified in separate local review client only; group/universe/non-owner permissions not certified.",
+    "ContentProvider preload does not certify processed SurfaceAppearance packs. Visible maps separately inspected.",
+    "Image assets uploaded; no game-place publishing or development-place save performed."
+  ]
+}

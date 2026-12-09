@@ -1,0 +1,23 @@
+{
+ "name": "SingularityIdentityReview",
+ "tree": {
+  "$className": "DataModel",
+  "ReplicatedStorage": {
+   "$className": "ReplicatedStorage",
+   "SingularityIdentityReview": {
+    "$className": "Folder",
+    "Motion": { "$path": "../../src/continuous/EncapsulatedInterior.luau" },
+    "Sculpt": { "$path": "../../src/continuous/SphereSculpt.luau" },
+    "Renderer": {
+     "$path": "Renderer.luau",
+     "AccretionSurface": { "$className": "SurfaceAppearance", "$properties": { "ColorMap": "rbxassetid://126458981980844", "AlphaMode": "Transparency" } },
+     "ReflectionSurface": { "$className": "SurfaceAppearance", "$properties": { "ColorMap": "rbxassetid://84604195115366", "AlphaMode": "Transparency" } }
+    }
+   }
+  },
+  "StarterPlayer": { "$className": "StarterPlayer", "StarterPlayerScripts": { "$className": "StarterPlayerScripts", "IdentityReview": { "$path": "Review.client.luau" } } },
+  "StarterGui": { "$className": "StarterGui", "$properties": { "ScreenOrientation": "LandscapeSensor" } },
+  "Lighting": { "$className": "Lighting", "$properties": { "GlobalShadows": false, "Brightness": 1.8 } },
+  "Workspace": { "$className": "Workspace", "Floor": { "$className": "Part", "$properties": { "Anchored": true, "Size": [100,1,100], "Position": [0,-5,0] } } }
+ }
+}

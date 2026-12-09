@@ -1,0 +1,186 @@
+{
+  "1": {
+    "paint": {
+      "median": 0.06599999960599234,
+      "p95": 0.09719999980006833,
+      "n": 90
+    },
+    "hostPixels": 84,
+    "constructionMs": 1.6086000005088863,
+    "graphics": 1,
+    "frame": {
+      "median": 16.620999202132225,
+      "p95": 17.719199880957603,
+      "n": 90
+    },
+    "geometry": {
+      "vertices": 8811,
+      "maxOverallRadius": 1.4999381303787231,
+      "triangles": 15712,
+      "maxInteriorRadius": 0.902233362197876,
+      "parts": 9
+    },
+    "repetition": 1
+  },
+  "2": {
+    "paint": {
+      "median": 0.06880000000819564,
+      "p95": 0.12099999912607018,
+      "n": 90
+    },
+    "hostPixels": 94,
+    "constructionMs": 0.802300000032119,
+    "graphics": 1,
+    "frame": {
+      "median": 16.59270003437996,
+      "p95": 17.937399446964264,
+      "n": 90
+    },
+    "geometry": {
+      "vertices": 8811,
+      "maxOverallRadius": 1.4999381303787231,
+      "triangles": 15712,
+      "maxInteriorRadius": 0.902233362197876,
+      "parts": 9
+    },
+    "repetition": 1
+  },
+  "3": {
+    "paint": {
+      "median": 0.07920000007288763,
+      "p95": 0.16030000006139744,
+      "n": 90
+    },
+    "hostPixels": 84,
+    "constructionMs": 0.7052000000840053,
+    "graphics": 21,
+    "frame": {
+      "median": 16.68119989335537,
+      "p95": 18.93410086631775,
+      "n": 90
+    },
+    "geometry": {
+      "vertices": 8811,
+      "maxOverallRadius": 1.4999381303787231,
+      "triangles": 15712,
+      "maxInteriorRadius": 0.902233362197876,
+      "parts": 9
+    },
+    "repetition": 1
+  },
+  "4": {
+    "paint": {
+      "median": 0.08619999971415382,
+      "p95": 0.13249999938125256,
+      "n": 90
+    },
+    "hostPixels": 94,
+    "constructionMs": 1.3328000004548812,
+    "graphics": 21,
+    "frame": {
+      "median": 16.610700637102127,
+      "p95": 18.759099766612053,
+      "n": 90
+    },
+    "geometry": {
+      "vertices": 8811,
+      "maxOverallRadius": 1.4999381303787231,
+      "triangles": 15712,
+      "maxInteriorRadius": 0.902233362197876,
+      "parts": 9
+    },
+    "repetition": 1
+  },
+  "5": {
+    "paint": {
+      "median": 0.08130000060191378,
+      "p95": 0.1322999996773433,
+      "n": 90
+    },
+    "hostPixels": 94,
+    "constructionMs": 1.0414999997010455,
+    "graphics": 21,
+    "frame": {
+      "median": 16.50170050561428,
+      "p95": 17.530500888824463,
+      "n": 90
+    },
+    "geometry": {
+      "vertices": 8811,
+      "maxOverallRadius": 1.4999381303787231,
+      "triangles": 15712,
+      "maxInteriorRadius": 0.902233362197876,
+      "parts": 9
+    },
+    "repetition": 2
+  },
+  "6": {
+    "paint": {
+      "median": 0.08010000055946875,
+      "p95": 0.12789999982487643,
+      "n": 90
+    },
+    "hostPixels": 84,
+    "constructionMs": 1.0382999998910236,
+    "graphics": 21,
+    "frame": {
+      "median": 16.57719910144806,
+      "p95": 17.715899273753166,
+      "n": 90
+    },
+    "geometry": {
+      "vertices": 8811,
+      "maxOverallRadius": 1.4999381303787231,
+      "triangles": 15712,
+      "maxInteriorRadius": 0.902233362197876,
+      "parts": 9
+    },
+    "repetition": 2
+  },
+  "7": {
+    "paint": {
+      "median": 0.06290000055741984,
+      "p95": 0.07550000009359792,
+      "n": 90
+    },
+    "hostPixels": 94,
+    "constructionMs": 1.015200000438199,
+    "graphics": 1,
+    "frame": {
+      "median": 16.69839955866337,
+      "p95": 17.962200567126274,
+      "n": 90
+    },
+    "geometry": {
+      "vertices": 8811,
+      "maxOverallRadius": 1.4999381303787231,
+      "triangles": 15712,
+      "maxInteriorRadius": 0.902233362197876,
+      "parts": 9
+    },
+    "repetition": 2
+  },
+  "8": {
+    "paint": {
+      "median": 0.06259999918256653,
+      "p95": 0.0884000000951346,
+      "n": 90
+    },
+    "hostPixels": 84,
+    "constructionMs": 0.8370000005015754,
+    "graphics": 1,
+    "frame": {
+      "median": 16.66400022804737,
+      "p95": 17.760900780558586,
+      "n": 90
+    },
+    "geometry": {
+      "vertices": 8811,
+      "maxOverallRadius": 1.4999381303787231,
+      "triangles": 15712,
+      "maxInteriorRadius": 0.902233362197876,
+      "parts": 9
+    },
+    "repetition": 2
+  }
+}

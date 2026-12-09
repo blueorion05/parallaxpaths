@@ -1,3 +1,28 @@
+## Singularity identity restoration - PP-SPHERE-009, 9 December 2026
+
+Variant B is the selected rendering foundation; its golden-core galaxy is not
+Singularity's identity. A single unapproved black-hole prototype lives only in
+prototypes/singularity-identity and artifacts/singularity-identity-review.rbxlx.
+Use midnight-violet glass, violet/magenta/white accretion, four-point depth stars,
+lavender orbital band and attached circular dark ornament. Exact production
+EncapsulatedInterior is reused; shell, interior and orbit have independent frames.
+New transparent images 126458981980844 and 84604195115366 are Approved/Active and
+load in the owner review session; group-universe/non-owner rights remain unverified.
+Keep the golden galaxy and prior review files unchanged for possible future work.
+See SINGULARITY_IDENTITY_REVIEW.md and evidence/PP-SPHERE-009 for icon comparisons,
+front/side/top/angled views, verified 94/84 UI-pixel hosts, bright/dark rotation and
+idle recordings, 11,754 checks, asset readiness and paired local Studio timings.
+Nine passive meshes author 15,712 triangles; minimum animated interior clearance
+is 0.0567. Reflections are authored, with no true refraction; the ribbon is rounder
+than the official art, and bright-backdrop absorption/alpha sorting remain visible
+trade-offs. Low Effects keeps static geometry and freezes ambient phases; Reduced
+Motion holds the interior upright. Physical phones/full production integration
+remain unverified. All 142 main-place sources still match Studio. No gameplay,
+input, camera, gravity, ownership, prices or other skins were changed. Both Studio
+sessions stopped, graphics Automatic, temporary server stopped. Development save
+555 is unchanged. No cloud version created. Do not publish, integrate or expand
+to other skins before visual approval.
+
 
 # Parallax Paths — Development Instructions
 

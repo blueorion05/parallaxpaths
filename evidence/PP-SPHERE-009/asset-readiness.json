@@ -1,0 +1,54 @@
+{
+  "stats": {
+    "poses": {
+      "Desktop94": {
+        "swirl": 1.5975137899228289,
+        "tilt": 0,
+        "orbit": 2.0589767811023565
+      },
+      "Mobile84": {
+        "swirl": 1.5975137899228289,
+        "tilt": 0,
+        "orbit": 2.0589767811023565
+      },
+      "Inspection": {
+        "swirl": 1.5975137899228289,
+        "tilt": 0,
+        "orbit": 2.0589767811023565
+      }
+    },
+    "reduced": false,
+    "buildMs": 4685.432199999923,
+    "environment": "Bright",
+    "callbacks": {
+      "rbxassetid://92893595575665": "Enum.AssetFetchStatus.Success",
+      "rbxassetid://84604195115366": "Enum.AssetFetchStatus.Success",
+      "rbxassetid://126458981980844": "Enum.AssetFetchStatus.Success"
+    },
+    "readiness": {
+      "official": {
+        "loaded": true,
+        "status": "Enum.AssetFetchStatus.Success"
+      },
+      "reflections": {
+        "loaded": true,
+        "status": "Enum.AssetFetchStatus.Success"
+      },
+      "accretion": {
+        "loaded": true,
+        "status": "Enum.AssetFetchStatus.Success"
+      }
+    },
+    "geometry": {
+      "vertices": 8811,
+      "maxOverallRadius": 1.4999381303787231,
+      "parts": 9,
+      "maxInteriorRadius": 0.902233362197876,
+      "triangles": 15712
+    },
+    "quality": 1
+  },
+  "mobile": "84, 84",
+  "desktop": "94, 94",
+  "board": "888, 587.200012"
+}

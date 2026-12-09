@@ -1,0 +1,135 @@
+{
+  "task": "PP-SPHERE-009",
+  "status": "Pending visual approval",
+  "development": {
+    "savedVersionUnchanged": 555,
+    "savedToCloud": false,
+    "published": false,
+    "mainPlaceId": 127176765363804,
+    "mainSourcesChecked": 142,
+    "mismatches": 0,
+    "reviewPrototypeAbsentFromMain": true
+  },
+  "localReview": {
+    "artifact": "artifacts/singularity-identity-review.rbxlx",
+    "project": "prototypes/singularity-identity/review.project.json",
+    "foundation": "PP-SPHERE-008 B dark rear glass, authored transparent maps on spatial mesh contents",
+    "interior": "Unchanged production EncapsulatedInterior",
+    "motionModuleSha256": "E8F653B62F14D27DC27135B3DD99AC78A602E62C604AE99B4CD4585BF9A033DF",
+    "parts": 9,
+    "vertices": 8811,
+    "triangles": 15712,
+    "maxAuthoredInteriorRadius": 0.9022333622,
+    "maximumStarBob": 0.006,
+    "minAnimatedGlassClearance": 0.056766637799999915,
+    "maxOverallRadius": 1.4999381304,
+    "externalParticles": 0,
+    "addedWorldLights": 0
+  },
+  "verification": {
+    "checks": 11754,
+    "ratesHz": [
+      30,
+      60,
+      144
+    ],
+    "maxObservedTiltRadians": 0.5569534302,
+    "heldRecoveryAfter4sRadians": 2.2308641479e-13,
+    "reducedMotion": "Ambient phases frozen, natural orientation, shell and ring still follow input",
+    "lowEffects": "Ambient phases frozen; damped input response and static identity retained",
+    "desktopHostUiPixels": [
+      94,
+      94
+    ],
+    "mobileHostUiPixels": [
+      84,
+      84
+    ],
+    "inspectionHostUiPixels": [
+      281,
+      281
+    ],
+    "capturedBoardUiPixels": [
+      888,
+      587.2
+    ],
+    "captureDpiScale": 1.25,
+    "physicalPhone": false,
+    "productionGameNativeInputNotRerun": true
+  },
+  "assets": {
+    "accretion": "126458981980844",
+    "reflections": "84604195115366",
+    "moderation": "Both Approved and Active",
+    "rawProbes": "All Success / IsLoaded true",
+    "groupUniverseRights": "Not certified",
+    "boardBuildIncludingPreloadMs": 4685.4322,
+    "initialProcessedPackWarnings": "Seen during first asset preparation; absent in final run console"
+  },
+  "performance": {
+    "environment": "Host desktop Studio local review place, 8 paired blocks, 90 sampled frames per block after warm-up; hidden comparison models still update",
+    "graphics": [
+      1,
+      21
+    ],
+    "pixels": [
+      84,
+      94
+    ],
+    "frameMedianMsRange": [
+      16.5017,
+      16.6984
+    ],
+    "frameP95MsRange": [
+      17.5305,
+      18.9341
+    ],
+    "paintMedianMsRange": [
+      0.0626,
+      0.0862
+    ],
+    "maxPaintP95Ms": 0.1603,
+    "warmCloneMsRange": [
+      0.7052,
+      1.6086
+    ],
+    "drawCallsMeasured": false,
+    "physicalPhone": false
+  },
+  "recordings": {
+    "dark": {
+      "seconds": 20.315,
+      "frames": 611,
+      "drops": 0
+    },
+    "bright": {
+      "seconds": 20.412,
+      "frames": 614,
+      "drops": 0
+    },
+    "idle": {
+      "seconds": 10.232,
+      "frames": 307,
+      "drops": 0
+    },
+    "timeline": "0-3 X two turns; 3-6 Y two turns; 6-9 Z two turns; 9-13 rapid mixed reversals; 13-end held input / upright recovery",
+    "warning": "Capture video may crop the header in some frames; sculpture remains in frame."
+  },
+  "deviations": [
+    "Authored view-relative curved reflection map, not optical refraction or environment ray tracing.",
+    "Closed flattened textured accretion volume, not fluid simulation; physical thin edge is visible side-on.",
+    "Ring is rounder and more evenly lit than official broad faceted ribbon; node has a short mounting collar visible side-on.",
+    "Fewer micro-stars than icon to protect HUD clarity; tiny stars and thin edges lose detail at graphics 1.",
+    "Dark rear absorption can appear flatter and less saturated over bright backgrounds; transparency sorting can expose dark bands behind the interior.",
+    "94/84 are actual Roblox UI host sizes; screenshots/video include OS capture scaling, not physical-phone proof.",
+    "Production asset rights, fallback/loading integration, native touch/gamepad, full gameplay HUD context and physical-device GPU/thermal performance remain unverified."
+  ],
+  "restoration": {
+    "mainAndReviewStopped": true,
+    "graphics": "Automatic",
+    "temporaryAssetServerStopped": true,
+    "oldReviewArtifactUnchanged": true,
+    "goldenGalaxyAssetsUnchanged": true,
+    "officialIconUnchanged": true
+  }
+}
