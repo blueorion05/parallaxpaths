@@ -192,6 +192,7 @@ function Observatory.build()
     marker("GoalPad",Vector3.new(7,6,3),CFrame.new(0,17,56)).CanTouch=true
     marker("FallZone",Vector3.new(310,3,310),CFrame.new(0,-55,0)).CanTouch=true
     require(game:GetService("ReplicatedStorage").ParallaxGateway).install(room)
+    require(game:GetService("ReplicatedStorage").ParallaxSealedObservatoryStyle).finish(room)
     return room
 end
 return Observatory

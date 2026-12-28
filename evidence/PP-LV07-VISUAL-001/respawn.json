@@ -1,0 +1,9 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"maxPositionError\":0,\"label\":\"CharacterRespawn\",\"duration\":65.00025339999775,\"violations\":0,\"maxAngleError\":0.0006905339797221658,\"newCharacter\":true}"
+    }
+  ],
+  "isError": false
+}

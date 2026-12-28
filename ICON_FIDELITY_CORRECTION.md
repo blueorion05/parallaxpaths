@@ -1,0 +1,24 @@
+# PP-SPHERE-024 — Icon fidelity correction
+
+Saved main development **version 588**, unpublished; Studio is stopped in **Manual** mode with Automatic graphics for manual inspection. No other batch was started.
+
+All 18 official icons were inspected individually. [Collection standards](COLLECTION_ICON_STANDARDS.md) records their specific palettes, silhouettes, motifs, jewelry, default compositions and appropriate future motion. Actual catalogue/server commerce configuration identifies six standalone Robux skins and four VIP-entitled Royal skins, with pass IDs and configured target prices distinguished from live shop prices. Other skin implementations were not changed.
+
+**Jade:** photographic mineral texture is retired. A purpose-authored green gradient material supplies a lighter emerald upper region, deeper green lower region and sparse stylized lower-left mineral shapes. The dimensional lime leaf has the icon's clean curved split vein, without a distracting branch network or mineral overlay. Two shaped view highlights provide a green shoulder and defined white core. Mint orbital jewelry, faceted green diamond and finished bezel remain separate readable forms.
+
+**Prismatic:** photographic refraction/foil textures and generic icosphere coloring are retired. The body uses deliberately placed icon landmarks triangulated into a closed front/back crystal: 128 body triangles Full, 112 Low. Each physical facet samples a small controlled gradient swatch; the complete official icon is never used as a sphere texture. Thin pale geometric boundaries (384/336 triangles) separate facets. The ring has a dedicated pastel rainbow material strip and a restrained curved polish band. The elongated multicolored jewel has a distinct purple frame. A subtle independent view-reflection sweep supplies material-appropriate premium motion; it is suppressed in Low/Reduced Motion. No glass interior is forced onto solid crystal, and Singularity's damped interior architecture is untouched.
+
+Both ring poses were fitted to the icons with authored local inclination (−76° plane tilt, individual −20°/−23° rolls), front-right ornaments and unchanged 1.12 centerline radius/.204 radial width. This changes no gameplay/control/camera frame. Full and Low retain complete jewelry, material identity and optical bling support.
+
+**Asset:** `139933218736906`, revision 1, **Approved/Active**, owned by group 33848393. The 1024×512 [atlas](assets/gemstone-premium/icon-stylized-atlas.png) contains only fixed gradients, restrained mineral silhouettes, palette swatches and a pastel ribbon strip. Its [authoring script](assets/gemstone-premium/build-stylized-atlas.py) and [facet-data generator](assets/gemstone-premium/build-icon-facets.py) are retained. Source PNG size is **47,489 bytes**, replacing two live photographic atlas references totaling 4,116,780 source bytes. Old assets remain archived, but are no longer mapped to these skins. No additional permission grant or game publishing occurred.
+
+| Visible material cost | Full Effects | Low Effects |
+|---|---:|---:|
+| Jade | 8,468 triangles / 9 parts | 4,100 / 9 |
+| Prismatic | 6,216 triangles / 9 parts | 3,160 / 8 |
+
+Add eight triangles/one optical sprite during a pulse. Both tiers remain cached: Jade 12,568 triangles/18 material parts; Prismatic 9,376/17. Extra parts have specific roles: icon highlights, thin facet boundaries and ribbon polish. Low reduces actual geometry and disables the ambient reflection sweep, rather than merely pausing all updates. No new lights, particles or bloom were added.
+
+**Checks:** 16,576 geometry/regression assertions; 69 input and 41 policy checks; closed body/jewelry, outward-facing seams, UV bounds, 600 all-axis/preference frames and passive clipping bounds. Sampled gemstone clearances are 0.0671 Jade/0.0555 Prismatic. Actual native collection equips changed mounted gameplay geometry; native previews opened at authored poses. Roblox output was inspected against the individual icons at HUD and enlarged preview size, with 84/94px hosts and Low/Reduced checks. Simulated material loss retained the previous renderer. All 16 other official skins match baseline rendering checks; approved SolidSphere, SingularitySphere and OpticalSparkle sources remain exact. All 148 mapped sources match Studio. [Results](evidence/PP-SPHERE-024/results.json).
+
+**Limits:** palette swatches and rear geometry are an authored 3D translation, not a pixel-identical reproduction of a single front-view painting. Material depth and reflections are stylized, without physical refraction or spectral iridescence. Raw-image readiness cannot certify cold processed SurfaceAppearance packs. Physical phones, non-owner production clients and GPU/frame-time performance were not measured. Temporary fixtures were discarded and cosmetic testing cleared before saving. No recordings, comparison boards or separate review places were created. Await manual approval before another batch.

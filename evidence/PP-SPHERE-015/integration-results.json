@@ -1,0 +1,234 @@
+{
+  "PP015-integration": {
+    "unchangedSkins": 16,
+    "geometry": {
+      "Amber3": {
+        "triangles": 5664,
+        "parts": 4
+      },
+      "StarterBlue1": {
+        "triangles": 2184,
+        "parts": 3
+      },
+      "Amber1": {
+        "triangles": 2280,
+        "parts": 3
+      },
+      "StarterBlue3": {
+        "triangles": 4544,
+        "parts": 3
+      }
+    },
+    "checks": 893
+  },
+  "PP015-blueNexus": {
+    "peakOpacity": 0.9195651412010193,
+    "hostVisible": true,
+    "forcedTiming": false,
+    "skin": "sphere.blue.v1",
+    "pulses": 2,
+    "size": "94, 94",
+    "context": "Celestial Nexus",
+    "viewportVisible": true
+  },
+  "PP015-amberNexus": {
+    "peakOpacity": 0.9199690893292427,
+    "hostVisible": true,
+    "appearances": 1,
+    "skin": "sphere.amber.v1",
+    "size": "94, 94",
+    "viewportVisible": true,
+    "context": "Celestial Nexus",
+    "forcedTiming": false
+  },
+  "PP015-level": {
+    "blue": {
+      "peakOpacity": 0.9199801236391068,
+      "hostVisible": true,
+      "appearances": 1,
+      "skin": "sphere.blue.v1",
+      "size": "94, 94",
+      "viewportVisible": true,
+      "context": "Level 1 First Alignment",
+      "forcedTiming": false
+    },
+    "amber": {
+      "peakOpacity": 0.9193985238671303,
+      "hostVisible": true,
+      "appearances": 1,
+      "skin": "sphere.amber.v1",
+      "size": "94, 94",
+      "viewportVisible": true,
+      "context": "Level 1 First Alignment",
+      "forcedTiming": false
+    }
+  },
+  "PP015-preview": {
+    "oneVisiblePreview": true,
+    "closeDuringLoad": true,
+    "closedPreviewReleased": true,
+    "resources": {
+      "cached": 2,
+      "active": 6,
+      "editable": 0,
+      "shared": 2,
+      "triangles": 17604
+    },
+    "latestRequestWon": true,
+    "nonblockingRenderMs": 62.12279999999737
+  },
+  "tests/SphereControl.client.studio.luau": {
+    "1": "mouse inner body",
+    "2": "mouse circumference",
+    "3": "mouse outward tolerance",
+    "4": "mouse outer rejection",
+    "5": "touch outward tolerance",
+    "6": "touch outer rejection",
+    "7": "touch inner body",
+    "8": "touch inward circumference",
+    "9": "falsehorizontal begin",
+    "10": "falsehorizontal selection",
+    "11": "falsehorizontal unchanged rotation math",
+    "12": "falsehorizontal mode lock",
+    "13": "falsehorizontal packet lifecycle",
+    "14": "falsehorizontal caption removed",
+    "15": "falsevertical begin",
+    "16": "falsevertical selection",
+    "17": "falsevertical unchanged rotation math",
+    "18": "falsevertical mode lock",
+    "19": "falsevertical packet lifecycle",
+    "20": "falsevertical caption removed",
+    "21": "falsecircular begin",
+    "22": "falsecircular selection",
+    "23": "falsecircular unchanged rotation math",
+    "24": "falsecircular mode lock",
+    "25": "falsecircular packet lifecycle",
+    "26": "falsecircular caption removed",
+    "27": "truehorizontal begin",
+    "28": "truehorizontal selection",
+    "29": "truehorizontal unchanged rotation math",
+    "30": "truehorizontal mode lock",
+    "31": "truehorizontal packet lifecycle",
+    "32": "truehorizontal caption removed",
+    "33": "truevertical begin",
+    "34": "truevertical selection",
+    "35": "truevertical unchanged rotation math",
+    "36": "truevertical mode lock",
+    "37": "truevertical packet lifecycle",
+    "38": "truevertical caption removed",
+    "39": "truecircular begin",
+    "40": "truecircular selection",
+    "41": "truecircular unchanged rotation math",
+    "42": "truecircular mode lock",
+    "43": "truecircular packet lifecycle",
+    "44": "truecircular caption removed",
+    "45": "uniform region sphere.aurora.v1",
+    "46": "uniform region sphere.prismatic.v1",
+    "47": "uniform region sphere.frostbite.v1",
+    "48": "uniform region sphere.candypop.v1",
+    "49": "uniform region sphere.jade.v1",
+    "50": "uniform region sphere.imperialpearl.v1",
+    "51": "uniform region sphere.mastery3.v2",
+    "52": "uniform region sphere.blue.v1",
+    "53": "uniform region sphere.sakura.v1",
+    "54": "uniform region sphere.starlight.v1",
+    "55": "uniform region sphere.royalamethyst.v1",
+    "56": "uniform region sphere.mastermind.v1",
+    "57": "uniform region sphere.premium1.v2",
+    "58": "uniform region sphere.oceanheart.v1",
+    "59": "uniform region sphere.premium2.v2",
+    "60": "uniform region sphere.twinorbit.v1",
+    "61": "uniform region sphere.royalblossom.v1",
+    "62": "uniform region sphere.celestialroyal.v1",
+    "63": "uniform region sphere.singularity.v1",
+    "64": "uniform region sphere.verdant.v1",
+    "65": "uniform region sphere.cybercore.v1",
+    "66": "uniform region sphere.mastery1.v2",
+    "67": "uniform region sphere.amber.v1",
+    "68": "uniform region sphere.magma.v1",
+    "69": "uniform region sphere.mastery2.v2"
+  },
+  "tests/SphereCollection.server.studio.luau": {
+    "maximum": 900,
+    "checks": {
+      "1": "18 official + 7 retained",
+      "2": "released maximum 900",
+      "3": "legacy Verdant equip survives",
+      "4": "legacy thresholds unchanged",
+      "5": "score cannot grant sphere.royalamethyst.v1",
+      "6": "score cannot grant sphere.celestialroyal.v1",
+      "7": "score cannot grant sphere.royalblossom.v1",
+      "8": "score cannot grant sphere.imperialpearl.v1",
+      "9": "score cannot grant sphere.cybercore.v1",
+      "10": "score cannot grant sphere.prismatic.v1",
+      "11": "score cannot grant sphere.mastermind.v1",
+      "12": "score cannot grant sphere.singularity.v1",
+      "13": "score cannot grant sphere.sakura.v1",
+      "14": "score cannot grant sphere.candypop.v1",
+      "15": "score cannot grant sphere.premium1.v2",
+      "16": "score cannot grant sphere.premium2.v2",
+      "17": "four VIP",
+      "18": "six new + two retained premium",
+      "19": "unknown entitlement no grant",
+      "20": "unowned VIP fails",
+      "21": "unowned VIP writes nothing",
+      "22": "verified VIP succeeds",
+      "23": "VIP grants sphere.royalamethyst.v1",
+      "24": "VIP grants sphere.celestialroyal.v1",
+      "25": "VIP grants sphere.royalblossom.v1",
+      "26": "VIP grants sphere.imperialpearl.v1",
+      "27": "single saved grant",
+      "28": "repeated verification idempotent",
+      "29": "VIP does not change score",
+      "30": "VIP ownership persists",
+      "31": "owned VIP equips",
+      "32": "unowned premium rejects equip",
+      "33": "SphereCyberCore configured",
+      "34": "SpherePrismatic configured",
+      "35": "SphereMastermind configured",
+      "36": "SphereSingularity configured",
+      "37": "SphereSakura configured",
+      "38": "SphereCandyPop configured",
+      "39": "unconfigured forged purchase fails closed",
+      "40": "next attainable unlock is Amber",
+      "41": "unreachable IQ disclosed"
+    }
+  },
+  "PP015-preferences": {
+    "polishRetained": true,
+    "lowGeometry": true,
+    "naturalTiming": true,
+    "lowPeak": 0.5979503989219666,
+    "reducedMotion": true
+  },
+  "PP015-previewAmber": {
+    "oneVisiblePreview": true,
+    "closeDuringLoad": true,
+    "closedPreviewReleased": true,
+    "resources": {
+      "cached": 4,
+      "active": 7,
+      "editable": 0,
+      "shared": 2,
+      "triangles": 35740
+    },
+    "latestRequestWon": true,
+    "nonblockingRenderMs": 66.33979999969597
+  },
+  "PP015-sourceParity": {
+    "checked": 145,
+    "mismatches": []
+  },
+  "preservation": {
+    "singularity562SourceSha256": "f56743d8bddcc6ca123108f21ba600b3130bfede36bd91c4196dc49b9b24a36a",
+    "singularity562SourceUnchanged": true,
+    "otherOfficialSkinsUnchanged": 16
+  },
+  "testConditions": {
+    "profile": "Ephemeral memory only",
+    "amberOwnership": "Temporary test ownership in Ephemeral memory record, discarded at Stop; no persistent grant.",
+    "level": "Targeted Level 1; no progression or rewards",
+    "naturalObservation": "Observer follows the current HUD sparkle across async renderer replacement; no pulse scheduling or phase overrides.",
+    "preview": "Cold/latest-request and warm-cache paths checked; fixtures destroyed by Stop."
+  }
+}

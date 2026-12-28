@@ -1,0 +1,9 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"route\":{\"ok\":true,\"result\":{\"physicalRotation\":true,\"serverClear\":true,\"successor\":8,\"targeted\":false,\"realPrompt\":true,\"personalFramePreserved\":true}},\"rows\":{\"1\":{\"yawMax\":90,\"maxPositionError\":0,\"label\":\"Entry\",\"samples\":66,\"frames\":1832,\"yawMin\":90,\"violations\":[],\"maxAngleError\":0.0006905339797221658,\"duration\":65.01435669999774},\"2\":{\"yawMax\":180,\"maxPositionError\":0.00022177798382472247,\"label\":\"Rotation\",\"samples\":66,\"frames\":3667,\"yawMin\":-180,\"violations\":{\"1\":{\"shadows\":false,\"objectCraft\":false,\"t\":52.014355200000867},\"3\":{\"shadows\":false,\"objectCraft\":false,\"t\":54.00079000000187},\"2\":{\"shadows\":false,\"objectCraft\":false,\"t\":53.00155699999959},\"5\":{\"shadows\":false,\"objectCraft\":false,\"t\":56.00289700000212},\"4\":{\"shadows\":false,\"objectCraft\":false,\"t\":55.0029878000023},\"7\":{\"shadows\":false,\"objectCraft\":false,\"t\":58.0025048000025},\"6\":{\"shadows\":false,\"objectCraft\":false,\"t\":57.000190400001887},\"9\":{\"shadows\":false,\"objectCraft\":false,\"t\":60.00029530000029},\"8\":{\"shadows\":false,\"objectCraft\":false,\"t\":59.01194360000227},\"14\":{\"shadows\":false,\"objectCraft\":false,\"t\":65.01923779999925},\"13\":{\"shadows\":false,\"objectCraft\":false,\"t\":64.01671320000242},\"12\":{\"shadows\":false,\"objectCraft\":false,\"t\":63.01889510000183},\"11\":{\"shadows\":false,\"objectCraft\":false,\"t\":62.01911630000177},\"10\":{\"shadows\":false,\"objectCraft\":false,\"t\":61.025293900002}},\"maxAngleError\":0.0008457279585878994,\"duration\":65.01923779999925}}}"
+    }
+  ],
+  "isError": false
+}

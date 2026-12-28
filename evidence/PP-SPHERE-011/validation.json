@@ -1,0 +1,15 @@
+{
+  "allThreeAxes360": true,
+  "acceptedNonOrbitPartsUnchanged": true,
+  "counts": {
+    "1": {
+      "triangles": 5072,
+      "parts": 7
+    },
+    "3": {
+      "triangles": 8320,
+      "parts": 10
+    }
+  },
+  "checks": 1479
+}

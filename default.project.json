@@ -16,6 +16,21 @@
       "$ignoreUnknownInstances": true,
       "ParallaxRooms": { "$className": "Folder", "$ignoreUnknownInstances": true }
     },
+    "Lighting": {
+      "$className": "Lighting",
+      "$ignoreUnknownInstances": true,
+      "$properties": {
+        "GlobalShadows": false,
+        "Ambient": [0.568627451, 0.568627451, 0.592156863],
+        "OutdoorAmbient": [0.568627451, 0.568627451, 0.592156863],
+        "Brightness": 1.8,
+        "ExposureCompensation": -0.1,
+        "ColorShift_Top": [0.031372549, 0.023529412, 0.007843137],
+        "ColorShift_Bottom": [0, 0, 0],
+        "EnvironmentDiffuseScale": 0.35,
+        "EnvironmentSpecularScale": 0.42
+      }
+    },
     "StarterGui": {
       "$className": "StarterGui",
       "$ignoreUnknownInstances": true,
@@ -134,6 +149,12 @@
       }
     },
     "ReplicatedStorage": {
+      "ParallaxTurningGateStyle": { "$path": "src/TurningGateStyle.luau" },
+      "ParallaxCelestialDescentStyle": { "$path": "src/CelestialDescentStyle.luau" },
+      "ParallaxCelestialPopBevel": { "$path": "src/CelestialPopBevel.luau" },
+      "ParallaxSealedObservatoryStyle": { "$path": "src/SealedObservatoryStyle.luau" },
+      "ParallaxBrokenAqueductStyle": { "$path": "src/BrokenAqueductStyle.luau" },
+      "ParallaxLightingStandard": { "$path": "src/LightingStandard.luau" },
       "ParallaxAdminPanel": { "$path": "src/AdminPanel.luau" },
       "$className": "ReplicatedStorage",
       "$ignoreUnknownInstances": true,
@@ -160,6 +181,13 @@
       "ParallaxDuoHUD": { "$path": "src/DuoHUD.luau" },
       "ParallaxDuoPods": { "$path": "src/DuoPods.luau" },
       "ParallaxNexusPalette": { "$path": "src/NexusPalette.luau" },
+      "ParallaxCelestialRingStyle": { "$path": "src/CelestialRingStyle.luau" },
+      "ParallaxCelestialPopStyle": { "$path": "src/CelestialPopStyle.luau" },
+      "ParallaxCelestialPopMesh": { "$path": "src/CelestialPopMesh.luau" },
+      "ParallaxCelestialPopPalette": { "$path": "src/CelestialPopPalette.luau" },
+      "ParallaxCelestialPopFoliage": { "$path": "src/CelestialPopFoliage.luau" },
+      "ParallaxCelestialPopScenery": { "$path": "src/CelestialPopScenery.luau" },
+      "ParallaxCelestialPopEnvironment": { "$path": "src/CelestialPopEnvironment.luau" },
       "ParallaxNexusInterior": { "$path": "src/NexusInterior.luau" },
       "ParallaxNexusPresentation": { "$path": "src/NexusPresentation.luau" },
       "ParallaxNexusSignage": { "$path": "src/NexusSignage.luau" },
@@ -237,6 +265,17 @@
           "ReflectionSurface": { "$className": "SurfaceAppearance", "$properties": { "ColorMap": "rbxassetid://85622929203350", "AlphaMode": "Transparency" } }
         },
         "ToonSphere": { "$path": "src/continuous/ToonSphere.luau" },
+        "SolidSphere": { "$path": "src/continuous/SolidSphere.luau" },
+        "GemSphere": { "$path": "src/continuous/GemSphere.luau", "CrystalSurface": { "$className": "SurfaceAppearance", "$properties": { "ColorMap": "rbxassetid://128814062841820", "AlphaMode": "Transparency" } }, "MaterialSurface": { "$className": "SurfaceAppearance", "$properties": { "ColorMap": "rbxassetid://128814062841820", "AlphaMode": "Transparency" } } },
+        "PrismaticFinish": { "$path": "src/continuous/PrismaticFinish.luau", "CrystalSurface": { "$className": "SurfaceAppearance", "$properties": { "ColorMap": "rbxassetid://109165295584816", "AlphaMode": "Transparency" } } },
+        "ElementalSphere": { "$path": "src/continuous/ElementalSphere.luau", "MaterialSurface": { "$className": "SurfaceAppearance", "$properties": { "ColorMap": "rbxassetid://120180735862589", "AlphaMode": "Transparency" } } },
+        "MagmaFinish": { "$path": "src/continuous/MagmaFinish.luau", "MaterialSurface": { "$className": "SurfaceAppearance", "$properties": { "ColorMap": "rbxassetid://81147070022320", "AlphaMode": "Transparency" } } },
+        "MagmaFlowData": { "$path": "src/continuous/MagmaFlowData.luau" },
+        "AuroraOceanSphere": { "$path": "src/continuous/AuroraOceanSphere.luau", "MaterialSurface": { "$className": "SurfaceAppearance", "$properties": { "ColorMap": "rbxassetid://77641084834325", "AlphaMode": "Transparency" } } },
+        "IceCrystalData": { "$path": "src/continuous/IceCrystalData.luau" },
+        "OrbitalJewelry": { "$path": "src/continuous/OrbitalJewelry.luau" },
+        "IconCrystalData": { "$path": "src/continuous/IconCrystalData.luau" },
+        "OpticalSparkle": { "$path": "src/continuous/OpticalSparkle.luau" },
         "SphereVisuals": { "$path": "src/continuous/SphereVisuals.luau" },
         "Renderer": { "$path": "src/continuous/Renderer.luau" },
         "HoldPresentation": { "$path": "src/continuous/HoldPresentation.luau" },

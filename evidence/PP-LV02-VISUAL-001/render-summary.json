@@ -1,0 +1,59 @@
+[
+  {
+    "view": "normal",
+    "before": {
+      "triangles": 21522,
+      "draws": 78,
+      "opaque": {
+        "Drawcalls": 37,
+        "Triangles": 20122
+      }
+    },
+    "after": {
+      "triangles": 71109,
+      "draws": 85,
+      "opaque": {
+        "Drawcalls": 45,
+        "Triangles": 69749
+      }
+    }
+  },
+  {
+    "view": "sideways",
+    "before": {
+      "triangles": 26806,
+      "draws": 161,
+      "opaque": {
+        "Drawcalls": 39,
+        "Triangles": 24002
+      }
+    },
+    "after": {
+      "triangles": 87534,
+      "draws": 178,
+      "opaque": {
+        "Drawcalls": 51,
+        "Triangles": 84736
+      }
+    }
+  },
+  {
+    "view": "inverted",
+    "before": {
+      "triangles": 21510,
+      "draws": 78,
+      "opaque": {
+        "Drawcalls": 37,
+        "Triangles": 20122
+      }
+    },
+    "after": {
+      "triangles": 71177,
+      "draws": 86,
+      "opaque": {
+        "Drawcalls": 45,
+        "Triangles": 69749
+      }
+    }
+  }
+]

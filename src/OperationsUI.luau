@@ -331,7 +331,12 @@ function Panel:grid(entries, maxColumns)
             end
             art:GetPropertyChangedSignal("IsLoaded"):Connect(artworkReady);artworkReady()
             task.delay(2,function()if art.Parent then artworkReady()end end)
-            art.Activated:Connect(function() self.previewSphere=item.skinId;self:render(true)end)
+            art.Activated:Connect(function()
+                if item.skinId=="sphere.blue.v1" or item.skinId=="sphere.amber.v1" or item.skinId=="sphere.jade.v1" or item.skinId=="sphere.prismatic.v1" then
+                    self.previewPitch,self.previewYaw,self.previewDrag=0,0,nil
+                end
+                self.previewSphere=item.skinId;self:render(true)
+            end)
         elseif item.skinId and item.skinId ~= Skins.defaultId and item.skinId ~= Skins.auroraId then
             local preview=SphereRenderer.new(well,item.skinId)
             preview.model:PivotTo(CFrame.Angles(0,0.35,0))
@@ -505,7 +510,7 @@ function Panel:showCollection()
         local filter=self.collectionFilter or "All"
         if filter=="Owned"and not item.owned then continue end
         if filter~="All"and filter~="Owned"and filter~=item.category then continue end
-        local callback=item.owned and not item.equipped and s.save and self:call("EquipSphere",item.key) or nil
+        local callback=item.owned and not item.equipped and (s.save or s.studioSpheres) and self:call("EquipSphere",item.key) or nil
         local caption=item.equipped and "Equipped"or item.owned and "Equip"or item.kind=="Premium"and "Unavailable"or item.kind=="VIP"and "VIP exclusive"or "Locked"
         local requirement=item.requirement
         if item.kind=="Premium" and item.owned then requirement="Permanent cosmetic" end

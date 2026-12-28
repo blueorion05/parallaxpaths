@@ -1,0 +1,36 @@
+{
+  "activity": {
+    "1": {
+      "maxOpacityStepAt60Hz": 0.03599601984024048,
+      "appearances": 11,
+      "locations": 3
+    },
+    "3": {
+      "maxOpacityStepAt60Hz": 0.05537855625152588,
+      "appearances": 24,
+      "locations": 3
+    },
+    "144Hz": 8,
+    "30Hz": 8,
+    "60Hz": 8
+  },
+  "geometry": {
+    "Amber": {
+      "effectParts": 1,
+      "radius": 1.2693005800247192,
+      "triangles": 5664,
+      "effectVisible": false,
+      "effectTriangles": 8,
+      "parts": 4
+    },
+    "StarterBlue": {
+      "effectParts": 1,
+      "radius": 1.2092585563659668,
+      "triangles": 4544,
+      "effectVisible": false,
+      "effectTriangles": 8,
+      "parts": 3
+    }
+  },
+  "checks": 1465
+}

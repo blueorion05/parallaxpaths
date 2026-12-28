@@ -1,0 +1,26 @@
+{
+  "closedGemstoneTriangles": 56,
+  "geometry": {
+    "sphere.amber.v1/1": 2916,
+    "sphere.blue.v1/1": 2824,
+    "sphere.blue.v1/3": 5568,
+    "sphere.amber.v1/3": 6684
+  },
+  "allAxisFrames": 600,
+  "totalAxialThickness": {
+    "StarterBlue": 0.18725,
+    "Amber": 0.1758
+  },
+  "radialWidth": 0.204,
+  "orbitCenterlineRadius": 1.23,
+  "bodyClearance": 0.163,
+  "bothPlaneSidesInspected": true,
+  "HUDSizes": [
+    84,
+    94
+  ],
+  "matchedSources": 145,
+  "cloudVersion": 571,
+  "published": false,
+  "profile": "Manual"
+}

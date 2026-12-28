@@ -6,6 +6,7 @@ local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+require(ReplicatedStorage:WaitForChild("ParallaxLightingStandard")).start()
 local registry = require(ReplicatedStorage:WaitForChild("ParallaxLevelRegistry"))
 local CameraProfile = require(ReplicatedStorage:WaitForChild("ParallaxCameraProfile"))
 local GravityShift = require(ReplicatedStorage:WaitForChild("ParallaxGravityShift"))
@@ -28,6 +29,17 @@ levelsById[0] = if emptyContent then require(ReplicatedStorage.Continuous.Develo
 
 levelsById[-1]=DuoCourse.profile(1)
 local player = Players.LocalPlayer
+if RunService:IsStudio() then
+    local g=Instance.new("ScreenGui");g.Name="StudioCosmeticIndicator";g.ResetOnSpawn=false;g.DisplayOrder=90
+    local label=Instance.new("TextLabel");label.Name="Indicator";label.Size=UDim2.fromOffset(190,22)
+    label.AnchorPoint=Vector2.new(1,1);label.Position=UDim2.new(1,-12,1,-12)
+    label.BackgroundColor3=Color3.fromRGB(29,24,52);label.BackgroundTransparency=.15
+    label.TextColor3=Color3.fromRGB(225,207,255);label.TextSize=12
+    label.Text="STUDIO - SPHERE TESTING";label.Active=false;label.Parent=g
+    local function update()label.Visible=player:GetAttribute("ParallaxStudioSpheres")==true end
+    player:GetAttributeChangedSignal("ParallaxStudioSpheres"):Connect(update);update()
+    g.Parent=player:WaitForChild("PlayerGui")
+end
 local remoteFolder = ReplicatedStorage:WaitForChild("ParallaxRemotes")
 local duo={remote=remoteFolder:WaitForChild("Duo"),sequence=0}
 function duo:packet(action,value)
@@ -1243,7 +1255,7 @@ ops.onState = function(state, before)
         end
     end
     currency.Interactable, currency.Selectable = true, true
-    if gravity.continuousSphere then gravity.continuousSphere:setSkin(state.equippedSphere, state.ownedSpheres) end
+    if gravity.continuousSphere then gravity.continuousSphere:setSkin(state.equippedSphere, state.ownedSpheres, state.studioSpheres) end
     updateHint()
     refreshNavigation()
     refreshRoster()
@@ -1954,7 +1966,7 @@ end)
 RunService:BindToRenderStep("ParallaxCamera", Enum.RenderPriority.Camera.Value + 1, function(dt)
     local skinSubject=(duo.session and (duo.session.role=="Pilot" and player or Players:GetPlayerByUserId(duo.session.partnerId))) or Players:GetPlayerByUserId(watchingId or controlledSubjectId())
     local skin=skinSubject and skinSubject:GetAttribute("ParallaxSphereSkin") or ops.state.equippedSphere
-    gravity.continuousSphere:setSkin(skin,skinSubject~=player and {[skin or ""]=true} or ops.state.ownedSpheres)
+    gravity.continuousSphere:setSkin(skin,skinSubject~=player and {[skin or ""]=true} or ops.state.ownedSpheres, ops.state.studioSpheres)
     -- End the previous frame's near-camera fade before hold captures/restores
     -- appearance. Otherwise either system can save the other's temporary hide.
     CameraView:clearNearAvatar()

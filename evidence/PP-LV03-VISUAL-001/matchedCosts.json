@@ -1,0 +1,9 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"triangleComposition\":{\"Name\":\"TriangleComposition\",\"Children\":{\"1\":{\"Name\":\"Opaque\",\"Sizes\":{\"Drawcalls\":27,\"Triangles\":30773}},\"3\":{\"Name\":\"UI\",\"Sizes\":{\"Drawcalls\":2,\"Triangles\":112}},\"2\":{\"Name\":\"Transparent\",\"Sizes\":{\"Drawcalls\":8,\"Triangles\":378}},\"5\":{\"Name\":\"Shadows\",\"Sizes\":{\"Drawcalls\":22,\"Triangles\":33896}},\"4\":{\"Name\":\"Particles\",\"Sizes\":{\"Drawcalls\":1,\"Triangles\":378}}},\"Sizes\":{\"Drawcalls\":60,\"Triangles\":65537}},\"camera\":\"710.035645, 13.1483297, 31.1346893, 0.992493689, -0.0330258571, 0.117752634, 1.14286525e-10, 0.962846994, 0.270047814, -0.122296326, -0.268020749, 0.955619454\",\"pos\":\"706.19921875, 3.25, 0\",\"quality\":\"Enum.SavedQualitySetting.Automatic\"}"
+    }
+  ],
+  "isError": false
+}

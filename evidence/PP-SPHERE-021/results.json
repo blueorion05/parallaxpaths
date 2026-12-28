@@ -1,0 +1,35 @@
+{
+  "rotation": {
+    "closedGemstoneTriangles": 56,
+    "geometry": {
+      "sphere.amber.v1/1": 3520,
+      "sphere.blue.v1/1": 3432,
+      "sphere.blue.v1/3": 7872,
+      "sphere.amber.v1/3": 9000
+    },
+    "allAxisFrames": 600
+  },
+  "identity": {
+    "Amber": {
+      "gemstoneClearance": 0.027296457290649445,
+      "defaultGemCenter": "-0.17467305064201355, -0.38399991393089294, 1.1125130653381348",
+      "triangles": 4712,
+      "innerClearance": 0.053000006675720246
+    },
+    "StarterBlue": {
+      "triangles": 4608,
+      "innerClearance": 0.053000006675720246
+    }
+  },
+  "inputChecks": 69,
+  "nativePreviewResetAfterDragAndReopen": true,
+  "actualHudSizes": [
+    84,
+    94
+  ],
+  "mappedSources": 145,
+  "mismatches": [],
+  "cloudVersion": 574,
+  "published": false,
+  "finalProfile": "Manual"
+}

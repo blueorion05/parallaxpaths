@@ -390,6 +390,22 @@ function Operations:movement(player, data, humanoid)
     if changed then self:send(player) end
 end
 
+-- This state lives on the session data, never inside wallet/profile records.
+function Operations:cosmeticTesting(data)
+    local mode=game.ServerStorage:GetAttribute("ParallaxStudioProfile")
+    return Run:IsStudio() and (mode=="Manual" or mode=="Ephemeral") and data.studioSpheres==true
+end
+function Operations:cosmeticEquip(data,key)
+    if not self:cosmeticTesting(data) or not require(game.ReplicatedStorage.ParallaxSphereCatalogue).byKey[key] then
+        return false,"Studio sphere testing is unavailable."
+    end
+    data.studioSphere=key
+    return true,"Testing sphere equipped."
+end
+function Operations:visibleSphere(data)
+    return self:cosmeticTesting(data) and data.studioSphere or data.wallet.equippedSphere
+end
+
 function Operations:public(data)
     local wallet=data.wallet
     DuoRewards.apply(wallet,data.duoRewards)
@@ -399,13 +415,17 @@ function Operations:public(data)
         for tier=1,math.min(wallet.hints[tostring(data.stage)] or 0,#hint.text) do revealed[tier] = hint.text[tier] end
     end
     local collection,nextSphere=Score.collection(wallet,self.context.levels)
+    local testing=self:cosmeticTesting(data)
+    if testing then for _,item in collection do
+        item.owned=true;item.equipped=item.key==self:visibleSphere(data);item.requirement="Studio cosmetic test"
+    end end
     return {
         tickets=AdminState.tickets(wallet),skips=wallet.skips,pranks=wallet.pranks,title=wallet.title,
         optIn=wallet.optIn,trial=wallet.trials,stage=data.stage,
         gleams=AdminState.iq(wallet),earnedIQ=wallet.performance.total,adminIQ=wallet.admin.adjustment,performance=Score.summary(wallet,self.context.levels),collection=collection,nextSphere=nextSphere,
         vip=self:owns(data,"VIP"),vipAura=wallet.vipAura,
         speedMultiplier=Config.benefits.speedMultiplier,jumpMultiplier=Config.benefits.jumpMultiplier,
-        ownedSpheres=AdminState.owned(wallet,"Sphere"),equippedSphere=wallet.equippedSphere,preferences=wallet.preferences,
+        studioSpheres=testing,ownedSpheres=AdminState.owned(wallet,"Sphere"),equippedSphere=self:visibleSphere(data),preferences=wallet.preferences,
         duoAchievements=data.duoRewards,ownedCosmetics=AdminState.owned(wallet,"Title"),equippedCosmetics=wallet.equippedCosmetics,
         hintCount=hint and #hint.text or 0,hintTier=wallet.hints[tostring(data.stage)] or 0,revealedHints=revealed,
         hintCost=Rules.hintCost,canSkip=self:canSkip(data),save=data.canSave,
@@ -446,7 +466,8 @@ function Operations:send(player, message, tier, stageId, claimed, preferenceAck)
     local stats=player:FindFirstChild("leaderstats")
     local stat=stats and stats:FindFirstChild("IQ")
     if stat then stat.Value=AdminState.iq(data.wallet) end
-    player:SetAttribute("ParallaxSphereSkin",data.wallet.equippedSphere)
+    player:SetAttribute("ParallaxSphereSkin",self:visibleSphere(data))
+    player:SetAttribute("ParallaxStudioSpheres",self:cosmeticTesting(data))
     player:SetAttribute("ParallaxMastery",view.performance.mastery)
     player:SetAttribute("ParallaxEfficiency",view.performance.efficiency)
     player:SetAttribute("ParallaxEligibleClears",view.performance.eligibleClears)
@@ -762,7 +783,7 @@ function Operations:receive(player, action, first, second)
         if data.performanceAttempt then data.performanceAttempt.hinted=true end
         return
     end
-    if data.tutorialMode then return end
+    if data.tutorialMode and not (action=="EquipSphere" and self:cosmeticTesting(data)) then return end
     local stamp = os.clock()
     if stamp < (data.nextOps or 0) then return end
     data.nextOps = stamp + 0.25
@@ -824,7 +845,8 @@ function Operations:receive(player, action, first, second)
         end)
     elseif action == "EquipSphere" and type(first) == "string" and #first <= 32 and second == nil then
         local _
-        _, message = self:change(player, data, function(_, wallet) return Rules.equip(wallet, first) end)
+        if self:cosmeticTesting(data) then _,message=self:cosmeticEquip(data,first)
+        else _, message = self:change(player, data, function(_, wallet) return Rules.equip(wallet, first) end) end
     elseif action == "Preferences" and type(first) == "table" and validId(second) then
         local values = {}
         for key in Rules.preferences do

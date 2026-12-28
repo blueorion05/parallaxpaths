@@ -1,0 +1,55 @@
+{
+  "unchangedSkins": 16,
+  "gemClearance": {
+    "Prismatic": 0.055453691482543976,
+    "Jade": 0.06714073181152347
+  },
+  "geometry": {
+    "Jade/3": {
+      "triangles": 8468,
+      "parts": 9
+    },
+    "Prismatic/3": {
+      "triangles": 6216,
+      "parts": 9
+    },
+    "Prismatic/1": {
+      "triangles": 3160,
+      "parts": 8
+    },
+    "Jade/1": {
+      "triangles": 4100,
+      "parts": 9
+    }
+  },
+  "checks": 16576,
+  "facetClosure": {
+    "Full": {
+      "seams": 384,
+      "body": 128
+    },
+    "Low": {
+      "seams": 336,
+      "body": 112
+    }
+  },
+  "inputChecks": 69,
+  "policyChecks": 41,
+  "missingMaterial": {
+    "missingMaterialRetainsPrevious": true
+  },
+  "atlasId": "139933218736906",
+  "atlasSourceBytes": 47489,
+  "nativeCollectionEquip": true,
+  "nativePreviewDefault": true,
+  "allOfficialIconsStudied": 18,
+  "standaloneRobuxSkins": 6,
+  "vipSkins": 4,
+  "sourceParity": {
+    "checked": 148,
+    "mismatches": []
+  },
+  "cloudVersion": 588,
+  "publishedGame": false,
+  "finalProfile": "Manual"
+}

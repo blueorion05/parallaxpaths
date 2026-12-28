@@ -1,0 +1,270 @@
+{
+  "before": {
+    "normal": {
+      "Name": "TriangleComposition",
+      "Children": {
+        "1": {
+          "Name": "Opaque",
+          "Sizes": {
+            "Drawcalls": 37,
+            "Triangles": 20122
+          }
+        },
+        "2": {
+          "Name": "Transparent",
+          "Sizes": {
+            "Drawcalls": 38,
+            "Triangles": 884
+          }
+        },
+        "3": {
+          "Name": "UI",
+          "Sizes": {
+            "Drawcalls": 2,
+            "Triangles": 112
+          }
+        },
+        "4": {
+          "Name": "Particles",
+          "Sizes": {
+            "Drawcalls": 1,
+            "Triangles": 404
+          }
+        },
+        "5": {
+          "Name": "Shadows",
+          "Sizes": {
+            "Drawcalls": 44,
+            "Triangles": 67860
+          }
+        }
+      },
+      "Sizes": {
+        "Drawcalls": 122,
+        "Triangles": 89382
+      }
+    },
+    "sideways": {
+      "Name": "TriangleComposition",
+      "Children": {
+        "1": {
+          "Name": "Opaque",
+          "Sizes": {
+            "Drawcalls": 39,
+            "Triangles": 24002
+          }
+        },
+        "2": {
+          "Name": "Transparent",
+          "Sizes": {
+            "Drawcalls": 119,
+            "Triangles": 2286
+          }
+        },
+        "3": {
+          "Name": "UI",
+          "Sizes": {
+            "Drawcalls": 2,
+            "Triangles": 112
+          }
+        },
+        "4": {
+          "Name": "Particles",
+          "Sizes": {
+            "Drawcalls": 1,
+            "Triangles": 406
+          }
+        },
+        "5": {
+          "Name": "Shadows",
+          "Sizes": {
+            "Drawcalls": 44,
+            "Triangles": 67880
+          }
+        }
+      },
+      "Sizes": {
+        "Drawcalls": 205,
+        "Triangles": 94686
+      }
+    },
+    "inverted": {
+      "Name": "TriangleComposition",
+      "Children": {
+        "1": {
+          "Name": "Opaque",
+          "Sizes": {
+            "Drawcalls": 37,
+            "Triangles": 20122
+          }
+        },
+        "2": {
+          "Name": "Transparent",
+          "Sizes": {
+            "Drawcalls": 38,
+            "Triangles": 878
+          }
+        },
+        "3": {
+          "Name": "UI",
+          "Sizes": {
+            "Drawcalls": 2,
+            "Triangles": 112
+          }
+        },
+        "4": {
+          "Name": "Particles",
+          "Sizes": {
+            "Drawcalls": 1,
+            "Triangles": 398
+          }
+        },
+        "5": {
+          "Name": "Shadows",
+          "Sizes": {
+            "Drawcalls": 44,
+            "Triangles": 67860
+          }
+        }
+      },
+      "Sizes": {
+        "Drawcalls": 122,
+        "Triangles": 89370
+      }
+    }
+  },
+  "after": {
+    "normal": {
+      "Name": "TriangleComposition",
+      "Children": {
+        "1": {
+          "Name": "Opaque",
+          "Sizes": {
+            "Drawcalls": 45,
+            "Triangles": 69749
+          }
+        },
+        "2": {
+          "Name": "Transparent",
+          "Sizes": {
+            "Drawcalls": 37,
+            "Triangles": 854
+          }
+        },
+        "3": {
+          "Name": "UI",
+          "Sizes": {
+            "Drawcalls": 2,
+            "Triangles": 112
+          }
+        },
+        "4": {
+          "Name": "Particles",
+          "Sizes": {
+            "Drawcalls": 1,
+            "Triangles": 394
+          }
+        },
+        "5": {
+          "Name": "Shadows",
+          "Sizes": {
+            "Drawcalls": 48,
+            "Triangles": 67925
+          }
+        }
+      },
+      "Sizes": {
+        "Drawcalls": 133,
+        "Triangles": 139034
+      }
+    },
+    "sideways": {
+      "Name": "TriangleComposition",
+      "Children": {
+        "1": {
+          "Name": "Opaque",
+          "Sizes": {
+            "Drawcalls": 51,
+            "Triangles": 84736
+          }
+        },
+        "2": {
+          "Name": "Transparent",
+          "Sizes": {
+            "Drawcalls": 124,
+            "Triangles": 2268
+          }
+        },
+        "3": {
+          "Name": "UI",
+          "Sizes": {
+            "Drawcalls": 2,
+            "Triangles": 112
+          }
+        },
+        "4": {
+          "Name": "Particles",
+          "Sizes": {
+            "Drawcalls": 1,
+            "Triangles": 418
+          }
+        },
+        "5": {
+          "Name": "Shadows",
+          "Sizes": {
+            "Drawcalls": 48,
+            "Triangles": 67937
+          }
+        }
+      },
+      "Sizes": {
+        "Drawcalls": 226,
+        "Triangles": 155471
+      }
+    },
+    "inverted": {
+      "Name": "TriangleComposition",
+      "Children": {
+        "1": {
+          "Name": "Opaque",
+          "Sizes": {
+            "Drawcalls": 45,
+            "Triangles": 69749
+          }
+        },
+        "2": {
+          "Name": "Transparent",
+          "Sizes": {
+            "Drawcalls": 38,
+            "Triangles": 898
+          }
+        },
+        "3": {
+          "Name": "UI",
+          "Sizes": {
+            "Drawcalls": 2,
+            "Triangles": 112
+          }
+        },
+        "4": {
+          "Name": "Particles",
+          "Sizes": {
+            "Drawcalls": 1,
+            "Triangles": 418
+          }
+        },
+        "5": {
+          "Name": "Shadows",
+          "Sizes": {
+            "Drawcalls": 48,
+            "Triangles": 67925
+          }
+        }
+      },
+      "Sizes": {
+        "Drawcalls": 134,
+        "Triangles": 139102
+      }
+    }
+  }
+}

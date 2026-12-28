@@ -134,6 +134,9 @@ function FirstAlignment.build()
         end
     end
     require(game:GetService("ReplicatedStorage").ParallaxGateway).install(room)
+    require(game:GetService("ReplicatedStorage").ParallaxCelestialPopStyle).firstAlignment(room)
+    require(game:GetService("ReplicatedStorage").ParallaxCelestialPopFoliage).firstAlignment(room)
+    require(game:GetService("ReplicatedStorage").ParallaxCelestialPopScenery).retireFirstAlignment(room)
     return room
 end
 return FirstAlignment

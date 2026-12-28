@@ -10,7 +10,7 @@ Glass.presentation = table.freeze({distance=6,viewportScale=1.42,encapsulated=tr
     ambient=white,light=Color3.new(0,0,0),direction=Vector3.new(-1,-1,-2)})
 Glass.assets = table.freeze({accretion="rbxassetid://134187332225528",reflections="rbxassetid://85622929203350"})
 local ringTilt=CFrame.Angles(0,0,math.rad(-22))*CFrame.Angles(math.rad(-68),0,0)
-local nodeCenter=ringTilt*Vector3.new(math.cos(5.34)*1.115,math.sin(5.34)*1.115,0)+Vector3.new(0,.025,.22)
+local nodeCenter=ringTilt*Vector3.new(math.cos(5.34)*1.115,math.sin(5.34)*1.115,0)+Vector3.new(0,.025,0)
 local ready, loading, retryAfter, lastError
 
 -- Coalesced, bounded raw-image readiness. Processed SurfaceAppearance packs are
@@ -60,10 +60,11 @@ end
 
 local function orbit(v,f,segments,nodeSegments)
     -- Broad flat crystal face, narrow bevels and a thin dark lower edge.
-    local ribbon={{.095,-.020},{.095,.020},{.076,.034},{-.076,.034},{-.095,.020},{-.095,-.020},{-.076,-.034},{.076,-.034},{.095,-.020}}
-    local hues={rgb(98,60,191),rgb(171,139,246),rgb(248,237,255),rgb(213,187,255),rgb(135,86,222),rgb(73,37,145),rgb(112,72,190),rgb(177,142,239),rgb(98,60,191)}
+    local ribbon={{.095,-.020},{.095,.020},{.076,.034},{.026,.034},{-.026,.034},{-.076,.034},{-.095,.020},{-.095,-.020},{-.076,-.034},{-.026,-.034},{.026,-.034},{.076,-.034},{.095,-.020}}
+    local hues={rgb(83,44,171),rgb(176,148,242),rgb(225,208,255),rgb(255,247,255),rgb(255,247,255),rgb(190,157,239),rgb(115,68,200),rgb(78,40,148),rgb(181,149,236),rgb(245,230,255),rgb(245,230,255),rgb(191,157,242),rgb(83,44,171)}
     Sculpt.grid(v,f,segments,#ribbon-1,function(u,w)
-        local a=u*tau;local index=math.round(w*(#ribbon-1))+1;local p2=ribbon[index]
+        -- Ribbon ends terminate inside the bezel instead of crossing the stone.
+        local a=5.34+.18+u*(tau-.36);local index=math.round(w*(#ribbon-1))+1;local p2=ribbon[index]
         local radial=Vector3.new(math.cos(a),math.sin(a),0)
         local previous=ribbon[index==1 and #ribbon-1 or index-1]
         local following=ribbon[index==#ribbon and 2 or index+1]
@@ -71,15 +72,16 @@ local function orbit(v,f,segments,nodeSegments)
         -- Explicit vertex colors retain a crystal face even in a flat viewport.
         return ringTilt*(radial*(1.115+p2[1])+Vector3.zAxis*p2[2]),ringTilt:VectorToWorldSpace(n),hues[index]
     end)
-    ellipsoid(v,f,nodeCenter-Vector3.new(0,.0125,.11),Vector3.new(.105,.105,.14),rgb(121,67,215),12,4)
     -- 12% smaller than PP-009, with two bright bevels and a violet inner lip.
-    local profile={{.140,0},{.149,.046},{.167,.076},{.185,.079},{.202,.063},{.213,.075},{.231,.027},{.222,-.026},{.188,-.051},{.140,-.028},{.140,0}}
-    local hues2={rgb(149,45,242),rgb(238,139,255),white,rgb(214,185,255),rgb(121,72,209),rgb(239,221,255),rgb(142,107,229),rgb(70,36,140),rgb(144,102,221),rgb(105,32,188),rgb(149,45,242)}
+    local profile={{.140,0},{.149,.046},{.167,.076},{.185,.079},{.202,.063},{.231,.027},{.231,-.027},{.202,-.063},{.185,-.079},{.167,-.076},{.149,-.046},{.140,0}}
+    local hues2={rgb(116,39,190),rgb(191,143,241),white,rgb(203,191,240),rgb(106,74,165),rgb(204,189,237),rgb(129,104,181),rgb(106,74,165),rgb(220,206,250),white,rgb(182,133,236),rgb(116,39,190)}
     local rows={}
     for j,p in profile do
         local row={};rows[j]=row
         for i=0,nodeSegments do
-            local a=i*tau/nodeSegments;local n=Vector3.new(math.cos(a),math.sin(a),.35).Unit
+            local a=i*tau/nodeSegments
+            local prior=profile[j==1 and #profile-1 or j-1];local nextPoint=profile[j==#profile and 2 or j+1]
+            local n=(Vector3.new(math.cos(a),math.sin(a),0)*(nextPoint[2]-prior[2])-Vector3.zAxis*(nextPoint[1]-prior[1])).Unit
             row[i]=v(nodeCenter+Vector3.new(math.cos(a)*p[1],math.sin(a)*p[1],p[2]),n,hues2[j])
             if j>1 and i>0 then f(rows[j-1][i-1],row[i-1],rows[j-1][i]);f(rows[j-1][i],row[i-1],row[i])end
         end
@@ -150,7 +152,16 @@ function Glass.build(add,factory)
     make("LavenderOrbitAndBezel","Orbit",function(v,f)orbit(v,f,64,40)end,0,nil,"Full")
     make("CrystalRibbonLow","Orbit",function(v,f)orbit(v,f,40,24)end,0,nil,"Low")
     make("AttachedBlackHoleOrnament","Orbit",function(v,f)
-        ellipsoid(v,f,nodeCenter+Vector3.zAxis*.037,Vector3.new(.1425,.1425,.030),rgb(8,1,24),24,8)
+        -- Closed dark-amethyst cabochon; both faces and the girdle are finished.
+        Sculpt.grid(v,f,24,10,function(u,w)
+            local a,b=u*tau,w*math.pi
+            local n=Vector3.new(math.sin(b)*math.cos(a),math.sin(b)*math.sin(a),math.cos(b))
+            local edge=math.sin(b)^7
+            local highlight=math.max(0,n:Dot(Vector3.new(-.43,.55,.71).Unit))^36
+                +math.max(0,n:Dot(Vector3.new(.35,.55,-.76).Unit))^36
+            local color=rgb(8,1,25):Lerp(rgb(84,24,137),edge*.75):Lerp(rgb(218,197,249),highlight*.66)
+            return nodeCenter+n*Vector3.new(.153,.153,.087),(n/Vector3.new(.153,.153,.087)).Unit,color
+        end,true)
     end)
 end
 

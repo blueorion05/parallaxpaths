@@ -1,0 +1,122 @@
+{
+  "1": {
+    "paintMedian": 0.0579999996261904,
+    "skin": "StarterBlue",
+    "paintP95": 0.15210000128718093,
+    "constructionMs": 358.43019999992975,
+    "frameP95": 19.437100738286972,
+    "kind": "current",
+    "rep": 1,
+    "frameMedian": 16.796400770545006
+  },
+  "2": {
+    "paintMedian": 0.04020000051241368,
+    "skin": "StarterBlue",
+    "paintP95": 0.09219999992637895,
+    "constructionMs": 0.7851000009395648,
+    "frameP95": 23.776499554514885,
+    "kind": "full",
+    "rep": 1,
+    "frameMedian": 16.99250005185604
+  },
+  "3": {
+    "paintMedian": 0.04439999975147657,
+    "skin": "StarterBlue",
+    "paintP95": 0.08989999878394883,
+    "constructionMs": 0.425300000642892,
+    "frameP95": 18.376199528574944,
+    "kind": "low",
+    "rep": 1,
+    "frameMedian": 16.619199886918068
+  },
+  "4": {
+    "paintMedian": 0.033999998777289875,
+    "skin": "StarterBlue",
+    "paintP95": 0.04819999958272092,
+    "constructionMs": 0.4227999997965526,
+    "frameP95": 18.47580075263977,
+    "kind": "low",
+    "rep": 2,
+    "frameMedian": 16.54049940407276
+  },
+  "5": {
+    "paintMedian": 0.0335000004270114,
+    "skin": "StarterBlue",
+    "paintP95": 0.05859999873791821,
+    "constructionMs": 0.5552000002353452,
+    "frameP95": 18.238499760627747,
+    "kind": "full",
+    "rep": 2,
+    "frameMedian": 16.791900619864464
+  },
+  "6": {
+    "paintMedian": 0.048600000809528865,
+    "skin": "StarterBlue",
+    "paintP95": 0.07379999988188501,
+    "constructionMs": 0.6085999993956648,
+    "frameP95": 18.207300454378128,
+    "kind": "current",
+    "rep": 2,
+    "frameMedian": 16.547400504350662
+  },
+  "7": {
+    "paintMedian": 0.05160000000614673,
+    "skin": "Amber",
+    "paintP95": 0.07439999899361283,
+    "constructionMs": 176.53900000004796,
+    "frameP95": 18.163500353693962,
+    "kind": "current",
+    "rep": 1,
+    "frameMedian": 16.848299652338028
+  },
+  "8": {
+    "paintMedian": 0.03730000025825575,
+    "skin": "Amber",
+    "paintP95": 0.05300000157149043,
+    "constructionMs": 0.6916000002092915,
+    "frameP95": 18.066400662064552,
+    "kind": "full",
+    "rep": 1,
+    "frameMedian": 16.864700242877007
+  },
+  "9": {
+    "paintMedian": 0.03990000004705507,
+    "skin": "Amber",
+    "paintP95": 0.06719999873894267,
+    "constructionMs": 0.697299999956158,
+    "frameP95": 18.052000552415848,
+    "kind": "low",
+    "rep": 1,
+    "frameMedian": 16.731899231672287
+  },
+  "10": {
+    "paintMedian": 0.033299998904112726,
+    "skin": "Amber",
+    "paintP95": 0.05439999949885532,
+    "constructionMs": 0.6810000013501849,
+    "frameP95": 18.09060014784336,
+    "kind": "low",
+    "rep": 2,
+    "frameMedian": 16.802700236439705
+  },
+  "11": {
+    "paintMedian": 0.03819999983534217,
+    "skin": "Amber",
+    "paintP95": 0.05819999933009967,
+    "constructionMs": 0.6030000004102476,
+    "frameP95": 17.86769926548004,
+    "kind": "full",
+    "rep": 2,
+    "frameMedian": 16.82480052113533
+  },
+  "12": {
+    "paintMedian": 0.05070000042906031,
+    "skin": "Amber",
+    "paintP95": 0.0700999989931006,
+    "constructionMs": 0.6640999999945052,
+    "frameP95": 18.218200653791428,
+    "kind": "current",
+    "rep": 2,
+    "frameMedian": 16.780000180006027
+  }
+}

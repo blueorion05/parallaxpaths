@@ -1,0 +1,16 @@
+{
+  "officialDirectNames": 18,
+  "registeredCollectionEquipPaths": 25,
+  "testPersistenceCalls": 0,
+  "actualCollectionRemoteEquip": true,
+  "indicatorOnAndOff": true,
+  "legitimateOwnershipAndIQUnchanged": true,
+  "saveWhileEnabled": true,
+  "restartClearsOverride": true,
+  "exploreProfileRejected": true,
+  "simulatedProductionRejected": true,
+  "mappedSourcesMatched": 145,
+  "cloudVersion": 566,
+  "finalProfile": "Manual",
+  "published": false
+}

@@ -1,3 +1,287 @@
+
+
+## Magma molten refinement - PP-SPHERE-028, 10 December 2026
+
+Baseline600. Frostbite is approved and stays exact. MagmaFinish/MagmaFlowData are
+Magma-only resources delegated by ElementalSphere; preserve all other recipes.
+Final group-owned Approved/Active chart81147070022320 is1024x1024/165790 sourcebytes;
+iteration75127620456356 unused. Frostbite keeps120180735862589. Material-authored
+variable-width yellow/orange/red molten channels and warm rock-lip depth replace
+layered fissure strips/joins. Richer burgundy/charcoal balance; orange-gold ribbon
+with continuous open-ribbon U removes a false highlight seam. Body/ribbon/hex bezel/
+stone structural positions,normals,triangles,dimensions and default pose stay exact.
+Two272tri total Full heat overlays retain irregular absolute-time30Hz intensity.
+Low hides both; Reduced Motion holds fixed heat. No extra effects or lights.
+See MAGMA_MOLTEN_REFINEMENT.md/evidence/PP-SPHERE-028:1558 integration+167 dedicated,
+69input/41policy,17skins preserved,20exact Frostbite authoring/material signatures,
+153-source parity,native preview/equip/drag,Nexus/Level1,94/84,Full/Low/Reduced,
+independent-readiness/retention and primitive fallback. Full8024tri/8parts versus
+11100/11; Low3656/6 versus5352/10; resident11680/14 versus16452/21. Additional texture
+residency; GPU/physical device unmeasured. Authored trench depth, cold pack processing
+remain limits. Initial iteration503/placeholder recovered; final renders verified.
+Fixtures/testing removed; stopped Manual/Automatic/default. Saved development604,
+unpublished. Await approval before Aurora/Ocean Heart; no next batch/publish.
+
+## Frostbite and Magma redesign - PP-SPHERE-027, 9 December 2026
+
+Baseline595. Only Frostbite/Magma opt into ElementalSphere/IceCrystalData through
+ToonSphere; Renderer extends degraded retention only for them. Approved skins and
+resources stay exact. Group33848393 atlas120180735862589 is Approved/Active,
+1024x512/96248 source bytes, with authored ice/volcanic/jewelry material charts.
+Frostbite has blue/cyan closed broad facets, dimensional white snowflake, complete
+ice diamond, fitted cyan ribbon, subtle facet lights and transient optical bling.
+Magma has rounded burgundy/charcoal shell, authored branched orange/yellow fissures
+with closed rounded joins, orange ribbon and complete dark six-sided gemstone.
+No glass interior, exterior particle clutter or added lights. Ring1.12/.102/.0879
+fit/profile; default rolls -21/-20 and -76 plane. Preserve immediate gameplay frame.
+Low cuts geometry, hides ice lights/warm lava edge and holds heat steady. Reduced
+Motion holds static polish/heat and hides optical pulses. Full heat has independent
+slow phases, absolute time, capped30Hz; no shell/camera/gravity state writes.
+See FROSTBITE_MAGMA_REDESIGN.md/evidence/PP-SPHERE-027:1564 integration+4326 material,
+69 input/41 policy,16 skins preserved,151-source parity,native preview/equip/drag,
+Nexus/Level1,94/84 mobile emulation,Full/Low/Reduced,natural sparkle,closed jewels,
+allocation/asset retention. Full/Low tri Frost7032/3640, Magma11100/5352; parts11/9,
+11/10; resident10672/20 and16452/21. Adds rendering work. Warm cached mounts2.53–4.42
+and2.65–2.99ms CPU only. Authored optics/segment joints/cold processed-pack and
+physical GPU limits remain. Fixtures/testing removed; Manual/Automatic/default.
+Saved main development600,unpublished. Await visual approval; no next batch/publish.
+
+## Prismatic premium finishing - PP-SPHERE-026, 9 December 2026
+
+Jade591 is approved and stays exact with Blue, Amber and Singularity. PrismaticFinish
+is a separate recipe/resource delegated only for Prismatic by GemSphere. Preserve
+the exact 128/112 body facet topology and saturated palette. Dedicated Approved/
+Active group image109165295584816 supplies crystal, pastel pink/lavender/cyan/yellow
+ribbon and cut-jewel charts; Jade keeps128814062841820. Strong curved upper-left
+white/lavender reflections remain static. Ring1.12/.102/.0879 fit/profile unchanged.
+Diamond outline/pose unchanged; slimmer closed purple bezel exposes80% cut crystal
+versus64%, with finished multicolor rear and reflective boundaries. Facet light
+fields advance .24rad/s, ribbon softbox .085rad/s with gap fade. Reduced Motion
+holds static polish; Low hides optional optical fields and traveling ribbon light.
+See PRISMATIC_PREMIUM_FINISH.md and evidence/PP-SPHERE-026:16636 collection+676
+finish checks,69 input/41 policy,17 preserved skins,22 exact Jade authoring/material
+signatures,149-source parity,native preview/equip/drag and live light motion,Nexus/
+Level1,94/84 desktop/mobile emulation,closed jewel and independent-readiness/fallback.
+Full maximum7368tri/13parts (7248/12 at gap),Low3624/9,resident10992/22 plus optical
+sprite. Authored optics,cold processed-material readiness and physical GPU limits
+remain. Fixtures/testing removed; stopped Manual/Automatic/default viewport.
+Saved main development595,unpublished. Await manual review; no next batch/publish.
+
+## Gemstone final polish - PP-SPHERE-025, 9 December 2026
+
+Baseline 588. Jade retains body/leaf/jewelry geometry and pose; refine only material
+depth, curved highlights and mint/green jewelry contrast. Prismatic retains closed
+icon-landmark facets, with saturated gradient swatches, thin boundaries, pastel
+front ribbon colors and a purple framed diamond. Final group-owned Approved/Active
+atlas 128814062841820 replaces 139933218736906; iteration 138100854847137 is unused.
+Three facet-conforming light lobes replace the old spherical streak. Reduced Motion
+holds fixed static optics; Low hides optional facet meshes. Never force glass or
+photographic refraction onto these stylized gems. Only GemSphere and project asset
+mapping changed; approved skins and all other production sources stay exact.
+See GEMSTONE_FINAL_POLISH.md and evidence/PP-SPHERE-025: 16608 collection +4304
+polish checks, 69 input/41 policy, 16 skin preservation, 148-source parity, native
+equips/previews/drag, Nexus/Level1, actual94/84 mobile emulator, Full/Low/Reduced,
+allocation and missing-material retention. Full/Low triangles Jade8860/4348,
+Prismatic6512/3168; material parts11/11 and12/9. Authored optics, initial cold white
+material processing and unmeasured physical GPU performance remain limitations.
+Fixtures removed, cosmetic testing off, stopped Manual/Automatic/default viewport.
+Saved main development591, unpublished. Await manual approval before another batch.
+
+## Icon fidelity standard - PP-SPHERE-024, 9 December 2026
+
+Version 582 Jade/Prismatic visuals were rejected. COLLECTION_ICON_STANDARDS.md is
+the 18-icon art-direction specification: preserve exact defining motifs, palette,
+pose, fitted individual jewelry and clean stylized cartoon gradients/highlights.
+No photographic noise, holographic foil, generic recolors or whole-icon decals.
+Catalogue/config confirm six standalone Robux skins and four VIP Royal skins;
+premium craft means authored details/material-appropriate motion, not more glow.
+Only Jade/Prismatic changed. Group-owned Approved/Active atlas 139933218736906 is
+1024x512/47489 source bytes, with fixed stylized material swatches, not icon images.
+Jade keeps lime leaf/split vein distinct from restrained emerald minerals.
+Prismatic uses closed authored icon-landmark facets, thin outward seams, pastel
+ribbon, purple frame and a subtle view-reflection sweep (off in Low/Reduced).
+Ring tilt -76 degrees, individual rolls -20/-23; no gameplay frames are altered.
+Keep all approved skins exact. See ICON_FIDELITY_CORRECTION.md and evidence/
+PP-SPHERE-024: 16576 checks, 69 input/41 policy, native menu/preview, 84/94 output,
+body/jewel closure, missing-material retention and 148-source parity. Full/Low
+triangles: Jade 8468/4100 (9 parts), Prismatic 6216/3160 (9/8 parts). Baked optics
+and device/GPU limitations are documented. Fixtures removed; Manual/Automatic.
+Saved main development 588, unpublished. Await approval before another batch.
+
+## Premium gemstone materials - PP-SPHERE-023, 9 December 2026
+
+Version 579 Jade/Prismatic visuals were rejected. GemSphere now uses authored UV
+textures and cloned pre-authored SurfaceAppearance children (runtime ColorMap is
+Plugin-only). Group 33848393 atlases 113160993703273 and 82435104119803 are Approved/
+Active. SurfaceAppearance replaces vertex colors here: rainbow lives in its atlas;
+mint/green/purple frames use separate tinted materials. Keep shared bounded image
+readiness, retry and previous-renderer retention for Jade/Prismatic on failure.
+Processed packs can briefly resolve white after raw-image readiness. Leaf has
+separate raised veins; gemstone frame/stone materials are split without pose or
+clearance changes. Full/Low costs: Jade 7972/3748 triangles, 7 material parts;
+Prismatic 5288/2376, 5 parts. Both full atlases remain used in Low. See
+PREMIUM_GEMSTONE_UPGRADE.md and evidence/PP-SPHERE-023 for 16532 checks, 69 input,
+missing-atlas retention, 84/94 inspection and 147-source parity. Other 16 skins,
+approved sources and gameplay preserved. True optics/device/GPU results remain
+limited/unverified. Saved development 582, unpublished; stopped Manual/Automatic.
+
+## Jade and Prismatic redesign - PP-SPHERE-022, 9 December 2026
+
+Only Jade/Prismatic opt into GemSphere via ToonSphere. Jade is smooth green with
+mineral shading and a dimensional leaf; Prismatic uses intentional crystal panels
+and a coordinated rainbow field, preserving palette regions in Low. OrbitalJewelry
+authors fitted elliptical mint/iridescent rings and complete individually framed
+gemstones. Keep per-skin icon pose/proportions; distinguish optical sparkles from
+physical leaf/jewels. Reuse shared Solid tier animation, OpticalSparkle, cache and
+fallback; do not backport changes into approved skins without approval. Full/Low
+triangles: Jade 7828/3684 (4 visible material parts), Prismatic 5288/2376 (3).
+Both tiers stay cached; Reduced Motion hides pulses, Low lowers geometry/activity.
+See JADE_PRISMATIC_REDESIGN.md and evidence/PP-SPHERE-022: 16492 checks, 69 input,
+41 policy, native collection equips, preview, natural Level1 sparkles, 84/94 HUDs,
+closure/clearance and allocation failure; all 147 sources match Studio. Other 16
+skins preserved; approved SolidSphere/SingularitySphere/OpticalSparkle byte-exact.
+No new assets or ownership changes. Fixtures removed. Device/GPU performance and
+true crystal/iridescence optics remain unverified/approximated. Saved development
+579, unpublished; stopped Manual/Automatic. Await approval before the next batch.
+
+## Icon orientation and ring fit - PP-SPHERE-021, 9 December 2026
+
+Future sphere redesigns must match official icons in default cosmetic orientation,
+ring fit, ornament placement/proportions and material identity, not just palette.
+SolidSphere.defaultOrientations authors local body/orbit frames; never modify
+gameplay/camera/gravity frames to obtain an icon pose. Blue orbit roll -22 degrees,
+Amber -18; Amber gem angle 4.67 faces the viewer slightly left of front center.
+Ring radius is now 1.12 (not PP017-020's 1.23), radial half-width .102 and minimum
+body clearance .053. Preserve ellipse/thickness. Amber gem gets .075 forward
+offset; sampled rear surface clearance .0273. Geometry is unchanged. Collection
+artwork opens Blue/Amber at zero preview drag angles; other skins retain behavior.
+Subtle warm Amber veins/honey patterns are baked with no extra meshes or motion.
+See ICON_ORIENTATION_RING_FIT.md and evidence/PP-SPHERE-021 for native preview reset,
+84/94 HUDs, 600 rotation/preference checks, clearance, 69 input checks and 145-source
+parity. Saved main development 574, unpublished; stopped Manual/Automatic.
+
+## Smooth ring and Amber material polish - PP-SPHERE-020, 9 December 2026
+
+SolidSphere rings use analytic elliptical profiles/normals, Full 96x24 and Low
+64x16 samples. Keep PP019 radial/axial dimensions, radius and clearance. No flat
+sidewalls or profile corners; colors vary continuously. Amber retains exact framed
+diamond, but body shades are warm orange/honey; shell transparency .24 and inner
+layer radius .948 reduce broad backdrop halo. Starter body/reflections, sparkle,
+animation and other skins/systems remain unchanged. See SMOOTH_RING_AMBER_POLISH.md
+and evidence/PP-SPHERE-020 for 600 rotation/preference/bounds checks, 84/94 HUD
+inspection and 145-source parity. Triangle costs increase, part counts unchanged;
+device performance unmeasured. Saved development 572, unpublished, Manual/Automatic.
+
+## Balanced ring profile and shading - PP-SPHERE-019, 9 December 2026
+
+Supersedes PP018 thickness: axial half-thickness is .093625 Blue / .0879 Amber,
+the exact midpoint of PP017 and PP018. Preserve radial width .204, radius 1.23
+and clearance .163. Bright cyan/gold wall and bevel gradients replace dark bands;
+both plane faces use symmetric colors and broader restrained highlights. Amber's
+gemstone/frame and all bodies/reflections/sparkles/animation remain exact.
+See BALANCED_RING_PROFILE.md and evidence/PP-SPHERE-019 for both-sided 84/94 HUD
+inspection, 600 rotation/preference/bounds checks and 145-source parity. Geometry
+costs unchanged. Saved development 571, unpublished; stopped Manual/Automatic.
+
+## Orbital profile correction - PP-SPHERE-018, 9 December 2026
+
+This supersedes PP017's axial-depth increase. Keep radius 1.23, radial width .204
+and body clearance .163, but use axial half-thickness .032 Blue / .030 Amber.
+The ribbon is a broad low-profile annulus: broad above/below and slim edge-on.
+Preserve rounded bevels, polished shading, finished edges and Amber's exact diamond
+and strengthened frame. Only the axial-thickness assignment changed in production.
+See ORBITAL_PROFILE_CORRECTION.md and evidence/PP-SPHERE-018 for HUD angle checks,
+600 rotation/preference/bounds frames and 145-source parity. Geometry costs unchanged.
+Saved main development 570, unpublished; stopped Manual/Automatic for inspection.
+
+## Orbital ribbon depth - PP-SPHERE-017, 9 December 2026
+
+Blue/Amber ribbons use rounded-bevel solid rectangular sections, 35% greater
+front/back depth, centerline radius 1.23 and radial half-width .102. Maintain the
+.163 body clearance: the face-on ring must be a separate broad accessory, never
+a thin silhouette border. Amber's framed diamond keeps its inner facets, with
+stronger outer gold framing and closed ribbon end caps. Bodies, sparkle, animation,
+Singularity and other skins stay unchanged. Both fit the original passive 142%
+viewport through all rotations; keep body projection and interactive hit regions.
+See ORBITAL_RIBBON_DEPTH.md and evidence/PP-SPHERE-017 for face/edge-on HUD fixtures,
+600 rotation frames, preference/input/Studio regressions and 145-source parity.
+Saved main development 569, unpublished; stopped Manual/Automatic for inspection.
+
+## Icon-accurate orbital jewelry - PP-SPHERE-016, 9 December 2026
+
+For every future sphere redesign, orbital jewelry is a defining feature: match
+the official icon's ring profile, material, ornament shape, proportions and detail.
+Do not merely recolor a generic ring. Keep physical ornaments distinct from
+optical sparkle effects. SolidSphere now gives Blue a broad flattened cyan ribbon
+and Amber a broad beveled gold ribbon with a framed, closed diamond gemstone.
+The gem has complete front/rear/side geometry; the old thin four-point jewel is
+removed. Bodies/reflections/sparkle/animation and Singularity 562 remain exact.
+No new assets or parts; Blue triangles unchanged, Amber saves 40 per quality tier.
+See ICON_ACCURATE_ORBITAL_JEWELRY.md and evidence/PP-SPHERE-016 for closure,
+600 all-axis frames, 94/84 HUD checks, preferences/input/Studio/preview regressions
+and 145-source parity. Saved development 568, unpublished; stopped Manual/Automatic.
+
+## Studio cosmetic equip fix - PP-DEV-003, 9 December 2026
+
+Both State and per-frame client updates must pass studioSpheres into Navigator's
+setSkin. It accepts the temporary access only under IsStudio, and still validates
+registered Skins definitions. Do not pass only legitimate ownership during testing:
+that converts unowned temporary selections back to Starter Blue before rendering.
+Keep legitimate ownership unchanged and preserve async retention/cancellation.
+See STUDIO_COSMETIC_EQUIP_FIX.md and evidence/PP-DEV-003 for actual native collection
+switches with mounted geometry checks for Blue, Amber, Royal Amethyst, Jade and
+Singularity; indicator/reopen, commands/rapid changes, level transition, character
+respawn, off restoration and save/restart checks. All 145 sources match Studio.
+Saved development 567, unpublished; stopped in Manual/Automatic. Designs unchanged.
+
+## Studio cosmetic testing - PP-DEV-002, 9 December 2026
+
+Existing /pp commands include spheres on|off and sphere <registered name>.
+Names are case-insensitive and allow spaces. LiveOperations keeps studioSpheres/
+studioSphere on session data only; never put them into wallet/profile records.
+Server gate requires IsStudio and Manual/Ephemeral profile; production ignores
+override state. Collection accessibility is a temporary projection, not ownership.
+Off restores the legitimate wallet selection; Stop clears testing. A Studio-only
+indicator marks testing. Preserve Manual saves and existing commands. See
+STUDIO_COSMETIC_TESTING.md and evidence/PP-DEV-002: 18 official direct equips,
+25 isolated registered collection equips with zero writes, actual remote equip,
+save/restart, off restoration and guard checks. All 145 sources match Studio.
+Saved main development version 566, unpublished; stopped in Manual/Automatic.
+
+## Starter Blue and Amber integration - PP-SPHERE-015, 9 December 2026
+
+StarterBlue and Amber alone opt into SolidSphere through the production ToonSphere
+builder/cache. PP013 materials, reflections and beveled ribbons retain Amber's
+complete physical star gemstone; PP014 OpticalSparkle is transient camera-relative
+bling, never permanent surface relief. Full/Low geometry is cached together; Low
+reduces visible geometry and sparkle activity. Reduced Motion disables optical
+pulses and ambient tint movement, preserving polish and jewelry. Keep existing
+async loading, previous renderer retention, stale cancellation and primitive
+fallback. No new uploaded assets. Singularity 562 source and other 16 skins remain
+exact in preservation checks. See SOLID_GEMSTONE_INTEGRATION.md and evidence/
+PP-SPHERE-015 for 893 integration, 69 input and 41 policy checks, natural 94px
+Nexus/Level 1 sparkle observations, preferences, preview lifecycle and 145-source
+parity. Test ownership was Ephemeral memory only; fixtures removed. Physical
+devices and GPU performance remain unverified. Main Studio is stopped in Manual,
+Automatic graphics and original edit camera. Saved cloud development version 565,
+unpublished. Await manual approval before Jade, Prismatic or other redesigns.
+
+## Singularity orbital jewelry - PP-SPHERE-011, 9 December 2026
+
+Accepted body/glass/interior and motion are unchanged. SingularitySphere alone
+refines the ribbon with two-sided center strips and bevels, and replaces the
+hollow-looking pupil with a closed dark-amethyst cabochon and finished rear bezel.
+Ribbon ends terminate inside the bezel; no mounting cylinder. Preserve current
+0.462 ornament diameter, existing textures and Full/Low motion architecture.
+Full 8,320 triangles/10 visible parts; Low 5,072/7; resident 10,192/12.
+Bounds shrink to radius 1.28680. See SINGULARITY_ORBITAL_JEWELRY.md and evidence/
+PP-SPHERE-011 for official/560 comparisons, five views, 94/84 UI hosts, actual HUD,
+three-axis full-turn recording, 1,479 checks and paired Studio timings. No clear
+timing regression observed; physical devices remain unverified. Authored jewelry
+highlights are not optical reflections; rear jewelry may be occluded by the glass.
+Temporary fixtures removed, Manual/original camera restored. Saved development
+version 562, unpublished. No other skins changed. Do not publish.
+
 ## Singularity final integration - PP-SPHERE-010, 9 December 2026
 
 PP-SPHERE-009 is approved as the foundation. SingularitySphere now integrates its
@@ -50,8 +334,294 @@ sessions stopped, graphics Automatic, temporary server stopped. Development save
 555 is unchanged. No cloud version created. Do not publish, integrate or expand
 to other skins before visual approval.
 
+## Singularity premium visual review - PP-SPHERE-008, 9 December 2026
+
+PP-SPHERE-007's visual result is rejected. Keep its independent damped interior
+architecture unchanged. Three unapproved hybrid studies live only in
+prototypes/singularity-premium and artifacts/singularity-premium-review.rbxlx:
+A clear glass, B dark cosmic rear tint, C crystal with layered nebula volumes.
+Transparent galaxy image 121617326343886 and reflection image 124800984439144
+are approved user-owned review assets; production universe/group access is not
+certified. The galaxy maps to closed interior lenses, never the outer sphere.
+No final variant is selected. Do not install one, replace saved development
+version 555, publish or expand to other skins before the user's visual approval.
+See SINGULARITY_PREMIUM_REVIEW.md and evidence/PP-SPHERE-008 for bright/dark
+side-by-side inspection and 94/84 px studies, side/angled volume views, two short
+rotation/recovery recordings, 7,517 checks and local-place performance trade-offs.
+All 142 production sources still match Studio. Production controls, camera,
+gravity, entitlements and other skins are untouched. A/B/C author 5,584/7,376/10,048
+triangles in 5/6/8 MeshParts. Two textured assets introduce loading and bandwidth;
+initial SurfaceAppearance representation/preload failures need readiness/fallback
+handling before integration. Physical-phone and production performance remain
+unverified. Main place remains stopped in Manual with Automatic graphics.
+
+## Living Glass Singularity prototype - PP-SPHERE-007, 9 December 2026
+
+Singularity alone opts into LivingGlassSphere and EncapsulatedInterior. Keep the
+transparent shell, curved view highlights, translucent rear tint and volumetric
+contained galaxy separate. The shell follows the existing gameplay frame; a bounded
+axis-angle critical spring follows incremental angular velocity and recovers upright
+without writing gameplay rotation. Natural-axis galaxy/dust phases remain separate.
+Reduced Motion freezes the upright interior; Low Effects stops ambient motion.
+Preserve all controls, hit regions, camera/gravity, entitlement keys and official
+collection artwork. Other 17 skins retain exact mesh properties. Keep shared mesh
+contents, async/stale-request handling, four inactive cache entries and transparent
+contained-core fallback. No uploaded asset IDs, lights or exterior particles.
+See LIVING_GLASS_MARBLE.md and evidence/PP-SPHERE-007 for final four-axis views,
+actual HUD/collection and phone captures, two rotation/recovery videos, 20,923
+deterministic checks, 253 integration checks, 69 input and 41 policy checks,
+preview lifecycle checks and paired Studio emulation timings. Geometry increases
+6,992 to 16,552 triangles and 9 to 10 MeshParts after optimization. ViewportFrame
+cannot supply true refraction, ray-traced reflections or the concept's spectral
+bloom. Physical phones/touch, Sync/Duo and production performance remain unverified.
+All 142 mapped sources match Studio. Manual/Automatic/default viewport and original
+edit camera restored; test fixtures removed. Saved development cloud version 555,
+unpublished. Wait for visual approval before expanding to other skins. Do not publish.
+
+## Level 7 Celestial Pop - PP-LV07-VISUAL-001, 9 December 2026
+
+TurningGateStyle opts only installed Stage7 into the shared palette, polished
+finishes, optimized bevels, foliage, clouds and garden islets. Keep all 722 original
+parts, 10 colliders/effective physics, pivots, passage clearance, rotation limits,
+rate, controls, mapping, golden sphere/light and canonical Gateway exact. Eleven
+stationary and fourteen moving client-local shells retain camera obstruction
+ownership. Capture object-local source poses before asynchronous authoring, commit
+against the latest actual PassageFloor frame and follow it before camera render;
+never follow input targets or treat private gates as stationary scenery. Only the
+viewed owner's private gate receives cosmetics. Preserve visibility leases,
+descendant readiness, stale-job cancellation and the shared mesh cache. Four sprays
+root in retained caps/ornaments; two follow the gate. Scenery bounds separate by
+38.5553 studs. LightingStandard remains globally shadow-free. No lights added.
+See LEVEL7_CELESTIAL_POP.md and evidence/PP-LV07-VISUAL-001 for matched gameplay
+pairs, multiple orientations, actual solution clears, full bidirectional rotation,
+camera orbit during rotation, 65-second entry/replay/normal character-respawn
+observations, 14 actual two-client independence/traversal checks, exact preservation,
+138 floor samples, source bounds, ten restoration cycles, nine-second readiness,
+concurrency and fallbacks. Architecture authors 1,452 triangles across 25 shells
+using 17 shared contents; scenery 4,560 plus four sprays. Matched aligned opaque
+triangles 26,918 to 28,025, draws 22 to 35; passage 23,978 to 26,277, draws 19 to 30.
+Rendering work increases. All 140 mapped sources match Studio; Levels 1-6 and 8-9
+preserved. Physical devices, production performance/networking and full native
+sphere gestures remain unverified. Manual/Automatic/original camera restored;
+fixtures removed and test players 0. Saved development version 549, unpublished.
+Do not publish.
+
+## Level 6 Celestial Pop - PP-LV06-VISUAL-001, 8 December 2026
+
+CelestialDescentStyle opts only installed Stage6 into the shared palette, polished
+finishes, optimized CelestialPopBevel shells, foliage, clouds and garden islets.
+Keep all 1,292 original parts, 13 colliders/effective physics, gravity transitions,
+falling distances, landing faces, protected recess, camera and canonical Gateway.
+Twenty-seven separately bounded client-local shells use the CameraFocus room
+frame; seven continuous panels cover all 549 original landing tiles. Keep native
+destination walls and separate front shoulders. Four sprays root in retained
+capitals; cloud/garden bounds separate by at least 36.6109 studs and stay outboard
+of falling trajectories. Reuse transactional mounting, shared visibility leases,
+descendant readiness, cancellation and the corrected mesh cache. LightingStandard
+retains global shadow-free surface lighting. No added lights.
+See LEVEL6_CELESTIAL_POP.md and evidence/PP-LV06-VISUAL-001 for three matched gameplay
+pairs, normal/sideways/inverted/fall views, full actual-physics solution clear,
+65-second entry/replay/character-respawn observations, exact preservation, 24
+landing rays, 83 shortcut rays, cache/concurrency, nine-second readiness, ten
+restoration cycles and fallbacks. Character replacement uses staged server death
+through normal respawn in an Ephemeral memory session. Architecture authors 1,848
+triangles and scenery 4,560 plus four shared sprays. Matched Automatic start opaque
+triangles 22,214 to 18,597, draws 14 to 29; transfer 21,242 to 18,489, draws 15 to 25.
+Draw work increases despite fewer triangles. All 139 mapped sources match Studio;
+Levels 1-5 and 7-9 preserved. Existing recess-camera close-up remains. Devices,
+multiplayer, production performance and full native sphere gestures remain
+unverified. Manual, Automatic graphics and original edit camera restored; fixtures
+removed. Saved development version 543, unpublished. Do not publish.
 
 # Parallax Paths — Development Instructions
+
+## Level 5 Celestial Pop — PP-LV05-VISUAL-001, 8 December 2026
+
+SealedObservatoryStyle opts only installed Stage5 into the shared Celestial Pop
+palette, polished finishes, optimized bevels, mesh cache, foliage and scenery.
+Retain all 1,717 original parts, 42 colliders/effective physics, sealed floor/roof,
+recessed entry, perpendicular passages, optical landmarks, shortcut protections,
+camera and canonical Gateway. Forty separately bounded client-local shells use
+the CameraFocus room frame; front shoulders remain separate across the entrance.
+Plain interior walls keep native geometry. One closed stepped sanctuary mosaic
+replaces overlapping cosmetic tile layers without new collision or support.
+Four sprays root in existing capitals; cloud/garden bounds separate by 30.722 studs.
+Reuse transactional mounting, source visibility leases, late hiding, descendant
+readiness and cancellation. LightingStandard retains global shadow-free surface
+lighting; six original lamps and Gateway effects stay exact. Add no interior lights.
+See LEVEL5_CELESTIAL_POP.md and evidence/PP-LV05-VISUAL-001 for matched Q1/Q21
+exterior/interior gameplay, six-axis physical support views, full solution clear,
+65-second entry/replay/character-respawn observations, exact preservation, 301
+floor/roof samples, 32 shortcut rays, cache/concurrency, nine-second readiness,
+ten restoration cycles and fallbacks. The unaligned fall recovers the same character;
+the character-replacement observation uses staged server death through normal
+respawn. Architecture adds 4,080 triangles and scenery 5,136 plus four shared sprays.
+Matched Q21 exterior opaque triangles 21,734→34,301, draws 15→34; interior
+22,746→23,154, draws 16→31. Rendering work increases. All 138 sources match Studio;
+Levels 1–4 and 6–9 preserved. Devices, multiplayer, production performance and full
+native sphere-gesture route remain unverified. Manual/Automatic/original camera
+restored; fixtures removed. Saved development version 540, unpublished. Do not publish.
+
+## Level 4 Celestial Pop — PP-LV04-VISUAL-001, 8 December 2026
+
+BrokenAqueductStyle opts only installed Stage4 into the approved shared palette,
+finishes, corrected mesh cache/placement, foliage, clouds and garden scenery.
+Keep all 1,103 original parts, eight colliders/effective physics, optical spans,
+landmarks, tower solution, camera and canonical Gateway exact. Twenty separately
+bounded client-local shells use the CameraFocus room frame; continuous strips
+remain inside source envelopes and never bridge optical gaps. Four sprays root
+inside existing capitals; clouds/gardens have at least 27 studs separating bounds.
+Reuse transactional mounting, shared visibility leases, late-source hiding,
+descendant readiness and stale-job cancellation. LightingStandard alone owns
+global shadow-free surface lighting. Do not apply this layout to other levels.
+See LEVEL4_CELESTIAL_POP.md and evidence/PP-LV04-VISUAL-001 for matched gameplay
+views, 65-second entry/replay/gameplay-fall respawn observations, actual physics
+solution clears, exact preservation, cache-order/concurrency, nine-second late
+readiness, ten restoration cycles and missing-mesh checks. Architecture adds
+6,160 triangles; scenery adds 10,272 and four shared sprays. Matched Automatic
+spawn opaque triangles 20,202→27,298 and draws 15→23: rendering work increases.
+All 136 sources match Studio; Levels 1–3 and 5–9 preserved. Devices, multiplayer,
+production performance and the full native sphere-gesture route remain unverified.
+Manual/Automatic/original edit camera restored; fixtures removed. Saved development
+version 535, unpublished. Do not publish.
+
+## Global shadow-free lighting — PP-LIGHTING-001, 8 December 2026
+
+ParallaxLightingStandard owns world surface lighting for the Nexus, every existing
+level, Duo and all future content. Keep GlobalShadows=false globally; do not use
+per-part CastShadow rewrites. Server/client startup installs one idempotent owner
+with property-change guards, and Rojo supplies the same edit-time defaults.
+Use Ambient=OutdoorAmbient RGB(145,145,151), Brightness=1.8, exposure=-0.10,
+diffuse=.35, specular=.42, top shift RGB(8,6,2), bottom shift black. OutdoorAmbient
+is ignored by Roblox with shadows disabled; matching values expresses one fill.
+Keep directional surface shading, bevel highlights, material normals and controlled
+reflections. Preserve portal/hazard Neon, lamps, particles and sphere viewport
+lighting. Never restore captured shared shading or enable shadows on room exit.
+CelestialPopEnvironment owns only sky/fog/effects; Presentation restores local
+clock/atmosphere/sky. Future environment profiles must follow this ownership.
+Geometry, optical rays, gravity, collision, UI and gameplay remain independent.
+See GLOBAL_LIGHTING_STANDARD.md and evidence/PP-LIGHTING-001 for low/high matched
+comparisons, actual normal/sideways/inverted gameplay views, staged enclosed
+inspection cameras, 30,407-part preservation, optical/hazard checks, 60 restoration
+transitions and source parity. High-quality shadow passes disappear; no frame-rate
+or physical-device/multiplayer/production performance claim. Manual/Automatic and
+original edit camera restored; fixtures removed. Saved development version 531,
+unpublished. Do not publish.
+
+## Level 3 Celestial Pop — PP-LV03-VISUAL-001, 8 December 2026
+
+CelestialRingStyle opts installed Stage3 into the approved shared palette, finishes,
+mesh cache, foliage, clouds and garden islets. Retain all 1,052 original parts,
+four colliders/effective physics, circular tutorial, camera and canonical Gateway.
+Sixteen bounded client-local shells use the canonical CameraFocus room frame;
+continuous strips replace repeated visual seams within original source envelopes.
+Reuse version-523 transactional mounting, shared visibility leases, late horizon
+and obsolete-decoration hiding, descendant readiness and stale-job cancellation.
+Do not merge the room into one obstruction box or apply this layout elsewhere.
+See evidence/PP-LV03-VISUAL-001/summary.json for matched gameplay screenshots,
+65-second normal entry/replay/gameplay-fall respawn observations, actual solution
+clears, exact preservation/source audits, cache-order/concurrency, nine-second
+late readiness, ten restoration cycles and functional fallback checks. Geometry
+adds 4,752 architecture and 11,424 scenery triangles plus four shared sprays.
+Matched Automatic spawn opaque triangles 20,226→30,773 and draws 12→27: rendering
+work increases. All 134 sources match Studio; Levels 1, 2 and 4–9 preserved.
+Physical-device, multiplayer and production performance remain unverified; native
+circular mouse/touch gestures were not repeated. Manual/Automatic/original edit
+camera restored; fixtures removed. Saved development version 526, unpublished.
+Do not publish.
+
+## Stable Level 2 presentation — PP-LV02-VISUAL-FIX-001, 8 December 2026
+
+This supersedes version 519's presentation lifecycle. Cache Level 2 shells in a
+stable room frame, never the first replicated child's CFrame. Retain eight bounded
+shells and continuous color strips within the source envelope; all 579 original
+parts, two colliders/effective physics, tutorial, gravity and Gateway stay exact.
+Shared visibility leases own original Transparency; the camera owns LTM. Hide
+late-streamed horizon/obsolete room parts and restore sources only after the last
+owner releases them. Stage cosmetic construction, commit only for the current
+room/revision, deduplicate jobs and mesh authors, and use descendant readiness
+without arbitrary delays or timeout abandonment. Refresh the existing camera
+decoration cache when parts arrive; preserve obstruction policy and free look/zoom.
+See LEVEL2_CELESTIAL_LIFECYCLE_FIX.md and evidence/PP-LV02-VISUAL-FIX-001 for actual
+broken reentry, four 65-second normal gameplay observations, solution clears,
+exact template/Level 1 shell audits, ownership/concurrency and fallback checks.
+Authored cosmetic triangles 34320→16932. All 133 sources match Studio; Levels 1
+and 3–9 preserved. Native Reset's client-only death was not fixed; the measured
+respawn used an actual gameplay fall. Devices/multiplayer/production performance
+remain unverified. Manual/automatic graphics/original camera and lighting restored;
+fixtures removed. Saved development version 523, unpublished. Do not publish.
+
+## Level 2 Celestial Pop — PP-LV02-VISUAL-001, 8 December 2026
+
+The Rising Path opts into the shared version-516 Celestial Pop palette, finishes,
+mesh helper, foliage, scenery and environment. Installed Stage2 is authoritative:
+retain all 579 original parts, both colliders and effective physical properties,
+the connected L, vertical gravity solution, inlays, tutorial, camera and entire
+canonical Gateway. Eight separately bounded client-local bevel shells preserve
+camera obstruction ownership; never merge the room into one fade box. Six hanging
+sprays and 20 shared cloud/garden meshes remain passive and shadowless. Retain
+deferred replication readiness, stale-entry cancellation, original visibility and
+environment restoration and functional missing-mesh fallbacks. Do not apply to
+other levels. See LEVEL2_CELESTIAL_POP.md and evidence/PP-LV02-VISUAL-001 for three
+matched high-quality gameplay pairs, exact audits, physical production-client and
+native W wall/portal clears, ten lifecycle cycles and fallback checks. Normal
+opaque triangles 20122→69749 and draws 37→45; this adds rendering work. All 133
+sources match Studio; Levels 1 and 3–9 preserved. Device, multiplayer, low-quality
+and production performance remain unverified. Manual/automatic graphics/original
+camera restored; fixtures removed. Saved development version 519, unpublished.
+Do not publish.
+
+## Level 1 craftsmanship — PP-LV01-VISUAL-003, 8 December 2026
+
+CelestialPopMesh/Style author ten separately bounded, cached cosmetic shells for
+Level 1. Never merge them into a whole-room visibility box: retain existing camera
+obstruction ownership. Preserve original colliders/top heights, optical fragments,
+route/landmarks, tutorial, controls and the entire canonical Gateway. Approved
+palette, leaf/stem/blossom geometry stays; only 144 tiny vein ellipsoids become
+ridges. Scenery uses continuous closed clouds and tapered garden islets, entirely
+passive and client-local. Keep async replication readiness, cancellation, original
+visibility restoration and functional missing-mesh fallback. Do not apply to other
+levels. See LEVEL1_CELESTIAL_CRAFT.md and evidence/PP-LV01-VISUAL-003 for six matched
+gameplay pairs at low/high quality, exact 784-part audit, optical/client/native
+clear, lifecycle/fallback checks and rendering counts. Normal opaque triangles
+112746→80730; opaque draws 21→28. All 133 sources match Studio; Levels 2–9 preserved.
+Manual, automatic graphics and original camera restored; fixtures removed.
+Device/multiplayer/production performance remain unverified. Development version
+516 saved, unpublished. Do not publish.
+
+## Level 1 refinement — PP-LV01-VISUAL-002, 8 December 2026
+
+Level 1 opts into CelestialPopPalette/Style/Foliage/Scenery/Environment. Use warm
+ivory FFF1DC, sky 48B7F4, royal 345DC4, gold FFC34D and small pink accents.
+The lobby/UI palette is unchanged. Reusable foliage is static; every new decor
+part is noncolliding, nontouching, nonqueryable and shadowless. Large cloud/islet
+scenery is client-local to the Level 1 environment; restore sky, lighting/effects
+and horizon fades and cancel pending replication work on exit. Never apply this
+revamp to other levels without approval. Preserve all retained architecture,
+five colliders and effective properties, optical markers/route, tutorial/camera
+and canonical Gateway including foundation/platform/effects. Original cyan Neon
+alignment rails remain distinct. See LEVEL1_CELESTIAL_REFINEMENT.md and evidence/
+PP-LV01-VISUAL-002 for matched views, ten preservation checks, optical/client/native
+clear results, ten restoration cycles and three real reentries. All 132 sources
+match Studio; Levels 2–9 preserved. Device/multiplayer/production performance is
+unverified. Manual, automatic graphics and original camera restored; fixture
+removed. Saved development version 509, unpublished. Do not publish.
+
+## Level 1 Celestial Pop — PP-LV01-VISUAL-001, 8 December 2026
+
+FirstAlignment opts into CelestialPopStyle, reusing the unchanged NexusPalette.
+Keep smooth cream/ivory architecture, sky-blue paths, royal secondary accents,
+polished gold, soft pink banners and bright botanical colors. Styling is opt-in;
+do not apply it to other levels without a request. Preserve exact geometry,
+collider effective properties including acoustic absorption, horizontal optics,
+tutorial, camera and canonical Gateway with its plinths, platform and effects.
+AlignmentLight remains the original cyan Neon, independent of decoration.
+See LEVEL1_CELESTIAL_POP.md and evidence/PP-LV01-VISUAL-001 for matched views,
+eight preservation checks, original optical window, production-client acceptance
+and native W completion. All 128 mapped sources match Studio; Levels 2–9 retain
+their templates. Physical-device/multiplayer/performance coverage was not repeated.
+Manual/default viewport and original edit camera restored; fixture removed.
+Saved development version 503, unpublished. Do not publish.
 
 ## Secure Admin Control Center — PP-ADMIN-001, 8 December 2026
 
@@ -1094,3 +1664,21 @@ other levels without a new user request. See FIRST_ALIGNMENT.md and RISING_PATH.
 
 Do not implement mandatory co-op puzzles or party-based
 progression.
+## Aurora and Ocean Heart redesign - PP-SPHERE-029, 28 December 2026
+
+Baseline604. Only Aurora and OceanHeart opt into AuroraOceanSphere. Use a group-
+owned Approved/Active 1024x1024 authored material atlas,77641084834325; it contains
+separate stylized charts,not full icon decals. Aurora has a translucent midnight
+blue-violet shell,three spatial front-facing emerald/cyan/violet curtains,independent
+damped interior motion and recovery,curved reflections,fitted lavender orbit and a
+closed elongated pink diamond. Ocean Heart has turquoise depth,a dimensional closed
+heart and inlay,and a custom wavy orbital path with raised white foam crest/curls;
+never substitute a generic ribbon. Full/Low costs Aurora8288/3744 and Ocean7220/3524
+triangles; both tiers are cached. Low hides secondary curtains and foam and switches
+to reduced rings; Reduced Motion holds motion phases. See AURORA_OCEAN_HEART_REDESIGN.md
+for actual Nexus collection equips,94/84 sizing,all-axis drag,release/interior recovery,
+Full/Low/Reduced checks and transparency limitations. No physical GPU measurements.
+Only PP029 module,project mapping and the new branches in ToonSphere/Renderer changed
+for this batch. Stopped in Edit/Manual with Automatic graphics; unpublished. Await
+manual approval before another batch.
+

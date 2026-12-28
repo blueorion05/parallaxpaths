@@ -1,0 +1,29 @@
+{
+  "skins": {
+    "Amber": {
+      "full": {
+        "radius": 1.2693005800247192,
+        "triangles": 5712,
+        "parts": 5
+      },
+      "low": {
+        "radius": 1.2693005800247192,
+        "triangles": 2328,
+        "parts": 4
+      }
+    },
+    "StarterBlue": {
+      "full": {
+        "radius": 1.2092585563659668,
+        "triangles": 4592,
+        "parts": 4
+      },
+      "low": {
+        "radius": 1.2092585563659668,
+        "triangles": 2232,
+        "parts": 4
+      }
+    }
+  },
+  "checks": 1496
+}

@@ -1,0 +1,12 @@
+{
+  "changedExistingSources": [
+    "src\\continuous\\GemSphere.luau",
+    "src\\continuous\\OrbitalJewelry.luau",
+    "src\\continuous\\ToonSphere.luau",
+    "default.project.json"
+  ],
+  "approvedSolidSphereExact": true,
+  "approvedSingularitySphereExact": true,
+  "OpticalSparkleExact": true,
+  "CommerceAndInputUnmodified": true
+}

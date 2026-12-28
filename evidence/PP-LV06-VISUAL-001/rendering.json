@@ -1,0 +1,29 @@
+{
+  "costs": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"CelestialScenery\":{\"meshes\":5,\"parts\":5,\"triangles\":4560},\"sceneryMinimumSeparatingGap\":36.610931396484378,\"CelestialCraft\":{\"meshes\":27,\"parts\":163,\"triangles\":1848}}"
+      }
+    ],
+    "isError": false
+  },
+  "afterTransfer": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"render\":{\"Name\":\"TriangleComposition\",\"Children\":{\"1\":{\"Name\":\"Opaque\",\"Sizes\":{\"Drawcalls\":25,\"Triangles\":18489}},\"4\":{\"Name\":\"Particles\",\"Sizes\":{\"Drawcalls\":1,\"Triangles\":384}},\"3\":{\"Name\":\"UI\",\"Sizes\":{\"Drawcalls\":2,\"Triangles\":112}},\"2\":{\"Name\":\"Transparent\",\"Sizes\":{\"Drawcalls\":8,\"Triangles\":384}}},\"Sizes\":{\"Drawcalls\":36,\"Triangles\":19369}},\"camera\":{\"1\":1408.16796875,\"3\":-37.31220245361328,\"2\":11.542970657348633,\"5\":0.2674698531627655,\"4\":-0.819151759147644,\"7\":0,\"6\":-0.5073956251144409,\"9\":0.46631908416748049,\"8\":0.8846166133880615,\"12\":-0.7246352434158325,\"11\":0.3819861114025116,\"10\":0.5735768675804138},\"route\":{\"phase\":\"transfer\",\"results\":{\"1\":\"Monolith landing: -15.25, 55.296875, -24\",\"2\":\"Transfer landing: -15.30078125, -4.7417144775390625, -13.703125\"}},\"gate\":\"Transfer\"}"
+      }
+    ],
+    "isError": false
+  },
+  "afterInterior": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"render\":{\"Name\":\"TriangleComposition\",\"Children\":{\"1\":{\"Name\":\"Opaque\",\"Sizes\":{\"Drawcalls\":15,\"Triangles\":17326}},\"4\":{\"Name\":\"Particles\",\"Sizes\":{\"Drawcalls\":1,\"Triangles\":382}},\"3\":{\"Name\":\"UI\",\"Sizes\":{\"Drawcalls\":2,\"Triangles\":112}},\"2\":{\"Name\":\"Transparent\",\"Sizes\":{\"Drawcalls\":8,\"Triangles\":382}}},\"Sizes\":{\"Drawcalls\":26,\"Triangles\":18202}},\"camera\":{\"1\":1457.3275146484376,\"3\":54.902137756347659,\"2\":0.08445954322814942,\"5\":0.2674698829650879,\"4\":-0.8191518783569336,\"7\":0,\"6\":-0.5073955655097961,\"9\":0.46631914377212527,\"8\":0.8846166729927063,\"12\":-0.7246352434158325,\"11\":0.38198620080947878,\"10\":0.5735768675804138},\"route\":{\"phase\":\"portal\",\"results\":{\"1\":\"Monolith landing: -15.25, 55.296875, -24\",\"4\":\"Recess floor: 21.38671875, -4.702448844909668, 60.74353790283203\",\"3\":\"Destination landing: 21.38671875, -4.699217796325684, 60.750003814697266\",\"2\":\"Transfer landing: -15.30078125, -4.7417144775390625, -13.703125\"}},\"gate\":\"Interior\"}"
+      }
+    ],
+    "isError": false
+  }
+}

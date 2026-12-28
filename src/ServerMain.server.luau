@@ -5,6 +5,7 @@ local ServerStorage = game:GetService("ServerStorage")
 local DataStoreService = game:GetService("DataStoreService")
 local PhysicsService = game:GetService("PhysicsService")
 local RunService = game:GetService("RunService")
+require(ReplicatedStorage:WaitForChild("ParallaxLightingStandard")).start()
 
 local TutorialGate=require(ReplicatedStorage:WaitForChild("ParallaxTutorialGate"))
 local registry = require(ReplicatedStorage:WaitForChild("ParallaxLevelRegistry"))
@@ -1964,7 +1965,29 @@ if isStudio then
         end
         commandBusy[player]=true
         local ok,message=pcall(function()
-            if verb=="level" then
+            if verb=="spheres" or verb=="sphere" then
+                local mode=ServerStorage:GetAttribute("ParallaxStudioProfile")
+                assert(mode=="Manual" or mode=="Ephemeral","Cosmetic testing requires Manual or Ephemeral Studio profile")
+                if verb=="spheres" then
+                    local value=tostring(argument):lower():match("^%s*(.-)%s*$")
+                    assert(value=="on" or value=="off","Use /pp spheres on or off")
+                    if value=="on" then
+                        if not data.studioSpheres then data.studioSphere=data.wallet.equippedSphere end
+                        data.studioSpheres=true
+                    else data.studioSpheres=nil;data.studioSphere=nil end
+                    operations:send(player)
+                    return value=="on" and "Studio sphere testing enabled (session only)." or "Legitimate sphere ownership restored."
+                end
+                assert(operations:cosmeticTesting(data),"Enable /pp spheres on first")
+                local query=tostring(argument):lower():gsub("%s+"," "):match("^%s*(.-)%s*$")
+                local found
+                for _,item in require(ReplicatedStorage.ParallaxSphereCatalogue).items do
+                    if item.name:lower()==query or item.key:lower()==query then found=item.key;break end
+                end
+                assert(found,"Unknown sphere name")
+                local equipped,message=operations:cosmeticEquip(data,found)
+                assert(equipped,message);operations:send(player);return message
+            elseif verb=="level" then
                 local id=tonumber(argument)
                 assert(id and id%1==0 and id>0 and levelsById[id],"Choose a registered level ID")
                 if not data.studioTarget then
@@ -2006,7 +2029,7 @@ if isStudio then
                     .."; active "..data.stage..(data.studioTarget and "; targeted test (no rewards)" or "; normal progression")
                     .."; "..(player:GetAttribute("ParallaxStudioProgressStatus") or "memory only")
             end
-            return "Studio commands: /pp level <id>, /pp resume, /pp save, /pp reset, /pp status"
+            return "Studio commands: /pp spheres on|off, /pp sphere <name>, /pp level <id>, /pp resume, /pp save, /pp reset, /pp status"
         end)
         commandBusy[player]=nil
         notify(player,tostring(message))

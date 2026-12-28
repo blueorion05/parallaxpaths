@@ -1,0 +1,1 @@
+﻿{"checks":{"1":"Sky and old room cleared on Nexus exit","4":"Cached geometry reused across three real reentries","3":"No fallback or duplicate models","2":"All ten shells return on recreated room"},"cycles":{"1":{"cycle":1,"backgroundModels":34,"craft":10},"3":{"cycle":3,"backgroundModels":34,"craft":10},"2":{"cycle":2,"backgroundModels":34,"craft":10}}}

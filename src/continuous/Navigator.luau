@@ -31,7 +31,9 @@ function Navigator:refresh()
     end
 end
 
-function Navigator:setSkin(id, owned)
+function Navigator:setSkin(id, owned, studioTesting)
+    -- Session access is separate from legitimate ownership. Production ignores it.
+    if game:GetService("RunService"):IsStudio() and studioTesting==true then owned={[id or ""]=true} end
     id = Skins.equip(owned, id)
     self.requestedSkin=id
     if self.skinLoading or id==self.skinId then return end

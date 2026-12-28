@@ -1,0 +1,40 @@
+{
+  "unchangedSkins": 16,
+  "gemClearance": {
+    "Prismatic": 0.03807011604309085,
+    "Jade": 0.0639256572723389
+  },
+  "geometry": {
+    "Jade/3": {
+      "triangles": 7972,
+      "parts": 7
+    },
+    "Prismatic/3": {
+      "triangles": 5288,
+      "parts": 5
+    },
+    "Prismatic/1": {
+      "triangles": 2376,
+      "parts": 5
+    },
+    "Jade/1": {
+      "triangles": 3748,
+      "parts": 7
+    }
+  },
+  "checks": 16532,
+  "inputChecks": 69,
+  "assetFailure": {
+    "missingAtlasRetainsPrevious": true
+  },
+  "assetIds": [
+    "113160993703273",
+    "82435104119803"
+  ],
+  "assetOwnerGroup": 33848393,
+  "moderation": "Approved / Active",
+  "mappedSources": 147,
+  "cloudVersion": 582,
+  "publishedGame": false,
+  "profile": "Manual"
+}

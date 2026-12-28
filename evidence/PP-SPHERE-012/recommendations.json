@@ -1,0 +1,164 @@
+[
+  {
+    "name": "Starter Blue",
+    "approach": "Polished solid / enamel",
+    "identity": "Cobalt-blue smooth globe, cyan ribbon, one prominent white four-point star.",
+    "differences": "The body reads blue correctly, but the defining star disappears in the static 3D view; the ribbon is a rounded tube and highlights are soft.",
+    "materials": "Opaque saturated enamel with a defined curved reflection and flat cyan crystal ribbon.",
+    "motion": "Body and star follow input; a restrained optional glint only. No interior frame.",
+    "improvements": "Make the identifying star permanently visible; remove reliance on transient FX for identity. Simplify shared shell tessellation and suppress tiny FX at HUD size."
+  },
+  {
+    "name": "Amber",
+    "approach": "Amber gemstone / resin cabochon",
+    "identity": "Warm honey-orange depth, broad golden reflections, gold ribbon and star-shaped node.",
+    "differences": "The coarse triangular body looks like a cut orange crystal rather than the icon's smooth amber; star relief and node compete.",
+    "materials": "Smooth amber resin/cabochon with shallow internal color depth, gold bevels and a finished star stone.",
+    "motion": "Slow internal light drift is optional; keep shell and star attached. Damped contents are unnecessary unless inclusions are approved.",
+    "improvements": "Replace arbitrary facet shading with intentional amber depth; merge star bezel into ribbon, finish reverse faces and reduce redundant relief."
+  },
+  {
+    "name": "Jade",
+    "approach": "Polished jade gemstone",
+    "identity": "Lush green stone, large leaf relief, mint ribbon and diamond node.",
+    "differences": "Faceted green triangles and a pale white leaf replace the softer jade surface and green leaf; the node is small at 84px.",
+    "materials": "Mostly opaque jade with authored subsurface color cues; smooth leaf relief and mint beveled jewelry.",
+    "motion": "Quiet leaf sheen and rare glint; keep relief attached. No floating interior.",
+    "improvements": "Restore broad green tonal depth and legible leaf silhouette. Use few purposeful facets only on the diamond; simplify repeated leaf detail."
+  },
+  {
+    "name": "Frostbite",
+    "approach": "Elemental / faceted ice",
+    "identity": "Blue crystalline body, clear large snowflake, pale icy ribbon and diamond.",
+    "differences": "Identity is recognizable, but the snowflake is thin and wiry, small outboard ice chips clutter the silhouette and the ring feels rounded.",
+    "materials": "Intentional larger ice facets, selective translucent ice accents, crisp snowflake relief and silver-blue beveled ribbon.",
+    "motion": "Subtle contained frost shimmer or slow color breathing; no spinning snowstorm or compulsory inertial core.",
+    "improvements": "Give the snowflake robust branches at 84px; reduce tiny floating chips and overlapping translucent surfaces. Keep low mode's defining snowflake."
+  },
+  {
+    "name": "Magma",
+    "approach": "Elemental / volcanic stone",
+    "identity": "Dark volcanic crust, bright orange branching fissures, molten ribbon and hexagonal ornament.",
+    "differences": "Current fissures look like pale raised cords and the hex node is a hollow outline; the molten/crust contrast is weak.",
+    "materials": "Opaque basalt/obsidian shell, authored hot fissure map plus minimal recessed geometry; solid dark hex stone with molten bezel.",
+    "motion": "Slow local heat pulses along cracks; an optional buried core only where visible through openings. Shell remains authoritative.",
+    "improvements": "Use a small crack/energy atlas instead of many thin paths; strengthen orange-white hot centers without global bloom. Freeze pulses and remove extra embers in Low Effects."
+  },
+  {
+    "name": "Twin Orbit",
+    "approach": "Polished solid / paired orbital jewelry",
+    "identity": "Indigo globe, crossing cyan and pink bands, paired jewels and white stars.",
+    "differences": "The crossing bands survive, but they read as bulky tubes, the pink band hides the globe and stars are weak or absent in static views.",
+    "materials": "Opaque glossy indigo enamel with two thin-but-broad crystal ribbons and complete paired gems.",
+    "motion": "Bounded phase-offset rocking can express the partnership; both bands still follow shell input. No interior lag.",
+    "improvements": "Tune crossing clearance and band thickness at every angle; integrate both nodes, restore stable stars and share band mesh contents."
+  },
+  {
+    "name": "Aurora",
+    "approach": "Elemental / auroral marble candidate",
+    "identity": "Purple-blue globe, bright green/cyan vertical curtains, lavender ribbon and pink diamond.",
+    "differences": "The current cyan wave is a narrow surface belt rather than a rich auroral curtain; the ring/node are washed out.",
+    "materials": "Saturated auroral albedo plus one or two shallow spatial curtains under a selectively translucent front; lavender jewelry.",
+    "motion": "Slow curtain undulation. Independent upright recovery is appropriate only if approved as contained curtains; otherwise use surface flow.",
+    "improvements": "Prototype curtain depth against an opaque alternative before committing to glass. Limit alpha layers and preserve green/cyan contrast in Low Effects."
+  },
+  {
+    "name": "Ocean Heart",
+    "approach": "Elemental / water",
+    "identity": "Deep turquoise body, bold heart, curling wave ribbon and soft aquatic highlights.",
+    "differences": "The heart is a white outline with little volume; wave curls are thin angular spikes and translucent loops, less fluid than the icon.",
+    "materials": "Translucent turquoise resin or controlled water-glass, a raised heart/cabochon and solid sculpted foam-wave rim.",
+    "motion": "Gentle local wave travel and restrained bubble motion; natural-up interior motion only for an explicitly approved liquid volume.",
+    "improvements": "Replace many small curls with a few closed broad wave crests. Keep the heart and wave silhouette static in Low Effects; avoid a transparent sphere full of bubbles."
+  },
+  {
+    "name": "Royal Amethyst",
+    "approach": "Royal / gemstone and gold",
+    "identity": "Purple amethyst, prominent crown emblem, gold ribbon, large diamond and lower filigree.",
+    "differences": "The current floating crown changes the icon's front-emblem silhouette, while the front globe is relatively empty; filigree becomes very fine at HUD size.",
+    "materials": "Rich polished amethyst with gold relief and a complete faceted central stone; retain useful existing royal craftsmanship.",
+    "motion": "Keep the established upright crown layer if retained by approval; only slight bobbing and restrained glints. No inertial galaxy-like contents.",
+    "improvements": "Explicitly resolve crown placement during this group's review, respecting the earlier royal benchmark. Strengthen front identity and simplify fine gold relief; current geometry is among the largest."
+  },
+  {
+    "name": "Celestial Royal",
+    "approach": "Royal / celestial enamel",
+    "identity": "Deep navy celestial globe, golden comet/stars, rich blue sweeps and gold star node.",
+    "differences": "The comet is a broad flat gold slash with a thin blue line; cosmic depth, small star hierarchy and gold jewelry finish are reduced.",
+    "materials": "Opaque midnight enamel with authored blue celestial depth, dimensional gold comet and star cabochon.",
+    "motion": "Slow contained starlight twinkle or a restrained traveling comet glint; keep primary comet attached to the shell.",
+    "improvements": "Use one compact celestial albedo with a few raised gold features. Preserve a large permanent star; avoid rebuilding it as Singularity."
+  },
+  {
+    "name": "Royal Blossom",
+    "approach": "Royal / sculpted floral gemstone",
+    "identity": "Pink globe with layered rose/petals, gold tiara motif, gold ribbon and pink diamond.",
+    "differences": "A bright spiral replaces the layered rose and the tiara floats above the body; the flower reads less clearly at HUD size.",
+    "materials": "Rose-quartz/enamel body, closed layered pink petals and polished gold fittings.",
+    "motion": "Very slight petal/tiara float if the icon silhouette permits; occasional soft glint. No automatic interior lag.",
+    "improvements": "Author a recognizable broad rose with three to five petal tiers, not a luminous spiral. Consolidate high-cost floral/accessory geometry; keep one static rose in Low Effects."
+  },
+  {
+    "name": "Imperial Pearl",
+    "approach": "Royal / pearlescent solid",
+    "identity": "Cream pearl with lavender-pink sheen, sweeping gold filigree, star motifs and diamond node.",
+    "differences": "The body is largely lavender rather than creamy pearl; sparse thin gold curls do not match the full ornamental coverage.",
+    "materials": "Opaque pearlescent enamel with authored view-relative iridescent tint and broad gold relief; polished jewel.",
+    "motion": "Slow view-dependent sheen, with static attached filigree. No internal swirling contents.",
+    "improvements": "Restore the ivory highlight/pearl hierarchy; widen key gold shapes at 84px and share gold profiles rather than adding many fine strokes."
+  },
+  {
+    "name": "Cyber Core",
+    "approach": "Mechanical / energy chassis",
+    "identity": "Dark technological shell, angular cyan circuitry, circular core and hexagonal mechanical node.",
+    "differences": "The circuitry looks like radial spokes instead of angular traces; the central disk and hollow hex ornament lack mechanical depth.",
+    "materials": "Opaque dark coated metal/enamel, recessed cyan light channels, layered core and a closed mechanical hex bezel.",
+    "motion": "Slow sequenced trace pulses and a small internal rotor only behind a defined window; no whole-interior upright return.",
+    "improvements": "Use an authored circuit atlas plus a few depth-bearing panels. Replace spoke geometry and floating circuit debris; Low Effects keeps cyan identity with static emission cues."
+  },
+  {
+    "name": "Prismatic",
+    "approach": "Faceted gemstone / crystal",
+    "identity": "Rainbow crystal with purposeful large facets, radiant central star, iridescent ribbon and diamond.",
+    "differences": "The current triangular rainbow mosaic is recognizable but comparatively flat/noisy; the white star and ring lose the icon's spectral depth.",
+    "materials": "Purposefully authored faceted crystal with vertex colors or a small albedo/normal set; selective transmission rather than a clear outer marble.",
+    "motion": "View-dependent hue shifts and occasional facet glints, not continuous rainbow spinning. No interior lag.",
+    "improvements": "Design the facet layout and color clusters around HUD readability. Share gem profiles; retain a static spectral star without needing bright external FX."
+  },
+  {
+    "name": "Mastermind",
+    "approach": "Cosmic resin / symbolic relief",
+    "identity": "Purple cosmic sphere, head-profile silhouette, atom-like orbit around a bright star, lavender band and star node.",
+    "differences": "The head outline is stair-stepped and the atom becomes a sparse oval; the rich cosmic field is missing.",
+    "materials": "Polished violet cosmic resin/enamel, clean head-profile relief and a spatial atom/star assembly; selective transparency is optional.",
+    "motion": "A slow atom orbit is appropriate. If contained, its assembly may use damped upright recovery; the head outline should remain attached.",
+    "improvements": "Prioritize clean profile and central star at 84px. Use few real orbital paths and a compact starfield map; do not introduce a black hole or duplicate Singularity."
+  },
+  {
+    "name": "Singularity",
+    "approach": "Approved midnight-violet glass / contained singularity",
+    "identity": "Black hole and violet-white accretion, four-point depth stars, polished glass, lavender ribbon and dark circular gemstone.",
+    "differences": "Approved version 562 is the reference. Authored reflections and edge-on/occlusion limits remain, but are not redesign requests.",
+    "materials": "Keep the accepted hybrid textured spatial volume and finished jewelry exactly.",
+    "motion": "Keep immediate shell, damped recovering interior, slow energy swirl and attached subtly moving orbit.",
+    "improvements": "Freeze this skin. Reuse its ownership boundaries, loading safeguards and measured Full/Low geometry approach without changing its approved appearance."
+  },
+  {
+    "name": "Sakura",
+    "approach": "Botanical / warm translucent resin",
+    "identity": "Peach-orange-pink globe, multiple cherry blossoms, fine branch/leaf cues and pink-peach floral ribbon.",
+    "differences": "The current one bright flat flower and thin branch do not express the icon's layered blossom cluster; the orbit looks generic.",
+    "materials": "Warm resin/cabochon with closed five-petal blossoms and a few branch accents; a selective interior blossom arrangement may be explored.",
+    "motion": "Slow minimal petal drift inside a contained arrangement if approved; otherwise keep blossoms attached and use only soft glints.",
+    "improvements": "Make one hero blossom and two supporting blossoms legible at HUD size. Replace tiny scattered petals with closed shared flower geometry; restrict transparency and discard invisible veins."
+  },
+  {
+    "name": "Candy Pop",
+    "approach": "Polished solid / confection",
+    "identity": "Bright pastel candy swirl, thick glossy pink icing, cyan-lavender waves, sprinkles and star-shaped candy node.",
+    "differences": "The current swirl is a raised pastel spiral on a simpler globe; icing/wave richness and the node's star shape are weakened.",
+    "materials": "Opaque glossy sugar/enamel, smooth broad swirl relief, dimensional icing and a finished star candy.",
+    "motion": "An occasional traveling shine or tiny slow candy accent is sufficient; the main swirl should not spin independently.",
+    "improvements": "Use an authored swirl/icing map plus a few closed raised features. Preserve bright color separation, replace the jewel-like node with the icon's star silhouette, and reduce small floating sweets."
+  }
+]

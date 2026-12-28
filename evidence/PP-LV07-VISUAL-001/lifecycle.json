@@ -1,0 +1,9 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"missingMeshFallback\":true,\"sharedLeases\":true,\"restorationCycles\":10,\"concurrentAuthors\":1,\"descendantDelaySeconds\":9,\"passiveSceneryFallback\":true,\"cancellation\":true}"
+    }
+  ],
+  "isError": false
+}

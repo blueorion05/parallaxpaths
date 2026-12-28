@@ -1,0 +1,172 @@
+{
+  "promptId": "PP-LV07-VISUAL-001",
+  "date": "2026-12-09",
+  "savedDevelopmentVersion": 549,
+  "published": false,
+  "preservation": {
+    "originalParts": 722,
+    "colliders": 10,
+    "gatewayParts": 274,
+    "goldenSphereAndLightExact": true,
+    "modelPivotsExact": true,
+    "effectivePhysicsExact": true,
+    "unmodifiedInstalledLevels": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9
+    ],
+    "alignedFloorSamples": 138,
+    "rotationLimitsDegrees": [
+      -180,
+      180
+    ],
+    "rateDegreesPerSecond": 90,
+    "initialYaw": 90,
+    "connectedYaw": [
+      0,
+      180
+    ]
+  },
+  "architecture": {
+    "stationaryShells": 11,
+    "movingShells": 14,
+    "uniqueMeshContents": 17,
+    "authoredTriangles": 1452,
+    "hiddenSources": 268,
+    "coveredTiles": 210,
+    "attachedSprays": 4,
+    "movingSprays": 2,
+    "foliagePrimitiveParts": 136,
+    "maxOutwardBoundsErrorStuds": 0.0005752355791628361,
+    "placement": "Frozen object-local source poses; latest physical PassageFloor frame at commit and before camera render"
+  },
+  "scenery": {
+    "clouds": 3,
+    "gardens": 2,
+    "authoredTriangles": 4560,
+    "minimumBoundsGapStuds": 38.55536651611328
+  },
+  "gameplay": {
+    "baselineSolution": true,
+    "styledSolution": true,
+    "normalLevel8Advancement": true,
+    "realPedestalPrompt": true,
+    "productionMovementAndObjectPackets": true,
+    "teleports": false,
+    "completionInjection": false,
+    "fullBidirectionalRotation": true,
+    "stagedCameraOrbitDuringActualRotation": true
+  },
+  "observations": [
+    {
+      "label": "Entry",
+      "durationSeconds": 65.01392309999937,
+      "violations": 0,
+      "maxPositionErrorStuds": 0.0002233471896033734
+    },
+    {
+      "label": "Replay",
+      "durationSeconds": 65.01633489999949,
+      "violations": 0,
+      "maxPositionErrorStuds": 0
+    },
+    {
+      "label": "CharacterRespawn",
+      "durationSeconds": 65.00025339999775,
+      "violations": 0,
+      "maxPositionErrorStuds": 0,
+      "method": "Staged server Humanoid death followed by normal CharacterAdded lifecycle in Ephemeral memory"
+    },
+    {
+      "label": "CameraAndGate",
+      "durationSeconds": 65.0119534000005,
+      "violations": 0,
+      "maxPositionErrorStuds": 0.000244140625
+    }
+  ],
+  "multiplayer": {
+    "actualStudioClients": 2,
+    "passedChecks": 14,
+    "entryObservationSeconds": 65.01270229999864,
+    "independentPhysicalOrientations": true,
+    "onlyViewedOwnerCosmetics": true,
+    "foreignTicketRejected": true,
+    "bothBidirectionalSweeps": true,
+    "openGateTraversalPastForeignClosedColliders": true,
+    "bothPlayersAdvance": true,
+    "maxPositionErrorStuds": 0.0002233471896033734
+  },
+  "lifecycle": {
+    "restorationCycles": 10,
+    "lateReadinessSeconds": 9,
+    "sharedVisibilityLeases": true,
+    "concurrentAuthors": 1,
+    "cancellation": true,
+    "architectureMeshFallback": true,
+    "passiveSceneryFallback": true
+  },
+  "rendering": {
+    "graphics": "Automatic",
+    "fov": 75,
+    "samples": [
+      {
+        "view": "Connected gate at pedestal",
+        "beforeOpaqueTriangles": 26918,
+        "beforeOpaqueDraws": 22,
+        "afterOpaqueTriangles": 28025,
+        "afterOpaqueDraws": 35,
+        "cameraDeltaStuds": 0.01174
+      },
+      {
+        "view": "Passage entrance",
+        "beforeOpaqueTriangles": 23978,
+        "beforeOpaqueDraws": 19,
+        "afterOpaqueTriangles": 26277,
+        "afterOpaqueDraws": 30,
+        "cameraDeltaStuds": 0.211
+      }
+    ],
+    "result": "Rendering work increases. No frame-rate or production performance improvement claimed."
+  },
+  "sourceParity": {
+    "mappedSources": 140,
+    "mismatches": 0,
+    "changedExistingRuntimeSources": [
+      "ReplicatedStorage.ParallaxLevelRegistry",
+      "ReplicatedStorage.ParallaxCelestialPopEnvironment",
+      "ServerStorage.ParallaxLevelBuilders.TurningGate"
+    ],
+    "newRuntimeModule": "ReplicatedStorage.ParallaxTurningGateStyle"
+  },
+  "cleanup": {
+    "profile": "Manual",
+    "graphics": "Automatic",
+    "originalEditCameraRestored": true,
+    "testPlayers": 0,
+    "temporaryFixtures": 0,
+    "testStageAttributeRemoved": true,
+    "globalShadows": false,
+    "lightingStandardVerifiedWithFloatTolerance": 0.000001
+  },
+  "validation": {
+    "rojoBuild": true,
+    "gitWhitespaceCheck": true
+  },
+  "limitations": [
+    "Physical devices",
+    "Production performance and networking",
+    "Full native mouse/touch/gamepad sphere-gesture walkthrough"
+  ],
+  "report": "LEVEL7_CELESTIAL_POP.md",
+  "matchedScreenshots": [
+    "before-aligned.png",
+    "after-aligned.png",
+    "before-interior.png",
+    "after-interior.png"
+  ]
+}

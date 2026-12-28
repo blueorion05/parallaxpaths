@@ -1,0 +1,82 @@
+{
+  "name": "SolidGemstoneReview",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Continuous": {
+        "$className": "Folder",
+        "Renderer": {
+          "$path": "../../src/continuous/Renderer.luau"
+        },
+        "ToonSphere": {
+          "$path": "../../src/continuous/ToonSphere.luau"
+        },
+        "SphereVisuals": {
+          "$path": "../../src/continuous/SphereVisuals.luau"
+        },
+        "RoyalSphere": {
+          "$path": "../../src/continuous/RoyalSphere.luau"
+        },
+        "CollectionSphere": {
+          "$path": "../../src/continuous/CollectionSphere.luau"
+        },
+        "SphereMotifs": {
+          "$path": "../../src/continuous/SphereMotifs.luau"
+        },
+        "SphereSculpt": {
+          "$path": "../../src/continuous/SphereSculpt.luau"
+        },
+        "EncapsulatedInterior": {
+          "$path": "../../src/continuous/EncapsulatedInterior.luau"
+        },
+        "SingularitySphere": {
+          "$path": "../../src/continuous/SingularitySphere.luau"
+        },
+        "Skins": {
+          "$path": "../../src/continuous/Skins.luau"
+        }
+      },
+      "Review": {
+        "$className": "Folder",
+        "Sparkle": { "$path": "Sparkle.luau" },
+        "Foundations": {
+          "$path": "Foundations.luau"
+        },
+        "Sculpt": {
+          "$path": "../../src/continuous/SphereSculpt.luau"
+        }
+      },
+      "ParallaxSphereCatalogue": {
+        "$path": "../../src/SphereCatalogue.luau"
+      },
+      "ParallaxUIAssets": {
+        "$path": "../../src/UIAssets.luau"
+      },
+      "ParallaxGravityNavigator": {
+        "$path": "../../src/GravityNavigator.luau"
+      },
+      "ParallaxTheme": {
+        "$path": "../../src/Theme.luau"
+      },
+      "ParallaxSphereGesture": {
+        "$path": "../../src/SphereGesture.luau"
+      },
+      "ParallaxGravityOrientation": {
+        "$path": "../../src/GravityOrientation.luau"
+      },
+      "ParallaxGravityShift": {
+        "$path": "../../src/GravityShift.luau"
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "Review": {
+          "$path": "Review.client.luau"
+        }
+      }
+    }
+  }
+}

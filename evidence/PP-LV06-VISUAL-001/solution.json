@@ -1,0 +1,9 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"observations\":{\"1\":{\"violations\":0,\"duration\":65.00738329999877,\"maxDisplacement\":0,\"label\":\"Normal-entry\"},\"2\":{\"violations\":0,\"duration\":65.01250559999972,\"maxDisplacement\":0,\"label\":\"Replay\"}},\"route\":{\"phase\":\"passed\",\"results\":{\"1\":\"Monolith landing: -15.25, 55.296875, -24\",\"3\":\"Destination landing: 21.38671875, -4.699217796325684, 60.750003814697266\",\"2\":\"Transfer landing: -15.30078125, -4.7417144775390625, -13.703125\",\"5\":\"Server-confirmed clear after 261.57 seconds; no jumps, teleports or completion injection\",\"4\":\"Recess floor: 21.38671875, -4.702448844909668, 60.74353790283203\",\"6\":\"Level6 advanced safely to Level7; zero excluded from progression\"}},\"inverted\":{\"up\":\"0, -1, 0\",\"support\":\"DestinationRoof\",\"position\":\"1461.38671875, 10.750001907348633, 57.83984375\"},\"result\":{\"1\":\"Monolith landing: -15.25, 55.296875, -24\",\"3\":\"Destination landing: 21.38671875, -4.699217796325684, 60.750003814697266\",\"2\":\"Transfer landing: -15.30078125, -4.7417144775390625, -13.703125\",\"5\":\"Server-confirmed clear after 261.57 seconds; no jumps, teleports or completion injection\",\"4\":\"Recess floor: 21.38671875, -4.702448844909668, 60.74353790283203\",\"6\":\"Level6 advanced safely to Level7; zero excluded from progression\"},\"stage\":7}"
+    }
+  ],
+  "isError": false
+}

@@ -113,6 +113,7 @@ function Aqueduct.build()
     local fall=marker("FallZone",Vector3.new(300,3,300),CFrame.new(0,-60,0))
     fall.CanTouch=true
     require(game:GetService("ReplicatedStorage").ParallaxGateway).install(room)
+    require(game:GetService("ReplicatedStorage").ParallaxBrokenAqueductStyle).finish(room)
     return room
 end
 return Aqueduct

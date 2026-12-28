@@ -94,6 +94,7 @@ function RisingPath.build()
     local fall=marker("FallZone",Vector3.new(240,3,240),CFrame.new(0,-48,0))
     fall.CanTouch=true
     require(game:GetService("ReplicatedStorage").ParallaxGateway).install(room)
+    require(game:GetService("ReplicatedStorage").ParallaxCelestialPopStyle).risingPath(room)
     return room
 end
 return RisingPath

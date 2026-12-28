@@ -1,0 +1,11 @@
+{
+  "changedExistingSources": [
+    "src\\continuous\\ToonSphere.luau",
+    "src\\OperationsUI.luau",
+    "default.project.json"
+  ],
+  "unchangedExistingSources": 26,
+  "SolidSphereExact": true,
+  "SingularitySphereExact": true,
+  "OpticalSparkleExact": true
+}

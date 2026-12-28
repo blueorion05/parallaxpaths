@@ -1,0 +1,13 @@
+{
+  "input": "Native W, 2.5 + 0.9 seconds after protocol-driven released -27 degree yaw",
+  "completed": true,
+  "health": 100,
+  "stage": 1,
+  "position": [
+    27.00567626953125,
+    3.2876133918762207,
+    -12.663701057434082
+  ],
+  "profile": "Ephemeral",
+  "noJumpsOrTeleports": true
+}

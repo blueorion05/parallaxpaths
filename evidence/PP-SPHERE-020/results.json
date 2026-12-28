@@ -1,0 +1,34 @@
+{
+  "closedGemstoneTriangles": 56,
+  "geometry": {
+    "sphere.amber.v1/1": 3520,
+    "sphere.blue.v1/1": 3432,
+    "sphere.blue.v1/3": 7872,
+    "sphere.amber.v1/3": 9000
+  },
+  "allAxisFrames": 600,
+  "ringSampling": {
+    "full": [
+      96,
+      24
+    ],
+    "low": [
+      64,
+      16
+    ]
+  },
+  "radialWidth": 0.204,
+  "totalAxialThickness": {
+    "StarterBlue": 0.18725,
+    "Amber": 0.1758
+  },
+  "orbitRadius": 1.23,
+  "shellTransparency": 0.24,
+  "coreRadius": 0.948,
+  "starterBodyPreserved": true,
+  "gemstonePreserved": true,
+  "matchedSources": 145,
+  "cloudVersion": 572,
+  "published": false,
+  "profile": "Manual"
+}

@@ -7,7 +7,7 @@ return {
         radius = 110, height = 30, yaw = 130, fov = 48,
         camera = { lockOrigin = true, weight = 0 },
         hint = "Align the matching golden path edges.", tutorial = "Drag the blue sphere sideways.",
-        environment = { clock = 13.2, ambient = Color3.fromRGB(155, 161, 172), density = 0.16 },
+        environment = { clock = 13.2, density = 0.16, celestialPop = true },
         puzzle = {
             kind = "Alignment", observation = "ObservationZone", route = "AlignmentRoute",
             pairs = { { "NearLeft", "FarLeft" }, { "NearRight", "FarRight" } },
@@ -24,7 +24,7 @@ return {
         camera = { lockOrigin = true, weight = 0.25, panLimit = 12 },
         hint = "The azure path continues up the wall.",
         tutorial = "Walk to the wall, then drag the sphere vertically and release.",
-        environment = { clock = 13.2, ambient = Color3.fromRGB(155, 161, 172), density = 0.16 },
+        environment = { clock = 13.2, density = 0.16, celestialPop = true, celestialPopLayout = "RisingPath" },
     },
     {
         id = 3, template = "Stage3", name = "The Celestial Ring", available = true,
@@ -34,7 +34,7 @@ return {
         camera = { lockOrigin = true, weight = 0.18, panLimit = 8 },
         hint = "The azure path wraps around all four inner surfaces.",
         tutorial = "Rotate the sphere circularly, release onto the right surface, then walk to the portal.",
-        environment = { clock = 13.2, ambient = Color3.fromRGB(155, 161, 172), density = 0.16 },
+        environment = { clock = 13.2, density = 0.16, celestialPop = true, celestialPopLayout = "CelestialRing" },
     },
     {
         id = 4, template = "Stage4", name = "The Broken Aqueduct", available = true,
@@ -52,7 +52,7 @@ return {
                 },
             },
         },
-        environment = { clock = 13.2, ambient = Color3.fromRGB(155, 161, 172), density = 0.16 },
+        environment = { clock = 13.2, density = 0.16, celestialPop = true, celestialPopLayout = "BrokenAqueduct" },
     },
     {
         id = 5, template = "Stage5", name = "The Sealed Observatory", available = true,
@@ -73,7 +73,7 @@ return {
                 },
             },
         },
-        environment = { clock = 13.2, ambient = Color3.fromRGB(155,161,172), density = 0.16 },
+        environment = { clock = 13.2, density = 0.16, celestialPop = true, celestialPopLayout = "SealedObservatory" },
     },
     {
         id = 6, template = "Stage6", name = "The Celestial Descent", available = true,
@@ -83,7 +83,7 @@ return {
         camera = { lockOrigin = false, weight = 1 },
         hint = "Broad azure faces and golden diamonds mark safe landings. The portal is sheltered beyond the entrance.",
         optionalHint = true,
-        environment = { clock = 13.2, ambient = Color3.fromRGB(155,161,172), density = 0.16 },
+        environment = { clock = 13.2, density = 0.16, celestialPop = true, celestialPopLayout = "CelestialDescent" },
     },
     {
         id = 7, template = "Stage7", name = "The Turning Gate", available = true,
@@ -99,7 +99,7 @@ return {
                 axes={yaw={min=-180,max=180}},initial={pitch=0,yaw=90,roll=0},rate=90,radius=14,
                 connectedYaw={0,180},tolerance=3,seams={"ApproachWalkway","DestinationWalkway","DestinationApron"} },
         },
-        environment = { clock = 13.2, ambient = Color3.fromRGB(155,161,172), density = 0.16 },
+        environment = { clock = 13.2, density = 0.16, celestialPop = true, celestialPopLayout = "TurningGate" },
     },
     {
         id=8, template="Stage8", name="The Fractured Stairway", available=true,
@@ -113,7 +113,7 @@ return {
                 actionText="Turn staircase",instruction="Raise the azure treads to meet both terraces",
                 axes={pitch={min=0,max=55}},initial={pitch=55,yaw=0,roll=0},rate=90,radius=14},
         },
-        environment={clock=13.2,ambient=Color3.fromRGB(155,161,172),density=.16},
+        environment={clock=13.2,density=.16},
     },
     {
         id=9, template="Stage9", name="The Forbidden Causeway", available=true,
@@ -124,6 +124,6 @@ return {
         hint="Red-orange cracks are dangerous. Matching golden edges mark the broken passage.", optionalHint=true,
         opticalBridges={{kind="Alignment",route="CausewayOpticalRoute",tolerance=.045,
             pairs={{"NearLeft","FarLeft"},{"NearRight","FarRight"}}}},
-        environment={clock=13.2,ambient=Color3.fromRGB(155,161,172),density=.16},
+        environment={clock=13.2,density=.16},
     },
 }

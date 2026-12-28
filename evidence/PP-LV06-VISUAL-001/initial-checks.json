@@ -1,0 +1,56 @@
+{
+  "beforeMonolith": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"render\":{\"Name\":\"TriangleComposition\",\"Children\":{\"1\":{\"Name\":\"Opaque\",\"Sizes\":{\"Drawcalls\":11,\"Triangles\":19446}},\"4\":{\"Name\":\"Particles\",\"Sizes\":{\"Drawcalls\":1,\"Triangles\":376}},\"3\":{\"Name\":\"UI\",\"Sizes\":{\"Drawcalls\":2,\"Triangles\":112}},\"2\":{\"Name\":\"Transparent\",\"Sizes\":{\"Drawcalls\":8,\"Triangles\":376}}},\"Sizes\":{\"Drawcalls\":22,\"Triangles\":20310}},\"views\":{\"Start\":{\"cf\":{\"Rotation\":\"-0.8191518783569336, 0.2674698829650879, -0.5073955655097961, 0, 0.8846166729927063, 0.46631914377212524, 0.5735768675804138, 0.38198620080947876, -0.7246352434158325\",\"Position\":\"1375.66796875, 71.54296875, -47.60907745361328\"},\"fov\":75},\"Monolith\":{\"cf\":{\"Rotation\":\"0, -0.8846164345741272, -0.4663195013999939, -0.8191521167755127, 0.2674698829650879, -0.5073950886726379, 0.5735764503479004, 0.3819866180419922, -0.7246353626251221\",\"Position\":\"1408.45703125, 38.765621185302734, -47.60907745361328\"},\"fov\":75}}}"
+      }
+    ],
+    "isError": false
+  },
+  "beforeTransfer": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"render\":{\"Name\":\"TriangleComposition\",\"Children\":{\"1\":{\"Name\":\"Opaque\",\"Sizes\":{\"Drawcalls\":15,\"Triangles\":21242}},\"4\":{\"Name\":\"Particles\",\"Sizes\":{\"Drawcalls\":1,\"Triangles\":378}},\"3\":{\"Name\":\"UI\",\"Sizes\":{\"Drawcalls\":2,\"Triangles\":112}},\"2\":{\"Name\":\"Transparent\",\"Sizes\":{\"Drawcalls\":8,\"Triangles\":378}}},\"Sizes\":{\"Drawcalls\":26,\"Triangles\":22110}},\"route\":{\"phase\":\"transfer\",\"results\":{\"1\":\"Monolith landing: -15.25, 55.296875, -23.999998092651367\",\"2\":\"Transfer landing: -15.30078125, -4.750005722045898, -13.7421875\"}},\"gate\":\"Transfer\"}"
+      }
+    ],
+    "isError": false
+  },
+  "beforeInterior": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"views\":{\"Start\":{\"cf\":{\"1\":1375.66796875,\"3\":-47.60907745361328,\"2\":71.54296875,\"5\":0.2674698829650879,\"4\":-0.8191518783569336,\"7\":0,\"6\":-0.5073955655097961,\"9\":0.46631914377212527,\"8\":0.8846166729927063,\"12\":-0.7246352434158325,\"11\":0.38198620080947878,\"10\":0.5735768675804138},\"fov\":75},\"Interior\":{\"cf\":{\"1\":1457.3665771484376,\"3\":54.90214157104492,\"2\":0.0805504322052002,\"5\":0.26747018098831179,\"4\":-0.819150984287262,\"7\":0,\"6\":-0.5073966979980469,\"9\":0.466318815946579,\"8\":0.8846167922019959,\"12\":-0.7246347069740295,\"11\":0.38198551535606387,\"10\":0.5735779404640198},\"fov\":75},\"Transfer\":{\"cf\":{\"1\":1408.16796875,\"3\":-37.35125732421875,\"2\":11.542984962463379,\"5\":0.2674699127674103,\"4\":-0.8191518783569336,\"7\":0,\"6\":-0.5073955655097961,\"9\":0.46631920337677,\"8\":0.8846166729927063,\"12\":-0.7246352434158325,\"11\":0.38198626041412356,\"10\":0.5735768675804138},\"fov\":75},\"Monolith\":{\"cf\":{\"1\":1408.45703125,\"3\":-47.60907745361328,\"2\":38.765621185302737,\"5\":-0.8846164345741272,\"4\":0,\"7\":-0.8191521167755127,\"6\":-0.4663195013999939,\"9\":-0.5073950886726379,\"8\":0.2674698829650879,\"12\":-0.7246353626251221,\"11\":0.3819866180419922,\"10\":0.5735764503479004},\"fov\":75}},\"render\":{\"Name\":\"TriangleComposition\",\"Children\":{\"1\":{\"Name\":\"Opaque\",\"Sizes\":{\"Drawcalls\":11,\"Triangles\":17346}},\"4\":{\"Name\":\"Particles\",\"Sizes\":{\"Drawcalls\":1,\"Triangles\":384}},\"3\":{\"Name\":\"UI\",\"Sizes\":{\"Drawcalls\":2,\"Triangles\":112}},\"2\":{\"Name\":\"Transparent\",\"Sizes\":{\"Drawcalls\":8,\"Triangles\":384}}},\"Sizes\":{\"Drawcalls\":22,\"Triangles\":18226}}}"
+      }
+    ],
+    "isError": false
+  },
+  "bounds": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"maxBoundsError\":0,\"triangles\":1848,\"coveredLaneTiles\":549,\"attachedRoots\":4,\"hiddenSources\":759,\"shells\":27}"
+      }
+    ],
+    "isError": false
+  },
+  "environment": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"checks\":{\"1\":\"Original lighting and Sky restored\",\"8\":\"Fixtures removed\",\"3\":\"No duplicate craft/scenery\",\"2\":\"Original source visibility restored\",\"5\":\"Context exit cancellation\",\"4\":\"Delayed marker readiness\",\"7\":\"Passive primitive scenery fallback\",\"6\":\"Missing mesh keeps architecture visible\"},\"cycles\":10,\"shells\":27}"
+      }
+    ],
+    "isError": false
+  },
+  "ownership": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"1\":\"Overlapping visibility leases, late replicas, property updates and exact final restoration\",\"3\":\"Two simultaneous mesh requests author one cached template\",\"2\":\"Cached shells retain position, size and orientation after reversed child order and rotated/translated room; cancelled craft never hides sources\",\"5\":\"Rapid apply/clear/reentry, late horizon hiding and complete teardown\",\"4\":\"Cancellation during yielding mesh construction retains originals and prevents stale commit\",\"6\":\"Architecture arriving after initial marker mounts through descendant readiness events\"}"
+      }
+    ],
+    "isError": false
+  }
+}

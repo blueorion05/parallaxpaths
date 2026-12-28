@@ -1,0 +1,74 @@
+{
+  "Ocean Heart": {
+    "parts": 6,
+    "triangles": 7220
+  },
+  "Royal Blossom": {
+    "parts": 6,
+    "triangles": 10876
+  },
+  "Jade": {
+    "parts": 6,
+    "triangles": 3760
+  },
+  "Imperial Pearl": {
+    "parts": 5,
+    "triangles": 5864
+  },
+  "Magma": {
+    "parts": 6,
+    "triangles": 6500
+  },
+  "Candy Pop": {
+    "parts": 6,
+    "triangles": 6796
+  },
+  "Twin Orbit": {
+    "parts": 6,
+    "triangles": 5920
+  },
+  "Frostbite": {
+    "parts": 6,
+    "triangles": 3880
+  },
+  "Aurora": {
+    "parts": 5,
+    "triangles": 7160
+  },
+  "Singularity": {
+    "parts": 10,
+    "triangles": 8320
+  },
+  "Royal Amethyst": {
+    "parts": 9,
+    "triangles": 11156
+  },
+  "Prismatic": {
+    "parts": 5,
+    "triangles": 3112
+  },
+  "Starter Blue": {
+    "parts": 4,
+    "triangles": 4544
+  },
+  "Mastermind": {
+    "parts": 6,
+    "triangles": 5912
+  },
+  "Amber": {
+    "parts": 5,
+    "triangles": 3304
+  },
+  "Sakura": {
+    "parts": 6,
+    "triangles": 8060
+  },
+  "Cyber Core": {
+    "parts": 6,
+    "triangles": 6620
+  },
+  "Celestial Royal": {
+    "parts": 6,
+    "triangles": 5648
+  }
+}

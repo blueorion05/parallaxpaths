@@ -1,0 +1,9 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"levels\":{\"Stage2\":{\"colliders\":2,\"parts\":579},\"Stage4\":{\"colliders\":8,\"parts\":1103},\"Stage8\":{\"colliders\":30,\"parts\":691},\"Stage5\":{\"colliders\":42,\"parts\":1717},\"Stage9\":{\"colliders\":11,\"parts\":1222},\"Stage6\":{\"colliders\":13,\"parts\":1292},\"Stage1\":{\"colliders\":5,\"parts\":784},\"Stage7\":{\"colliders\":10,\"parts\":722},\"Stage3\":{\"colliders\":4,\"parts\":1052}},\"goldenSphereExact\":true,\"gatewayParts\":274}"
+    }
+  ],
+  "isError": false
+}

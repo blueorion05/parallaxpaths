@@ -1,0 +1,27 @@
+{
+  "closedGemstoneTriangles": 56,
+  "geometry": {
+    "sphere.amber.v1/1": 2240,
+    "sphere.blue.v1/1": 2184,
+    "sphere.blue.v1/3": 4544,
+    "sphere.amber.v1/3": 5624
+  },
+  "allAxisFrames": 600,
+  "inputChecks": 69,
+  "studioCosmeticRegisteredSwitches": 25,
+  "previewLifecyclePassed": true,
+  "sourceParity": {
+    "checked": 145,
+    "mismatches": []
+  },
+  "preservation": {
+    "bodies": true,
+    "reflections": true,
+    "animation": true,
+    "opticalSparkle": true,
+    "singularity562": true
+  },
+  "cloudVersion": 568,
+  "published": false,
+  "finalProfile": "Manual"
+}

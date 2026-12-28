@@ -1,0 +1,9 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"1\":{\"colliders\":5,\"parts\":784},\"3\":{\"colliders\":4,\"parts\":1052},\"2\":{\"colliders\":2,\"parts\":579},\"5\":{\"colliders\":42,\"parts\":1717},\"4\":{\"colliders\":8,\"parts\":1103},\"7\":{\"colliders\":10,\"parts\":722},\"6\":{\"colliders\":13,\"parts\":1292},\"9\":{\"colliders\":11,\"parts\":1222},\"8\":{\"colliders\":30,\"parts\":691}}"
+    }
+  ],
+  "isError": false
+}

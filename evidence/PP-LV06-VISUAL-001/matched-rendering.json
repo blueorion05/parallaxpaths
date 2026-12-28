@@ -1,0 +1,43 @@
+{
+  "graphics": "Automatic, unchanged between matched captures",
+  "fieldOfView": 75,
+  "views": [
+    {
+      "view": "Start",
+      "before": {
+        "opaqueTriangles": 22214,
+        "opaqueDrawcalls": 14
+      },
+      "after": {
+        "opaqueTriangles": 18597,
+        "opaqueDrawcalls": 29
+      },
+      "cameraPositionDifferenceStuds": 0.000124
+    },
+    {
+      "view": "Transfer",
+      "before": {
+        "opaqueTriangles": 21242,
+        "opaqueDrawcalls": 15
+      },
+      "after": {
+        "opaqueTriangles": 18489,
+        "opaqueDrawcalls": 25
+      },
+      "cameraPositionDifferenceStuds": 0.039055
+    },
+    {
+      "view": "Interior",
+      "before": {
+        "opaqueTriangles": 17346,
+        "opaqueDrawcalls": 11
+      },
+      "after": {
+        "opaqueTriangles": 17326,
+        "opaqueDrawcalls": 15
+      },
+      "cameraPositionDifferenceStuds": 0.039258
+    }
+  ],
+  "limitations": "Studio view-dependent rendering counts, not frame-time or physical-device performance. Live avatar/particles remain active."
+}

@@ -5,6 +5,10 @@ local Royal = require(script.Parent.RoyalSphere)
 local Collection = require(script.Parent.CollectionSphere)
 local Sculpt = require(script.Parent.SphereSculpt)
 local Singularity = require(script.Parent.SingularitySphere)
+local Solid = require(script.Parent.SolidSphere)
+local Gem = require(script.Parent.GemSphere)
+local Elemental = require(script.Parent.ElementalSphere)
+local AuroraOcean = require(script.Parent.AuroraOceanSphere)
 local Toon = {}
 local cache, building, shared = {}, {}, {}
 local white = Color3.new(1, 1, 1)
@@ -185,7 +189,19 @@ local function build(id, scratch, parts, resources)
         if resource then table.insert(resources, resource) end
     end
     local function grid(...) return surface(factory, ...) end
-    if d.interior == "LivingGlass" then
+    local solid=id=="StarterBlue" or id=="Amber"
+    local gemstone=id=="Jade" or id=="Prismatic"
+    local elemental=id=="Frostbite" or id=="Magma"
+    local auroraOcean=id=="Aurora" or id=="OceanHeart"
+    if elemental then
+        Elemental.build(add,factory,id)
+    elseif auroraOcean then
+        AuroraOcean.build(add,factory,id)
+    elseif gemstone then
+        Gem.build(add,factory,id)
+    elseif solid then
+        Solid.build(add,factory,id)
+    elseif d.interior == "LivingGlass" then
         Singularity.build(add, factory)
     elseif d.benchmark == "Royal" then
         add(grid("ToonBody", function(u,v)
@@ -210,7 +226,7 @@ local function build(id, scratch, parts, resources)
         Collection.build(add,factory,d,id,authored)
     end
 
-    if not d.interior then
+    if not d.interior and not solid and not gemstone and not elemental and not auroraOcean then
     local silhouette, err = sharedPart("Silhouette", function(sharedFactory)
         return surface(sharedFactory,"IndigoSilhouette",function(u,v)
             local n = sphere(u,v)
@@ -266,7 +282,11 @@ function Toon.mount(model, id, independent)
     end
     local d = Visuals[id]
     local shape = effectShape(d.effect)
-    local template = not d.interior and sharedPart(shape,function(factory) return effectTemplate(factory,shape) end)
+    local solid=id=="StarterBlue" or id=="Amber"
+    local gemstone=id=="Jade" or id=="Prismatic"
+    local elemental=id=="Frostbite" or id=="Magma"
+    local auroraOcean=id=="Aurora" or id=="OceanHeart"
+    local template = not d.interior and not solid and not gemstone and not elemental and sharedPart(shape,function(factory) return effectTemplate(factory,shape) end)
     local fx = {}
     if template then
         for i = 1, (d.benchmark == "Royal" or id == "StarterBlue" or d.effect == "paired") and 2 or 3 do
@@ -285,7 +305,9 @@ function Toon.mount(model, id, independent)
         end
     end
     return { parts=parts, layers=layers, fx=fx, id=id, entry=entry,
-        interior=d.interior and Singularity.mount(parts,layers) or nil }
+        interior=d.interior and Singularity.mount(parts,layers) or nil,
+        special=auroraOcean and AuroraOcean.mount(parts,layers,id) or nil,
+        solid=solid and Solid.mount(parts,independent,id) or gemstone and Gem.mount(parts,independent,id) or elemental and Elemental.mount(parts,independent,id) or nil }
 end
 
 local function animateEffects(sculpt, d, frame, t, quality)
@@ -329,6 +351,13 @@ end
 
 function Toon.animate(sculpt, frame, t, quality, reduced)
     local d, parts = Visuals[sculpt.id], sculpt.parts
+    if sculpt.id=="Frostbite" or sculpt.id=="Magma"then Elemental.animate(sculpt,frame,t,quality,reduced);return end
+    if sculpt.id=="Aurora" or sculpt.id=="OceanHeart"then
+        AuroraOcean.animate(sculpt,frame,t,quality,reduced)
+        if sculpt.id=="Aurora" then animateEffects(sculpt,d,frame,t,quality) end
+        return
+    end
+    if sculpt.solid then if sculpt.id=="Jade" or sculpt.id=="Prismatic"then Gem.animate(sculpt,frame,t,quality,reduced)else Solid.animate(sculpt,frame,t,quality,reduced)end;return end
     if sculpt.interior then
         Singularity.animate(sculpt,frame,t,quality,reduced)
         return
@@ -401,11 +430,16 @@ function Toon.stats()
 end
 
 function Toon.fallback(parent,id)
+    if id=="Aurora" or id=="OceanHeart" then return AuroraOcean.fallback(parent,id) end
     if Visuals[id] and Visuals[id].interior == "LivingGlass" then return Singularity.fallback(parent) end
     if Visuals[id] and Visuals[id].benchmark == "Royal" then return Royal.fallback(parent) end
 end
 
 function Toon.presentation(id)
+    if id=="Aurora" or id=="OceanHeart"then return AuroraOcean.presentation(id) end
+    if id=="Frostbite" or id=="Magma"then return Elemental.presentation end
+    if id=="Jade" or id=="Prismatic"then return Gem.presentation end
+    if id=="StarterBlue" or id=="Amber"then return Solid.presentation end
     local d = Visuals[id]
     if d and d.interior == "LivingGlass" then return Singularity.presentation end
     if d then return d.benchmark == "Royal" and Royal.presentation or Collection.presentation(id) end

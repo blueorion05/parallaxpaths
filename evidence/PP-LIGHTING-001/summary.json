@@ -1,0 +1,852 @@
+{
+  "promptId": "PP-LIGHTING-001",
+  "date": "2026-12-08",
+  "savedDevelopmentVersion": 531,
+  "saveLocation": "Roblox TeamCreate",
+  "published": false,
+  "standard": {
+    "GlobalShadows": false,
+    "Ambient": [
+      145,
+      145,
+      151
+    ],
+    "OutdoorAmbient": [
+      145,
+      145,
+      151
+    ],
+    "Brightness": 1.8,
+    "ExposureCompensation": -0.1,
+    "EnvironmentDiffuseScale": 0.35,
+    "EnvironmentSpecularScale": 0.42,
+    "ColorShift_Top": [
+      8,
+      6,
+      2
+    ],
+    "ColorShift_Bottom": [
+      0,
+      0,
+      0
+    ]
+  },
+  "ownership": "One shared module, server/client startup, property-change guards; matching Rojo edit defaults; no per-part changes.",
+  "preservation": {
+    "originalPartsCompared": 30407,
+    "partDifferences": [],
+    "mappedSources": 135,
+    "sourceMismatches": [],
+    "expectedChangedSources": [
+      "ParallaxServer",
+      "ParallaxClient",
+      "ParallaxLevelRegistry",
+      "ParallaxPresentation",
+      "ParallaxCelestialPopEnvironment"
+    ],
+    "addedModule": "ParallaxLightingStandard",
+    "geometryGameplayUI": "preserved"
+  },
+  "verification": {
+    "graphics": [
+      "Studio Level01",
+      "Studio Level21"
+    ],
+    "views": [
+      "Nexus",
+      "Level 1",
+      "Level 2",
+      "Level 3",
+      "Level 5",
+      "Level 9"
+    ],
+    "orientations": [
+      "normal",
+      "sideways",
+      "inverted"
+    ],
+    "firstAlignment": {
+      "horizontalWindowDegrees": 24,
+      "bestScore": 0.7813559735522551,
+      "installedRegression": "passed",
+      "productionPacketsRouteActive": true,
+      "normalAlignedUI": true
+    },
+    "risingPathInstalledRegression": "passed",
+    "celestialRingInstalledRegression": "passed",
+    "hazardPhysical": {
+      "passed": true,
+      "orientations": [
+        "normal",
+        "sideways",
+        "inverted",
+        "diagonal"
+      ]
+    },
+    "hazardVisuals": {
+      "passed": true,
+      "staticDangerRetained": true,
+      "lowQuality": true,
+      "reduceMotion": true,
+      "distanceCull": true,
+      "lensZoom": true,
+      "removedRoomCleaned": true
+    },
+    "lifecycle": {
+      "cycles": 10,
+      "transitions": 60,
+      "passed": true,
+      "clientShadowOverwriteCorrected": true,
+      "serverShadowOverwriteCorrected": true,
+      "ambientOverwriteCorrected": true
+    },
+    "build": "rojo build default.project.json -o artifacts/shadow-free-lighting.rbxlx: passed"
+  },
+  "rendering": {
+    "matchedHigh": [
+      {
+        "level": 0,
+        "before": {
+          "Opaque": {
+            "Drawcalls": 21,
+            "Triangles": 24474
+          },
+          "UI": {
+            "Drawcalls": 32,
+            "Triangles": 828
+          },
+          "Transparent": {
+            "Drawcalls": 8,
+            "Triangles": 376
+          },
+          "Shadows": {
+            "Drawcalls": 47,
+            "Triangles": 72608
+          },
+          "Particles": {
+            "Drawcalls": 1,
+            "Triangles": 376
+          }
+        },
+        "after": {
+          "Opaque": {
+            "Drawcalls": 21,
+            "Triangles": 24474
+          },
+          "Particles": {
+            "Drawcalls": 1,
+            "Triangles": 382
+          },
+          "UI": {
+            "Drawcalls": 32,
+            "Triangles": 828
+          },
+          "Transparent": {
+            "Drawcalls": 8,
+            "Triangles": 382
+          }
+        }
+      },
+      {
+        "level": 1,
+        "before": {
+          "Opaque": {
+            "Drawcalls": 28,
+            "Triangles": 80718
+          },
+          "Shadows": {
+            "Drawcalls": 34,
+            "Triangles": 40836
+          },
+          "Particles": {
+            "Drawcalls": 1,
+            "Triangles": 380
+          },
+          "Transparent": {
+            "Drawcalls": 112,
+            "Triangles": 2240
+          }
+        },
+        "after": {
+          "Opaque": {
+            "Drawcalls": 28,
+            "Triangles": 80718
+          },
+          "Particles": {
+            "Drawcalls": 1,
+            "Triangles": 382
+          },
+          "Transparent": {
+            "Drawcalls": 112,
+            "Triangles": 2282
+          }
+        }
+      },
+      {
+        "level": 2,
+        "before": {
+          "Opaque": {
+            "Drawcalls": 23,
+            "Triangles": 51977
+          },
+          "UI": {
+            "Drawcalls": 2,
+            "Triangles": 112
+          },
+          "Transparent": {
+            "Drawcalls": 39,
+            "Triangles": 890
+          },
+          "Shadows": {
+            "Drawcalls": 44,
+            "Triangles": 67684
+          },
+          "Particles": {
+            "Drawcalls": 1,
+            "Triangles": 410
+          }
+        },
+        "after": {
+          "Opaque": {
+            "Drawcalls": 23,
+            "Triangles": 51977
+          },
+          "Particles": {
+            "Drawcalls": 1,
+            "Triangles": 404
+          },
+          "UI": {
+            "Drawcalls": 2,
+            "Triangles": 112
+          },
+          "Transparent": {
+            "Drawcalls": 38,
+            "Triangles": 884
+          }
+        }
+      },
+      {
+        "level": 3,
+        "before": {
+          "Opaque": {
+            "Drawcalls": 27,
+            "Triangles": 30773
+          },
+          "UI": {
+            "Drawcalls": 2,
+            "Triangles": 112
+          },
+          "Transparent": {
+            "Drawcalls": 8,
+            "Triangles": 386
+          },
+          "Shadows": {
+            "Drawcalls": 44,
+            "Triangles": 67968
+          },
+          "Particles": {
+            "Drawcalls": 1,
+            "Triangles": 386
+          }
+        },
+        "after": {
+          "Opaque": {
+            "Drawcalls": 27,
+            "Triangles": 30773
+          },
+          "Particles": {
+            "Drawcalls": 1,
+            "Triangles": 388
+          },
+          "UI": {
+            "Drawcalls": 2,
+            "Triangles": 112
+          },
+          "Transparent": {
+            "Drawcalls": 8,
+            "Triangles": 388
+          }
+        }
+      },
+      {
+        "level": 5,
+        "before": {
+          "Opaque": {
+            "Drawcalls": 15,
+            "Triangles": 18902
+          },
+          "Shadows": {
+            "Drawcalls": 32,
+            "Triangles": 38940
+          },
+          "Particles": {
+            "Drawcalls": 1,
+            "Triangles": 372
+          },
+          "Transparent": {
+            "Drawcalls": 8,
+            "Triangles": 372
+          }
+        },
+        "after": {
+          "Opaque": {
+            "Drawcalls": 15,
+            "Triangles": 18902
+          },
+          "Particles": {
+            "Drawcalls": 1,
+            "Triangles": 382
+          },
+          "Transparent": {
+            "Drawcalls": 8,
+            "Triangles": 382
+          }
+        }
+      },
+      {
+        "level": 9,
+        "before": {
+          "Opaque": {
+            "Drawcalls": 18,
+            "Triangles": 21106
+          },
+          "Shadows": {
+            "Drawcalls": 24,
+            "Triangles": 33864
+          },
+          "Particles": {
+            "Drawcalls": 1,
+            "Triangles": 402
+          },
+          "Transparent": {
+            "Drawcalls": 9,
+            "Triangles": 402
+          }
+        },
+        "after": {
+          "Opaque": {
+            "Drawcalls": 18,
+            "Triangles": 21106
+          },
+          "Particles": {
+            "Drawcalls": 1,
+            "Triangles": 396
+          },
+          "Transparent": {
+            "Drawcalls": 9,
+            "Triangles": 396
+          }
+        }
+      }
+    ],
+    "afterShadowPass": "absent in all captured final samples",
+    "lowBeforeShadowPass": "already absent",
+    "performanceClaim": "No measured FPS or frame-time claim."
+  },
+  "methodology": {
+    "normalComparisons": "Baseline values replayed in an ephemeral client with standard temporarily stubbed; final source restored and parity/fresh-start checked before save. Camera transforms/FOV matched except equivalent Nexus low spawn.",
+    "gravity": "Production camera and acknowledged scripted sphere Begin/Update/End packets; reset entry for each orientation; no native gesture claim.",
+    "enclosed": "Staged client inspection camera inside the Level 5 sanctuary, with camera roll. Not native passage traversal; MovementGuard remained active.",
+    "variation": "Particle phase, avatar animation, warm mesh readiness, timers and view-dependent batching vary. Last label wins in rendering summary; raw attempts retained."
+  },
+  "restoration": {
+    "mode": "Edit",
+    "profile": "Manual",
+    "graphics": "Automatic",
+    "originalEditCamera": true,
+    "fixturesRemaining": [],
+    "temporaryBaselineModuleRemoved": true
+  },
+  "limitations": [
+    "Physical devices",
+    "Multiplayer",
+    "Production performance",
+    "Complete native optical/passage traversal not repeated",
+    "Native mouse/touch gravity gestures not repeated"
+  ],
+  "imagesVerified": [
+    {
+      "file": "after-0-inverted-high.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-0-inverted-low.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-0-normal-high.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-0-normal-low.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-0-sideways-high.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-0-sideways-low.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-1-inverted-high.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-1-inverted-low.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-1-normal-high.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-1-normal-low.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-1-sideways-high.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-1-sideways-low.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-2-inverted-high.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-2-inverted-low.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-2-normal-high.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-2-normal-low.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-2-sideways-high.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-2-sideways-low.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-3-inverted-high.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-3-inverted-low.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-3-normal-high.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-3-normal-low.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-3-sideways-high.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-3-sideways-low.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-5-inverted-high.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-5-inverted-low.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-5-normal-high.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-5-normal-low.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-5-sideways-high.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-5-sideways-low.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-9-inverted-high.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-9-inverted-low.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-9-normal-high.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-9-normal-low.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-9-sideways-high.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "after-9-sideways-low.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "before-0-normal-high.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "before-0-normal-low.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "before-1-normal-high.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "before-1-normal-low.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "before-2-normal-high.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "before-2-normal-low.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "before-3-normal-high.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "before-3-normal-low.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "before-5-normal-high.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "before-5-normal-low.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "before-9-normal-high.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "before-9-normal-low.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "comparison-high.jpg",
+      "size": [
+        960,
+        2076
+      ]
+    },
+    {
+      "file": "comparison-low.jpg",
+      "size": [
+        960,
+        2076
+      ]
+    },
+    {
+      "file": "enclosed-high-inverted.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "enclosed-high-normal.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "enclosed-high-sideways.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "enclosed-low-inverted.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "enclosed-low-normal.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "enclosed-low-sideways.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    },
+    {
+      "file": "gravity-0-high.jpg",
+      "size": [
+        1440,
+        346
+      ]
+    },
+    {
+      "file": "gravity-0-low.jpg",
+      "size": [
+        1440,
+        346
+      ]
+    },
+    {
+      "file": "gravity-1-high.jpg",
+      "size": [
+        1440,
+        346
+      ]
+    },
+    {
+      "file": "gravity-1-low.jpg",
+      "size": [
+        1440,
+        346
+      ]
+    },
+    {
+      "file": "gravity-2-high.jpg",
+      "size": [
+        1440,
+        346
+      ]
+    },
+    {
+      "file": "gravity-2-low.jpg",
+      "size": [
+        1440,
+        346
+      ]
+    },
+    {
+      "file": "gravity-3-high.jpg",
+      "size": [
+        1440,
+        346
+      ]
+    },
+    {
+      "file": "gravity-3-low.jpg",
+      "size": [
+        1440,
+        346
+      ]
+    },
+    {
+      "file": "gravity-5-high.jpg",
+      "size": [
+        1440,
+        346
+      ]
+    },
+    {
+      "file": "gravity-5-low.jpg",
+      "size": [
+        1440,
+        346
+      ]
+    },
+    {
+      "file": "gravity-9-high.jpg",
+      "size": [
+        1440,
+        346
+      ]
+    },
+    {
+      "file": "gravity-9-low.jpg",
+      "size": [
+        1440,
+        346
+      ]
+    },
+    {
+      "file": "optical-active-final.jpg",
+      "size": [
+        1110,
+        734
+      ]
+    }
+  ]
+}

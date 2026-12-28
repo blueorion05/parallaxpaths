@@ -25,6 +25,8 @@ function Visibility.new()
     return setmetatable({faded={},overlap=overlap},Visibility)
 end
 function Visibility:clear()
+    for _,link in self.decorLinks or {}do link:Disconnect()end
+    self.decorLinks=nil
     for p,value in self.faded do if p.Parent then p.LocalTransparencyModifier=value end end
     table.clear(self.faded)
     self.root,self.camera,self.room,self.obscured=nil,nil,nil,nil
@@ -38,6 +40,16 @@ function Visibility:update(camera,root,room,dt,visual)
     end
     if self.root~=root or self.camera~=camera or self.room~=room then self:clear() end
     self.root,self.camera,self.room=root,camera,room
+    if not self.decorLinks then
+        self.decorLinks={}
+        local function changed(p)
+            if p:IsA("BasePart")then self.decor=nil;self.nextDecor=0 end
+        end
+        for _,container in relevant do
+            table.insert(self.decorLinks,container.DescendantAdded:Connect(changed))
+            table.insert(self.decorLinks,container.DescendantRemoving:Connect(changed))
+        end
+    end
     if not self.decor then
         self.decor={}
         for _,container in relevant do for _,p in container:GetDescendants() do

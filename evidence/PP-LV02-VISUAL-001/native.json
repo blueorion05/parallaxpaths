@@ -1,0 +1,9 @@
+{
+  "state": {
+    "stage": 2,
+    "completed": true
+  },
+  "room": "SharedStage2",
+  "health": 100,
+  "root": "360.0933532714844, 43.59025192260742, 3.548126459121704"
+}

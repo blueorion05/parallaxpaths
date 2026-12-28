@@ -115,6 +115,7 @@ function CelestialRing.build()
     marker("CameraFocus",Vector3.one,CFrame.new(0,24,0))
     marker("FallZone",Vector3.new(260,3,260),CFrame.new(0,-50,0)).CanTouch=true
     require(game:GetService("ReplicatedStorage").ParallaxGateway).install(room)
+    require(game:GetService("ReplicatedStorage").ParallaxCelestialRingStyle).finish(room)
     return room
 end
 return CelestialRing

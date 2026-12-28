@@ -1,0 +1,62 @@
+{
+  "unchangedSkins": 16,
+  "gemClearance": {
+    "Prismatic": 0.03807011604309085,
+    "Jade": 0.0639256572723389
+  },
+  "geometry": {
+    "Jade/3": {
+      "triangles": 7828,
+      "parts": 4
+    },
+    "Prismatic/3": {
+      "triangles": 5288,
+      "parts": 3
+    },
+    "Prismatic/1": {
+      "triangles": 2376,
+      "parts": 3
+    },
+    "Jade/1": {
+      "triangles": 3684,
+      "parts": 4
+    }
+  },
+  "checks": 16492,
+  "inputChecks": 69,
+  "policyChecks": 41,
+  "naturalSparkles": {
+    "Jade": {
+      "peakOpacity": 0.8999646529555321,
+      "hostVisible": true,
+      "skin": "sphere.jade.v1",
+      "forcedTiming": false,
+      "size": "84, 84",
+      "context": "Level 1",
+      "pulses": 2
+    },
+    "Prismatic": {
+      "peakOpacity": 0.89999870210886,
+      "hostVisible": true,
+      "skin": "sphere.prismatic.v1",
+      "forcedTiming": false,
+      "size": "84, 84",
+      "context": "Level 1",
+      "pulses": 2
+    }
+  },
+  "nativeCollectionEquip": {
+    "Jade": true,
+    "Prismatic": true
+  },
+  "nativePrismaticPreviewDefault": true,
+  "lowEffectsVisualInspection": true,
+  "reducedMotionVisualInspection": true,
+  "sourceParity": {
+    "checked": 147,
+    "mismatches": []
+  },
+  "cloudVersion": 579,
+  "published": false,
+  "finalProfile": "Manual"
+}

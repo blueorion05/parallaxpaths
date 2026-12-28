@@ -1,0 +1,9 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"1\":\"Circular 90-degree roll, hold drift 0.000 studs; wall landing alive\",\"2\":\"Spawn to right interior to correctly oriented portal: server-confirmed clear, no jumps, teleports or moving geometry\"}"
+    }
+  ],
+  "isError": false
+}

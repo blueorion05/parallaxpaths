@@ -1,0 +1,7 @@
+{
+  "checks": {
+    "1": "All ten Level 1 shell transforms, bounds, vertex mesh content, finishes and passive flags identical to version 519 implementation",
+    "2": "Level 1 authoring and cache keys unchanged"
+  },
+  "shells": 10
+}

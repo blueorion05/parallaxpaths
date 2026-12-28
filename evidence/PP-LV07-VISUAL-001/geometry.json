@@ -1,0 +1,9 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"shells\":25,\"tiles\":210,\"sceneryBoundsMinimumGap\":38.55536651611328,\"uniqueMeshContents\":17,\"hiddenSources\":268,\"attachedRoots\":4,\"maxOutwardError\":0.0005752355791628361,\"triangles\":1452}"
+    }
+  ],
+  "isError": false
+}

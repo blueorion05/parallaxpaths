@@ -1,0 +1,67 @@
+{
+  "promptId": "PP-LV03-VISUAL-001",
+  "savedDevelopmentVersion": 526,
+  "published": false,
+  "date": "2026-12-08",
+  "preservation": {
+    "originalLevel3Parts": 1052,
+    "colliders": 4,
+    "canonicalGateway": "exact",
+    "otherLevels": "1, 2, 4–9 exact snapshots",
+    "tutorialAndCamera": "unchanged"
+  },
+  "observations": [
+    {
+      "label": "Replay",
+      "duration": 65.01277610000034,
+      "violations": 0,
+      "maxDisplacement": 0,
+      "zoomAfter65": 42.53281784057617
+    },
+    {
+      "label": "Gameplay-fall-respawn",
+      "duration": 65.00755249999929,
+      "violations": 0,
+      "maxDisplacement": 0
+    },
+    {
+      "label": "Normal-entry-active-65",
+      "duration": 65.00843000000168,
+      "violations": 0,
+      "maxDisplacement": 0
+    }
+  ],
+  "observationNotes": "Initial normal-entry watch crossed the Gateway and advanced to Level 4 at about 60 seconds. Its horizon-restoration records are outside Level 3. Repeated complete normal-entry windows passed. Replay zoom also observed after its 65-second instrumented window; normal entry and respawn include zoom and sphere rotation within the window.",
+  "costs": {
+    "authoredArchitectureTriangles": 4752,
+    "architectureMeshes": 16,
+    "sceneryTriangles": 11424,
+    "sceneryMeshes": 14,
+    "foliageSprays": 4,
+    "foliageParts": 136,
+    "matchedSpawn": {
+      "quality": "Automatic",
+      "before": {
+        "opaqueTriangles": 20226,
+        "opaqueDrawcalls": 12
+      },
+      "after": {
+        "opaqueTriangles": 30773,
+        "opaqueDrawcalls": 27
+      },
+      "note": "Same character spawn and gameplay camera; camera position differs by less than 0.0001 studs. Individual view-dependent samples, no device or frame-time benchmark."
+    }
+  },
+  "coverageLimits": [
+    "Physical devices",
+    "Multiplayer",
+    "Production performance",
+    "Native circular mouse/touch gesture was not repeated; production Begin/Update/End packets drove actual gravity and traversal."
+  ],
+  "restoration": {
+    "profile": "Manual",
+    "graphics": "Automatic",
+    "camera": "original edit CFrame",
+    "fixturesRemoved": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "rootCause": "Client Skins.equip revalidated the session selection against legitimate ownership in both State and per-frame Navigator paths, falling back to Starter Blue.",
+  "normalCollectionMountedGeometry": [
+    "Starter Blue",
+    "Royal Amethyst",
+    "Jade",
+    "Singularity",
+    "Amber"
+  ],
+  "collectionEquippedIndicators": true,
+  "menuReopening": true,
+  "directCommands": true,
+  "rapidCommandSwitches": 5,
+  "levelTransition": "Nexus -> targeted Level 1 -> Nexus",
+  "serverDeathAndCharacterRespawn": true,
+  "offRestoredMountedStarterBlue": true,
+  "saveWhileTestingAndRestartRestoredLegitimateBlue": true,
+  "simulatedProductionClientGuard": true,
+  "mappedSources": 145,
+  "mismatches": [],
+  "cloudVersion": 567,
+  "published": false,
+  "finalProfile": "Manual"
+}

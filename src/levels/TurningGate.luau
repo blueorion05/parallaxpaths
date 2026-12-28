@@ -133,6 +133,7 @@ function Gate.build()
     marker("GoalPad",Vector3.new(7,6,3),0,11,79).CanTouch=true
     marker("FallZone",Vector3.new(280,3,280),0,-50,8).CanTouch=true
     require(game:GetService("ReplicatedStorage").ParallaxGateway).install(room)
+    require(game.ReplicatedStorage.ParallaxTurningGateStyle).finish(room)
     return room
 end
 return Gate

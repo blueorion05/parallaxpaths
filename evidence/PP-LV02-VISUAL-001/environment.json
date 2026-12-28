@@ -1,0 +1,14 @@
+{
+  "checks": {
+    "1": "Original lighting and Sky restored",
+    "2": "Original source visibility restored",
+    "3": "No duplicate craft/scenery",
+    "4": "Delayed marker readiness",
+    "5": "Context exit cancellation",
+    "6": "Missing mesh keeps architecture visible",
+    "7": "Passive primitive scenery fallback",
+    "8": "Fixtures removed"
+  },
+  "cycles": 10,
+  "shells": 8
+}

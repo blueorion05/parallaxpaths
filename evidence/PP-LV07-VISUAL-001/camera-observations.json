@@ -1,0 +1,9 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"observations\":{\"1\":{\"yawMax\":180,\"maxPositionError\":0.0002233471896033734,\"label\":\"Entry\",\"samples\":66,\"frames\":3900,\"yawMin\":-180,\"violations\":[],\"maxAngleError\":0.0008802615702813195,\"duration\":65.01392309999938},\"3\":{\"yawMax\":90,\"maxPositionError\":0.000244140625,\"label\":\"CameraAndGate\",\"samples\":66,\"frames\":3898,\"yawMin\":-90,\"violations\":[],\"maxAngleError\":0.0008097228713285159,\"duration\":65.0119534000005},\"2\":{\"yawMax\":180,\"maxPositionError\":0.0002233471896033734,\"label\":\"CameraRotation\",\"samples\":66,\"frames\":3900,\"yawMin\":-180,\"violations\":[],\"maxAngleError\":0.0008802615702813195,\"duration\":65.00219410000136}},\"cameraSweep\":{\"ok\":true}}"
+    }
+  ],
+  "isError": false
+}

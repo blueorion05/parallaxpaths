@@ -164,6 +164,7 @@ function Descent.build()
     marker("GoalPad",Vector3.new(7,6,3),Vector3.new(0,-5,59)).CanTouch=true
     marker("FallZone",Vector3.new(270,3,270),Vector3.new(0,-62,0)).CanTouch=true
     require(game:GetService("ReplicatedStorage").ParallaxGateway).install(room)
+    require(game:GetService("ReplicatedStorage").ParallaxCelestialDescentStyle).finish(room)
     return room
 end
 return Descent
